@@ -1,0 +1,78 @@
+from optimizer.machine import machine_optimize
+
+from optimizer.multivar import optimize
+
+from optimizer.polynomial import variables_used
+
+from frontend.multivar import (
+    prove,
+    dag_cost,
+)
+
+
+def rename(node,old,new):
+
+    op = node[0]
+
+    if op == "var":
+
+        return (
+            "var",
+            new if node[1] == old
+            else node[1],
+        )
+
+    if op == "const":
+        return node
+
+    return (
+        op,
+        rename(node[1],old,new),
+        rename(node[2],old,new),
+    )
+
+
+def optimize_combined(source,parameters):
+
+    best,trace = optimize(
+        source,parameters
+    )
+
+    used = variables_used(source)
+
+    if len(used) == 1:
+
+        variable = next(iter(used))
+
+        candidate,legacy_trace = (
+            machine_optimize(
+                rename(
+                    source,variable,"x"
+                )
+            )
+        )
+
+        candidate = rename(
+            candidate,"x",variable
+        )
+
+        proof = prove(
+            source,candidate,parameters
+        )
+
+        accepted = (
+            proof["verdict"] == "PASS"
+            and dag_cost(candidate)
+            < dag_cost(best)
+        )
+
+        trace["legacy_engine"] = {
+            "proof":proof,
+            "accepted":accepted,
+            "candidate":candidate,
+        }
+
+        if accepted:
+            best = candidate
+
+    return best,trace

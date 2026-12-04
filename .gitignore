@@ -1,0 +1,17 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.hypothesis/
+build/
+third_party/
+*.so
+.coverage
+/evidence/
+/build/
+/third_party/
+/.venv/
+target/
+*.pyc
+*.o
+.env
+.env.*

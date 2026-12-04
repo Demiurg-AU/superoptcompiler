@@ -1,0 +1,33 @@
+{
+  "project": "SuperOptCompiler",
+  "llvm_backend": 22,
+  "alive2_llvm": 21,
+  "dependencies": [
+    {
+      "path": "third_party/alive2",
+      "revision": "abe0411c9b70dfc976fd8a5538e2f8030e5f52f4",
+      "clean": true
+    },
+    {
+      "path": "third_party/alive2-v21",
+      "revision": "913e1556032ee70a9ebf147b5a0c7e10086b7490",
+      "clean": true
+    },
+    {
+      "path": "third_party/egg",
+      "revision": "73975c9819efb4af2f3c6c1b44fa53f8c5742574",
+      "clean": true
+    },
+    {
+      "path": "third_party/egglog",
+      "revision": "d89bc58adc9b9a87a8f571c5b9ad75d686d226e6",
+      "clean": true
+    },
+    {
+      "path": "third_party/souper",
+      "revision": "963d4df436f3dc0b039cc0e47ada0577a26f5c4e",
+      "clean": true
+    }
+  ],
+  "python_lock_sha256": "ba0433c2d0fada6ddec402e92edd868eff23af668aa3e3302040d300f6a824d2"
+}

@@ -1,0 +1,101 @@
+use egg::{
+    rewrite as rw, AstSize, Extractor,
+    RecExpr, Rewrite, Runner, SymbolLang,
+};
+use std::time::Duration;
+
+fn rules() -> Vec<Rewrite<SymbolLang, ()>> {
+    vec![
+        rw!("add-zero"; "(+ ?a 0)" => "?a"),
+        rw!("sub-zero"; "(- ?a 0)" => "?a"),
+        rw!("sub-self"; "(- ?a ?a)" => "0"),
+        rw!("mul-one"; "(* ?a 1)" => "?a"),
+        rw!("mul-zero"; "(* ?a 0)" => "0"),
+        rw!("xor-zero"; "(^ ?a 0)" => "?a"),
+        rw!("xor-self"; "(^ ?a ?a)" => "0"),
+        rw!("and-self"; "(& ?a ?a)" => "?a"),
+        rw!("or-self"; "(| ?a ?a)" => "?a"),
+        rw!("and-zero"; "(& ?a 0)" => "0"),
+        rw!("or-zero"; "(| ?a 0)" => "?a"),
+
+        rw!("add-comm"; "(+ ?a ?b)" => "(+ ?b ?a)"),
+        rw!("mul-comm"; "(* ?a ?b)" => "(* ?b ?a)"),
+        rw!("xor-comm"; "(^ ?a ?b)" => "(^ ?b ?a)"),
+        rw!("and-comm"; "(& ?a ?b)" => "(& ?b ?a)"),
+        rw!("or-comm"; "(| ?a ?b)" => "(| ?b ?a)"),
+
+        rw!("add-assoc";
+            "(+ (+ ?a ?b) ?c)" =>
+            "(+ ?a (+ ?b ?c))"),
+
+        rw!("mul-assoc";
+            "(* (* ?a ?b) ?c)" =>
+            "(* ?a (* ?b ?c))"),
+
+        rw!("factor-add";
+            "(+ (* ?a ?b) (* ?a ?c))" =>
+            "(* ?a (+ ?b ?c))"),
+
+        rw!("factor-sub";
+            "(- (* ?a ?b) (* ?a ?c))" =>
+            "(* ?a (- ?b ?c))"),
+
+        rw!("distribute";
+            "(* ?a (+ ?b ?c))" =>
+            "(+ (* ?a ?b) (* ?a ?c))"),
+
+        rw!("absorption-and";
+            "(& ?a (| ?a ?b))" => "?a"),
+
+        rw!("absorption-or";
+            "(| ?a (& ?a ?b))" => "?a"),
+
+        rw!("xor-cancel";
+            "(^ (^ ?a ?b) ?b)" => "?a"),
+
+        rw!("bit-distribute";
+            "(& ?a (| ?b ?c))" =>
+            "(| (& ?a ?b) (& ?a ?c))"),
+
+        rw!("bit-factor";
+            "(| (& ?a ?b) (& ?a ?c))" =>
+            "(& ?a (| ?b ?c))"),
+
+        rw!("double-add";
+            "(+ ?a ?a)" => "(* ?a 2)"),
+
+        rw!("cancel-add-sub";
+            "(- (+ ?a ?b) ?b)" => "?a"),
+    ]
+}
+
+fn main() {
+    let input = std::env::args()
+        .nth(1)
+        .expect("Expression required");
+
+    let expression: RecExpr<SymbolLang> =
+        input.parse().expect("Invalid expression");
+
+    let runner = Runner::<SymbolLang, ()>::default()
+        .with_expr(&expression)
+        .with_iter_limit(20)
+        .with_node_limit(25000)
+        .with_time_limit(Duration::from_secs(3))
+        .run(&rules());
+
+    let extractor =
+        Extractor::new(&runner.egraph, AstSize);
+
+    let (cost, best) =
+        extractor.find_best(runner.roots[0]);
+
+    eprintln!(
+        "AST_SIZE={} EGRAPH_NODES={} STOP={:?}",
+        cost,
+        runner.egraph.total_size(),
+        runner.stop_reason
+    );
+
+    println!("{}", best);
+}
