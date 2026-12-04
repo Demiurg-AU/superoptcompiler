@@ -2,6 +2,8 @@ import hashlib
 import json
 import pathlib
 
+from runtime.cpu_contract import require_cpu
+
 from frontend.multivar import (
     parse_expression,
     validate_parameters,
@@ -87,6 +89,9 @@ def compile_program(
     save()
 
     try:
+
+        report["cpu_contract"] = require_cpu()
+        save()
 
         if kind not in {"scalar", "array", "vector"}:
             raise ValueError("UNKNOWN_COMPILATION_KIND")

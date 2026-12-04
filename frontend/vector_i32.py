@@ -4,6 +4,7 @@ import pathlib
 import numpy as np
 
 from frontend.buffer_contract import validate_buffers, revalidate_buffers
+from runtime.cpu_contract import require_cpu
 import z3
 
 from frontend.multivar import run
@@ -307,6 +308,8 @@ def compile_kernel(
     node,parameters,directory,vector=True
 ):
 
+    require_cpu()
+
     directory = pathlib.Path(directory)
 
     directory.mkdir(
@@ -390,6 +393,8 @@ class Descriptor(ctypes.Structure):
 
 
 def prepare(path,inputs,output):
+
+    require_cpu()
 
     arrays = tuple(inputs)+(output,)
 

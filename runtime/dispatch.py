@@ -2,6 +2,8 @@ import hashlib
 import json
 import pathlib
 
+from runtime.cpu_contract import require_cpu
+
 ROOT = pathlib.Path(
     __file__
 ).resolve().parents[1]
@@ -38,6 +40,8 @@ def select_backend(size):
 
     if type(size) is not int or size < 0:
         raise ValueError("INVALID_SIZE")
+
+    require_cpu()
 
     path = AUDIT/"dispatch-policy.json"
 

@@ -4,6 +4,7 @@ import pathlib
 import numpy as np
 
 from frontend.buffer_contract import validate_buffers, revalidate_buffers
+from runtime.cpu_contract import require_cpu
 
 from frontend.multivar import (
     validate_parameters,
@@ -206,6 +207,8 @@ def lower_array(node, parameters, directory):
 
 def compile_array(ir, directory, mode):
 
+    require_cpu()
+
     directory = pathlib.Path(directory)
 
     directory.mkdir(
@@ -276,6 +279,8 @@ def descriptor(array):
 class ArrayKernel:
 
     def __init__(self,path,parameter_count):
+
+        require_cpu()
 
         self.parameter_count = parameter_count
 

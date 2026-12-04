@@ -3,6 +3,8 @@ import pathlib
 import subprocess
 import re
 
+from runtime.cpu_contract import require_cpu
+
 from superopt import (
     parse,
     MASK,
@@ -278,6 +280,8 @@ def verify_lowering(node, ir, directory):
 
 
 def compile_native(ir_path, output):
+
+    require_cpu()
 
     ir_path = pathlib.Path(ir_path)
     output = pathlib.Path(output)
