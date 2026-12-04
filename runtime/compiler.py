@@ -1,0 +1,365 @@
+import hashlib
+import json
+import pathlib
+
+from frontend.multivar import (
+    parse_expression,
+    validate_parameters,
+    prove,
+    dag_cost,
+    emit_llvm,
+    lower_mlir,
+    compile_native,
+    verify_bidirectional,
+)
+
+from optimizer.bridge import (
+    optimize_combined,
+)
+
+from optimizer.polynomial import (
+    optimize_polynomial,
+    prove_i32,
+)
+
+from frontend.array_compiler import (
+    lower_array,
+    compile_array,
+    verify_scalar_element,
+)
+
+from frontend.vector_i32 import (
+    compile_kernel,
+    prove_bounds,
+)
+
+
+def require_pass(result,name):
+
+    if result["verdict"] != "PASS":
+        raise RuntimeError(
+            name+":"+json.dumps(result)
+        )
+
+
+def compile_program(
+    expression,
+    parameters,
+    output,
+    kind="scalar",
+    selection="baseline",
+):
+
+    parameters = validate_parameters(
+        parameters
+    )
+
+    output = pathlib.Path(output).resolve()
+
+    # Never overwrite existing evidence.
+
+    output.mkdir(
+        parents=True,
+        exist_ok=False,
+    )
+
+    source = parse_expression(
+        expression,
+        parameters,
+    )
+
+    report = {
+        "expression":expression,
+        "parameters":parameters,
+        "kind":kind,
+        "selection_requested":selection,
+        "source":source,
+        "performance_claim":"NOT_PROVEN",
+        "verdict":"HOLD",
+    }
+
+    def save():
+
+        (output/"report.json").write_text(
+            json.dumps(report,indent=2)+"\n"
+        )
+
+    save()
+
+    try:
+
+        if kind == "vector":
+
+            if parameters != ("x","y","z"):
+                raise ValueError(
+                    "VECTOR_REQUIRES_X_Y_Z"
+                )
+
+            candidate,trace = (
+                optimize_polynomial(
+                    source,parameters
+                )
+            )
+
+            proof = prove_i32(
+                source,candidate,
+                parameters,
+            )
+
+        else:
+
+            candidate,trace = (
+                optimize_combined(
+                    source,parameters
+                )
+            )
+
+            proof = prove(
+                source,candidate,
+                parameters,
+            )["verdict"]
+
+        report["candidate"] = candidate
+
+        report["optimization_trace"] = trace
+
+        report["candidate_proof"] = proof
+
+        if (
+            proof != "PASS"
+            or selection == "baseline"
+        ):
+
+            selected = source
+
+            report["selected"] = "baseline"
+
+        else:
+
+            selected = candidate
+
+            report["selected"] = (
+                "verified_candidate"
+                if candidate != source
+                else "baseline"
+            )
+
+        report["selected_ast"] = selected
+
+        report["dag_before"] = dag_cost(
+            source
+        )
+
+        report["dag_after"] = dag_cost(
+            selected
+        )
+
+        save()
+
+        if kind == "scalar":
+
+            a = lower_mlir(
+                source,
+                parameters,
+                output/"original",
+            )
+
+            require_pass(
+                verify_bidirectional(
+                    emit_llvm(
+                        source,parameters
+                    ),
+                    a,
+                    output/"source-lowering-proof",
+                ),
+                "SOURCE_LOWERING",
+            )
+
+            if selected != source:
+
+                b = lower_mlir(
+                    selected,
+                    parameters,
+                    output/"candidate",
+                )
+
+                candidate_proof = (
+                    verify_bidirectional(
+                        a,b,
+                        output/"candidate-proof",
+                    )
+                )
+
+                report[
+                    "translation_proof"
+                ] = candidate_proof
+
+                if (
+                    candidate_proof["verdict"]
+                    != "PASS"
+                ):
+
+                    selected = source
+
+                    report["selected"] = (
+                        "baseline_fallback"
+                    )
+
+                    selected_ir = (
+                        output/
+                        "original/lowered.ll"
+                    )
+
+                else:
+
+                    selected_ir = (
+                        output/
+                        "candidate/lowered.ll"
+                    )
+
+            else:
+
+                selected_ir = (
+                    output/
+                    "original/lowered.ll"
+                )
+
+            native = compile_native(
+                selected_ir,
+                output/"program.so",
+            )
+
+            report["formal_scope"] = (
+                "scalar modular uint64 "
+                "LLVM translation validation"
+            )
+
+        elif kind == "array":
+
+            try:
+
+                proofs = verify_scalar_element(
+                    source,
+                    selected,
+                    parameters,
+                    output/"element-proof",
+                )
+
+            except RuntimeError as exc:
+
+                report["candidate_error"] = (
+                    str(exc)
+                )
+
+                selected = source
+
+                report["selected"] = (
+                    "baseline_fallback"
+                )
+
+                proofs = verify_scalar_element(
+                    source,
+                    source,
+                    parameters,
+                    output/"fallback-proof",
+                )
+
+            report["element_proofs"] = proofs
+
+            ir = lower_array(
+                selected,
+                parameters,
+                output/"array",
+            )
+
+            native = compile_array(
+                ir,
+                output/"native",
+                "auto_vector",
+            )
+
+            report["formal_scope"] = (
+                "scalar element equivalence"
+            )
+
+            report["memory_formal_proof"] = (
+                "NOT_IMPLEMENTED"
+            )
+
+        elif kind == "vector":
+
+            bounds = prove_bounds()
+
+            if not all(
+                value == "PASS"
+                for value in bounds.values()
+            ):
+
+                raise RuntimeError(
+                    "BOUNDARY_PROOF_FAILED"
+                )
+
+            if prove_i32(
+                source,selected,parameters
+            ) != "PASS":
+
+                raise RuntimeError(
+                    "SELECTED_I32_PROOF_FAILED"
+                )
+
+            native = compile_kernel(
+                selected,
+                parameters,
+                output/"vector",
+                vector=(
+                    selection == "verified"
+                    and selected != source
+                ),
+            )
+
+            report["boundary_lemmas"] = bounds
+
+            report["formal_scope"] = (
+                "modular i32 SMT equivalence "
+                "and boundary lemmas"
+            )
+
+            report["memory_formal_proof"] = (
+                "NOT_IMPLEMENTED"
+            )
+
+        else:
+
+            raise ValueError(
+                "UNKNOWN_COMPILATION_KIND"
+            )
+
+        report["selected_ast"] = selected
+
+        report["dag_after"] = dag_cost(
+            selected
+        )
+
+        report["native_binary"] = str(native)
+
+        report["native_sha256"] = (
+            hashlib.sha256(
+                pathlib.Path(native).read_bytes()
+            ).hexdigest()
+        )
+
+        report["verdict"] = "PASS_CODEGEN"
+
+        save()
+
+        return report
+
+    except Exception as exc:
+
+        report["error"] = str(exc)
+
+        report["verdict"] = "HOLD"
+
+        save()
+
+        raise
