@@ -88,61 +88,45 @@ def compile_program(
 
     try:
 
-        if kind == "vector":
+        if kind not in {"scalar", "array", "vector"}:
+            raise ValueError("UNKNOWN_COMPILATION_KIND")
+        if selection not in {"baseline", "verified"}:
+            raise ValueError("UNKNOWN_SELECTION")
+        if kind == "vector" and parameters != ("x", "y", "z"):
+            raise ValueError("VECTOR_REQUIRES_X_Y_Z")
 
-            if parameters != ("x","y","z"):
-                raise ValueError(
-                    "VECTOR_REQUIRES_X_Y_Z"
-                )
+        candidate = source
+        selected = source
+        proof = "NOT_REQUESTED"
+        trace = {"verdict": "SKIPPED", "reason": "BASELINE_REQUESTED"}
+        report["selected"] = "baseline"
 
-            candidate,trace = (
-                optimize_polynomial(
-                    source,parameters
-                )
-            )
-
-            proof = prove_i32(
-                source,candidate,
-                parameters,
-            )
-
-        else:
-
-            candidate,trace = (
-                optimize_combined(
-                    source,parameters
-                )
-            )
-
-            proof = prove(
-                source,candidate,
-                parameters,
-            )["verdict"]
+        if selection == "verified":
+            # Optional candidate generation and proof only. Mandatory
+            # lowering/final proofs below are never bypassed.
+            try:
+                if kind == "vector":
+                    candidate, trace = optimize_polynomial(source, parameters)
+                    proof = prove_i32(source, candidate, parameters)
+                else:
+                    candidate, trace = optimize_combined(source, parameters)
+                    proof = prove(source, candidate, parameters)["verdict"]
+                if proof == "PASS" and dag_cost(candidate) < dag_cost(source):
+                    selected = candidate
+                    report["selected"] = "verified_candidate"
+                elif proof != "PASS":
+                    report["selected"] = "baseline_fallback"
+            except Exception as exc:
+                candidate = source
+                selected = source
+                proof = "ABSTAIN"
+                trace = {"verdict": "ABSTAIN", "reason": "OPTIMIZER_FAILURE",
+                         "error_type": type(exc).__name__, "error": str(exc)}
+                report["selected"] = "baseline_fallback"
 
         report["candidate"] = candidate
-
         report["optimization_trace"] = trace
-
         report["candidate_proof"] = proof
-
-        if (
-            proof != "PASS"
-            or selection == "baseline"
-        ):
-
-            selected = source
-
-            report["selected"] = "baseline"
-
-        else:
-
-            selected = candidate
-
-            report["selected"] = (
-                "verified_candidate"
-                if candidate != source
-                else "baseline"
-            )
 
         report["selected_ast"] = selected
 

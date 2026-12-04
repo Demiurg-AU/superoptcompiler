@@ -3,6 +3,8 @@ import pathlib
 
 import numpy as np
 
+from frontend.buffer_contract import validate_buffers, revalidate_buffers
+
 from frontend.multivar import (
     validate_parameters,
     MLIR_OPS,
@@ -300,33 +302,7 @@ class ArrayKernel:
 
         arrays = inputs+(output,)
 
-        for array in arrays:
-
-            if not isinstance(array,np.ndarray):
-                raise ValueError("ARRAY_REQUIRED")
-
-            if array.dtype != np.dtype("uint64"):
-                raise ValueError("UINT64_REQUIRED")
-
-            if array.ndim != 1:
-                raise ValueError("RANK_ONE_REQUIRED")
-
-            if not array.flags.c_contiguous:
-                raise ValueError("CONTIGUOUS_REQUIRED")
-
-            if not array.flags.aligned:
-                raise ValueError("ALIGNMENT_REQUIRED")
-
-            if array.size != output.size:
-                raise ValueError("LENGTH_MISMATCH")
-
-        if not output.flags.writeable:
-            raise ValueError("OUTPUT_READONLY")
-
-        for source in inputs:
-
-            if np.shares_memory(source,output):
-                raise ValueError("OUTPUT_ALIAS")
+        witnesses = validate_buffers(arrays, "uint64")
 
         descriptors = [
             descriptor(array)
@@ -344,6 +320,7 @@ class ArrayKernel:
             # and descriptors for the native call.
             keepalive = arrays,descriptors
 
+            revalidate_buffers(arrays, "uint64", witnesses)
             self.function(*pointers)
 
         return invoke

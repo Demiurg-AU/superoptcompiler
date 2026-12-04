@@ -2,6 +2,8 @@ import ctypes
 import pathlib
 
 import numpy as np
+
+from frontend.buffer_contract import validate_buffers, revalidate_buffers
 import z3
 
 from frontend.multivar import run
@@ -394,25 +396,7 @@ def prepare(path,inputs,output):
     if len(arrays) != 4:
         raise ValueError("ARRAY_COUNT")
 
-    for array in arrays:
-
-        if (
-            array.dtype != np.dtype("uint32")
-            or array.ndim != 1
-            or not array.flags.c_contiguous
-            or not array.flags.aligned
-            or len(array) != len(output)
-        ):
-            raise ValueError("ARRAY_CONTRACT")
-
-    if not output.flags.writeable:
-        raise ValueError("READONLY_OUTPUT")
-
-    if any(
-        np.shares_memory(a,output)
-        for a in inputs
-    ):
-        raise ValueError("OUTPUT_ALIAS")
+    witnesses = validate_buffers(arrays, "uint32")
 
     descriptors = []
 
@@ -451,6 +435,7 @@ def prepare(path,inputs,output):
             library,arrays,descriptors
         )
 
+        revalidate_buffers(arrays, "uint32", witnesses)
         function(*arguments)
 
     return invoke
