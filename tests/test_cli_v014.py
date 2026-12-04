@@ -26,7 +26,8 @@ def test_cli_version():
         text=True,
     )
 
-    assert "0.14" in result
+    from runtime.build_info import VERSION
+    assert result.strip() == "SuperOptCompiler " + VERSION
 
 
 @pytest.mark.parametrize(

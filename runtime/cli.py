@@ -4,6 +4,7 @@ import pathlib
 import subprocess
 import sys
 
+from runtime.build_info import VERSION, provenance
 from runtime.compiler import compile_program
 
 from runtime.dispatch import select_backend
@@ -25,7 +26,7 @@ def main():
     parser.add_argument(
         "--version",
         action="version",
-        version="SuperOptCompiler 0.14",
+        version="SuperOptCompiler " + VERSION,
     )
 
     commands = parser.add_subparsers(
@@ -90,18 +91,11 @@ def main():
 
         if args.command == "status":
 
-            head = subprocess.check_output(
-                [
-                    "git",
-                    "-C",str(ROOT),
-                    "rev-parse","HEAD",
-                ],
-                text=True,
-            ).strip()
+            head = provenance()["source_commit"]
 
             result = {
                 "project":"SuperOptCompiler",
-                "version":"0.14",
+                "version":VERSION,
                 "architecture":"standalone",
                 "commit":head,
                 "research_2_0":"HOLD",
