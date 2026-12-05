@@ -46,6 +46,12 @@ def discover():
     return research,holdout
 
 def portfolio(source,p,w,errors):
+    if w in (32,64):
+        from optimizer.search_v021 import search
+        try:
+            candidates, details = search(source,p,w)
+            for node in candidates: yield "search_v021",node
+        except Exception as exc: errors.append(["search_v021",str(exc)])
     # Include different forms even when the AST has equal or greater cost.
     yield 'cse',source
     yield 'algebra',normalize_fixed(source)

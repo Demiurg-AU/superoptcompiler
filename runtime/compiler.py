@@ -115,6 +115,15 @@ def compile_program(
             try:
                 if kind == "vector":
                     candidate, trace = optimize_polynomial(source, parameters)
+                    from optimizer.search_v021 import search, cost
+                    try:
+                        options, details = search(source, parameters, 32, seeds=(candidate,))
+                        trace["search_v021"] = details
+                        for option in options:
+                            if cost(option) < cost(candidate):
+                                candidate = option
+                    except Exception as exc:
+                        trace["search_v021"] = {"verdict":"ABSTAIN","reason":str(exc)}
                     proof = prove_i32(source, candidate, parameters)
                 else:
                     candidate, trace = optimize_combined(source, parameters)

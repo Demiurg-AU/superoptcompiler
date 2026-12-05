@@ -1,6 +1,6 @@
 use egg::{
     rewrite as rw, AstSize, Extractor,
-    RecExpr, Rewrite, Runner, SymbolLang,
+    RecExpr, Rewrite, Runner, SymbolLang, CostFunction, Id,
 };
 use std::time::Duration;
 
@@ -69,6 +69,27 @@ fn rules() -> Vec<Rewrite<SymbolLang, ()>> {
     ]
 }
 
+// Alternative extraction from the same saturated graph, not repeated saturation.
+struct MachineCost { mode: u8 }
+impl CostFunction<SymbolLang> for MachineCost {
+    type Cost = (usize, usize);
+    fn cost<C>(&mut self, enode: &SymbolLang, mut costs: C) -> Self::Cost
+    where C: FnMut(Id) -> Self::Cost {
+        let weight = if enode.children.is_empty() { 0 }
+                     else if enode.op.to_string() == "*" { 3 } else { 1 };
+        let (mut depth, mut work) = (0usize, 0usize);
+        for child in &enode.children {
+            let (a,b) = costs(*child);
+            let (d,w) = if self.mode == 0 { (a,b) } else { (b,a) };
+            depth = depth.max(d);
+            work = work.saturating_add(w);
+        }
+        depth = depth.saturating_add(weight);
+        work = work.saturating_add(weight);
+        if self.mode == 0 { (depth,work) } else { (work,depth) }
+    }
+}
+
 fn main() {
     let input = std::env::args()
         .nth(1)
@@ -98,4 +119,11 @@ fn main() {
     );
 
     println!("{}", best);
+    if std::env::args().any(|arg| arg == "--alternatives") {
+        for mode in 0..2 {
+            let (_, alternative) = Extractor::new(&runner.egraph, MachineCost { mode })
+                .find_best(runner.roots[0]);
+            println!("{}", alternative);
+        }
+    }
 }

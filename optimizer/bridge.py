@@ -75,4 +75,13 @@ def optimize_combined(source,parameters):
         if accepted:
             best = candidate
 
+    from optimizer.search_v021 import search, cost
+    try:
+        candidates, details = search(source, parameters, 64, seeds=(best,))
+        trace["search_v021"] = details
+        for candidate in candidates:
+            if cost(candidate) < cost(best):
+                best = candidate
+    except Exception as exc:
+        trace["search_v021"] = {"verdict": "ABSTAIN", "reason": str(exc)}
     return best,trace
