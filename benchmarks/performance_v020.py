@@ -1,5 +1,6 @@
 """Frozen-corpus paired native acceptance; no timing-driven candidate selection."""
 import hashlib
+import json
 import math
 import random
 import re
@@ -50,3 +51,22 @@ def aggregate(rows, minimum=8):
     low, high = draws[125], draws[4874]
     return {'verdict':'PASS' if low >= 1.10 else 'FAIL' if high < 1.10 else 'ABSTAIN',
             'geomean':estimate,'interval_95':[low,high],'cases':len(rows)}
+
+
+def frozen_holdout(raw, expected_sha256):
+    """Use exactly the previously sealed corpus, without rediscovery."""
+    if digest(raw) != expected_sha256:
+        raise ValueError('HOLDOUT_HASH_MISMATCH')
+    corpus = json.loads(raw)
+    if not isinstance(corpus, list) or not 8 <= len(corpus) <= 24:
+        raise ValueError('INCOMPLETE_HOLDOUT')
+    for item in corpus:
+        if (not isinstance(item, dict) or type(item.get('width')) is not int
+            or item['width'] not in (8, 16, 32, 64)
+            or not isinstance(item.get('parameters'), list)
+            or tuple(item['parameters']) != ('x','y','z')[:len(item['parameters'])]
+            or not 1 <= len(item['parameters']) <= 3
+            or not isinstance(item.get('expression'), str)
+            or not isinstance(item.get('reference_llvm'), str)):
+            raise ValueError('INVALID_HOLDOUT_CASE')
+    return corpus

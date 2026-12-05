@@ -6,7 +6,7 @@ from pathlib import Path
 import accept_v020 as old
 from benchmarks.search_v0201 import partition, assembly_body, mca_rank, choose
 from optimizer.bridge import rename
-from optimizer.polynomial import variables_used, polynomial, reconstruct
+from optimizer.polynomial import variables_used, polynomial, reconstruct, polynomial_candidate
 from optimizer.cegis import synthesize
 from optimizer.parametric import synthesize_parameters
 from optimizer.machine import demanded_bits
@@ -60,7 +60,9 @@ def portfolio(source,p,w,errors):
         yield 'egraph',egg
         yield 'combined',normalize_fixed(egg)
     except Exception as exc: errors.append(['egraph',str(exc)])
-    try: yield 'polynomial',reconstruct(polynomial(source))
+    try:
+        node=polynomial_candidate(source,w) if w in (32,64) else reconstruct(polynomial(source))
+        if node is not None: yield 'polynomial',node
     except ValueError as exc: errors.append(['polynomial',str(exc)])
     used=variables_used(source)
     if len(used)==1:

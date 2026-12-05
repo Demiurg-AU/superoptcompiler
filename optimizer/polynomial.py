@@ -14,12 +14,13 @@ MAX_TERMS = 512
 MAX_DEGREE = 16
 
 
-def clean(poly):
+def clean(poly, width=32):
+    mask = (1 << width) - 1
 
     result = {
-        term: coefficient & MASK
+        term: coefficient & mask
         for term, coefficient in poly.items()
-        if coefficient & MASK
+        if coefficient & mask
     }
 
     if len(result) > MAX_TERMS:
@@ -28,7 +29,7 @@ def clean(poly):
     return result
 
 
-def add(a,b,sign=1):
+def add(a,b,sign=1,*,width=32):
 
     result = dict(a)
 
@@ -39,10 +40,11 @@ def add(a,b,sign=1):
             + sign*value
         )
 
-    return clean(result)
+    return clean(result, width)
 
 
-def multiply(a,b):
+def multiply(a,b,*,width=32):
+    mask = (1 << width) - 1
 
     result = {}
 
@@ -62,18 +64,20 @@ def multiply(a,b):
             result[term] = (
                 result.get(term,0)
                 + lc*rc
-            ) & MASK
+            ) & mask
 
             if len(result) > MAX_TERMS:
                 raise ValueError(
                     "POLYNOMIAL_TERM_LIMIT"
                 )
 
-    return clean(result)
+    return clean(result, width)
 
 
 @functools.lru_cache(maxsize=4096)
-def polynomial(node):
+def polynomial(node,width=32):
+    if width not in (32,64):
+        raise ValueError("POLYNOMIAL_WIDTH")
 
     op = node[0]
 
@@ -81,23 +85,23 @@ def polynomial(node):
         return {(node[1],):1}
 
     if op == "const":
-        return clean({():node[1]})
+        return clean({():node[1]}, width)
 
     if op not in ("add","sub","mul"):
         raise ValueError(
             "NOT_A_POLYNOMIAL"
         )
 
-    a = polynomial(node[1])
-    b = polynomial(node[2])
+    a = polynomial(node[1],width)
+    b = polynomial(node[2],width)
 
     if op == "add":
-        return add(a,b)
+        return add(a,b,width=width)
 
     if op == "sub":
-        return add(a,b,-1)
+        return add(a,b,-1,width=width)
 
-    return multiply(a,b)
+    return multiply(a,b,width=width)
 
 
 def reconstruct(poly):
@@ -137,6 +141,21 @@ def reconstruct(poly):
         result = ("add",result,term)
 
     return result
+
+
+def polynomial_candidate(source, width):
+    """Unproved proposal only. The caller must prove it at the exact width.
+
+    Existing BV32 behavior is preserved; BV64 shares the same bounded
+    normalizer and cache (whose key includes width).
+    """
+    if width not in (32, 64):
+        return None
+    try:
+        candidate = reconstruct(polynomial(source, width))
+    except ValueError:
+        return None
+    return candidate if dag_cost(candidate) < dag_cost(source) else None
 
 
 def symbolic(node,variables):
