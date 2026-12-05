@@ -216,10 +216,10 @@ def compile_program(
                     "original/lowered.ll"
                 )
 
-            native = compile_native(
-                selected_ir,
-                output/"program.so",
-            )
+            from verifier.final_ir import compile_verified_scalar
+            from frontend.multivar import run
+            native = compile_verified_scalar(selected_ir, output/"program.so", run, verify_bidirectional)
+            report["final_llvm_proof"] = json.loads((output/"final-llvm-proof.json").read_text())
 
             report["formal_scope"] = (
                 "scalar modular uint64 "
@@ -274,6 +274,8 @@ def compile_program(
                 "scalar element equivalence"
             )
 
+            report["loop_contract"] = json.loads((output/"array/loop-contract.json").read_text())
+            report["final_loop_ir"] = json.loads((output/"native/final-loop-ir.json").read_text())
             report["memory_formal_proof"] = (
                 "NOT_IMPLEMENTED"
             )
@@ -316,6 +318,8 @@ def compile_program(
                 "and boundary lemmas"
             )
 
+            report["loop_contract"] = json.loads((output/"vector/loop-contract.json").read_text())
+            report["final_loop_ir"] = json.loads((output/"vector/final-loop-ir.json").read_text())
             report["memory_formal_proof"] = (
                 "NOT_IMPLEMENTED"
             )

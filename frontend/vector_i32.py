@@ -325,6 +325,9 @@ def compile_kernel(
         emit(node,parameters,vector)
     )
 
+    from verifier.loop_contract import certify
+    certify(source, 4, 8 if vector else 1, tuple(parameters))
+
     run([
         "mlir-opt-22",
         source,
@@ -355,15 +358,8 @@ def compile_kernel(
         llvm,
     ])
 
-    run([
-        "clang-22",
-        "-O3",
-        "-march=tigerlake",
-        "-shared",
-        "-fPIC",
-        llvm,
-        "-o",native,
-    ])
+    from verifier.final_ir import compile_optimized_kernel
+    compile_optimized_kernel(llvm, native, run, ["-O3", "-march=tigerlake"])
 
     assembly = run([
         "llvm-objdump-22",

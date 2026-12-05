@@ -146,6 +146,9 @@ def lower_array(node, parameters, directory):
         emit_array_mlir(node,parameters)
     )
 
+    from verifier.loop_contract import certify
+    certify(source, 8, 1, tuple(f"a{i}" for i in range(len(parameters))))
+
     run([
         "mlir-opt-22",
         source,
@@ -232,14 +235,8 @@ def compile_array(ir, directory, mode):
 
     output = directory/"kernel.so"
 
-    run([
-        "clang-22",
-        *flags,
-        "-shared",
-        "-fPIC",
-        ir,
-        "-o",output,
-    ])
+    from verifier.final_ir import compile_optimized_kernel
+    compile_optimized_kernel(ir, output, run, flags)
 
     assembly = run([
         "llvm-objdump-22",
@@ -250,15 +247,6 @@ def compile_array(ir, directory, mode):
     (directory/"kernel.asm").write_text(
         assembly
     )
-
-    run([
-        "clang-22",
-        *flags,
-        "-S",
-        "-emit-llvm",
-        ir,
-        "-o",directory/"optimized.ll",
-    ])
 
     return output
 

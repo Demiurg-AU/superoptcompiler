@@ -29,6 +29,8 @@ def validate_buffers(arrays, dtype):
     for a in arrays:
         if a.dtype != np.dtype(dtype) or a.ndim != 1:
             raise ValueError('ARRAY_CONTRACT')
+        if a.nbytes > (1 << 63)-1 or int(a.ctypes.data) + a.nbytes > (1 << 64):
+            raise ValueError('BUFFER_ADDRESS_RANGE')
         if a.size != arrays[-1].size:
             raise ValueError('LENGTH_MISMATCH')
     if not arrays[-1].flags.writeable:
