@@ -31,3 +31,35 @@ def verify_assets(root=ROOT):
         if digest(root / name) != expected:
             raise RuntimeError("ASSET_INTEGRITY_FAILURE:" + name)
     return data
+
+
+SYSTEM_TOOLS = frozenset("""
+clang-21 clang++-21 llvm-config-21 clang-22 opt-22 llc-22 llvm-mca-22
+llvm-objdump-22 mlir-opt-22 mlir-translate-22 cmake ninja z3
+""".split())
+
+
+def verify_system_tools(root=ROOT):
+    """Check recorded executable identity on the actual effective PATH."""
+    import re
+    import shutil
+
+    data = provenance(root)
+    records = data.get("system_tools")
+    if not isinstance(records, dict) or set(records) != SYSTEM_TOOLS:
+        raise RuntimeError("TOOLCHAIN_DRIFT:INVALID_INVENTORY")
+    for name in sorted(SYSTEM_TOOLS):
+        record = records[name]
+        if not isinstance(record, dict):
+            raise RuntimeError("TOOLCHAIN_DRIFT:INVALID_RECORD:" + name)
+        expected = record.get("sha256")
+        path = shutil.which(name)
+        if not path or not isinstance(expected, str) or not re.fullmatch(r"[0-9a-f]{64}", expected):
+            raise RuntimeError("TOOLCHAIN_DRIFT:MISSING_OR_INVALID:" + name)
+        try:
+            resolved = Path(path).resolve(strict=True)
+            if str(resolved) != record.get("path") or digest(resolved) != expected:
+                raise RuntimeError("TOOLCHAIN_DRIFT:IDENTITY:" + name)
+        except OSError as exc:
+            raise RuntimeError("TOOLCHAIN_DRIFT:UNREADABLE:" + name) from exc
+    return {"verdict": "PASS", "tools_checked": len(records)}

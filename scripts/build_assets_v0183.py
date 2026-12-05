@@ -8,7 +8,7 @@ import sys
 import numpy as np
 from frontend.vector_i32 import prepare
 from runtime.compiler import compile_program
-from runtime.build_info import VERSION, digest
+from runtime.build_info import VERSION, digest, SYSTEM_TOOLS
 
 root = pathlib.Path.cwd()
 work = pathlib.Path(os.environ['WORK'])
@@ -37,11 +37,11 @@ policy_path = assets/'dispatch-policy.json'
 policy_path.write_text(json.dumps(policy, sort_keys=True, indent=2)+'\n')
 # Record the exact system toolchain used, without volatile build paths.
 tools = {}
-for tool in ('clang-21','clang++-21','llvm-config-21','clang-22','opt-22',
-             'llc-22','llvm-mca-22','llvm-objdump-22','mlir-opt-22','mlir-translate-22','cmake','ninja','z3'):
-    path = pathlib.Path('/usr/bin')/tool
-    if not path.exists():
-        path = pathlib.Path(shutil.which(tool) or '')
+for tool in sorted(SYSTEM_TOOLS):
+    found = shutil.which(tool)
+    if not found:
+        raise RuntimeError('MISSING_SYSTEM_TOOL:' + tool)
+    path = pathlib.Path(found)
     assert path.is_file(), tool
     tools[tool] = {'sha256':digest(path), 'path':str(path.resolve())}
 metadata = {'version':VERSION, 'source_commit':os.environ['REVISION_SOURCE'],

@@ -9,7 +9,7 @@ export PYTHONNOUSERSITE=1
 export PYTHONDONTWRITEBYTECODE=1
 export VIRTUAL_ENV="$SUPEROPT_ROOT/.venv"
 unset PYTHONHOME
-export PATH="$VIRTUAL_ENV/bin:/usr/bin:/bin"
+export PATH="/usr/bin:/bin:$VIRTUAL_ENV/bin"
 test -x "$ALIVE" || return 3
 test -x "$VIRTUAL_ENV/bin/python" || return 3
-"$VIRTUAL_ENV/bin/python" -c 'from runtime.build_info import verify_assets; verify_assets()' || return 3
+"$VIRTUAL_ENV/bin/python" -c 'from runtime.build_info import verify_assets, verify_system_tools; verify_assets(); verify_system_tools()' || return 3

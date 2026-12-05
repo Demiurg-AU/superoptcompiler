@@ -9,4 +9,4 @@ cd "$ROOT"
 
 source scripts/environment.sh
 
-python -m pytest -q tests "$@"
+"$VIRTUAL_ENV/bin/python" -m pytest -q tests "$@"

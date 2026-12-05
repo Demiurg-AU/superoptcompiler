@@ -1,4 +1,5 @@
 import re
+from benchmarks.import_contract import check_header, strip_comments
 import hashlib
 import pathlib
 
@@ -14,17 +15,17 @@ OPERATORS = {
 VALUE = r"(?:%[-\w.$]+|-?\d+)"
 
 FUNCTION = re.compile(
-    r"define\s+([^{}@]*?)"
+    r"^[ \t]*define\s+([^{}@]*?)"
     r"@([-\w.$]+)\s*"
     r"\(([^()]*)\)"
     r"([^{}]*)\{([^{}]*)\}",
-    re.S,
+    re.S | re.M,
 )
 
 
 def extract_functions(text):
 
-    for match in FUNCTION.finditer(text):
+    for match in FUNCTION.finditer(strip_comments(text)):
 
         return_type,name,args,attrs,body = (
             match.groups()
@@ -43,6 +44,8 @@ def translate(function):
 
     if function["return_type"] != "i64":
         raise ValueError("UNSUPPORTED_RETURN_TYPE")
+
+    check_header(function["return_type"], function["attributes"], 64)
 
     arguments = [
         item.strip()
@@ -67,11 +70,14 @@ def translate(function):
         if not match:
             raise ValueError("UNSUPPORTED_ARGUMENT")
 
+        if match.group(1) in registers:
+            raise ValueError("DUPLICATE_ARGUMENT")
         registers[match.group(1)] = name
 
     instructions = []
 
     returned = None
+    label_seen = False
 
     def value(token):
 
@@ -82,9 +88,10 @@ def translate(function):
 
             return registers[token]
 
-        return str(
-            int(token) & ((1 << 64)-1)
-        )
+        number = int(token)
+        if not -(1 << 63) <= number < (1 << 64):
+            raise ValueError("CONSTANT_RANGE")
+        return str(number & ((1 << 64)-1))
 
     for raw in function["body"].splitlines():
 
@@ -94,6 +101,9 @@ def translate(function):
             continue
 
         if line == "entry:":
+            if label_seen or instructions:
+                raise ValueError("MULTIPLE_BLOCKS")
+            label_seen = True
             continue
 
         if returned is not None:

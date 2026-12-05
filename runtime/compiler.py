@@ -91,6 +91,9 @@ def compile_program(
     try:
 
         report["cpu_contract"] = require_cpu()
+        from runtime.build_info import ROOT, verify_system_tools
+        if (ROOT / "DISTRIBUTION.json").exists():
+            report["toolchain_contract"] = verify_system_tools(ROOT)
         save()
 
         if kind not in {"scalar", "array", "vector"}:

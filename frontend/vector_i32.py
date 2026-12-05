@@ -392,7 +392,7 @@ class Descriptor(ctypes.Structure):
     ]
 
 
-def prepare(path,inputs,output):
+def prepare(path,inputs,output,*,expected_sha256=None):
 
     require_cpu()
 
@@ -417,9 +417,11 @@ def prepare(path,inputs,output):
             )
         )
 
-    library = ctypes.CDLL(
-        str(pathlib.Path(path).resolve())
-    )
+    if expected_sha256 is None:
+        library = ctypes.CDLL(str(pathlib.Path(path).resolve()))
+    else:
+        from runtime.verified_library import load_verified
+        library = load_verified(path, expected_sha256)
 
     function = library._mlir_ciface_kernel
 

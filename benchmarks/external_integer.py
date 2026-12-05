@@ -1,4 +1,5 @@
 import re
+from benchmarks.import_contract import check_header, strip_comments
 
 WIDTHS = {8,16,32,64}
 
@@ -14,11 +15,11 @@ OPS = {
 VALUE = r"(?:%[-\w.$]+|-?\d+)"
 
 FUNCTION = re.compile(
-    r"define\s+([^{}@]*?)"
+    r"^[ \t]*define\s+([^{}@]*?)"
     r"@([-\w.$]+)\s*"
     r"\(([^()]*)\)"
     r"([^{}]*)\{([^{}]*)\}",
-    re.S,
+    re.S | re.M,
 )
 
 TRIPLE = 'target triple = "x86_64-pc-linux-gnu"'
@@ -26,7 +27,7 @@ TRIPLE = 'target triple = "x86_64-pc-linux-gnu"'
 
 def extract(text):
 
-    for match in FUNCTION.finditer(text):
+    for match in FUNCTION.finditer(strip_comments(text)):
 
         header,name,args,attrs,body = match.groups()
 
@@ -54,6 +55,7 @@ def translate(function):
     if width not in WIDTHS:
         raise ValueError("INTEGER_WIDTH")
 
+    check_header(function["header"], function["attrs"], width)
     typ = f"i{width}"
 
     mask = (1 << width)-1
@@ -76,42 +78,10 @@ def translate(function):
         zip(args,parameters)
     ):
 
-        if not re.match(
-            rf"^{typ}\b",
-            argument,
-        ):
-            raise ValueError("ARGUMENT_TYPE")
-
-        # Accept only explicitly supported
-        # attributes. Never silently drop
-        # semantic restrictions such as range.
-
-        argument = argument[len(typ):].strip()
-
-        tokens = argument.split()
-
-        original = None
-
-        if tokens and tokens[-1].startswith("%"):
-            original = tokens.pop()
-
-        for token in tokens:
-
-            if token not in {
-                "noundef",
-                "zeroext",
-                "signext",
-            }:
-                raise ValueError(
-                    "ARGUMENT_ATTRIBUTE"
-                )
-
-        # Anonymous arguments are numbered
-        # by LLVM. Ambiguous forms are rejected
-        # later by register and LLVM validation.
-
-        if original is None:
-            original = f"%{index}"
+        match = re.fullmatch(rf"{typ}(?:\s+noundef)?(?:\s+(%[-\w.$]+))?", argument)
+        if not match:
+            raise ValueError("ARGUMENT_ATTRIBUTE_OR_TYPE")
+        original = match.group(1) or f"%{index}"
 
         if original in registers:
             raise ValueError("ARGUMENT_DUPLICATE")

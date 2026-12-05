@@ -31,13 +31,14 @@ def select_backend(size):
 
     metadata = provenance(ROOT)
 
-    if sha(path) != metadata["dispatch_policy_sha256"]:
+    policy_bytes = path.read_bytes()
+    if hashlib.sha256(policy_bytes).hexdigest() != metadata["dispatch_policy_sha256"]:
         raise RuntimeError(
             "DISPATCH_POLICY_INTEGRITY_FAILURE"
         )
 
     policy = json.loads(
-        path.read_text()
+        policy_bytes
     )
 
     if (
@@ -86,6 +87,7 @@ def execute_polynomial(inputs,output):
         decision["binary"],
         inputs,
         output,
+        expected_sha256=decision["sha256"],
     )
 
     invoke()

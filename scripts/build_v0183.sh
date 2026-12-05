@@ -96,7 +96,7 @@ mkdir -p "$STAGE/engine/egraph/target/release"
 install -m 755 "$WORK/rust-target/release/superopt-egraph" "$STAGE/engine/egraph/target/release/superopt-egraph"
 printf '=== REGENERATE BASELINE AND PROVENANCE ===\n'
 export ALIVE="$STAGE/toolchain/alive-tv" PYTHONPATH="$STAGE" VIRTUAL_ENV="$STAGE/.venv"
-export PATH="$STAGE/.venv/bin:/usr/bin:/bin:/usr/local/bin:$HOME/.cargo/bin"
+export PATH="/usr/bin:/bin:$STAGE/.venv/bin:/usr/local/bin:$HOME/.cargo/bin"
 (cd "$STAGE" && "$PY" scripts/build_assets_v0183.py)
 printf '=== FULL SOURCE REGRESSION ===\n'
 if [ "${SUPEROPT_SKIP_DUPLICATE_REGRESSION:-0}" = 0 ]; then
