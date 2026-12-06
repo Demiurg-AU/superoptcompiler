@@ -128,6 +128,125 @@ def _prove_compositional(source, target, variables, width):
     return _z3_unsat(symbolic(s_red, variables, width), symbolic(t_red, variables, width), timeout_ms=2000)
 
 
+
+def _abstract_common_subtrees(e1, e2, width, counter=None):
+    """Replace identical subtrees in e1 and e2 with fresh BitVec variables to keep Z3 lemmas tiny."""
+    if counter is None:
+        counter = [0]
+    memo = {}
+
+    def collect(node, seen):
+        if node[0] in ("var", "const"):
+            return
+        seen.add(node)
+        collect(node[1], seen)
+        collect(node[2], seen)
+
+    s1, s2 = set(), set()
+    collect(e1, s1)
+    collect(e2, s2)
+    shared = s1 & s2
+
+    def replace(node):
+        if node in shared:
+            if node not in memo:
+                counter[0] += 1
+                memo[node] = ("_sym", z3.BitVec(f"_lemma_{counter[0]}", width))
+            return memo[node]
+        if node[0] in ("var", "const"):
+            return node
+        return (node[0], replace(node[1]), replace(node[2]))
+
+    return replace(e1), replace(e2)
+
+
+def _sym_with_lemmas(node, variables, width):
+    op = node[0]
+    if op == "_sym":
+        return node[1]
+    if op == "var":
+        return variables[node[1]]
+    if op == "const":
+        return z3.BitVecVal(node[1], width)
+    a = _sym_with_lemmas(node[1], variables, width)
+    b = _sym_with_lemmas(node[2], variables, width)
+    return {
+        "add": lambda: a + b,
+        "sub": lambda: a - b,
+        "mul": lambda: a * b,
+        "and": lambda: a & b,
+        "or": lambda: a | b,
+        "xor": lambda: a ^ b,
+    }[op]()
+
+
+def _rewrite_chain(node, max_steps=24):
+    from optimizer.multivar import normalize
+    from optimizer.polynomial import polynomial_candidate
+    chain = [node]
+    cur = node
+    for _ in range(max_steps):
+        nxt = normalize(cur)
+        if nxt == cur:
+            break
+        chain.append(nxt)
+        cur = nxt
+    poly = polynomial_candidate(cur, 64)
+    if poly is not None and poly != cur:
+        chain.append(poly)
+    return chain
+
+
+
+def _reduce_poly_lemmas(node, variables, width):
+    """Bottom-up local polynomial lemma reduction with Z3 check at each local step."""
+    from optimizer.polynomial import polynomial_candidate
+    op = node[0]
+    if op in ("var", "const"):
+        return node, 0
+    a, sa = _reduce_poly_lemmas(node[1], variables, width)
+    b, sb = _reduce_poly_lemmas(node[2], variables, width)
+    cur = (op, a, b)
+    steps = sa + sb
+    # Eliminate trivial zero/identity after child reductions
+    if op == "add" and a == ("const", 0):
+        return b, steps
+    if op == "add" and b == ("const", 0):
+        return a, steps
+    if op == "sub" and b == ("const", 0):
+        return a, steps
+    if op == "sub" and a == b:
+        return ("const", 0), steps
+    cand = polynomial_candidate(cur, width)
+    if cand is not None and cand != cur:
+        if _z3_unsat(symbolic(cur, variables, width), symbolic(cand, variables, width), timeout_ms=1000):
+            return cand, steps + 1
+    return cur, steps
+
+
+def _prove_stepwise(source, target, variables, width):
+    """Prove source == target (mod 2^width) via transitive local Z3 lemmas."""
+    c_src = _rewrite_chain(source)
+    c_tgt = _rewrite_chain(target)
+    s_end, s_poly_steps = _reduce_poly_lemmas(c_src[-1], variables, width)
+    t_end, t_poly_steps = _reduce_poly_lemmas(c_tgt[-1], variables, width)
+    if s_end != t_end:
+        return None
+    steps_proven = s_poly_steps + t_poly_steps
+    for chain in (c_src, c_tgt):
+        for lhs_node, rhs_node in zip(chain, chain[1:]):
+            if lhs_node == rhs_node:
+                continue
+            a_abs, b_abs = _abstract_common_subtrees(lhs_node, rhs_node, width)
+            if not _z3_unsat(
+                _sym_with_lemmas(a_abs, variables, width),
+                _sym_with_lemmas(b_abs, variables, width),
+                timeout_ms=1000,
+            ):
+                return None
+            steps_proven += 1
+    return steps_proven
+
 def prove_width(
     source,target,parameters,width
 ):
@@ -139,6 +258,10 @@ def prove_width(
         name:z3.BitVec(name,width)
         for name in parameters
     }
+
+    steps = _prove_stepwise(source, target, variables, width)
+    if steps is not None:
+        return {"verdict": "PASS", "witness_steps": steps}
 
     if _prove_compositional(source, target, variables, width):
         return {"verdict": "PASS"}

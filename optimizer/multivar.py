@@ -344,12 +344,19 @@ def optimize(source,parameters):
 
     normalized = normalize_fixed(source)
 
-    egg,engine_log = run_egraph(
-        normalized,parameters
-    )
+    from optimizer.polynomial import polynomial_candidate
+    _p64 = polynomial_candidate(normalized, 64)
+    if _p64 is not None and dag_cost(_p64) <= 2:
+        egg, engine_log = _p64, {"skipped": "already_minimal_poly64"}
+    else:
+        egg,engine_log = run_egraph(
+            normalized,parameters
+        )
 
     trace["egraph"] = engine_log
 
+    from optimizer.polynomial import polynomial_candidate
+    poly64 = polynomial_candidate(normalized, 64)
     candidates = [
         ("algebra",normalized),
         ("egraph",egg),
@@ -357,7 +364,7 @@ def optimize(source,parameters):
             "combined",
             normalize_fixed(egg),
         ),
-    ]
+    ] + ([("poly64", poly64)] if poly64 is not None else [])
 
     seen = {source}
 
@@ -368,12 +375,16 @@ def optimize(source,parameters):
 
         seen.add(candidate)
 
-        proof = prove(
-            source,candidate,parameters
-        )
-        if proof.get("verdict") == "ABSTAIN":
-            from verifier.integer_width import prove_width
-            proof = prove_width(source, candidate, parameters, 64)
+        from verifier.integer_width import prove_width
+        z3_fast = prove_width(source, candidate, parameters, 64)
+        if z3_fast.get("verdict") == "PASS" and "witness_steps" in z3_fast:
+            proof = z3_fast
+        else:
+            proof = prove(
+                source,candidate,parameters
+            )
+            if proof.get("verdict") == "ABSTAIN":
+                proof = z3_fast
 
         accepted = (
             proof["verdict"] == "PASS"

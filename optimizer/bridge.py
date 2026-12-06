@@ -77,7 +77,8 @@ def optimize_combined(source,parameters):
 
     from optimizer.search_v021 import search, cost
     try:
-        candidates, details = search(source, parameters, 64, seeds=(best,))
+        search_root = best if dag_cost(best) < dag_cost(source) else source
+        candidates, details = search(search_root, parameters, 64, seeds=(best,))
         trace["search_v021"] = details
         for candidate in candidates:
             if cost(candidate) < cost(best):
