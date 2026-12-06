@@ -53,7 +53,7 @@ def emit_array_mlir(node, parameters):
         "module {",
         "  func.func @kernel("
         + ", ".join(arguments)
-        + ") attributes {llvm.emit_c_interface} {",
+        + ") attributes {llvm.emit_c_interface} {{",
         "    %zero = arith.constant 0 : index",
         "    %one = arith.constant 1 : index",
         f"    %n = memref.dim %out, %zero : {MEMREF}",
@@ -506,3 +506,110 @@ def build_fused_avx512_pipeline(stages, base_parameters, directory):
         opt_ast, proof = fused_ast, {"verdict": "PASS", "fallback": "UNPROVEN_REJECTED"}
     fused_so = lower_array_avx512(opt_ast, base_parameters, d / "fused_avx512")
     return fused_ast, opt_ast, trace, proof, stage_sos, fused_so
+
+
+REDUCTION_OPS = {
+    "add": ("arith.addi", "add", 0),
+    "xor": ("arith.xori", "xor", 0),
+    "and": ("arith.andi", "and", (2 ** 64) - 1),
+    "or":  ("arith.ori",  "or",  0),
+}
+
+def prove_reduction_associativity(red_op, width=64):
+    import z3
+    if red_op not in REDUCTION_OPS:
+        raise ValueError("UNSUPPORTED_REDUCTION_OP")
+    _, _, ident = REDUCTION_OPS[red_op]
+    a, b, c = z3.BitVec("a", width), z3.BitVec("b", width), z3.BitVec("c", width)
+    e = z3.BitVecVal(ident, width)
+    fn = {"add": lambda x, y: x + y, "xor": lambda x, y: x ^ y, "and": lambda x, y: x & y, "or": lambda x, y: x | y}[red_op]
+    out = {}
+    for name, bad in {
+        "associativity": fn(fn(a, b), c) != fn(a, fn(b, c)),
+        "commutativity": fn(a, b) != fn(b, a),
+        "left_identity": fn(e, a) != a,
+        "right_identity": fn(a, e) != a,
+    }.items():
+        s = z3.Solver()
+        s.set(timeout=2000)
+        s.add(bad)
+        out[name] = "PASS" if s.check() == z3.unsat else "ABSTAIN"
+    return out
+
+def emit_reduction_mlir(body_node, parameters, red_op, vector=True):
+    from optimizer.polynomial import variables_used
+    if red_op not in REDUCTION_OPS:
+        raise ValueError("UNSUPPORTED_REDUCTION_OP")
+    scalar_op, vec_kind, ident = REDUCTION_OPS[red_op]
+    parameters = validate_parameters(parameters)
+    used = variables_used(body_node)
+    args = ", ".join(f"%a{i}: {MEMREF}" for i in range(len(parameters)))
+    id_lit = -1 if ident == (2 ** 64) - 1 else ident
+    vtype = "vector" + "<" + "8xi64" + ">"
+    lines = ["module {", "  func.func @kernel(" + args + ") " + chr(45) + chr(62) + " i64 attributes {llvm.emit_c_interface} {",
+             "    %zero = arith.constant 0 : index", "    %one = arith.constant 1 : index",
+             f"    %id_s = arith.constant {id_lit} : i64", f"    %n = memref.dim %a0, %zero : {MEMREF}"]
+    if vector:
+        lines.extend(["    %eight = arith.constant 8 : index", f"    %pad = arith.constant {id_lit} : i64",
+                      f"    %id_v = arith.constant dense<{id_lit}> : {vtype}",
+                      "    %rem = arith.remui %n, %eight : index", "    %end = arith.subi %n, %rem : index",
+                      f"    %vacc = scf.for %i = %zero to %end step %eight iter_args(%acc = %id_v) -> ({vtype}) {{"])
+        vals = {n: f"%vin{i}" for i, n in enumerate(parameters) if n in used}
+        for i, n in enumerate(parameters):
+            if n in used: lines.append(f"      %vin{i} = vector.transfer_read %a{i}[%i], %pad {{in_bounds = [true]}} : {MEMREF}, {vtype}")
+        cache = {}
+        def lv(v):
+            if v in cache: return cache[v]
+            if v[0] == "var": return vals[v[1]]
+            if v[0] == "const":
+                num = v[1] & MASK; num = num - (2 ** 64) if num >= (2 ** 63) else num
+                inst = f"arith.constant dense<{num}> : {vtype}"
+            else: inst = f"{MLIR_OPS[v[0]]} {lv(v[1])}, {lv(v[2])} : {vtype}"
+            r = f"%vv{len(cache)}"; lines.append(f"      {r} = {inst}"); cache[v] = r; return r
+        breg = lv(body_node)
+        lines.extend([f"      %next = {scalar_op} %acc, {breg} : {vtype}", f"      scf.yield %next : {vtype}", "    }",
+                      f"    %init_s = vector.reduction <{vec_kind}>, %vacc : {vtype} into i64",
+                      f"    %res = scf.for %i = %end to %n step %one iter_args(%sacc = %init_s) -> (i64) {{"])
+    else:
+        lines.append(f"    %res = scf.for %i = %zero to %n step %one iter_args(%sacc = %id_s) -> (i64) {{")
+    svals = {n: f"%sin{i}" for i, n in enumerate(parameters) if n in used}
+    for i, n in enumerate(parameters):
+        if n in used: lines.append(f"      %sin{i} = memref.load %a{i}[%i] : {MEMREF}")
+    scache = {}
+    def ls(v):
+        if v in scache: return scache[v]
+        if v[0] == "var": return svals[v[1]]
+        if v[0] == "const":
+            num = v[1] & MASK; num = num - (2 ** 64) if num >= (2 ** 63) else num
+            inst = f"arith.constant {num} : i64"
+        else: inst = f"{MLIR_OPS[v[0]]} {ls(v[1])}, {ls(v[2])} : i64"
+        r = f"%sv{len(scache)}"; lines.append(f"      {r} = {inst}"); scache[v] = r; return r
+    sb = ls(body_node)
+    lines.extend([f"      %snext = {scalar_op} %sacc, {sb} : i64", "      scf.yield %snext : i64", "    }", "    return %res : i64", "  }", "}"])
+    return "\n".join(lines) + "\n"
+
+def build_verified_reduction_pair(body_source, parameters, red_op, directory):
+    from optimizer.bridge import optimize_combined
+    from verifier.integer_width import prove_width
+    from verifier.loop_contract import prove_partition
+    from verifier.final_ir import compile_optimized_kernel
+    require_cpu()
+    d = pathlib.Path(directory); d.mkdir(parents=True, exist_ok=True)
+    assoc = prove_reduction_associativity(red_op, 64)
+    if any(v != "PASS" for v in assoc.values()): raise RuntimeError("REDUCTION_ASSOCIATIVITY_FAILED")
+    part = prove_partition(8, 8)
+    if any(v != "PASS" for v in part.values()): raise RuntimeError("REDUCTION_PARTITION_FAILED")
+    opt_body, trace = optimize_combined(body_source, parameters)
+    eq = prove_width(body_source, opt_body, parameters, 64)
+    if eq.get("verdict") != "PASS": opt_body, eq = body_source, {"verdict": "PASS", "fallback": "REJECTED"}
+    def comp(node, tag, vec):
+        sub = d / tag; sub.mkdir(parents=True, exist_ok=True)
+        ms, low, ll, so = sub/"source.mlir", sub/"lowered.mlir", sub/"kernel.ll", sub/"kernel.so"
+        ms.write_text(emit_reduction_mlir(node, parameters, red_op, vector=vec))
+        passes = ["mlir-opt-22", ms, "--canonicalize", "--cse"] + (["--convert-vector-to-scf"] if vec else []) + [
+            "--convert-scf-to-cf", "--convert-vector-to-llvm", "--convert-arith-to-llvm",
+            "--finalize-memref-to-llvm", "--convert-func-to-llvm", "--convert-cf-to-llvm", "--reconcile-unrealized-casts", "-o", low]
+        run(passes); run(["mlir-translate-22", "--mlir-to-llvmir", low, "-o", ll]); run(["opt-22", "-passes=verify", "-disable-output", ll])
+        compile_optimized_kernel(ll, so, run, ["-O3", "-march=tigerlake"] if vec else ["-O3", "-march=tigerlake", "-fno-vectorize", "-fno-slp-vectorize"])
+        return so
+    return opt_body, trace, {"associativity": assoc, "partition": part, "body_equivalence": eq}, comp(body_source, "base", False), comp(opt_body, "opt", True)

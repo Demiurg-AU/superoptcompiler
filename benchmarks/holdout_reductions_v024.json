@@ -1,0 +1,63 @@
+{
+  "schema": "superopt-reductions-holdout-v024",
+  "vector_length": 4096,
+  "tasks": [
+    {
+      "id": "red64_01_mba_dot_sum",
+      "red_op": "add",
+      "parameters": [
+        "x",
+        "y",
+        "z"
+      ],
+      "expression": "(((x^y)*z)+(2*((x&y)*z)))-(y*z)"
+    },
+    {
+      "id": "red64_02_poly_dot_sum",
+      "red_op": "add",
+      "parameters": [
+        "x",
+        "y",
+        "z"
+      ],
+      "expression": "(x+y)*(x+z)-x*x-x*(y+z)"
+    },
+    {
+      "id": "red64_03_mba_xor_red",
+      "red_op": "xor",
+      "parameters": [
+        "x",
+        "y"
+      ],
+      "expression": "((x+y)-(2*(x&y)))^(x|y)"
+    },
+    {
+      "id": "red64_04_sq_diff_sum",
+      "red_op": "add",
+      "parameters": [
+        "x",
+        "y",
+        "z"
+      ],
+      "expression": "(x+y)*(x-y)-(x*x-y*y)+x*z"
+    },
+    {
+      "id": "red64_05_plain_dot_sum",
+      "red_op": "add",
+      "parameters": [
+        "x",
+        "y"
+      ],
+      "expression": "x*y"
+    },
+    {
+      "id": "red64_06_plain_xor_red",
+      "red_op": "xor",
+      "parameters": [
+        "x",
+        "y"
+      ],
+      "expression": "x^y"
+    }
+  ]
+}
