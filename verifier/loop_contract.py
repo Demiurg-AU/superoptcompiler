@@ -10,7 +10,7 @@ import re
 
 def prove_partition(width, lanes):
     import z3
-    if (width, lanes) not in ((8, 1), (4, 1), (4, 8)):
+    if (width, lanes) not in ((8, 1), (8, 8), (4, 1), (4, 8)):
         raise ValueError("UNSUPPORTED_LOOP_CONTRACT")
     n, q, r, j, k, l, k2, l2, base = z3.Ints("n q r j k l k2 l2 base")
     # Conservative signed byte-offset bound, matching the public wrapper.
@@ -54,8 +54,8 @@ def validate_template(text, width, lanes, inputs):
     signature = ", ".join(f"%{name}: {mem}" for name in (*inputs,"out"))
     expected = ["module {", f"func.func @kernel({signature}) attributes {{llvm.emit_c_interface}} {{",
                 "%zero = arith.constant 0 : index", "%one = arith.constant 1 : index"]
-    if width == 4:
-        expected += ["%eight = arith.constant 8 : index", "%pad = arith.constant 0 : i32"]
+    if lanes == 8:
+        expected += ["%eight = arith.constant 8 : index", f"%pad = arith.constant 0 : i{bits}"]
     expected += [f"%n = memref.dim %out, %zero : {mem}"]
     if lanes == 8:
         expected += ["%rem = arith.remui %n, %eight : index", "%end = arith.subi %n, %rem : index"]
@@ -69,7 +69,7 @@ def validate_template(text, width, lanes, inputs):
         if lines[pos:pos+1] != [f"scf.for %i = {start} to {stop} step {step} {{"]:
             raise ValueError("LOOP_SCHEDULE_CONTRACT")
         pos += 1
-        typ = "vector<8xi32>" if vector else f"i{bits}"
+        typ = f"vector<8xi{bits}>" if vector else f"i{bits}"
         regs = set()
         stored = False
         while pos < len(lines) and lines[pos] != "}":

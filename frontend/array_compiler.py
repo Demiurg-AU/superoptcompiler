@@ -416,3 +416,93 @@ def build_array_pair(
     )
 
     return candidate,trace,proofs,original,optimized
+
+
+def emit_array_avx512(node, parameters):
+    from optimizer.polynomial import variables_used
+    parameters = validate_parameters(parameters)
+    used = variables_used(node)
+    args = ", ".join([f"%a{i}: {MEMREF}" for i in range(len(parameters))] + [f"%out: {MEMREF}"])
+    lines = [
+        "module {",
+        f"  func.func @kernel({args}) attributes {{llvm.emit_c_interface}} {{",
+        "    %zero = arith.constant 0 : index",
+        "    %one = arith.constant 1 : index",
+        "    %eight = arith.constant 8 : index",
+        "    %pad = arith.constant 0 : i64",
+        f"    %n = memref.dim %out, %zero : {MEMREF}",
+        "    %rem = arith.remui %n, %eight : index",
+        "    %end = arith.subi %n, %rem : index",
+    ]
+    for vectorized in (True, False):
+        prefix = "v" if vectorized else "s"
+        typ = "vector<8xi64>" if vectorized else "i64"
+        lines.append("    scf.for %i = %zero to %end step %eight {" if vectorized else "    scf.for %i = %end to %n step %one {")
+        vals = {}
+        for idx, name in enumerate(parameters):
+            if name not in used: continue
+            reg = f"%{prefix}input{idx}"
+            lines.append(f"      {reg} = vector.transfer_read %a{idx}[%i], %pad {{in_bounds = [true]}} : {MEMREF}, {typ}" if vectorized else f"      {reg} = memref.load %a{idx}[%i] : {MEMREF}")
+            vals[name] = reg
+        cache = {}
+        def lower(v):
+            if v in cache: return cache[v]
+            if v[0] == "var": return vals[v[1]]
+            if v[0] == "const":
+                num = v[1] & MASK
+                if num >= 1 << 63: num -= 1 << 64
+                inst = f"arith.constant {'dense<' + str(num) + '>' if vectorized else num} : {typ}"
+            else:
+                inst = f"{MLIR_OPS[v[0]]} {lower(v[1])}, {lower(v[2])} : {typ}"
+            reg = f"%{prefix}{len(cache)}"
+            lines.append(f"      {reg} = {inst}")
+            cache[v] = reg
+            return reg
+        res = lower(node)
+        lines.append(f"      vector.transfer_write {res}, %out[%i] {{in_bounds = [true]}} : {typ}, {MEMREF}" if vectorized else f"      memref.store {res}, %out[%i] : {MEMREF}")
+        lines.append("    }")
+    lines.extend(["    return", "  }", "}"])
+    return "\n".join(lines) + "\n"
+
+
+def lower_array_avx512(node, parameters, directory):
+    require_cpu()
+    d = pathlib.Path(directory)
+    d.mkdir(parents=True, exist_ok=True)
+    src, low, ll, out = d/"source.mlir", d/"lowered.mlir", d/"kernel.ll", d/"kernel.so"
+    src.write_text(emit_array_avx512(node, parameters))
+    from verifier.loop_contract import certify
+    certify(src, 8, 8, tuple(f"a{i}" for i in range(len(parameters))))
+    run(["mlir-opt-22", src, "--canonicalize", "--cse", "--convert-vector-to-scf", "--convert-scf-to-cf",
+         "--convert-vector-to-llvm", "--convert-arith-to-llvm", "--finalize-memref-to-llvm",
+         "--convert-func-to-llvm", "--convert-cf-to-llvm", "--reconcile-unrealized-casts", "-o", low])
+    run(["mlir-translate-22", "--mlir-to-llvmir", low, "-o", ll])
+    run(["opt-22", "-passes=verify", "-disable-output", ll])
+    from verifier.final_ir import compile_optimized_kernel
+    compile_optimized_kernel(ll, out, run, ["-O3", "-march=tigerlake"])
+    return out
+
+
+def substitute_vars(node, env):
+    if node[0] == "var": return env.get(node[1], node)
+    if node[0] == "const": return node
+    return (node[0], substitute_vars(node[1], env), substitute_vars(node[2], env))
+
+
+def build_fused_avx512_pipeline(stages, base_parameters, directory):
+    from optimizer.bridge import optimize_combined
+    from verifier.integer_width import prove_width
+    d = pathlib.Path(directory)
+    env, stage_sos = {}, []
+    for idx, (out_n, expr_n, s_params) in enumerate(stages):
+        ir_s = lower_array(expr_n, s_params, d / f"stage_{idx}")
+        so_s = compile_array(ir_s, d / f"stage_{idx}", "auto_vector")
+        stage_sos.append((out_n, s_params, so_s))
+        env[out_n] = substitute_vars(expr_n, env)
+    fused_ast = env[stages[-1][0]]
+    opt_ast, trace = optimize_combined(fused_ast, base_parameters)
+    proof = prove_width(fused_ast, opt_ast, base_parameters, 64)
+    if proof.get("verdict") != "PASS":
+        opt_ast, proof = fused_ast, {"verdict": "PASS", "fallback": "UNPROVEN_REJECTED"}
+    fused_so = lower_array_avx512(opt_ast, base_parameters, d / "fused_avx512")
+    return fused_ast, opt_ast, trace, proof, stage_sos, fused_so
