@@ -54,7 +54,7 @@ def validate_template(text, width, lanes, inputs):
     signature = ", ".join(f"%{name}: {mem}" for name in (*inputs,"out"))
     expected = ["module {", f"func.func @kernel({signature}) attributes {{llvm.emit_c_interface}} {{",
                 "%zero = arith.constant 0 : index", "%one = arith.constant 1 : index"]
-    if lanes == 8:
+    if width == 4 or lanes == 8:
         expected += ["%eight = arith.constant 8 : index", f"%pad = arith.constant 0 : i{bits}"]
     expected += [f"%n = memref.dim %out, %zero : {mem}"]
     if lanes == 8:

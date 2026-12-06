@@ -53,7 +53,7 @@ def emit_array_mlir(node, parameters):
         "module {",
         "  func.func @kernel("
         + ", ".join(arguments)
-        + ") attributes {llvm.emit_c_interface} {{",
+        + ") attributes {llvm.emit_c_interface} {",
         "    %zero = arith.constant 0 : index",
         "    %one = arith.constant 1 : index",
         f"    %n = memref.dim %out, %zero : {MEMREF}",
