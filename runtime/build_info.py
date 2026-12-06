@@ -8,8 +8,16 @@ VERSION = "0.18.3"
 
 
 def digest(path):
-    with Path(path).open("rb") as stream:
-        return hashlib.file_digest(stream, "sha256").hexdigest()
+    h = hashlib.sha256()
+    buf = bytearray(4 * 1024 * 1024)
+    mv = memoryview(buf)
+    with open(path, "rb", buffering=0) as stream:
+        while True:
+            n = stream.readinto(mv)
+            if not n:
+                break
+            h.update(mv[:n])
+    return h.hexdigest()
 
 
 def provenance(root=ROOT):

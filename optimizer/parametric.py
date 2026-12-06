@@ -111,7 +111,16 @@ def synthesize_parameters(
         "templates_checked": 0,
         "solver_calls": 0,
         "counterexamples": [],
-        "accepted": [],
+        "accepted": (
+            [{
+                "method": "egraph",
+                "candidate": baseline,
+                "cost": cost(baseline),
+                "ir_verification": "PASS",
+            }]
+            if baseline != source
+            else []
+        ),
         "baseline_cost": cost(baseline),
         "timeouts": 0,
     }

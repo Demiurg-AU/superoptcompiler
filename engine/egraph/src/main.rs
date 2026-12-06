@@ -64,8 +64,36 @@ fn rules() -> Vec<Rewrite<SymbolLang, ()>> {
         rw!("double-add";
             "(+ ?a ?a)" => "(* ?a 2)"),
 
-        rw!("cancel-add-sub";
+rw!("cancel-add-sub";
             "(- (+ ?a ?b) ?b)" => "?a"),
+
+        // Modular Boolean-Arithmetic (MBA) identities (valid mod 2^w for all BV widths)
+        rw!("mba-xor-and2-to-add";
+            "(+ (^ ?a ?b) (* 2 (& ?a ?b)))" => "(+ ?a ?b)"),
+        rw!("mba-xor-and2-comm-to-add";
+            "(+ (^ ?a ?b) (* (& ?a ?b) 2))" => "(+ ?a ?b)"),
+        rw!("mba-and2-xor-to-add";
+            "(+ (* 2 (& ?a ?b)) (^ ?a ?b))" => "(+ ?a ?b)"),
+        rw!("mba-or-and-to-add";
+            "(+ (| ?a ?b) (& ?a ?b))" => "(+ ?a ?b)"),
+        rw!("mba-and-or-to-add";
+            "(+ (& ?a ?b) (| ?a ?b))" => "(+ ?a ?b)"),
+        rw!("mba-or-sub-and-to-xor";
+            "(- (| ?a ?b) (& ?a ?b))" => "(^ ?a ?b)"),
+        rw!("mba-or-sub-xor-to-and";
+            "(- (| ?a ?b) (^ ?a ?b))" => "(& ?a ?b)"),
+        rw!("mba-add-sub-and2-to-xor";
+            "(- (+ ?a ?b) (* 2 (& ?a ?b)))" => "(^ ?a ?b)"),
+        rw!("mba-add-sub-and2-comm-to-xor";
+            "(- (+ ?a ?b) (* (& ?a ?b) 2))" => "(^ ?a ?b)"),
+        rw!("mba-xor-or-to-and";
+            "(^ (^ ?a ?b) (| ?a ?b))" => "(& ?a ?b)"),
+        rw!("mba-or-xor-to-and";
+            "(^ (| ?a ?b) (^ ?a ?b))" => "(& ?a ?b)"),
+        rw!("mba-xor-and-to-or";
+            "(^ (^ ?a ?b) (& ?a ?b))" => "(| ?a ?b)"),
+        rw!("mba-add-to-or-and";
+            "(+ ?a ?b)" => "(+ (| ?a ?b) (& ?a ?b))"),
     ]
 }
 

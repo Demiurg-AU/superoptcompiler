@@ -1,0 +1,104 @@
+{
+  "schema": "superopt-holdout-v023",
+  "description": "Fixed independent corpus of modular Boolean-arithmetic (MBA) and polynomial kernels (BV32/BV64)",
+  "tasks": [
+    {
+      "id": "mba_01_factored_add",
+      "width": 64,
+      "parameters": [
+        "x",
+        "y",
+        "z"
+      ],
+      "expression": "((x^y)*z)+(2*((x&y)*z))"
+    },
+    {
+      "id": "mba_02_factored_sub_y",
+      "width": 64,
+      "parameters": [
+        "x",
+        "y",
+        "z"
+      ],
+      "expression": "(((x^y)*z)+(2*((x&y)*z)))-(y*z)"
+    },
+    {
+      "id": "mba_03_or_and_sub_y",
+      "width": 64,
+      "parameters": [
+        "x",
+        "y",
+        "z"
+      ],
+      "expression": "(((x|y)*z)+((x&y)*z))-(y*z)"
+    },
+    {
+      "id": "mba_04_xor_or_collapse",
+      "width": 64,
+      "parameters": [
+        "x",
+        "y"
+      ],
+      "expression": "((x+y)-(2*(x&y)))^(x|y)"
+    },
+    {
+      "id": "mba_05_poly_cancel",
+      "width": 64,
+      "parameters": [
+        "x",
+        "y",
+        "z"
+      ],
+      "expression": "(x+y)*(x+z)-x*x-x*(y+z)"
+    },
+    {
+      "id": "mba_06_or_sub_and_mul",
+      "width": 64,
+      "parameters": [
+        "x",
+        "y",
+        "z"
+      ],
+      "expression": "(((x|y)*z)-((x&y)*z))"
+    },
+    {
+      "id": "mba_07_factored_sub_y_32",
+      "width": 32,
+      "parameters": [
+        "x",
+        "y",
+        "z"
+      ],
+      "expression": "(((x^y)*z)+(2*((x&y)*z)))-(y*z)"
+    },
+    {
+      "id": "mba_08_or_and_sub_y_32",
+      "width": 32,
+      "parameters": [
+        "x",
+        "y",
+        "z"
+      ],
+      "expression": "(((x|y)*z)+((x&y)*z))-(y*z)"
+    },
+    {
+      "id": "mba_09_control_hard",
+      "width": 64,
+      "parameters": [
+        "x",
+        "y"
+      ],
+      "expression": "(x|y)-(x&y)"
+    },
+    {
+      "id": "mba_10_control_dist",
+      "width": 64,
+      "parameters": [
+        "x",
+        "y",
+        "z"
+      ],
+      "expression": "x*y+x*z"
+    }
+  ]
+}

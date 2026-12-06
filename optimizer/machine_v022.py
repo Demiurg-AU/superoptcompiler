@@ -23,7 +23,18 @@ REVERSE = {v:k for k,v in OPCODE.items()}
 def encode(program, width):
     if width not in (32,64): raise ValueError("WIDTH")
     out = bytearray()
-    for op,d,s in program:
+    for inst in program:
+        op = inst[0]
+        if op == "lea_scale":
+            _, d, base, idx, scale_log2 = inst
+            if d not in (0,1) or base not in REGS or idx not in REGS or base == 5 or idx == 4:
+                raise ValueError("REGISTER")
+            if scale_log2 not in (0,1,2,3):
+                raise ValueError("SCALE")
+            if width == 64: out.append(0x48)
+            out.extend((0x8d, 0x04 | (d<<3), (scale_log2<<6) | (idx<<3) | base))
+            continue
+        _, d, s = inst
         if d not in (0,1) or s not in REGS: raise ValueError("REGISTER")
         if width == 64: out.append(0x48)
         if op == "mul":
@@ -59,10 +70,15 @@ def decode(code, width, parameters):
         elif op==0x8d:
             if i>=len(code) or (mod&0xc7)!=4: raise ValueError("LEA")
             sib=code[i]; i+=1
-            d=(mod>>3)&7; s=(sib>>3)&7
-            if sib>>6 or (sib&7)!=d: raise ValueError("LEA_MODE")
-            mod=0xc0
-            name="add"
+            d=(mod>>3)&7
+            idx=(sib>>3)&7
+            base=sib&7
+            scale_log2=(sib>>6)&3
+            if d not in (0,1) or base not in state or idx not in state or base == 5 or idx == 4:
+                raise ValueError("REGISTER_OR_MEMORY")
+            rhs = state[idx] if scale_log2 == 0 else ("mul", state[idx], ("const", 1 << scale_log2))
+            state[d] = ("add", state[base], rhs)
+            continue
         else:
             if op not in REVERSE: raise ValueError("OPCODE")
             d,s=mod&7,(mod>>3)&7
@@ -82,6 +98,16 @@ def lower(node, params, dst=0):
         return [("mov",dst,ARGS[params.index(node[1])])]
     if node[0]=="const": raise ValueError("CONSTANT_UNSUPPORTED")
     op,a,b=node
+    if op=="add":
+        if a[0]=="var" and b[0]=="var":
+            return [("lea_scale", dst, ARGS[params.index(a[1])], ARGS[params.index(b[1])], 0)]
+        for base_n, mul_n in ((a, b), (b, a)):
+            if base_n[0]=="var" and mul_n[0]=="mul":
+                m1, m2 = mul_n[1], mul_n[2]
+                for idx_n, cst_n in ((m1, m2), (m2, m1)):
+                    if idx_n[0]=="var" and cst_n[0]=="const" and cst_n[1] in (2, 4, 8):
+                        sc = {2:1, 4:2, 8:3}[cst_n[1]]
+                        return [("lea_scale", dst, ARGS[params.index(base_n[1])], ARGS[params.index(idx_n[1])], sc)]
     if b[0]=="var": return lower(a,params,dst)+[(op,dst,ARGS[params.index(b[1])])]
     if op in ("add","mul","and","or","xor") and a[0]=="var":
         return lower(b,params,dst)+[(op,dst,ARGS[params.index(a[1])])]
@@ -158,6 +184,10 @@ def search_machine(source,params,width,seeds=(),cache_dir=None,budget=8000,secon
     # Width-specific opcodes and LEA are included; initial inputs remain intact.
     regs=ARGS[:len(params)]
     frontier=[(("mov",0,r),) for r in regs]
+    for r1 in regs:
+        for r2 in regs:
+            for sc in (0, 1, 2, 3):
+                frontier.append((("lea_scale", 0, r1, r2, sc),))
     for depth in range(1,5):
         next_frontier=[]
         signatures=set()

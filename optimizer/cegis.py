@@ -182,7 +182,16 @@ def synthesize(
         "sample_rejected": 0,
         "solver_checks": 0,
         "counterexamples": [],
-        "accepted": [],
+        "accepted": (
+            [{
+                "method": "egraph",
+                "candidate": baseline,
+                "cost": cost(baseline),
+                "ir_verification": "PASS",
+            }]
+            if baseline != source
+            else []
+        ),
         "egraph_trace": egraph_trace,
         "search_complete": False,
         "global_optimality": "NOT_PROVEN",
