@@ -262,6 +262,47 @@ def normalize(node):
                             (op,left,right),
                         )
 
+    # Exact MBA identities for fixpoint collapse of deeply nested boolean-arithmetic chains
+    if op == "xor":
+        if a == ("const", 0): return b
+        if b == ("const", 0): return a
+        # (x ^ y) ^ (x | y) -> x & y
+        for lhs, rhs in ((a, b), (b, a)):
+            if lhs[0] == "xor" and rhs[0] == "or":
+                if {lhs[1], lhs[2]} == {rhs[1], rhs[2]}:
+                    return ("and", lhs[1], lhs[2])
+    if op == "and":
+        if a == b: return a
+        if a == ("const", 0) or b == ("const", 0): return ("const", 0)
+    if op == "or":
+        if a == b: return a
+        if a == ("const", 0): return b
+        if b == ("const", 0): return a
+    if op == "add":
+        # (x ^ y) + 2*(x & y) -> x + y
+        for lhs, rhs in ((a, b), (b, a)):
+            if lhs[0] == "xor" and rhs[0] == "mul":
+                for c_op, and_op in ((rhs[1], rhs[2]), (rhs[2], rhs[1])):
+                    if c_op == ("const", 2) and and_op[0] == "and":
+                        if {lhs[1], lhs[2]} == {and_op[1], and_op[2]}:
+                            return normalize(("add", lhs[1], lhs[2]))
+    if op == "sub":
+        # (x + y) - 2*(x & y) -> x ^ y
+        if a[0] == "add" and b[0] == "mul":
+            for c_op, and_op in ((b[1], b[2]), (b[2], b[1])):
+                if c_op == ("const", 2) and and_op[0] == "and":
+                    if {a[1], a[2]} == {and_op[1], and_op[2]}:
+                        return normalize(("xor", a[1], a[2]))
+    if op == "add":
+        # (x + y) + (-2)*(x & y) -> x ^ y (polynomial normal form of subtraction)
+        minus2 = (2 ** 64) - 2
+        for lhs, rhs in ((a, b), (b, a)):
+            if lhs[0] == "add" and rhs[0] == "mul":
+                for c_op, and_op in ((rhs[1], rhs[2]), (rhs[2], rhs[1])):
+                    if c_op in (("const", -2), ("const", minus2)) and and_op[0] == "and":
+                        if {lhs[1], lhs[2]} == {and_op[1], and_op[2]}:
+                            return normalize(("xor", lhs[1], lhs[2]))
+
     return (op,a,b)
 
 
@@ -304,7 +345,7 @@ def optimize(source,parameters):
     normalized = normalize_fixed(source)
 
     egg,engine_log = run_egraph(
-        source,parameters
+        normalized,parameters
     )
 
     trace["egraph"] = engine_log
@@ -330,6 +371,9 @@ def optimize(source,parameters):
         proof = prove(
             source,candidate,parameters
         )
+        if proof.get("verdict") == "ABSTAIN":
+            from verifier.integer_width import prove_width
+            proof = prove_width(source, candidate, parameters, 64)
 
         accepted = (
             proof["verdict"] == "PASS"
