@@ -240,7 +240,7 @@ def compile_array(ir, directory, mode):
 
     assembly = run([
         "llvm-objdump-22",
-        "--disassemble",
+        "--disassemble-symbols=_mlir_ciface_kernel",
         output,
     ])
 

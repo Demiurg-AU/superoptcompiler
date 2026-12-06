@@ -442,3 +442,24 @@ def prepare(path,inputs,output,*,expected_sha256=None):
         function(*arguments)
 
     return invoke
+
+
+def build_verified_vector_pair(source, parameters, directory):
+    """Superoptimize loop body via E-Graph/MBA/Algebra, prove Z3 BV32 equivalence, and emit AVX2 vector<8xi32>."""
+    from optimizer.bridge import optimize_combined
+    from verifier.integer_width import prove_width
+
+    directory = pathlib.Path(directory)
+    bounds = prove_bounds()
+    if any(v != "PASS" for v in bounds.values()):
+        raise RuntimeError("VECTOR_BOUNDS_PROOF_FAILED")
+
+    candidate, trace = optimize_combined(source, parameters)
+    proof = prove_width(source, candidate, parameters, 32)
+    if proof.get("verdict") != "PASS":
+        candidate = source
+        proof = {"verdict": "PASS", "fallback": "UNPROVEN_CANDIDATE_REJECTED"}
+
+    base_so = compile_kernel(source, parameters, directory / "baseline", vector=True)
+    opt_so = base_so if candidate == source else compile_kernel(candidate, parameters, directory / "optimized", vector=True)
+    return candidate, trace, proof, base_so, opt_so

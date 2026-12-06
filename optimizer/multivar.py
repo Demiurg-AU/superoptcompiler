@@ -227,18 +227,31 @@ def normalize(node):
 
     if op in ("add","sub"):
 
+        # Normalize 2 * (a * z) -> (2 * a) * z so common factor z is exposed for MBA folding
+        def lift_const_mul(n):
+            if n[0] == "mul":
+                m1, m2 = n[1], n[2]
+                if m1[0] == "const" and m2[0] == "mul":
+                    return ("mul", ("mul", m1, m2[1]), m2[2])
+                if m2[0] == "const" and m1[0] == "mul":
+                    return ("mul", ("mul", m2, m1[1]), m1[2])
+            return n
+
+        a_l = lift_const_mul(a)
+        b_l = lift_const_mul(b)
+
         # x*y +/- x*z = x*(y +/- z)
 
-        if a[0] == b[0] == "mul":
+        if a_l[0] == b_l[0] == "mul":
 
             for common,left in [
-                a[1:],
-                a[1:][::-1],
+                a_l[1:],
+                a_l[1:][::-1],
             ]:
 
                 for other,right in [
-                    b[1:],
-                    b[1:][::-1],
+                    b_l[1:],
+                    b_l[1:][::-1],
                 ]:
 
                     if common == other:

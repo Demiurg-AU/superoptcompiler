@@ -1,0 +1,77 @@
+{
+  "schema": "superopt-vector-holdout-v024",
+  "description": "Fixed independent corpus of AVX2 vector<8xi32> loop kernels (MBA chains, polynomials, controls)",
+  "vector_length": 4096,
+  "tasks": [
+    {
+      "id": "vec32_01_mba_sub_mul",
+      "parameters": [
+        "x",
+        "y",
+        "z"
+      ],
+      "expression": "(((x^y)*z)+(2*((x&y)*z)))-(y*z)"
+    },
+    {
+      "id": "vec32_02_mba_add_mul",
+      "parameters": [
+        "x",
+        "y",
+        "z"
+      ],
+      "expression": "((x^y)*z)+(2*((x&y)*z))"
+    },
+    {
+      "id": "vec32_03_mba_chain2",
+      "parameters": [
+        "x",
+        "y",
+        "z"
+      ],
+      "expression": "(((x^y)*z)+(2*((x&y)*z)))+(((y^z)*x)+(2*((y&z)*x)))"
+    },
+    {
+      "id": "vec32_04_poly_cancel",
+      "parameters": [
+        "x",
+        "y",
+        "z"
+      ],
+      "expression": "(x+y)*(x+z)-x*x-x*(y+z)"
+    },
+    {
+      "id": "vec32_05_poly_sq_diff",
+      "parameters": [
+        "x",
+        "y",
+        "z"
+      ],
+      "expression": "(x+y)*(x-y)-(x*x-y*y)+x*z"
+    },
+    {
+      "id": "vec32_06_mba_xor_or",
+      "parameters": [
+        "x",
+        "y"
+      ],
+      "expression": "((x+y)-(2*(x&y)))^(x|y)"
+    },
+    {
+      "id": "vec32_07_ctrl_or_and",
+      "parameters": [
+        "x",
+        "y"
+      ],
+      "expression": "(x|y)-(x&y)"
+    },
+    {
+      "id": "vec32_08_ctrl_dist",
+      "parameters": [
+        "x",
+        "y",
+        "z"
+      ],
+      "expression": "x*y+x*z"
+    }
+  ]
+}
