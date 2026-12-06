@@ -27,17 +27,43 @@ def provenance(root=ROOT):
     return data
 
 
-def verify_assets(root=ROOT):
-    data = provenance(root)
+def _checked_map(function, items, workers):
+    if type(workers) is not int or not 1 <= workers <= 4:
+        raise ValueError("INVALID_HASH_WORKERS")
+    if workers == 1:
+        return list(map(function, items))
+    from concurrent.futures import ThreadPoolExecutor
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        return list(pool.map(function, items))
+
+
+def _asset_requests(root, data):
     files = {
         "toolchain/alive-tv": data["alive2_sha256"],
         "engine/egraph/target/release/superopt-egraph": data["egraph_sha256"],
         "runtime/assets/dispatch-policy.json": data["dispatch_policy_sha256"],
         "runtime/assets/llvm_baseline/kernel.so": data["baseline_sha256"],
     }
-    for name, expected in files.items():
-        if digest(root / name) != expected:
-            raise RuntimeError("ASSET_INTEGRITY_FAILURE:" + name)
+    return [(root / name, expected, "ASSET_INTEGRITY_FAILURE:" + name, None)
+            for name, expected in files.items()]
+
+
+def _hash_request(request):
+    path, expected, failure, tool = request
+    try:
+        result = digest(path)
+    except OSError as exc:
+        if tool is not None:
+            raise RuntimeError("TOOLCHAIN_DRIFT:UNREADABLE:" + tool) from exc
+        raise
+    if failure is not None and result != expected:
+        raise RuntimeError(failure)
+    return result
+
+
+def verify_assets(root=ROOT, *, workers=1):
+    data = provenance(root)
+    _checked_map(_hash_request, _asset_requests(root, data), workers)
     return data
 
 
@@ -47,15 +73,15 @@ llvm-objdump-22 mlir-opt-22 mlir-translate-22 cmake ninja z3
 """.split())
 
 
-def verify_system_tools(root=ROOT):
-    """Check recorded executable identity on the actual effective PATH."""
+def _system_tool_requests(data):
+    """Resolve every recorded executable using the effective PATH, not its stored path."""
     import re
     import shutil
 
-    data = provenance(root)
     records = data.get("system_tools")
     if not isinstance(records, dict) or set(records) != SYSTEM_TOOLS:
         raise RuntimeError("TOOLCHAIN_DRIFT:INVALID_INVENTORY")
+    requests = []
     for name in sorted(SYSTEM_TOOLS):
         record = records[name]
         if not isinstance(record, dict):
@@ -66,8 +92,40 @@ def verify_system_tools(root=ROOT):
             raise RuntimeError("TOOLCHAIN_DRIFT:MISSING_OR_INVALID:" + name)
         try:
             resolved = Path(path).resolve(strict=True)
-            if str(resolved) != record.get("path") or digest(resolved) != expected:
-                raise RuntimeError("TOOLCHAIN_DRIFT:IDENTITY:" + name)
         except OSError as exc:
             raise RuntimeError("TOOLCHAIN_DRIFT:UNREADABLE:" + name) from exc
-    return {"verdict": "PASS", "tools_checked": len(records)}
+        if str(resolved) != record.get("path"):
+            raise RuntimeError("TOOLCHAIN_DRIFT:IDENTITY:" + name)
+        requests.append((resolved, expected, "TOOLCHAIN_DRIFT:IDENTITY:" + name, name))
+    return requests
+
+
+def verify_system_tools(root=ROOT, *, workers=1):
+    """Check recorded executable identity on the actual effective PATH."""
+    data = provenance(root)
+    requests = _system_tool_requests(data)
+    _checked_map(_hash_request, requests, workers)
+    # Detect persistent resolution or manifest drift during the scan.
+    if provenance(root) != data or _system_tool_requests(data) != requests:
+        raise RuntimeError("TOOLCHAIN_DRIFT:INVENTORY_CHANGED_DURING_SCAN")
+    return {"verdict": "PASS", "tools_checked": len(requests)}
+
+
+def _unified_hash_requests(requests, workers):
+    """One pool, large files first, original output order. No digest memoization.
+
+    File size is only a scheduling hint; each request reads all bytes again.
+    Separate paths (even equal contents) are never treated as equivalent.
+    """
+    def size(index):
+        try:
+            return Path(requests[index][0]).stat().st_size
+        except OSError:
+            # The actual hash request must still run and fail closed.
+            return 0
+    order = sorted(range(len(requests)), key=size, reverse=True)
+    values = _checked_map(lambda index: _hash_request(requests[index]), order, workers)
+    result = [None] * len(requests)
+    for index, value in zip(order, values):
+        result[index] = value
+    return result
