@@ -294,6 +294,13 @@ def compile_native(ir_path, output):
         "-march=tigerlake",
         "-shared",
         "-fPIC",
+        "-nostdlib",
+        "-fno-asynchronous-unwind-tables",
+        "-fno-ident",
+        "-Wl,--no-undefined",
+        "-Wl,--hash-style=both",
+        "-Wl,-z,noexecstack",
+        "-Wl,-z,relro",
         ir_path,
         "-o", output,
     ])

@@ -59,7 +59,7 @@ def compile_verified_scalar(ir_path, output, run, verify):
     # Feed the identical proven module to the backend, not a second Clang IR optimization pipeline.
     run(["llc-22", "-O3", "-mcpu=tigerlake", "-relocation-model=pic",
          "-filetype=obj", final, "-o", obj])
-    run(["clang-22", "-shared", obj, "-o", output])
+    run(["clang-22", "-shared", "-nostdlib", "-Wl,--no-undefined", "-Wl,--hash-style=both", "-Wl,-z,noexecstack", "-Wl,-z,relro", obj, "-o", output])
     return output
 
 
@@ -79,5 +79,5 @@ def compile_optimized_kernel(ir_path, output, run, flags):
     (output.parent/"final-loop-ir.json").write_text(json.dumps(report,indent=2)+"\n")
     run(["llc-22", "-O3", "-mcpu=tigerlake", "-relocation-model=pic",
          "-filetype=obj", final, "-o", obj])
-    run(["clang-22", "-shared", obj, "-o", output])
+    run(["clang-22", "-shared", "-nostdlib", "-Wl,--no-undefined", "-Wl,--hash-style=both", "-Wl,-z,noexecstack", "-Wl,-z,relro", obj, "-o", output])
     return output
