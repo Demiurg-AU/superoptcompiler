@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = "0.24.1"
+VERSION = "0.25.0"
 
 
 def digest(path):

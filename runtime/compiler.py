@@ -355,6 +355,9 @@ def compile_program(
 
         report["verdict"] = "PASS_CODEGEN"
 
+        from runtime.abi import generate
+        report["abi_contract"] = generate(report, output)
+
         save()
 
         return report
