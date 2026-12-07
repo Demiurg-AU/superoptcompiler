@@ -278,8 +278,11 @@ def normalize(node):
         if a == b: return a
         if a == ("const", 0): return b
         if b == ("const", 0): return a
-    if op == "mul" and a[0] == "const" and b[0] == "mul" and b[2][0] == "var":
-        return normalize(("mul", normalize(("mul", a, b[1])), b[2]))
+    if op == "mul" and a[0] == "const" and b[0] == "mul":
+        if b[2][0] == "var":
+            return normalize(("mul", normalize(("mul", a, b[1])), b[2]))
+        if b[1][0] == "var":
+            return normalize(("mul", b[1], normalize(("mul", a, b[2]))))
     if op == "add" and a[0] == "mul" and b[0] == "mul":
         # Factor out common right/left multiplier (u * z) + (v * z) -> (u + v) * z so inner MBA collapses
         if a[2] == b[2]:
