@@ -30,3 +30,16 @@ def test_cache_blocked_gemm_execution_with_tails(tmp_path):
     C = np.zeros((130, 130), dtype=np.uint64)
     fn(ctypes.byref(descriptor2d(A)), ctypes.byref(descriptor2d(B)), ctypes.byref(descriptor2d(C)))
     np.testing.assert_array_equal(C, A @ B)
+
+def test_cli_optimize_gemm_cache_tile(tmp_path):
+    import json, subprocess, sys
+    so_path = tmp_path / "gemm_cb.so"
+    proc = subprocess.run(
+        [sys.executable, "-m", "runtime.cli", "optimize-gemm", "--cache-tile", "--mc", "64", "--kc", "64", "--nc", "64", "-o", str(so_path)],
+        capture_output=True, text=True, check=True,
+    )
+    payload = json.loads(proc.stdout)
+    assert payload["verdict"] == "PASS"
+    assert payload["z3_proof"]["prefetch_enabled"] is True
+    assert payload["z3_proof"]["cache_tile_mc"] == 64
+    assert payload["hardware_mca"]["verdict"] == "PASS"

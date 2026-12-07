@@ -90,6 +90,10 @@ def main():
     opt_gemm = commands.add_parser("optimize-gemm", help="Build Z3-verified 4x16 AVX-512 2D GEMM .so + header + cert")
     opt_gemm.add_argument("--mr", type=int, default=4)
     opt_gemm.add_argument("--nr", type=int, default=16)
+    opt_gemm.add_argument("--cache-tile", action="store_true", help="Enable L1/L2 cache blocking (Mc x Kc x Nc) + memref.prefetch")
+    opt_gemm.add_argument("--mc", type=int, default=64)
+    opt_gemm.add_argument("--kc", type=int, default=64)
+    opt_gemm.add_argument("--nc", type=int, default=64)
     opt_gemm.add_argument("-o", "--output", required=True)
     opt_gemm.add_argument("--header", default=None)
     opt_gemm.add_argument("--cert", default=None)
@@ -190,7 +194,7 @@ def main():
             }
 
         elif args.command == "optimize-gemm":
-            from frontend.gemm_avx512 import build_verified_gemm_avx512
+            from frontend.gemm_avx512 import build_verified_gemm_avx512, build_verified_cache_blocked_gemm_avx512
             from runtime.mca import analyze_so_mca
 
             out_so = pathlib.Path(args.output).resolve()
@@ -199,7 +203,10 @@ def main():
             out_cert = pathlib.Path(args.cert).resolve() if args.cert else pathlib.Path(str(out_so) + ".cert.json")
 
             with tempfile.TemporaryDirectory(prefix="superopt-gemm-") as td:
-                proof, built_so = build_verified_gemm_avx512(td, mr=args.mr, nr=args.nr)
+                if args.cache_tile:
+                    proof, built_so = build_verified_cache_blocked_gemm_avx512(td, mc=args.mc, kc=args.kc, nc=args.nc, mr=args.mr, nr=args.nr)
+                else:
+                    proof, built_so = build_verified_gemm_avx512(td, mr=args.mr, nr=args.nr)
                 shutil.copy2(built_so, out_so)
 
             so_sha = digest(out_so)
