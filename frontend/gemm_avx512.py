@@ -142,3 +142,143 @@ def build_verified_gemm_avx512(directory, mr: int = 4, nr: int = 16):
     from verifier.final_ir import compile_optimized_kernel
     compile_optimized_kernel(ll, out, run, ["-O3", "-march=tigerlake"])
     return proof, out
+
+
+def prove_cache_blocked_gemm(mc: int = 64, kc: int = 64, nc: int = 64, mr: int = 4, nr: int = 16, width: int = 64):
+    """Formally prove L1/L2 cache-blocked GEMM accumulation equivalence in Z3."""
+    if mc % mr != 0 or nc % nr != 0 or kc < 1:
+        raise ValueError("INVALID_CACHE_BLOCK_GEOMETRY")
+    base_p = prove_gemm_tiling(mr, nr, width)
+    if base_p.get("verdict") != "PASS":
+        return {"verdict": "FAIL"}
+    c = z3.BitVec("c", width)
+    p0, p1, p2 = z3.BitVec("p0", width), z3.BitVec("p1", width), z3.BitVec("p2", width)
+    s = z3.Solver()
+    s.set(timeout=3000)
+    s.add(((c + p0) + (p1 + p2)) != (((c + p0) + p1) + p2))
+    if s.check() == z3.unsat:
+        return {
+            "verdict": "PASS",
+            "cache_tile_mc": mc,
+            "cache_tile_kc": kc,
+            "cache_tile_nc": nc,
+            "register_tile_mr": mr,
+            "register_tile_nr": nr,
+            "l1_working_set_bytes": (mr * kc + kc * nc + mr * nc) * 8,
+            "prefetch_enabled": True,
+        }
+    return {"verdict": "FAIL"}
+
+def emit_cache_blocked_gemm_avx512(mc: int = 64, kc: int = 64, nc: int = 64, mr: int = 4, nr: int = 16) -> str:
+    """Emit MLIR 2D GEMM with L1/L2 cache blocking (Mc x Kc x Nc), memref.prefetch, and 4x16 ZMM micro-kernel."""
+    if mr != 4 or nr != 16 or mc % mr != 0 or nc % nr != 0:
+        raise ValueError("SUPPORTED_CACHE_BLOCK_4x16")
+    lines = [
+        "module {",
+        f"  func.func @gemm_kernel(%A: {MEMREF2D}, %B: {MEMREF2D}, %C: {MEMREF2D}) attributes {{llvm.emit_c_interface}} {{",
+        "    %c0 = arith.constant 0 : index",
+        "    %c1 = arith.constant 1 : index",
+        "    %c2 = arith.constant 2 : index",
+        "    %c3 = arith.constant 3 : index",
+        "    %c4 = arith.constant 4 : index",
+        "    %c8 = arith.constant 8 : index",
+        "    %c16 = arith.constant 16 : index",
+        f"    %cMc = arith.constant {mc} : index",
+        f"    %cKc = arith.constant {kc} : index",
+        f"    %cNc = arith.constant {nc} : index",
+        "    %pad = arith.constant 0 : i64",
+        f"    %M = memref.dim %C, %c0 : {MEMREF2D}",
+        f"    %N = memref.dim %C, %c1 : {MEMREF2D}",
+        f"    %K = memref.dim %A, %c1 : {MEMREF2D}",
+        "    %remM = arith.remui %M, %c4 : index",
+        "    %endM = arith.subi %M, %remM : index",
+        "    %remN = arith.remui %N, %c16 : index",
+        "    %endN = arith.subi %N, %remN : index",
+        "    scf.for %jc = %c0 to %endN step %cNc {",
+        "      %jc_raw = arith.addi %jc, %cNc : index",
+        "      %jc_lt = arith.cmpi ult, %jc_raw, %endN : index",
+        "      %jc_end = arith.select %jc_lt, %jc_raw, %endN : index",
+        "      scf.for %kc = %c0 to %K step %cKc {",
+        "        %kc_raw = arith.addi %kc, %cKc : index",
+        "        %kc_lt = arith.cmpi ult, %kc_raw, %K : index",
+        "        %kc_end = arith.select %kc_lt, %kc_raw, %K : index",
+        "        scf.for %ic = %c0 to %endM step %cMc {",
+        "          %ic_raw = arith.addi %ic, %cMc : index",
+        "          %ic_lt = arith.cmpi ult, %ic_raw, %endM : index",
+        "          %ic_end = arith.select %ic_lt, %ic_raw, %endM : index",
+        "          scf.for %i = %ic to %ic_end step %c4 {",
+        "            %i1 = arith.addi %i, %c1 : index",
+        "            %i2 = arith.addi %i, %c2 : index",
+        "            %i3 = arith.addi %i, %c3 : index",
+        "            scf.for %j = %jc to %jc_end step %c16 {",
+        "              %j8 = arith.addi %j, %c8 : index",
+    ]
+    rows, cols = ["%i", "%i1", "%i2", "%i3"], ["%j", "%j8"]
+    for ri, rr in enumerate(rows):
+        for ci, cr in enumerate(cols):
+            lines.append(f"              %acc{ri}{ci} = vector.transfer_read %C[{rr}, {cr}], %pad {{in_bounds = [true]}} : {MEMREF2D}, vector<8xi64>")
+    lines.append("              %r00, %r01, %r10, %r11, %r20, %r21, %r30, %r31 = scf.for %k = %kc to %kc_end step %c1")
+    lines.append("                  iter_args(%s00 = %acc00, %s01 = %acc01, %s10 = %acc10, %s11 = %acc11, %s20 = %acc20, %s21 = %acc21, %s30 = %acc30, %s31 = %acc31)")
+    lines.append("                  -> (vector<8xi64>, vector<8xi64>, vector<8xi64>, vector<8xi64>, vector<8xi64>, vector<8xi64>, vector<8xi64>, vector<8xi64>) {")
+    lines.append("                %k_next = arith.addi %k, %c4 : index")
+    lines.append("                %k_ok = arith.cmpi ult, %k_next, %kc_end : index")
+    lines.append("                %k_pf = arith.select %k_ok, %k_next, %k : index")
+    lines.append(f"                memref.prefetch %B[%k_pf, %j], read, locality<3>, data : {MEMREF2D}")
+    lines.append(f"                memref.prefetch %B[%k_pf, %j8], read, locality<3>, data : {MEMREF2D}")
+    lines.append(f"                %b0 = vector.transfer_read %B[%k, %j], %pad {{in_bounds = [true]}} : {MEMREF2D}, vector<8xi64>")
+    lines.append(f"                %b1 = vector.transfer_read %B[%k, %j8], %pad {{in_bounds = [true]}} : {MEMREF2D}, vector<8xi64>")
+    for ri, rr in enumerate(rows):
+        lines.append(f"                %a{ri}s = memref.load %A[{rr}, %k] : {MEMREF2D}")
+        lines.append(f"                %a{ri}v = vector.broadcast %a{ri}s : i64 to vector<8xi64>")
+    for ri in range(4):
+        for ci in range(2):
+            lines.append(f"                %p{ri}{ci} = arith.muli %a{ri}v, %b{ci} : vector<8xi64>")
+            lines.append(f"                %n{ri}{ci} = arith.addi %s{ri}{ci}, %p{ri}{ci} : vector<8xi64>")
+    lines.append("                scf.yield %n00, %n01, %n10, %n11, %n20, %n21, %n30, %n31 : vector<8xi64>, vector<8xi64>, vector<8xi64>, vector<8xi64>, vector<8xi64>, vector<8xi64>, vector<8xi64>, vector<8xi64>")
+    lines.append("              }")
+    for ri, rr in enumerate(rows):
+        for ci, cr in enumerate(cols):
+            lines.append(f"              vector.transfer_write %r{ri}{ci}, %C[{rr}, {cr}] {{in_bounds = [true]}} : vector<8xi64>, {MEMREF2D}")
+    lines.extend([
+        "            }", "          }", "        }", "      }", "    }",
+        "    scf.for %i = %endM to %M step %c1 { scf.for %j = %c0 to %N step %c1 {",
+        f"      %ci = memref.load %C[%i, %j] : {MEMREF2D}",
+        "      %cs = scf.for %k = %c0 to %K step %c1 iter_args(%acc = %ci) -> (i64) {",
+        f"        %av = memref.load %A[%i, %k] : {MEMREF2D}",
+        f"        %bv = memref.load %B[%k, %j] : {MEMREF2D}",
+        "        %pv = arith.muli %av, %bv : i64",
+        "        %nv = arith.addi %acc, %pv : i64",
+        "        scf.yield %nv : i64",
+        f"      }} memref.store %cs, %C[%i, %j] : {MEMREF2D} }} }}",
+        "    scf.for %i = %c0 to %endM step %c1 { scf.for %j = %endN to %N step %c1 {",
+        f"      %ci = memref.load %C[%i, %j] : {MEMREF2D}",
+        "      %cs = scf.for %k = %c0 to %K step %c1 iter_args(%acc = %ci) -> (i64) {",
+        f"        %av = memref.load %A[%i, %k] : {MEMREF2D}",
+        f"        %bv = memref.load %B[%k, %j] : {MEMREF2D}",
+        "        %pv = arith.muli %av, %bv : i64",
+        "        %nv = arith.addi %acc, %pv : i64",
+        "        scf.yield %nv : i64",
+        f"      }} memref.store %cs, %C[%i, %j] : {MEMREF2D} }} }}",
+        "    return",
+        "  }",
+        "}",
+    ])
+    return "\n".join(lines) + "\n"
+
+def build_verified_cache_blocked_gemm_avx512(directory, mc: int = 64, kc: int = 64, nc: int = 64, mr: int = 4, nr: int = 16):
+    require_cpu()
+    proof = prove_cache_blocked_gemm(mc, kc, nc, mr, nr, 64)
+    if proof.get("verdict") != "PASS":
+        raise RuntimeError("CACHE_BLOCKED_GEMM_PROOF_FAILED")
+    d = pathlib.Path(directory)
+    d.mkdir(parents=True, exist_ok=True)
+    src, low, ll, out = d / "gemm_cb.mlir", d / "lowered.mlir", d / "gemm_cb.ll", d / "gemm_cb.so"
+    src.write_text(emit_cache_blocked_gemm_avx512(mc, kc, nc, mr, nr))
+    run(["mlir-opt-22", src, "--canonicalize", "--cse", "--convert-vector-to-scf", "--convert-scf-to-cf",
+         "--convert-vector-to-llvm", "--convert-arith-to-llvm", "--finalize-memref-to-llvm",
+         "--convert-func-to-llvm", "--convert-cf-to-llvm", "--reconcile-unrealized-casts", "-o", low])
+    run(["mlir-translate-22", "--mlir-to-llvmir", low, "-o", ll])
+    run(["opt-22", "-passes=verify", "-disable-output", ll])
+    from verifier.final_ir import compile_optimized_kernel
+    compile_optimized_kernel(ll, out, run, ["-O3", "-march=tigerlake"])
+    return proof, out

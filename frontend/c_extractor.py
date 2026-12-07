@@ -102,6 +102,13 @@ def extract_ir_function(ll_text: str, func_name: str):
             if pred not in CMP_PREDICATES:
                 raise ValueError(f"UNSUPPORTED_ICMP_PREDICATE: {pred}")
             env[dst] = make_cmp(pred, _parse_operand(a_tok, env), _parse_operand(b_tok, env))
+            env["__last_cmp__"] = env[dst]
+            continue
+
+        m_phi = re.fullmatch(r"(%[\w.$]+)\s*=\s*phi\s+i64\s+\[\s*([^,]+),\s*%[\w.$]+\s*\],\s*\[\s*([^,]+),\s*%[\w.$]+\s*\]", line)
+        if m_phi and "__last_cmp__" in env:
+            dst, t_tok, f_tok = m_phi.group(1), m_phi.group(2).strip(), m_phi.group(3).strip()
+            env[dst] = make_select(env["__last_cmp__"], _parse_operand(t_tok, env), _parse_operand(f_tok, env))
             continue
 
         # Track branchless select: %sel = select i1 %cond, i64 %t, i64 %f

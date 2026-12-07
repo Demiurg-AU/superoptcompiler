@@ -1,0 +1,46 @@
+{
+  "schema": "SUPEROPT_L1_RESIDENT_CORPUS_V031",
+  "l1_cache_target_bytes": 32768,
+  "cases": [
+    {
+      "name": "l1_vpternlog_maj_2048",
+      "n": 2048,
+      "code": "void fn(const uint64_t * restrict x, const uint64_t * restrict y, const uint64_t * restrict z, uint64_t * restrict out, int n){ for(int i=0;i<n;++i) out[i]=(x[i]&y[i])^(x[i]&z[i])^(y[i]&z[i]); }"
+    },
+    {
+      "name": "l1_vpternlog_ch_2048",
+      "n": 2048,
+      "code": "void fn(const uint64_t * restrict x, const uint64_t * restrict y, const uint64_t * restrict z, uint64_t * restrict out, int n){ for(int i=0;i<n;++i) out[i]=(x[i]&y[i])^((~x[i])&z[i]); }"
+    },
+    {
+      "name": "l1_if_conversion_2048",
+      "n": 2048,
+      "code": "void fn(const uint64_t * restrict x, const uint64_t * restrict y, const uint64_t * restrict z, uint64_t * restrict out, int n){ for(int i=0;i<n;++i){ if(x[i] < y[i]) out[i] = x[i] + z[i]; else out[i] = y[i] ^ z[i]; } }"
+    },
+    {
+      "name": "l1_if_conversion_4096",
+      "n": 4096,
+      "code": "void fn(const uint64_t * restrict x, const uint64_t * restrict y, const uint64_t * restrict z, uint64_t * restrict out, int n){ for(int i=0;i<n;++i){ uint64_t r = (x[i] < y[i]) ? ((x[i] * 3ULL) + z[i]) : ((y[i] ^ z[i]) + 7ULL); out[i] = r; } }"
+    }
+  ],
+  "gemm_cases": [
+    {
+      "name": "cb_prefetch_gemm_128x128x128",
+      "M": 128,
+      "N": 128,
+      "K": 128,
+      "mc": 64,
+      "kc": 64,
+      "nc": 64
+    },
+    {
+      "name": "cb_prefetch_gemm_256x256x256",
+      "M": 256,
+      "N": 256,
+      "K": 256,
+      "mc": 64,
+      "kc": 64,
+      "nc": 64
+    }
+  ]
+}
