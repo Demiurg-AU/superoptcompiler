@@ -4,7 +4,9 @@ import pathlib
 import subprocess
 import sys
 
-from runtime.build_info import VERSION, provenance
+import shutil
+import tempfile
+from runtime.build_info import VERSION, digest, provenance
 from runtime.compiler import compile_program
 
 from runtime.dispatch import select_backend
@@ -75,6 +77,16 @@ def main():
         required=True,
     )
 
+    opt_c = commands.add_parser(
+        "optimize-c",
+        help="Extract C loop/branch kernel, verify with Z3, and compile AVX-512 .so + kernel.h + certificate",
+    )
+    opt_c.add_argument("input_c", help="Path to input .c source file")
+    opt_c.add_argument("--func", required=True, help="Target C function name to extract and superoptimize")
+    opt_c.add_argument("-o", "--output", required=True, help="Output shared library path (e.g. kernel.so)")
+    opt_c.add_argument("--header", default=None, help="Output C/C++ header path (default: <output>.h)")
+    opt_c.add_argument("--cert", default=None, help="Output Z3 certificate JSON path (default: <output>.cert.json)")
+
     dispatch = commands.add_parser(
         "dispatch"
     )
@@ -114,6 +126,57 @@ def main():
                     ),
                 ]
             )
+
+        elif args.command == "optimize-c":
+            from frontend.c_extractor import compile_c_source_avx512
+            from runtime.abi import render_avx512_array_header
+
+            in_path = pathlib.Path(args.input_c).resolve()
+            if not in_path.is_file():
+                raise FileNotFoundError(f"INPUT_C_NOT_FOUND: {in_path}")
+            out_so = pathlib.Path(args.output).resolve()
+            out_so.parent.mkdir(parents=True, exist_ok=True)
+            out_hdr = pathlib.Path(args.header).resolve() if args.header else out_so.with_suffix(".h")
+            out_cert = pathlib.Path(args.cert).resolve() if args.cert else pathlib.Path(str(out_so) + ".cert.json")
+
+            c_text = in_path.read_text()
+            with tempfile.TemporaryDirectory(prefix="superopt-optc-") as td:
+                ext_ast, opt_ast, params, proof, built_so = compile_c_source_avx512(c_text, args.func, td)
+                if proof.get("verdict") != "PASS":
+                    raise RuntimeError("Z3_PROOF_VERIFICATION_FAILED")
+                shutil.copy2(built_so, out_so)
+
+            so_sha = digest(out_so)
+            cert_payload = {
+                "verdict": "PASS",
+                "compiler": "SuperOptCompiler",
+                "version": VERSION,
+                "source_commit": provenance()["source_commit"],
+                "input_c": str(in_path),
+                "input_c_sha256": digest(in_path),
+                "function": args.func,
+                "extracted_params": list(params),
+                "z3_proof": proof,
+                "output_so": str(out_so),
+                "output_so_sha256": so_sha,
+                "header": str(out_hdr),
+            }
+            out_cert.write_text(json.dumps(cert_payload, indent=2, sort_keys=True) + "\n")
+            cert_sha = digest(out_cert)
+            hdr_text = render_avx512_array_header(params, so_sha, cert_sha, VERSION)
+            out_hdr.write_text(hdr_text)
+
+            result = {
+                "verdict": "PASS",
+                "function": args.func,
+                "output_so": str(out_so),
+                "output_so_sha256": so_sha,
+                "header": str(out_hdr),
+                "header_sha256": digest(out_hdr),
+                "certificate": str(out_cert),
+                "certificate_sha256": cert_sha,
+                "z3_proof": proof,
+            }
 
         elif args.command == "dispatch":
 
