@@ -1,3 +1,4 @@
+import os
 import ast
 import pathlib
 import subprocess
@@ -34,6 +35,7 @@ def run(args):
         capture_output=True,
         text=True,
         timeout=60,
+            env={**os.environ, "DEBUGINFOD_URLS": ""},
     )
 
     if result.returncode:
