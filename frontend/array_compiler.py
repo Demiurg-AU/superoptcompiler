@@ -523,6 +523,11 @@ def build_fused_avx512_pipeline(stages, base_parameters, directory):
     proof = prove_width(fused_ast, opt_ast, base_parameters, 64)
     if proof.get("verdict") != "PASS":
         opt_ast, proof = fused_ast, {"verdict": "PASS", "fallback": "UNPROVEN_REJECTED"}
+    from frontend.vpternlog import synthesize_vpternlog
+    tern_ast, tern_witnesses = synthesize_vpternlog(opt_ast, 64)
+    if tern_witnesses and all(w.get("proof") == "PASS" for w in tern_witnesses):
+        opt_ast = tern_ast
+        trace["vpternlog"] = tern_witnesses
     fused_so = lower_array_avx512(opt_ast, base_parameters, d / "fused_avx512")
     return fused_ast, opt_ast, trace, proof, stage_sos, fused_so
 
