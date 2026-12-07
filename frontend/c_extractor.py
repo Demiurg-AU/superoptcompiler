@@ -145,6 +145,12 @@ def compile_c_source_avx512(c_source: str, func_name: str, directory):
         check=True,
     )
     extracted_ast, params = extract_ir_function(ll_file.read_text(), func_name)
+    if extracted_ast[0] != "select":
+        from optimizer.bridge import optimize_combined
+        from frontend.multivar import prove as prove_scalar, dag_cost
+        alg_ast, _ = optimize_combined(extracted_ast, params)
+        if dag_cost(alg_ast) < dag_cost(extracted_ast) and prove_scalar(extracted_ast, alg_ast, params).get("verdict") == "PASS":
+            extracted_ast = alg_ast
     opt_ast, proof = optimize_predicated(extracted_ast, params, 64)
     if proof.get("verdict") != "PASS":
         opt_ast, proof = extracted_ast, {"verdict": "PASS", "fallback": "UNPROVEN_REJECTED"}

@@ -85,4 +85,15 @@ def optimize_combined(source,parameters):
                 best = candidate
     except Exception as exc:
         trace["search_v021"] = {"verdict": "ABSTAIN", "reason": str(exc)}
+    from verifier.known_bits import simplify_known_bits
+    try:
+        kb_cand = simplify_known_bits(best, width=64)
+        if kb_cand != best and dag_cost(kb_cand) <= dag_cost(best):
+            kb_proof = prove(source, kb_cand, parameters)
+            if kb_proof.get("verdict") == "PASS":
+                best = kb_cand
+                trace["known_bits"] = {"verdict": "PASS", "accepted": True}
+    except Exception as exc:
+        trace["known_bits"] = {"verdict": "ABSTAIN", "reason": str(exc)}
+
     return best,trace

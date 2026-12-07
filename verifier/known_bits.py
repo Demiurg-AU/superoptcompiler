@@ -224,3 +224,43 @@ def prove_under_known_bits(source, target, parameters, env: dict[str, KnownBits]
             "counterexample": {k: m.eval(v, model_completion=True).as_long() for k, v in variables.items()},
         }
     return {"verdict": "ABSTAIN"}
+
+
+def simplify_known_bits(node, env=None, width: int = 64):
+    if env is None:
+        env = {}
+    mask = (1 << width) - 1
+    op = node[0]
+    if op in ("var", "const"):
+        return node
+    left = simplify_known_bits(node[1], env, width)
+    right = simplify_known_bits(node[2], env, width)
+    rebuilt = (op, left, right)
+    kb = compute_known_bits(rebuilt, env, width)
+    if kb.is_constant:
+        return ("const", kb.constant_value & mask)
+    if op == "add":
+        if left == ("const", 0): return right
+        if right == ("const", 0): return left
+    elif op == "sub":
+        if right == ("const", 0): return left
+        if left == right: return ("const", 0)
+    elif op == "mul":
+        if left == ("const", 0) or right == ("const", 0): return ("const", 0)
+        if left == ("const", 1): return right
+        if right == ("const", 1): return left
+    elif op == "and":
+        if left == ("const", 0) or right == ("const", 0): return ("const", 0)
+        if left == ("const", mask): return right
+        if right == ("const", mask): return left
+        if left == right: return left
+    elif op == "or":
+        if left == ("const", 0): return right
+        if right == ("const", 0): return left
+        if left == ("const", mask) or right == ("const", mask): return ("const", mask)
+        if left == right: return left
+    elif op == "xor":
+        if left == ("const", 0): return right
+        if right == ("const", 0): return left
+        if left == right: return ("const", 0)
+    return rebuilt
