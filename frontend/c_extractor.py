@@ -145,7 +145,7 @@ def compile_c_source_avx512(c_source: str, func_name: str, directory):
         check=True,
     )
     extracted_ast, params = extract_ir_function(ll_file.read_text(), func_name)
-    if extracted_ast[0] != "select":
+    if False:
         from optimizer.bridge import optimize_combined
         from frontend.multivar import prove as prove_scalar, dag_cost
         alg_ast, _ = optimize_combined(extracted_ast, params)
