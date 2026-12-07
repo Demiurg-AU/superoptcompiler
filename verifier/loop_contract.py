@@ -97,6 +97,13 @@ def validate_template(text, width, lanes, inputs):
             m = re.fullmatch(rf"({reg}) = arith.(?:addi|subi|muli|andi|ori|xori) ({reg}), ({reg}) : {re.escape(typ)}",line)
             if m and m[1] not in regs and m[2] in regs and m[3] in regs:
                 regs.add(m[1]); continue
+            mask_typ = "vector<8xi1>" if vector else "i1"
+            m = re.fullmatch(rf"({reg}) = arith\.cmpi (?:eq|ne|ult|ule|ugt|uge|slt|sle|sgt|sge), ({reg}), ({reg}) : {re.escape(typ)}", line)
+            if m and m[1] not in regs and m[2] in regs and m[3] in regs:
+                regs.add(m[1]); continue
+            m = re.fullmatch(rf"({reg}) = arith\.select ({reg}), ({reg}), ({reg}) : {re.escape(mask_typ)}, {re.escape(typ)}", line)
+            if m and m[1] not in regs and m[2] in regs and m[3] in regs and m[4] in regs:
+                regs.add(m[1]); continue
             if vector and bits == 64:
                 m = re.fullmatch(rf"({reg}) = llvm\.mlir\.constant\(\d+ : i32\) : i32", line)
                 if m and m[1] not in regs:

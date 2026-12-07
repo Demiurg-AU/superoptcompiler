@@ -426,6 +426,9 @@ def _collect_vars_vpternlog(node):
         return set()
     if op == "vpternlog":
         return _collect_vars_vpternlog(node[1]) | _collect_vars_vpternlog(node[2]) | _collect_vars_vpternlog(node[3])
+    if op == "select":
+        cond = node[1]
+        return _collect_vars_vpternlog(cond[2]) | _collect_vars_vpternlog(cond[3]) | _collect_vars_vpternlog(node[2]) | _collect_vars_vpternlog(node[3])
     return _collect_vars_vpternlog(node[1]) | _collect_vars_vpternlog(node[2])
 
 def emit_array_avx512(node, parameters):
@@ -457,6 +460,17 @@ def emit_array_avx512(node, parameters):
         def lower(v):
             if v in cache: return cache[v]
             if v[0] == "var": return vals[v[1]]
+            if v[0] == "select":
+                cond = v[1]
+                cl, cr = lower(cond[2]), lower(cond[3])
+                mask_reg = f"%{prefix}cmp{len(cache)}"
+                lines.append(f"      {mask_reg} = arith.cmpi {cond[1]}, {cl}, {cr} : {typ}")
+                tv, fv = lower(v[2]), lower(v[3])
+                mask_typ = "vector<8xi1>" if vectorized else "i1"
+                reg = f"%{prefix}{len(cache)}"
+                lines.append(f"      {reg} = arith.select {mask_reg}, {tv}, {fv} : {mask_typ}, {typ}")
+                cache[v] = reg
+                return reg
             if v[0] == "vpternlog":
                 if not vectorized:
                     return lower(v[5])
@@ -647,3 +661,12 @@ def build_verified_vpternlog_avx512(node, parameters, directory):
     base_so = lower_array_avx512(node, parameters, d / "baseline_avx512")
     opt_so = lower_array_avx512(opt_node, parameters, d / "vpternlog_avx512")
     return opt_node, witnesses, base_so, opt_so
+
+
+def build_verified_predicated_avx512(node, parameters, directory):
+    """Optimize predicated select(cmp, a, b) with Z3 proof and lower to branchless AVX-512 vpblendmq."""
+    from frontend.predication import optimize_predicated
+    d = pathlib.Path(directory)
+    opt_node, proof = optimize_predicated(node, parameters, 64)
+    so_path = lower_array_avx512(opt_node, parameters, d / "predicated_avx512")
+    return opt_node, proof, so_path
