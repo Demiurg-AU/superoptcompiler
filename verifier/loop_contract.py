@@ -97,6 +97,20 @@ def validate_template(text, width, lanes, inputs):
             m = re.fullmatch(rf"({reg}) = arith.(?:addi|subi|muli|andi|ori|xori) ({reg}), ({reg}) : {re.escape(typ)}",line)
             if m and m[1] not in regs and m[2] in regs and m[3] in regs:
                 regs.add(m[1]); continue
+            if vector and bits == 64:
+                m = re.fullmatch(rf"({reg}) = llvm\.mlir\.constant\(\d+ : i32\) : i32", line)
+                if m and m[1] not in regs:
+                    regs.add(m[1]); continue
+                m = re.fullmatch(rf'({reg}) = llvm\.call_intrinsic "llvm\.x86\.avx512\.pternlog\.q\.512"\(({reg}), ({reg}), ({reg}), ({reg})\) : \(vector<8xi64>, vector<8xi64>, vector<8xi64>, i32\) -> vector<8xi64>', line)
+                if m and m[1] not in regs and m[2] in regs and m[3] in regs and m[4] in regs and m[5] in regs:
+                    regs.add(m[1]); continue
+            if vector and bits == 64:
+                m = re.fullmatch(rf"({reg}) = llvm\.mlir\.constant\(\d+ : i32\) : i32", line)
+                if m and m[1] not in regs:
+                    regs.add(m[1]); continue
+                m = re.fullmatch(rf'({reg}) = llvm\.call_intrinsic "llvm\.x86\.avx512\.pternlog\.q\.512"\(({reg}), ({reg}), ({reg}), ({reg})\) : \(vector<8xi64>, vector<8xi64>, vector<8xi64>, i32\) -> vector<8xi64>', line)
+                if m and m[1] not in regs and m[2] in regs and m[3] in regs and m[4] in regs and m[5] in regs:
+                    regs.add(m[1]); continue
             raise ValueError("UNSUPPORTED_LOOP_OPERATION:"+line)
         if not stored or pos >= len(lines):
             raise ValueError("MISSING_LOOP_STORE")

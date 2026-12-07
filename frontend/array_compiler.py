@@ -418,10 +418,19 @@ def build_array_pair(
     return candidate,trace,proofs,original,optimized
 
 
+def _collect_vars_vpternlog(node):
+    op = node[0]
+    if op == "var":
+        return {node[1]}
+    if op == "const":
+        return set()
+    if op == "vpternlog":
+        return _collect_vars_vpternlog(node[1]) | _collect_vars_vpternlog(node[2]) | _collect_vars_vpternlog(node[3])
+    return _collect_vars_vpternlog(node[1]) | _collect_vars_vpternlog(node[2])
+
 def emit_array_avx512(node, parameters):
-    from optimizer.polynomial import variables_used
     parameters = validate_parameters(parameters)
-    used = variables_used(node)
+    used = _collect_vars_vpternlog(node)
     args = ", ".join([f"%a{i}: {MEMREF}" for i in range(len(parameters))] + [f"%out: {MEMREF}"])
     lines = [
         "module {",
@@ -448,6 +457,16 @@ def emit_array_avx512(node, parameters):
         def lower(v):
             if v in cache: return cache[v]
             if v[0] == "var": return vals[v[1]]
+            if v[0] == "vpternlog":
+                if not vectorized:
+                    return lower(v[5])
+                ra, rb, rc = lower(v[1]), lower(v[2]), lower(v[3])
+                imm_reg = f"%{prefix}imm{len(cache)}"
+                lines.append(f"      {imm_reg} = llvm.mlir.constant({int(v[4])} : i32) : i32")
+                reg = f"%{prefix}{len(cache)}"
+                lines.append(f'      {reg} = llvm.call_intrinsic "llvm.x86.avx512.pternlog.q.512"({ra}, {rb}, {rc}, {imm_reg}) : (vector<8xi64>, vector<8xi64>, vector<8xi64>, i32) -> vector<8xi64>')
+                cache[v] = reg
+                return reg
             if v[0] == "const":
                 num = v[1] & MASK
                 if num >= 1 << 63: num -= 1 << 64
@@ -613,3 +632,13 @@ def build_verified_reduction_pair(body_source, parameters, red_op, directory):
         compile_optimized_kernel(ll, so, run, ["-O3", "-march=tigerlake"] if vec else ["-O3", "-march=tigerlake", "-fno-vectorize", "-fno-slp-vectorize"])
         return so
     return opt_body, trace, {"associativity": assoc, "partition": part, "body_equivalence": eq}, comp(body_source, "base", False), comp(opt_body, "opt", True)
+
+
+def build_verified_vpternlog_avx512(node, parameters, directory):
+    """Synthesize Z3-verified 1-cycle AVX-512 VPTERNLOGQ kernels and lower both baseline and optimized."""
+    from frontend.vpternlog import synthesize_vpternlog
+    d = pathlib.Path(directory)
+    opt_node, witnesses = synthesize_vpternlog(node, 64)
+    base_so = lower_array_avx512(node, parameters, d / "baseline_avx512")
+    opt_so = lower_array_avx512(opt_node, parameters, d / "vpternlog_avx512")
+    return opt_node, witnesses, base_so, opt_so
