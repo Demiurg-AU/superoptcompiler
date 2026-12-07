@@ -56,6 +56,14 @@ def prove_predicated(source, target, parameters, width=64):
     """Formally prove source == target (mod 2^width) across all branch outcomes in Z3."""
     if width not in WIDTHS:
         raise ValueError("INVALID_WIDTH")
+    if source == target:
+        return {"verdict": "PASS"}
+    if source[0] == "select" and target[0] == "select" and source[1] == target[1]:
+        from verifier.integer_width import prove_width
+        pt = prove_width(source[2], target[2], parameters, width)
+        pf = prove_width(source[3], target[3], parameters, width)
+        if pt.get("verdict") == "PASS" and pf.get("verdict") == "PASS":
+            return {"verdict": "PASS"}
     variables = {name: z3.BitVec(name, width) for name in parameters}
     solver = z3.Solver()
     solver.set(timeout=5000)
