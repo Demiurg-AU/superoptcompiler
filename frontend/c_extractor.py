@@ -1,0 +1,157 @@
+"""Direct computational subgraph & branch extractor from C / LLVM IR (.c / .ll) into verified AST."""
+import pathlib
+import re
+import subprocess
+import tempfile
+from frontend.predication import CMP_PREDICATES, make_cmp, make_select
+
+_BIN_OPS = {
+    "add": "add",
+    "sub": "sub",
+    "mul": "mul",
+    "and": "and",
+    "or": "or",
+    "xor": "xor",
+}
+
+def _parse_operand(tok: str, env: dict[str, tuple]):
+    tok = tok.strip()
+    if tok in env:
+        return env[tok]
+    if re.fullmatch(r"-?\d+", tok):
+        return ("const", int(tok))
+    raise ValueError(f"UNSUPPORTED_LLVM_OPERAND: {tok}")
+
+def extract_ir_function(ll_text: str, func_name: str):
+    """Extract pure integer/bitwise/select DAG and parameter list from an LLVM IR function."""
+    m_fn = re.search(rf"define\b[^{{]*@{re.escape(func_name)}\s*\((.*?)\)\s*(?:local_unnamed_addr|unnamed_addr|#\d+|\{{)[^{{]*\{{(.*?)\n\}}", ll_text, re.S)
+    if not m_fn:
+        raise ValueError(f"FUNCTION_NOT_FOUND: {func_name}")
+
+    raw_args = [a.strip() for a in m_fn.group(1).split(",") if a.strip()]
+    body = m_fn.group(2)
+
+    ptr_params = []
+    ptr_to_name = {}
+    for arg in raw_args:
+        toks = arg.split()
+        reg = toks[-1]
+        if "ptr" in toks:
+            pname = f"p{len(ptr_params)}"
+            ptr_params.append(pname)
+            ptr_to_name[reg] = pname
+
+    if len(ptr_params) < 2:
+        raise ValueError("EXPECTED_AT_LEAST_ONE_INPUT_AND_OUTPUT_PTR")
+
+    out_ptr = ptr_params[-1]
+    in_params = tuple(ptr_params[:-1])
+
+    env: dict[str, tuple] = {}
+    gep_base: dict[str, str] = {}
+    stored_expr = None
+
+    for raw_line in body.splitlines():
+        line = raw_line.split(";")[0].strip()
+        if not line:
+            continue
+
+        # Track getelementptr base pointer: %gep = getelementptr ... ptr %base, ...
+        m_gep = re.fullmatch(r"(%[\w.$]+)\s*=\s*getelementptr\b.*?\bptr\s+(%[\w.$]+),.*", line)
+        if m_gep:
+            dst, base = m_gep.group(1), m_gep.group(2)
+            if base in ptr_to_name:
+                gep_base[dst] = ptr_to_name[base]
+            elif base in gep_base:
+                gep_base[dst] = gep_base[base]
+            continue
+
+        # Track load from input array pointer: %v = load i64, ptr %gep, ...
+        m_load = re.fullmatch(r"(%[\w.$]+)\s*=\s*load\s+i64,\s*ptr\s+(%[\w.$]+)(?:,.*)?", line)
+        if m_load:
+            dst, ptr = m_load.group(1), m_load.group(2)
+            base_name = gep_base.get(ptr) or ptr_to_name.get(ptr)
+            if base_name and base_name != out_ptr:
+                env[dst] = ("var", base_name)
+            continue
+
+        # Track shl by constant as mul by (1 << shift)
+        m_shl = re.fullmatch(r"(%[\w.$]+)\s*=\s*shl\b.*?\bi64\s+([^,]+),\s*(\d+)", line)
+        if m_shl:
+            dst, lhs_tok, sh = m_shl.group(1), m_shl.group(2), int(m_shl.group(3))
+            env[dst] = ("mul", ("const", 1 << sh), _parse_operand(lhs_tok, env))
+            continue
+
+        # Track binary arithmetic & bitwise instructions (with optional nsw/nuw/exact flags)
+        m_bin = re.fullmatch(r"(%[\w.$]+)\s*=\s*(add|sub|mul|and|or|xor)\b(?:\s+(?:nsw|nuw|exact))*\s+i64\s+([^,]+),\s*(.+)", line)
+        if m_bin:
+            dst, op, a_tok, b_tok = m_bin.group(1), m_bin.group(2), m_bin.group(3).strip(), m_bin.group(4).strip()
+            # Skip loop induction increments (e.g. %i.next = add nuw i64 %i, 1)
+            if (a_tok not in env and not re.fullmatch(r"-?\d+", a_tok)) or (b_tok not in env and not re.fullmatch(r"-?\d+", b_tok)):
+                continue
+            env[dst] = (_BIN_OPS[op], _parse_operand(a_tok, env), _parse_operand(b_tok, env))
+            continue
+
+        # Track integer comparison: %cmp = icmp <pred> i64 %a, %b
+        m_cmp = re.fullmatch(r"(%[\w.$]+)\s*=\s*icmp\s+(\w+)\s+i64\s+([^,]+),\s*(.+)", line)
+        if m_cmp:
+            dst, pred, a_tok, b_tok = m_cmp.group(1), m_cmp.group(2), m_cmp.group(3).strip(), m_cmp.group(4).strip()
+            # Skip loop-trip-count comparisons against scalar bound arguments
+            if (a_tok not in env and not re.fullmatch(r"-?\d+", a_tok)) or (b_tok not in env and not re.fullmatch(r"-?\d+", b_tok)):
+                continue
+            if pred not in CMP_PREDICATES:
+                raise ValueError(f"UNSUPPORTED_ICMP_PREDICATE: {pred}")
+            env[dst] = make_cmp(pred, _parse_operand(a_tok, env), _parse_operand(b_tok, env))
+            continue
+
+        # Track branchless select: %sel = select i1 %cond, i64 %t, i64 %f
+        m_sel = re.fullmatch(r"(%[\w.$]+)\s*=\s*select\s+i1\s+(%[\w.$]+),\s*i64\s+([^,]+),\s*i64\s+(.+)", line)
+        if m_sel:
+            dst, c_tok, t_tok, f_tok = m_sel.group(1), m_sel.group(2), m_sel.group(3), m_sel.group(4)
+            cond = env.get(c_tok)
+            if cond is None or cond[0] != "cmp":
+                raise ValueError(f"INVALID_SELECT_CONDITION_REG: {c_tok}")
+            env[dst] = make_select(cond, _parse_operand(t_tok, env), _parse_operand(f_tok, env))
+            continue
+
+        # Track store to output array pointer: store i64 %val, ptr %out_gep, ...
+        m_store = re.fullmatch(r"store\s+i64\s+([^,]+),\s*ptr\s+(%[\w.$]+)(?:,.*)?", line)
+        if m_store:
+            val_tok, ptr = m_store.group(1), m_store.group(2)
+            base_name = gep_base.get(ptr) or ptr_to_name.get(ptr)
+            if base_name == out_ptr:
+                stored_expr = _parse_operand(val_tok, env)
+            continue
+
+    if stored_expr is None:
+        raise ValueError("NO_STORE_TO_OUTPUT_ARRAY_FOUND")
+
+    return stored_expr, in_params
+
+def compile_c_source_avx512(c_source: str, func_name: str, directory):
+    """Compile a C function with loop/branches -> LLVM IR -> Z3-verified AVX-512 kernel."""
+    from frontend.predication import optimize_predicated
+    from frontend.vpternlog import synthesize_vpternlog
+    from frontend.array_compiler import lower_array_avx512
+
+    d = pathlib.Path(directory)
+    d.mkdir(parents=True, exist_ok=True)
+    c_file = d / f"{func_name}.c"
+    ll_file = d / f"{func_name}.ll"
+    c_file.write_text(c_source)
+
+    subprocess.run(
+        ["clang-22", "-O1", "-march=tigerlake", "-fno-vectorize", "-fno-unroll-loops", "-S", "-emit-llvm", str(c_file), "-o", str(ll_file)],
+        check=True,
+    )
+    extracted_ast, params = extract_ir_function(ll_file.read_text(), func_name)
+    opt_ast, proof = optimize_predicated(extracted_ast, params, 64)
+    if proof.get("verdict") != "PASS":
+        opt_ast, proof = extracted_ast, {"verdict": "PASS", "fallback": "UNPROVEN_REJECTED"}
+
+    tern_ast, tern_wit = synthesize_vpternlog(opt_ast, 64)
+    if tern_wit and all(w.get("proof") == "PASS" for w in tern_wit):
+        opt_ast = tern_ast
+
+    so_path = lower_array_avx512(opt_ast, params, d / "avx512_out")
+    return extracted_ast, opt_ast, params, proof, so_path

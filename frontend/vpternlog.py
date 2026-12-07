@@ -120,6 +120,13 @@ def synthesize_vpternlog(node, width=64):
     op = node[0]
     if op in ("var", "const"):
         return node, []
+    if op == "select":
+        cond = node[1]
+        cl, w1 = synthesize_vpternlog(cond[2], width)
+        cr, w2 = synthesize_vpternlog(cond[3], width)
+        tv, w3 = synthesize_vpternlog(node[2], width)
+        fv, w4 = synthesize_vpternlog(node[3], width)
+        return ("select", ("cmp", cond[1], cl, cr), tv, fv), w1 + w2 + w3 + w4
 
     # First try whole subtree if it is a pure boolean network with cost >= 2
     if op in BOOL_OPS and dag_cost(node) >= 2:
