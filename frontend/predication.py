@@ -58,6 +58,13 @@ def prove_predicated(source, target, parameters, width=64):
         raise ValueError("INVALID_WIDTH")
     if source == target:
         return {"verdict": "PASS"}
+    def _has_select(n):
+        if n[0] == "select": return True
+        if n[0] in ("var", "const"): return False
+        return _has_select(n[1]) or _has_select(n[2])
+    if not _has_select(source) and not _has_select(target):
+        from verifier.integer_width import prove_width
+        return prove_width(source, target, parameters, width)
     if source[0] == "select" and target[0] == "select" and source[1] == target[1]:
         from verifier.integer_width import prove_width
         pt = prove_width(source[2], target[2], parameters, width)
