@@ -104,6 +104,21 @@ def main():
     sl_cmd.add_argument("--K", type=int, default=128)
     sl_cmd.add_argument("--generalized", action="store_true")
     sl_cmd.add_argument("--store", default="/home/adminwslconfig/SUPEROPT_SAVED_WORK/LATEST/self_learning_experience.jsonl")
+    sl_cmd.add_argument("--mirror", default=None, help="Optional Local-First Cloud Mirror path or rclone remote")
+    ms_cmd = commands.add_parser("mirror-sync", help="Phase 4: Local-First content-addressed sync with Cloud Mirror")
+    ms_cmd.add_argument("--store", default="/home/adminwslconfig/SUPEROPT_SAVED_WORK/LATEST/self_learning_experience.jsonl")
+    ms_cmd.add_argument("--mirror", default=None, help="Mirror directory or rclone remote (e.g. remote:bucket)")
+    ms_cmd.add_argument("--artifact", default=None, help="Optional .so kernel file to push into content-addressed mirror")
+    dl_cmd = commands.add_parser("distributed-learn", help="Phase 5: Zero-Trust distributed tile optimizer across local/remote worker nodes")
+    dl_cmd.add_argument("--M", type=int, default=128)
+    dl_cmd.add_argument("--N", type=int, default=128)
+    dl_cmd.add_argument("--K", type=int, default=128)
+    dl_cmd.add_argument("--generalized", action="store_true")
+    dl_cmd.add_argument("--nodes", default="local://worker-0,local://worker-1", help="Comma-separated worker URLs")
+    dl_cmd.add_argument("--store", default="/home/adminwslconfig/SUPEROPT_SAVED_WORK/LATEST/self_learning_experience.jsonl")
+    wn_cmd = commands.add_parser("worker-node", help="Phase 5: Start sandboxed HTTP compute worker node")
+    wn_cmd.add_argument("--host", default="127.0.0.1")
+    wn_cmd.add_argument("--port", type=int, default=8765)
     dispatch = commands.add_parser(
         "dispatch"
     )
@@ -311,7 +326,28 @@ def main():
                 M=args.M, N=args.N, K=args.K,
                 generalized=args.generalized,
                 store_path=args.store,
+                mirror_target=args.mirror,
             )
+        elif args.command == "mirror-sync":
+            from runtime.cloud_mirror import CloudMirrorClient
+            client = CloudMirrorClient(args.mirror)
+            result = client.sync_experience(args.store)
+            if args.artifact:
+                result["artifact_sync"] = client.put_artifact(args.artifact, kind="kernel")
+        elif args.command == "distributed-learn":
+            from runtime.distributed_compute import DistributedComputeCoordinator
+            node_list = [n.strip() for n in args.nodes.split(",") if n.strip()]
+            coord = DistributedComputeCoordinator(nodes=node_list, max_workers=len(node_list))
+            result = coord.run_distributed_search(
+                M=args.M, N=args.N, K=args.K,
+                generalized=args.generalized,
+                store_path=args.store,
+            )
+        elif args.command == "worker-node":
+            from runtime.distributed_compute import create_worker_server
+            srv = create_worker_server(host=args.host, port=args.port)
+            print(f"SUPEROPT_WORKER_NODE_LISTENING http://{args.host}:{args.port}", flush=True)
+            srv.serve_forever()
         elif args.command == "dispatch":
 
             result = select_backend(

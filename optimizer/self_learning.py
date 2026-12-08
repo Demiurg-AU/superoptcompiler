@@ -60,6 +60,7 @@ def learn_best_gemm_tiling(
     generalized: bool = False,
     store_path: str | pathlib.Path = "/home/adminwslconfig/SUPEROPT_SAVED_WORK/LATEST/self_learning_experience.jsonl",
     candidates: list[tuple[int, int, int]] | None = None,
+    mirror_target: str | pathlib.Path | None = None,
 ) -> dict:
     """Explore cache-tile candidates (Mc, Kc, Nc), gate every candidate with Z3, measure CLOCK_MONOTONIC_RAW + llvm-mca-22, and persist the winning policy."""
     store = SelfLearningExperienceStore(store_path)
@@ -126,11 +127,18 @@ def learn_best_gemm_tiling(
                 "reward_score": reward,
             })
             evaluated.append(rec)
+    mirror_report = None
+    if mirror_target:
+        from runtime.cloud_mirror import CloudMirrorClient
+        mirror_report = CloudMirrorClient(mirror_target).sync_experience(store_path)
     winner = store.best_recipe(task_key)
-    return {
+    out = {
         "verdict": "PASS" if winner else "ABSTAIN",
         "task_key": task_key,
         "candidates_evaluated": len(evaluated),
         "selected_policy": winner,
         "all_trials": evaluated,
     }
+    if mirror_report is not None:
+        out["mirror_sync"] = mirror_report
+    return out
