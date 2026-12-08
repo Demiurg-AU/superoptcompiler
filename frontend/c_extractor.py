@@ -194,7 +194,24 @@ def detect_c_gemm_2d(c_source: str, func_name: str) -> dict | None:
     if re.search(c_cell + r"\s*\+=\s*" + prod, body, flags=re.S) or re.search(r"(\w+)\s*\+=\s*" + prod + r".*?" + c_cell + r"\s*=\s*\1", body, flags=re.S):
         return {
             "pattern": "2D_GEMM_CACHE_BLOCKED_AVX512",
+            "generalized": False,
             "buffers": [a_name, b_name, c_name],
+            "dims": [m_sym, n_sym, k_sym],
+            "loops": [iv, jv, kv],
+        }
+    # Generalized C[i*N+j] = alpha * acc + beta * C[i*N+j] or beta * C[i*N+j] + alpha * acc
+    pat_gen_a = r"(\w+)\s*\+=\s*" + prod + r".*?" + c_cell + r"\s*=\s*(\w+)\s*\*\s*\1\s*\+\s*(\w+)\s*\*\s*" + c_cell
+    pat_gen_b = r"(\w+)\s*\+=\s*" + prod + r".*?" + c_cell + r"\s*=\s*(\w+)\s*\*\s*" + c_cell + r"\s*\+\s*(\w+)\s*\*\s*\1"
+    m_ga = re.search(pat_gen_a, body, flags=re.S)
+    m_gb = re.search(pat_gen_b, body, flags=re.S)
+    if m_ga or m_gb:
+        alpha_sym = m_ga.group(2) if m_ga else m_gb.group(3)
+        beta_sym = m_ga.group(3) if m_ga else m_gb.group(2)
+        return {
+            "pattern": "2D_GEMM_GENERALIZED_ALPHA_BETA_AVX512",
+            "generalized": True,
+            "buffers": [a_name, b_name, c_name],
+            "scalars": [alpha_sym, beta_sym],
             "dims": [m_sym, n_sym, k_sym],
             "loops": [iv, jv, kv],
         }
