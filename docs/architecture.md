@@ -44,3 +44,7 @@ superoptcompiler/
   Generates `SuperOptKernelsConfig.cmake`, `SuperOptKernelsConfigVersion.cmake`, and `vcpkg.json` with SHA-256 provenance for `find_package(SuperOptKernels REQUIRED)`.
 * **Z3 IEEE-754 Bit-Exact Floating-Point GEMM (`f32` / `f64`):**
   Supports `float` (`4x32` AVX-512) and `double` (`4x16` AVX-512) generalized GEMM \(C = \alpha(A \cdot B) + \beta C\) verified in Z3 (`z3.FP` RNE).
+
+## 5. Release v0.36.0 Additions (Verified 2D Transpose & Conv2D AVX-512 Kernels)
+* **Cache-Tiled 2D Transpose (`transpose_2d`):** Z3-proven coordinate bijection and collision-free cache blocking (`16x16` tiles) for `B[j, i] = A[i, j]`.
+* **IEEE-754 2D Valid Convolution (`conv2d`):** Z3-proven bounds safety and bit-exact IEEE-754 SIMD accumulation across output width (`vector<8xf64>` AVX-512), auto-detected in `optimize-c` with `--cmake-dir` support.

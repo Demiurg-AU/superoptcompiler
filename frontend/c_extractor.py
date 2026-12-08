@@ -227,3 +227,67 @@ def detect_c_gemm_2d(c_source: str, func_name: str) -> dict | None:
             "loops": [iv, jv, kv],
         }
     return None
+
+
+def _extract_func_sig_and_body(cleaned: str, func_name: str):
+    m = re.search(r"\bvoid\s+" + re.escape(func_name) + r"\s*\(([^)]*)\)\s*\{", cleaned, flags=re.S)
+    if not m:
+        return None
+    sig = m.group(1)
+    start = m.end()
+    depth = 1
+    pos = start
+    while pos < len(cleaned) and depth > 0:
+        if cleaned[pos] == "{":
+            depth += 1
+        elif cleaned[pos] == "}":
+            depth -= 1
+        pos += 1
+    if depth != 0:
+        return None
+    return sig, cleaned[start : pos - 1]
+
+def detect_c_tensor_kernel(c_source: str, func_name: str) -> dict | None:
+    """Detect 2D double matrix transpose or 2D valid convolution in C source."""
+    cleaned = re.sub(r"//.*?$|/\*.*?\*/", "", c_source, flags=re.S | re.M)
+    extracted = _extract_func_sig_and_body(cleaned, func_name)
+    if not extracted:
+        return None
+    sig, body = extracted
+    ptrs = re.findall(r"double\s*\*(?:\s*restrict)?\s*(\w+)", sig)
+    fors = re.findall(r"for\s*\([^;]*?(\w+)\s*=\s*0\s*;\s*\1\s*<\s*(\w+)", body)
+
+    if len(ptrs) == 2 and len(fors) == 2:
+        a_name, b_name = ptrs
+        (iv, m_sym), (jv, n_sym) = fors
+        pat_tr = (
+            re.escape(b_name) + r"\s*\[\s*" + re.escape(jv) + r"\s*\*\s*" + re.escape(m_sym) + r"\s*\+\s*" + re.escape(iv) + r"\s*\]"
+            + r"\s*=\s*"
+            + re.escape(a_name) + r"\s*\[\s*" + re.escape(iv) + r"\s*\*\s*" + re.escape(n_sym) + r"\s*\+\s*" + re.escape(jv) + r"\s*\]"
+        )
+        if re.search(pat_tr, body, flags=re.S):
+            return {
+                "pattern": "2D_TRANSPOSE_CACHE_TILED_AVX512",
+                "kernel_kind": "transpose_2d",
+                "buffers": [a_name, b_name],
+                "dims": [m_sym, n_sym],
+            }
+
+    if len(ptrs) == 3 and len(fors) == 4:
+        in_name, k_name, out_name = ptrs
+        (oh, hout), (ow, wout), (kh, kh_sym), (kw, kw_sym) = fors
+        pat_conv = (
+            re.escape(in_name) + r"\s*\[\s*\(?\s*" + re.escape(oh) + r"\s*\+\s*" + re.escape(kh)
+            + r"\s*\)?\s*\*\s*\w+\s*\+\s*\(?\s*" + re.escape(ow) + r"\s*\+\s*" + re.escape(kw) + r"\s*\)?\s*\]"
+            + r"\s*\*\s*"
+            + re.escape(k_name) + r"\s*\[\s*" + re.escape(kh) + r"\s*\*\s*" + re.escape(kw_sym) + r"\s*\+\s*" + re.escape(kw) + r"\s*\]"
+        )
+        if re.search(pat_conv, body, flags=re.S):
+            return {
+                "pattern": "2D_CONV_VALID_F64_AVX512",
+                "kernel_kind": "conv2d",
+                "buffers": [in_name, k_name, out_name],
+                "dims": [hout, wout, kh_sym, kw_sym],
+            }
+
+    return None
