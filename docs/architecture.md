@@ -1,0 +1,37 @@
+# SuperOptCompiler (v0.34.0) — Local-First Verified Build OS
+
+## 1. Core Principles (Project Repository Constitution)
+* **Local-First Execution:** The compiler, Z3 theorem prover, Alive2 equivalence checker, and LLVM/MLIR 22 pipeline execute locally on the user's machine. External networks are strictly optional accelerators.
+* **Mathematical Soundness Gate:** No optimized kernel or learned tile policy is accepted unless formally proven equivalent in Z3 (ring \(\mathbb{Z}/2^{64}\mathbb{Z}\)) and/or Alive2.
+* **Deterministic Provenance:** Tool binaries, lockfiles (`Cargo.lock`, `requirements.hashed.lock`), and experience records are pinned via SHA-256 (`DISTRIBUTION.json` and `entry_sha256`).
+
+## 2. System Architecture
+```text
+superoptcompiler/
+├── frontend/          # C pattern extraction & MLIR/AVX-512 kernel emission (GEMM & Generalized alpha/beta GEMM)
+├── optimizer/         # K3 Z3-gated local self-learning tile policy optimizer (llvm-mca-22 + CLOCK_MONOTONIC_RAW)
+├── verifier/          # Formal verification gates (Z3 bit-vector proofs, Alive2, IR & binary contracts)
+├── runtime/           # CLI, Local-First Cloud Mirror (Phase 4), Zero-Trust Distributed Compute (Phase 5)
+├── engine/egraph/     # Rust egglog equality saturation engine
+└── docs/              # Architecture & specification ledger
+```
+
+## 3. CLI Reference (v0.33.0 – v0.34.0)
+* **Auto-Vectorized C Compilation (`optimize-c`):**
+  Detects standard ($C = A \cdot B$) and generalized ($C = \alpha(A \cdot B) + \beta C$) 2D `uint64_t` GEMM loops, proves equivalence in Z3, and emits cache-blocked 4x16 AVX-512 shared libraries (`.so`) with C headers (`.h`).
+* **K3 Local Self-Learning (`self-learn`):**
+  ```bash
+  .venv/bin/python -m runtime.cli self-learn --M 128 --N 128 --K 128 --generalized
+  ```
+  Evaluates cache-tile candidates $(M_c, K_c, N_c)$ gated by Z3, ranks them using `CLOCK_MONOTONIC_RAW` median latency and `llvm-mca-22` IPC, and appends SHA-256 stamped records to `self_learning_experience.jsonl`.
+* **Phase 4 — Local-First Cloud Mirror (`mirror-sync`):**
+  ```bash
+  .venv/bin/python -m runtime.cli mirror-sync --mirror /path/to/mirror --artifact kernel.so
+  ```
+  Content-addressed (`objects/<kind>/<prefix>/<sha256>`) artifact store and bidirectional JSONL experience merger with automatic `LOCAL_ONLY_FALLBACK`.
+* **Phase 5 — Zero-Trust Distributed Compute (`worker-node` & `distributed-learn`):**
+  ```bash
+  .venv/bin/python -m runtime.cli worker-node --host 127.0.0.1 --port 8765
+  .venv/bin/python -m runtime.cli distributed-learn --M 128 --N 128 --K 128 --nodes local://w0,http://127.0.0.1:8765
+  ```
+  Partitions tile search across local and remote HTTP worker nodes, rejecting tampered payloads via local Z3/SHA-256 verification.
