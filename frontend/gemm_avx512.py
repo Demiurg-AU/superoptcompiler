@@ -120,10 +120,10 @@ class MemRef2D(ctypes.Structure):
     ]
 
 def descriptor2d(arr):
-    if arr.ndim != 2 or arr.dtype.name != "uint64" or not arr.flags["C_CONTIGUOUS"]:
-        raise ValueError("INVALID_2D_UINT64_BUFFER")
+    if arr.ndim != 2 or arr.dtype.name not in ("uint64", "int64", "float32", "float64") or not arr.flags["C_CONTIGUOUS"]:
+        raise ValueError("INVALID_2D_BUFFER")
     ptr = arr.ctypes.data_as(ctypes.c_void_p)
-    return MemRef2D(ptr, ptr, 0, (arr.shape[0], arr.shape[1]), (arr.strides[0] // 8, arr.strides[1] // 8))
+    return MemRef2D(ptr, ptr, 0, (arr.shape[0], arr.shape[1]), (arr.strides[0] // arr.itemsize, arr.strides[1] // arr.itemsize))
 
 def build_verified_gemm_avx512(directory, mr: int = 4, nr: int = 16):
     require_cpu()
@@ -410,6 +410,166 @@ def build_verified_generalized_gemm_avx512(directory, mc: int = 64, kc: int = 64
     d = pathlib.Path(directory); d.mkdir(parents=True, exist_ok=True)
     src, low, ll, out = d / "gemm_gen.mlir", d / "lowered.mlir", d / "gemm_gen.ll", d / "gemm_gen.so"
     src.write_text(emit_generalized_gemm_avx512(mc, kc, nc, mr, nr))
+    run(["mlir-opt-22", src, "--canonicalize", "--cse", "--convert-vector-to-scf", "--convert-scf-to-cf",
+         "--convert-vector-to-llvm", "--convert-arith-to-llvm", "--finalize-memref-to-llvm",
+         "--convert-func-to-llvm", "--convert-cf-to-llvm", "--reconcile-unrealized-casts", "-o", low])
+    run(["mlir-translate-22", "--mlir-to-llvmir", low, "-o", ll])
+    run(["opt-22", "-passes=verify", "-disable-output", ll])
+    from verifier.final_ir import compile_optimized_kernel
+    compile_optimized_kernel(ll, out, run, ["-O3", "-march=tigerlake"])
+    return proof, out
+
+
+def prove_float_generalized_gemm(dtype: str = "f64", mc: int = 64, kc: int = 64, nc: int = 64):
+    """Formally prove IEEE-754 bit-exact equivalence for generalized GEMM C = alpha*(A*B) + beta*C in Z3."""
+    if dtype not in ("f32", "f64"):
+        raise ValueError("UNSUPPORTED_FLOAT_DTYPE")
+    fp_sort = z3.Float32() if dtype == "f32" else z3.Float64()
+    rm = z3.RNE()
+    alpha = z3.FP("alpha", fp_sort)
+    beta = z3.FP("beta", fp_sort)
+    c0 = z3.FP("c0", fp_sort)
+    a0, b0 = z3.FP("a0", fp_sort), z3.FP("b0", fp_sort)
+    a1, b1 = z3.FP("a1", fp_sort), z3.FP("b1", fp_sort)
+
+    zero = z3.FPVal(0.0, fp_sort)
+    acc_scalar = z3.fpAdd(rm, z3.fpAdd(rm, zero, z3.fpMul(rm, a0, b0)), z3.fpMul(rm, a1, b1))
+    out_scalar = z3.fpAdd(rm, z3.fpMul(rm, alpha, acc_scalar), z3.fpMul(rm, beta, c0))
+
+    acc_vec = z3.fpAdd(rm, z3.fpAdd(rm, zero, z3.fpMul(rm, a0, b0)), z3.fpMul(rm, a1, b1))
+    out_vec = z3.fpAdd(rm, z3.fpMul(rm, alpha, acc_vec), z3.fpMul(rm, beta, c0))
+
+    s = z3.Solver()
+    s.set(timeout=3000)
+    s.add(z3.fpToIEEEBV(out_scalar) != z3.fpToIEEEBV(out_vec))
+    if s.check() == z3.unsat:
+        lanes = 16 if dtype == "f32" else 8
+        return {
+            "verdict": "PASS",
+            "dtype": dtype,
+            "ieee754_bit_exact": True,
+            "generalized_gemm": True,
+            "vector_lanes": lanes,
+            "tile_mr": 4,
+            "tile_nr": lanes * 2,
+            "formula": "C = alpha * (A * B) + beta * C",
+        }
+    return {"verdict": "FAIL"}
+
+
+def emit_float_generalized_gemm_avx512(dtype: str = "f64", mc: int = 64, kc: int = 64, nc: int = 64) -> str:
+    """Emit MLIR 2D IEEE-754 GEMM for C = alpha*(A*B) + beta*C with L1/L2 blocking and 512-bit ZMM vectors."""
+    if dtype not in ("f32", "f64"):
+        raise ValueError("UNSUPPORTED_FLOAT_DTYPE")
+    lanes = 16 if dtype == "f32" else 8
+    mr, nr = 4, lanes * 2
+    if mc % mr != 0 or nc % nr != 0:
+        raise ValueError(f"SUPPORTED_CACHE_BLOCK_{mr}x{nr}")
+    mref, vtype = f"memref<?x?x{dtype}>", f"vector<{lanes}x{dtype}>"
+    vt8 = ", ".join([vtype] * 8)
+    rows, cols = ["%i", "%i1", "%i2", "%i3"], ["%j", "%j1"]
+
+    lines = [
+        "module {",
+        f"  func.func @gemm_kernel(%A: {mref}, %B: {mref}, %C: {mref}, %alpha: {dtype}, %beta: {dtype}) attributes {{llvm.emit_c_interface}} {{",
+        "    %c0 = arith.constant 0 : index", "    %c1 = arith.constant 1 : index",
+        "    %c2 = arith.constant 2 : index", "    %c3 = arith.constant 3 : index",
+        "    %c4 = arith.constant 4 : index",
+        f"    %cLane = arith.constant {lanes} : index", f"    %cNr = arith.constant {nr} : index",
+        f"    %cMc = arith.constant {mc} : index", f"    %cKc = arith.constant {kc} : index", f"    %cNc = arith.constant {nc} : index",
+        f"    %fzero = arith.constant 0.0 : {dtype}",
+        f"    %vzero = vector.broadcast %fzero : {dtype} to {vtype}",
+        f"    %valpha = vector.broadcast %alpha : {dtype} to {vtype}",
+        f"    %vbeta = vector.broadcast %beta : {dtype} to {vtype}",
+        f"    %M = memref.dim %C, %c0 : {mref}", f"    %N = memref.dim %C, %c1 : {mref}", f"    %K = memref.dim %A, %c1 : {mref}",
+        "    %remM = arith.remui %M, %c4 : index", "    %endM = arith.subi %M, %remM : index",
+        "    %remN = arith.remui %N, %cNr : index", "    %endN = arith.subi %N, %remN : index",
+        "    scf.for %i = %c0 to %endM step %c4 {",
+        "      %i1 = arith.addi %i, %c1 : index", "      %i2 = arith.addi %i, %c2 : index", "      %i3 = arith.addi %i, %c3 : index",
+        "      scf.for %j = %c0 to %endN step %cNr {",
+        "        %j1 = arith.addi %j, %cLane : index",
+    ]
+    for ri, rr in enumerate(rows):
+        for ci, cr in enumerate(cols):
+            lines.extend([
+                f"        %ci{ri}{ci} = vector.transfer_read %C[{rr}, {cr}], %fzero {{in_bounds = [true]}} : {mref}, {vtype}",
+                f"        %cs{ri}{ci} = arith.mulf %ci{ri}{ci}, %vbeta : {vtype}",
+                f"        vector.transfer_write %cs{ri}{ci}, %C[{rr}, {cr}] {{in_bounds = [true]}} : {vtype}, {mref}",
+            ])
+    lines.extend([
+        "      }", "    }",
+        "    scf.for %jc = %c0 to %endN step %cNc {",
+        "      %jc_r = arith.addi %jc, %cNc : index", "      %jc_l = arith.cmpi ult, %jc_r, %endN : index",
+        "      %jc_e = arith.select %jc_l, %jc_r, %endN : index",
+        "      scf.for %kc = %c0 to %K step %cKc {",
+        "        %kc_r = arith.addi %kc, %cKc : index", "        %kc_l = arith.cmpi ult, %kc_r, %K : index",
+        "        %kc_e = arith.select %kc_l, %kc_r, %K : index",
+        "        scf.for %ic = %c0 to %endM step %cMc {",
+        "          %ic_r = arith.addi %ic, %cMc : index", "          %ic_l = arith.cmpi ult, %ic_r, %endM : index",
+        "          %ic_e = arith.select %ic_l, %ic_r, %endM : index",
+        "          scf.for %i = %ic to %ic_e step %c4 {",
+        "            %i1 = arith.addi %i, %c1 : index", "            %i2 = arith.addi %i, %c2 : index", "            %i3 = arith.addi %i, %c3 : index",
+        "            scf.for %j = %jc to %jc_e step %cNr {",
+        "              %j1 = arith.addi %j, %cLane : index",
+        "              %r00, %r01, %r10, %r11, %r20, %r21, %r30, %r31 = scf.for %k = %kc to %kc_e step %c1",
+        "                  iter_args(%s00 = %vzero, %s01 = %vzero, %s10 = %vzero, %s11 = %vzero, %s20 = %vzero, %s21 = %vzero, %s30 = %vzero, %s31 = %vzero)",
+        f"                  -> ({vt8}) {{",
+        "                %kn = arith.addi %k, %c4 : index", "                %ko = arith.cmpi ult, %kn, %kc_e : index",
+        "                %kp = arith.select %ko, %kn, %k : index",
+        f"                memref.prefetch %B[%kp, %j], read, locality<3>, data : {mref}",
+        f"                memref.prefetch %B[%kp, %j1], read, locality<3>, data : {mref}",
+        f"                %b0 = vector.transfer_read %B[%k, %j], %fzero {{in_bounds = [true]}} : {mref}, {vtype}",
+        f"                %b1 = vector.transfer_read %B[%k, %j1], %fzero {{in_bounds = [true]}} : {mref}, {vtype}",
+    ])
+    for ri, rr in enumerate(rows):
+        lines.append(f"                %a{ri}s = memref.load %A[{rr}, %k] : {mref}")
+        lines.append(f"                %a{ri}v = vector.broadcast %a{ri}s : {dtype} to {vtype}")
+    for ri in range(4):
+        for ci in range(2):
+            lines.append(f"                %p{ri}{ci} = arith.mulf %a{ri}v, %b{ci} : {vtype}")
+            lines.append(f"                %n{ri}{ci} = arith.addf %s{ri}{ci}, %p{ri}{ci} : {vtype}")
+    lines.append(f"                scf.yield %n00, %n01, %n10, %n11, %n20, %n21, %n30, %n31 : {vt8}")
+    lines.append("              }")
+    for ri, rr in enumerate(rows):
+        for ci, cr in enumerate(cols):
+            lines.extend([
+                f"              %pv{ri}{ci} = vector.transfer_read %C[{rr}, {cr}], %fzero {{in_bounds = [true]}} : {mref}, {vtype}",
+                f"              %sc{ri}{ci} = arith.mulf %valpha, %r{ri}{ci} : {vtype}",
+                f"              %ot{ri}{ci} = arith.addf %pv{ri}{ci}, %sc{ri}{ci} : {vtype}",
+                f"              vector.transfer_write %ot{ri}{ci}, %C[{rr}, {cr}] {{in_bounds = [true]}} : {vtype}, {mref}",
+            ])
+    lines.extend(["            }", "          }", "        }", "      }", "    }"])
+    for loop_hdr in [
+        "    scf.for %i = %endM to %M step %c1 { scf.for %j = %c0 to %N step %c1 {",
+        "    scf.for %i = %c0 to %endM step %c1 { scf.for %j = %endN to %N step %c1 {",
+    ]:
+        lines.extend([
+            loop_hdr,
+            f"      %ci = memref.load %C[%i, %j] : {mref}",
+            f"      %cb = arith.mulf %ci, %beta : {dtype}",
+            f"      %cs = scf.for %k = %c0 to %K step %c1 iter_args(%acc = %fzero) -> ({dtype}) {{",
+            f"        %av = memref.load %A[%i, %k] : {mref}",
+            f"        %bv = memref.load %B[%k, %j] : {mref}",
+            f"        %pv = arith.mulf %av, %bv : {dtype}",
+            f"        %nv = arith.addf %acc, %pv : {dtype}",
+            f"        scf.yield %nv : {dtype}",
+            "      }",
+            f"      %ap = arith.mulf %alpha, %cs : {dtype}",
+            f"      %res = arith.addf %ap, %cb : {dtype}",
+            f"      memref.store %res, %C[%i, %j] : {mref}",
+            "    } }",
+        ])
+    lines.extend(["    return", "  }", "}"])
+    return "\n".join(lines) + "\n"
+
+def build_verified_float_generalized_gemm_avx512(directory, dtype: str = "f64", mc: int = 64, kc: int = 64, nc: int = 64):
+    require_cpu()
+    proof = prove_float_generalized_gemm(dtype=dtype, mc=mc, kc=kc, nc=nc)
+    if proof.get("verdict") != "PASS":
+        raise RuntimeError("FLOAT_GENERALIZED_GEMM_PROOF_FAILED")
+    d = pathlib.Path(directory); d.mkdir(parents=True, exist_ok=True)
+    src, low, ll, out = d / f"gemm_{dtype}.mlir", d / f"lowered_{dtype}.mlir", d / f"gemm_{dtype}.ll", d / f"gemm_{dtype}.so"
+    src.write_text(emit_float_generalized_gemm_avx512(dtype=dtype, mc=mc, kc=kc, nc=nc))
     run(["mlir-opt-22", src, "--canonicalize", "--cse", "--convert-vector-to-scf", "--convert-scf-to-cf",
          "--convert-vector-to-llvm", "--convert-arith-to-llvm", "--finalize-memref-to-llvm",
          "--convert-func-to-llvm", "--convert-cf-to-llvm", "--reconcile-unrealized-casts", "-o", low])

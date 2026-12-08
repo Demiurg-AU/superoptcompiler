@@ -177,7 +177,16 @@ def detect_c_gemm_2d(c_source: str, func_name: str) -> dict | None:
     if not m_fn:
         return None
     sig, body = m_fn.group(1), m_fn.group(2)
+    dtype = "u64"
     ptrs = re.findall(r"(?:uint64_t|unsigned\s+long)\s*\*(?:\s*restrict)?\s*(\w+)", sig)
+    if len(ptrs) != 3:
+        ptrs = re.findall(r"double\s*\*(?:\s*restrict)?\s*(\w+)", sig)
+        if len(ptrs) == 3:
+            dtype = "f64"
+    if len(ptrs) != 3:
+        ptrs = re.findall(r"float\s*\*(?:\s*restrict)?\s*(\w+)", sig)
+        if len(ptrs) == 3:
+            dtype = "f32"
     if len(ptrs) != 3:
         return None
     a_name, b_name, c_name = ptrs
@@ -193,8 +202,9 @@ def detect_c_gemm_2d(c_source: str, func_name: str) -> dict | None:
     c_cell = re.escape(c_name) + r"\s*\[\s*" + re.escape(iv) + r"\s*\*\s*" + re.escape(n_sym) + r"\s*\+\s*" + re.escape(jv) + r"\s*\]"
     if re.search(c_cell + r"\s*\+=\s*" + prod, body, flags=re.S) or re.search(r"(\w+)\s*\+=\s*" + prod + r".*?" + c_cell + r"\s*=\s*\1", body, flags=re.S):
         return {
-            "pattern": "2D_GEMM_CACHE_BLOCKED_AVX512",
-            "generalized": False,
+            "pattern": "2D_GEMM_CACHE_BLOCKED_AVX512" if dtype == "u64" else f"2D_GEMM_{dtype.upper()}_AVX512",
+            "dtype": dtype,
+            "generalized": dtype != "u64",
             "buffers": [a_name, b_name, c_name],
             "dims": [m_sym, n_sym, k_sym],
             "loops": [iv, jv, kv],
@@ -208,7 +218,8 @@ def detect_c_gemm_2d(c_source: str, func_name: str) -> dict | None:
         alpha_sym = m_ga.group(2) if m_ga else m_gb.group(3)
         beta_sym = m_ga.group(3) if m_ga else m_gb.group(2)
         return {
-            "pattern": "2D_GEMM_GENERALIZED_ALPHA_BETA_AVX512",
+            "pattern": "2D_GEMM_GENERALIZED_ALPHA_BETA_AVX512" if dtype == "u64" else f"2D_GEMM_{dtype.upper()}_GENERALIZED_ALPHA_BETA_AVX512",
+            "dtype": dtype,
             "generalized": True,
             "buffers": [a_name, b_name, c_name],
             "scalars": [alpha_sym, beta_sym],

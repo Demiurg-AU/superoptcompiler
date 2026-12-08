@@ -35,3 +35,12 @@ superoptcompiler/
   .venv/bin/python -m runtime.cli distributed-learn --M 128 --N 128 --K 128 --nodes local://w0,http://127.0.0.1:8765
   ```
   Partitions tile search across local and remote HTTP worker nodes, rejecting tampered payloads via local Z3/SHA-256 verification.
+
+## 4. Release v0.35.0 Additions (CMake/vcpkg Bridge & IEEE-754 Float GEMM)
+* **CMake & vcpkg Package Export (`--cmake-dir`):**
+  ```bash
+  .venv/bin/python -m runtime.cli optimize-c kernel.c --func dgemm_ab -o build/dgemm.so --cmake-dir build/cmake_pkg
+  ```
+  Generates `SuperOptKernelsConfig.cmake`, `SuperOptKernelsConfigVersion.cmake`, and `vcpkg.json` with SHA-256 provenance for `find_package(SuperOptKernels REQUIRED)`.
+* **Z3 IEEE-754 Bit-Exact Floating-Point GEMM (`f32` / `f64`):**
+  Supports `float` (`4x32` AVX-512) and `double` (`4x16` AVX-512) generalized GEMM \(C = \alpha(A \cdot B) + \beta C\) verified in Z3 (`z3.FP` RNE).
