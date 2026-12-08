@@ -24,7 +24,7 @@ def _parse_operand(tok: str, env: dict[str, tuple]):
 
 def extract_ir_function(ll_text: str, func_name: str):
     """Extract pure integer/bitwise/select DAG and parameter list from an LLVM IR function."""
-    m_fn = re.search(rf"define\b[^{{]*@{re.escape(func_name)}\s*\((.*?)\)\s*(?:local_unnamed_addr|unnamed_addr|#\d+|\{{)[^{{]*\{{(.*?)\n\}}", ll_text, re.S)
+    m_fn = re.search(rf"define\b[^{{]*@{re.escape(func_name)}\s*\((.*?)\)\s*(?:local_unnamed_addr|unnamed_addr|#\d+|{{)[^{{]*{{(.*?)\n}}", ll_text, re.S)
     if not m_fn:
         raise ValueError(f"FUNCTION_NOT_FOUND: {func_name}")
 
@@ -168,3 +168,34 @@ def compile_c_source_avx512(c_source: str, func_name: str, directory):
 
     so_path = lower_array_avx512(opt_ast, params, d / "avx512_out")
     return extracted_ast, opt_ast, params, proof, so_path
+
+
+def detect_c_gemm_2d(c_source: str, func_name: str) -> dict | None:
+    """Detect standard 3-nested-loop 2D uint64 matrix multiplication (C = A * B) in C source."""
+    cleaned = re.sub(r"//.*?$|/\*.*?\*/", "", c_source, flags=re.S | re.M)
+    m_fn = re.search(r"\bvoid\s+" + re.escape(func_name) + r"\s*\(([^)]*)\)\s*\{(.*)\}", cleaned, flags=re.S)
+    if not m_fn:
+        return None
+    sig, body = m_fn.group(1), m_fn.group(2)
+    ptrs = re.findall(r"(?:uint64_t|unsigned\s+long)\s*\*(?:\s*restrict)?\s*(\w+)", sig)
+    if len(ptrs) != 3:
+        return None
+    a_name, b_name, c_name = ptrs
+    fors = re.findall(r"for\s*\([^;]*?(\w+)\s*=\s*0\s*;\s*\1\s*<\s*(\w+)", body)
+    if len(fors) != 3:
+        return None
+    (iv, m_sym), (jv, n_sym), (kv, k_sym) = fors
+    prod = (
+        re.escape(a_name) + r"\s*\[\s*" + re.escape(iv) + r"\s*\*\s*" + re.escape(k_sym) + r"\s*\+\s*" + re.escape(kv) + r"\s*\]"
+        + r"\s*\*\s*"
+        + re.escape(b_name) + r"\s*\[\s*" + re.escape(kv) + r"\s*\*\s*" + re.escape(n_sym) + r"\s*\+\s*" + re.escape(jv) + r"\s*\]"
+    )
+    c_cell = re.escape(c_name) + r"\s*\[\s*" + re.escape(iv) + r"\s*\*\s*" + re.escape(n_sym) + r"\s*\+\s*" + re.escape(jv) + r"\s*\]"
+    if re.search(c_cell + r"\s*\+=\s*" + prod, body, flags=re.S) or re.search(r"(\w+)\s*\+=\s*" + prod + r".*?" + c_cell + r"\s*=\s*\1", body, flags=re.S):
+        return {
+            "pattern": "2D_GEMM_CACHE_BLOCKED_AVX512",
+            "buffers": [a_name, b_name, c_name],
+            "dims": [m_sym, n_sym, k_sym],
+            "loops": [iv, jv, kv],
+        }
+    return None
