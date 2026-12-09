@@ -87,6 +87,7 @@ def main():
     opt_c.add_argument("--header", default=None, help="Output C/C++ header path (default: <output>.h)")
     opt_c.add_argument("--cert", default=None, help="Output Z3 certificate JSON path (default: <output>.cert.json)")
     opt_c.add_argument("--cmake-dir", default=None, help="Export CMake find_package + vcpkg.json package directory")
+    opt_c.add_argument("--rust-crate-dir", default=None, help="Export safe Rust FFI wrapper crate directory")
 
     opt_gemm = commands.add_parser("optimize-gemm", help="Build Z3-verified 4x16 AVX-512 2D GEMM .so + header + cert")
     opt_gemm.add_argument("--mr", type=int, default=4)
@@ -182,6 +183,7 @@ def main():
             if tensor_info is not None:
                 from frontend.tensor_kernels_avx512 import (
                     build_verified_conv2d_avx512,
+                    build_verified_conv2d_bias_relu_avx512,
                     build_verified_pool2d_avx512,
                     build_verified_transpose_2d_avx512,
                 )
@@ -194,6 +196,9 @@ def main():
                         pmode = "max" if tkind == "maxpool2d" else "avg"
                         proof, built_so = build_verified_pool2d_avx512(td, mode=pmode)
                         sig_str = f"void _mlir_ciface_{pmode}pool2d_kernel(void *In_memref, void *Out_memref, int64_t Kh, int64_t Kw, int64_t stride);\n"
+                    elif tkind == "conv2d_bias_relu":
+                        proof, built_so = build_verified_conv2d_bias_relu_avx512(td)
+                        sig_str = "void _mlir_ciface_conv2d_bias_relu_kernel(void *In_memref, void *K_memref, double bias, void *Out_memref);\n"
                     else:
                         proof, built_so = build_verified_conv2d_avx512(td)
                         sig_str = "void _mlir_ciface_conv2d_kernel(void *In_memref, void *K_memref, void *Out_memref);\n"
@@ -341,6 +346,13 @@ def main():
                     header_path=out_hdr,
                     out_dir=args.cmake_dir,
                     target_name=args.func,
+                )
+            if getattr(args, "rust_crate_dir", None):
+                from runtime.rust_bridge import export_rust_ffi_crate
+                result["rust_crate"] = export_rust_ffi_crate(
+                    so_path=out_so,
+                    out_dir=args.rust_crate_dir,
+                    crate_name=f"superopt_{args.func}",
                 )
 
         elif args.command == "optimize-gemm":

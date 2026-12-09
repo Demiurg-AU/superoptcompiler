@@ -273,6 +273,16 @@ def detect_c_tensor_kernel(c_source: str, func_name: str) -> dict | None:
                 "dims": [m_sym, n_sym],
             }
 
+    if len(ptrs) == 3 and len(fors) == 4 and ("bias" in sig) and ("0.0" in body) and (">" in body or "fmax" in body):
+        in_name, k_name, out_name = ptrs
+        (oh, hout), (ow, wout), (kh, kh_sym), (kw, kw_sym) = fors
+        return {
+            "pattern": "2D_FUSED_CONV2D_BIAS_RELU_F64_AVX512",
+            "kernel_kind": "conv2d_bias_relu",
+            "buffers": [in_name, k_name, out_name],
+            "dims": [hout, wout, kh_sym, kw_sym],
+        }
+
     if len(ptrs) == 3 and len(fors) == 4:
         in_name, k_name, out_name = ptrs
         (oh, hout), (ow, wout), (kh, kh_sym), (kw, kw_sym) = fors

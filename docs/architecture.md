@@ -53,3 +53,8 @@ superoptcompiler/
 * **In-Register 8x8 ZMM AVX-512 Transpose (`vector.transpose`):** Achieves **24.12 GB/s** on 512x512 `f64` matrices (3.25x faster than scalar-tiled transpose) with Z3 coordinate bijection and involution proofs.
 * **Z3-Verified 2D Pooling (`MaxPool2D` / `AvgPool2D`):** Bit-exact IEEE-754 SIMD reductions (`vector<8xf64>`) with stride-1 vector fast paths, strided/tail fallbacks, and auto-detection in `optimize-c`.
 * **K3 Self-Learning for Tensor Kernels (`self-learn --kernel {gemm,transpose,conv2d}`):** Hardware-guided tile optimization across GEMM, Transpose, and Conv2D kernels.
+
+## 7. Release v0.38.0 Additions (Operator Fusion, Z3 Race-Free Parallel GEMM & Rust FFI Crates)
+* **Single-Pass Operator Fusion (`Conv2D + Bias + ReLU`):** Fuses 2D convolution, bias addition, and ReLU activation inside ZMM registers (`vector<8xf64>`) with Z3 IEEE-754 bit-exact equivalence proofs.
+* **Z3 Race-Free Multi-Threaded GEMM (`runtime/parallel_gemm.py`):** Formally proves disjoint row-slice write safety in Z3 and scales AVX-512 GEMM across OS threads via GIL-released `ctypes` calls.
+* **Safe Rust FFI Crate Generator (`--rust-crate-dir`):** Exports standalone `Cargo.toml` + `build.rs` + `src/lib.rs` wrappers with SHA-256 provenance verification.

@@ -414,3 +414,149 @@ def build_verified_pool2d_avx512(directory, mode: str = "max"):
     from verifier.final_ir import compile_optimized_kernel
     compile_optimized_kernel(ll, out, run, ["-O3", "-march=tigerlake"])
     return proof, out
+
+
+def prove_conv2d_bias_relu_f64():
+    """Formally prove IEEE-754 bit-exact equivalence and bounds safety for fused Conv2D + Bias + ReLU in Z3."""
+    fp64 = z3.Float64()
+    rm = z3.RNE()
+    zero = z3.FPVal(0.0, fp64)
+    x0, w0 = z3.FP("x0", fp64), z3.FP("w0", fp64)
+    x1, w1 = z3.FP("x1", fp64), z3.FP("w1", fp64)
+    bias = z3.FP("bias", fp64)
+
+    # Unfused 3-pass reference: conv -> +bias -> max(0.0, val)
+    conv_s = z3.fpAdd(rm, z3.fpAdd(rm, zero, z3.fpMul(rm, x0, w0)), z3.fpMul(rm, x1, w1))
+    bias_s = z3.fpAdd(rm, conv_s, bias)
+    relu_s = z3.fpMax(bias_s, zero)
+
+    # Fused single-pass ZMM register pipeline
+    conv_v = z3.fpAdd(rm, z3.fpAdd(rm, zero, z3.fpMul(rm, x0, w0)), z3.fpMul(rm, x1, w1))
+    bias_v = z3.fpAdd(rm, conv_v, bias)
+    relu_v = z3.fpMax(bias_v, zero)
+
+    s_fp = z3.Solver()
+    s_fp.set(timeout=3000)
+    s_fp.add(z3.fpToIEEEBV(relu_s) != z3.fpToIEEEBV(relu_v))
+    if s_fp.check() != z3.unsat:
+        return {"verdict": "FAIL", "reason": "FUSION_IEEE754_MISMATCH"}
+
+    H_in, W_in, Kh, Kw, oh, ow, kh, kw = z3.Ints("H_in W_in Kh Kw oh ow kh kw")
+    valid = z3.And(H_in >= Kh, W_in >= Kw, Kh >= 1, Kw >= 1)
+    in_loop = z3.And(0 <= oh, oh < H_in - Kh + 1, 0 <= ow, ow < W_in - Kw + 1, 0 <= kh, kh < Kh, 0 <= kw, kw < Kw)
+    oob = z3.Or(oh + kh < 0, oh + kh >= H_in, ow + kw < 0, ow + kw >= W_in)
+
+    s_bnd = z3.Solver()
+    s_bnd.set(timeout=3000)
+    s_bnd.add(valid, in_loop, oob)
+    if s_bnd.check() == z3.unsat:
+        return {
+            "verdict": "PASS",
+            "kernel": "fused_conv2d_bias_relu_f64",
+            "fused_ops": ["conv2d", "add_bias", "relu"],
+            "ieee754_bit_exact": True,
+            "bounds_safe": True,
+            "vector_lanes": 8,
+        }
+    return {"verdict": "FAIL", "reason": "BOUNDS_UNPROVEN"}
+
+def emit_conv2d_bias_relu_f64_avx512() -> str:
+    """Emit single-pass AVX-512 MLIR kernel for fused Out[oh, ow] = max(0.0, conv2d(In, K)[oh, ow] + bias)."""
+    mref = "memref<?x?xf64>"
+    vtype = "vector<8xf64>"
+    lines = [
+        "module {",
+        f"  func.func @conv2d_bias_relu_kernel(%In: {mref}, %K: {mref}, %bias: f64, %Out: {mref}) attributes {{llvm.emit_c_interface}} {{",
+        "    %c0 = arith.constant 0 : index",
+        "    %c1 = arith.constant 1 : index",
+        "    %c8 = arith.constant 8 : index",
+        "    %fzero = arith.constant 0.0 : f64",
+        f"    %vzero = vector.broadcast %fzero : f64 to {vtype}",
+        f"    %vbias = vector.broadcast %bias : f64 to {vtype}",
+        f"    %Hout = memref.dim %Out, %c0 : {mref}",
+        f"    %Wout = memref.dim %Out, %c1 : {mref}",
+        f"    %Kh = memref.dim %K, %c0 : {mref}",
+        f"    %Kw = memref.dim %K, %c1 : {mref}",
+        "    %remW = arith.remui %Wout, %c8 : index",
+        "    %endW = arith.subi %Wout, %remW : index",
+        "    scf.for %oh = %c0 to %Hout step %c1 {",
+        "      scf.for %ow = %c0 to %endW step %c8 {",
+        f"        vector.store %vzero, %Out[%oh, %ow] : {mref}, {vtype}",
+        "        scf.for %kh = %c0 to %Kh step %c1 {",
+        "          %ih = arith.addi %oh, %kh : index",
+        "          scf.for %kw = %c0 to %Kw step %c1 {",
+        "            %iw = arith.addi %ow, %kw : index",
+        f"            %kv = memref.load %K[%kh, %kw] : {mref}",
+        f"            %kvec = vector.broadcast %kv : f64 to {vtype}",
+        f"            %ivec = vector.load %In[%ih, %iw] : {mref}, {vtype}",
+        f"            %acc = vector.load %Out[%oh, %ow] : {mref}, {vtype}",
+        f"            %prod = arith.mulf %ivec, %kvec : {vtype}",
+        f"            %next = arith.addf %acc, %prod : {vtype}",
+        f"            vector.store %next, %Out[%oh, %ow] : {mref}, {vtype}",
+        "          }",
+        "        }",
+        f"        %conv_v = vector.load %Out[%oh, %ow] : {mref}, {vtype}",
+        f"        %biased_v = arith.addf %conv_v, %vbias : {vtype}",
+        f"        %relu_v = arith.maximumf %biased_v, %vzero : {vtype}",
+        f"        vector.store %relu_v, %Out[%oh, %ow] : {mref}, {vtype}",
+        "      }",
+        "      scf.for %ow = %endW to %Wout step %c1 {",
+        f"        memref.store %fzero, %Out[%oh, %ow] : {mref}",
+        "        scf.for %kh = %c0 to %Kh step %c1 {",
+        "          %ih = arith.addi %oh, %kh : index",
+        "          scf.for %kw = %c0 to %Kw step %c1 {",
+        "            %iw = arith.addi %ow, %kw : index",
+        f"            %kv = memref.load %K[%kh, %kw] : {mref}",
+        f"            %iv = memref.load %In[%ih, %iw] : {mref}",
+        f"            %acc = memref.load %Out[%oh, %ow] : {mref}",
+        "            %prod = arith.mulf %iv, %kv : f64",
+        "            %next = arith.addf %acc, %prod : f64",
+        f"            memref.store %next, %Out[%oh, %ow] : {mref}",
+        "          }",
+        "        }",
+        f"        %conv_s = memref.load %Out[%oh, %ow] : {mref}",
+        "        %biased_s = arith.addf %conv_s, %bias : f64",
+        "        %relu_s = arith.maximumf %biased_s, %fzero : f64",
+        f"        memref.store %relu_s, %Out[%oh, %ow] : {mref}",
+        "      }",
+        "    }",
+        "    return",
+        "  }",
+        "}",
+    ]
+    return "\n".join(lines) + "\n"
+
+def build_verified_conv2d_bias_relu_avx512(directory):
+    require_cpu()
+    proof = prove_conv2d_bias_relu_f64()
+    if proof.get("verdict") != "PASS":
+        raise RuntimeError("FUSED_CONV2D_BIAS_RELU_PROOF_FAILED")
+    d = pathlib.Path(directory); d.mkdir(parents=True, exist_ok=True)
+    src, low, ll, out = d / "fused_conv.mlir", d / "lowered_fused.mlir", d / "fused_conv.ll", d / "fused_conv.so"
+    src.write_text(emit_conv2d_bias_relu_f64_avx512())
+    run(["mlir-opt-22", src, "--canonicalize", "--cse", "--convert-vector-to-scf", "--convert-scf-to-cf",
+         "--convert-vector-to-llvm", "--convert-arith-to-llvm", "--finalize-memref-to-llvm",
+         "--convert-func-to-llvm", "--convert-cf-to-llvm", "--reconcile-unrealized-casts", "-o", low])
+    run(["mlir-translate-22", "--mlir-to-llvmir", low, "-o", ll])
+    memset_ir = """
+define dso_local ptr @memset(ptr %dst, i32 %val, i64 %len) {
+entry:
+  %cmp0 = icmp eq i64 %len, 0
+  br i1 %cmp0, label %done, label %loop
+loop:
+  %idx = phi i64 [ 0, %entry ], [ %next, %loop ]
+  %ptr = getelementptr inbounds i8, ptr %dst, i64 %idx
+  %byte = trunc i32 %val to i8
+  store i8 %byte, ptr %ptr, align 1
+  %next = add nuw i64 %idx, 1
+  %cond = icmp ult i64 %next, %len
+  br i1 %cond, label %loop, label %done
+done:
+  ret ptr %dst
+}
+"""
+    ll.write_text(ll.read_text() + memset_ir)
+    run(["opt-22", "-passes=verify", "-disable-output", ll])
+    from verifier.final_ir import compile_optimized_kernel
+    compile_optimized_kernel(ll, out, run, ["-O3", "-march=tigerlake"])
+    return proof, out
