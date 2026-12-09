@@ -108,6 +108,28 @@ def export_rust_ffi_crate(
             f"    unsafe {{ {symbol_name}(q.as_ptr(), k.as_ptr(), v.as_ptr(), o.as_mut_ptr(), bh as {rust_d}, s as {rust_d}, d as {rust_d}, scale); }}\n"
             "    Ok(())\n}\n"
         )
+    elif kind in ("fused_rmsnorm_f64", "fused_rmsnorm_bf16"):
+        rt = "u16" if kind.endswith("_bf16") else "f64"
+        et = "f32" if kind.endswith("_bf16") else "f64"
+        extern_sig = f"    pub fn {symbol_name}(x: *const {rt}, gamma: *const {rt}, y: *mut {rt}, rows: {rust_d}, d: {rust_d}, eps: {et});\n"
+        safe_fn = (
+            f"pub fn invoke_verified(x: &[{rt}], gamma: &[{rt}], y: &mut [{rt}], rows: usize, d: usize, eps: {et}) -> Result<(), &'static str> {{\n"
+            "    if eps <= 0.0 { return Err(\"NON_POSITIVE_EPSILON\"); }\n"
+            "    if x.len() != rows * d || gamma.len() != d || y.len() != rows * d { return Err(\"INVALID_NORM_DIMENSIONS\"); }\n"
+            f"    unsafe {{ {symbol_name}(x.as_ptr(), gamma.as_ptr(), y.as_mut_ptr(), rows as {rust_d}, d as {rust_d}, eps); }}\n"
+            "    Ok(())\n}\n"
+        )
+    elif kind in ("fused_layernorm_f64", "fused_layernorm_bf16"):
+        rt = "u16" if kind.endswith("_bf16") else "f64"
+        et = "f32" if kind.endswith("_bf16") else "f64"
+        extern_sig = f"    pub fn {symbol_name}(x: *const {rt}, gamma: *const {rt}, beta: *const {rt}, y: *mut {rt}, rows: {rust_d}, d: {rust_d}, eps: {et});\n"
+        safe_fn = (
+            f"pub fn invoke_verified(x: &[{rt}], gamma: &[{rt}], beta: &[{rt}], y: &mut [{rt}], rows: usize, d: usize, eps: {et}) -> Result<(), &'static str> {{\n"
+            "    if eps <= 0.0 { return Err(\"NON_POSITIVE_EPSILON\"); }\n"
+            "    if x.len() != rows * d || gamma.len() != d || beta.len() != d || y.len() != rows * d { return Err(\"INVALID_NORM_DIMENSIONS\"); }\n"
+            f"    unsafe {{ {symbol_name}(x.as_ptr(), gamma.as_ptr(), beta.as_ptr(), y.as_mut_ptr(), rows as {rust_d}, d as {rust_d}, eps); }}\n"
+            "    Ok(())\n}\n"
+        )
     elif kind == "transpose_2d":
         extern_sig = f"    pub fn {symbol_name}(a: *const f64, b: *mut f64, m: {rust_d}, n: {rust_d});\n"
         safe_fn = (

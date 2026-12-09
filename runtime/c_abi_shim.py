@@ -1,8 +1,20 @@
 """TASK-02 & R2-TASK-01: Native C-ABI Wrapper Generator supporting both 32-bit `int` and 64-bit `int64_t` dimensions."""
 import pathlib
 
+MEMREF1D_LL = "{ ptr, ptr, i64, [1 x i64], [1 x i64] }"
 MEMREF2D_LL = "{ ptr, ptr, i64, [2 x i64], [2 x i64] }"
 MEMREF3D_LL = "{ ptr, ptr, i64, [3 x i64], [3 x i64] }"
+
+def _pack_memref1d_ir(prefix: str, ptr_val: str, d0: str) -> str:
+    return (
+        f"  %{prefix}_d0 = insertvalue {MEMREF1D_LL} poison, ptr {ptr_val}, 0\n"
+        f"  %{prefix}_d1 = insertvalue {MEMREF1D_LL} %{prefix}_d0, ptr {ptr_val}, 1\n"
+        f"  %{prefix}_d2 = insertvalue {MEMREF1D_LL} %{prefix}_d1, i64 0, 2\n"
+        f"  %{prefix}_d3 = insertvalue {MEMREF1D_LL} %{prefix}_d2, i64 {d0}, 3, 0\n"
+        f"  %{prefix}_desc = insertvalue {MEMREF1D_LL} %{prefix}_d3, i64 1, 4, 0\n"
+        f"  %{prefix}_slot = alloca {MEMREF1D_LL}, align 8\n"
+        f"  store {MEMREF1D_LL} %{prefix}_desc, ptr %{prefix}_slot, align 8\n"
+    )
 
 def _pack_memref_ir(prefix: str, ptr_val: str, rows_val: str, cols_val: str) -> str:
     return (
@@ -80,6 +92,41 @@ def render_c_abi_shim_ir(
             + "  ret void\n}\n"
         )
         decl = f"void {export_name}(const {c_type} * restrict A, const {c_type} * restrict B, {c_type} * restrict C, {c_d});\n"
+        return ir, decl
+
+    if kernel_kind in ("fused_rmsnorm_f64", "fused_rmsnorm_bf16", "fused_layernorm_f64", "fused_layernorm_bf16"):
+        ll_d, conv_d, c_d = _dim_prologue(["Rows", "D"], dim_bits)
+        is_bf16 = kernel_kind.endswith("_bf16")
+        is_ln = "layernorm" in kernel_kind
+        c_ptr_t = "uint16_t" if is_bf16 else "double"
+        ll_eps_t = "float" if is_bf16 else "double"
+        c_eps_t = "float" if is_bf16 else "double"
+        ciface = f"_mlir_ciface_{kernel_kind}_kernel"
+        if is_ln:
+            ir = (
+                f"declare void @{ciface}(ptr, ptr, ptr, ptr, {ll_eps_t})\n"
+                f"define dso_local void @{export_name}(ptr %X, ptr %Gamma, ptr %Beta, ptr %Y, {ll_d}, {ll_eps_t} %eps) {{\n"
+                "entry:\n" + conv_d
+                + _pack_memref_ir("x", "%X", "%Rows", "%D")
+                + _pack_memref1d_ir("g", "%Gamma", "%D")
+                + _pack_memref1d_ir("b", "%Beta", "%D")
+                + _pack_memref_ir("y", "%Y", "%Rows", "%D")
+                + f"  call void @{ciface}(ptr %x_slot, ptr %g_slot, ptr %b_slot, ptr %y_slot, {ll_eps_t} %eps)\n"
+                + "  ret void\n}\n"
+            )
+            decl = f"void {export_name}(const {c_ptr_t} * restrict X, const {c_ptr_t} * restrict Gamma, const {c_ptr_t} * restrict Beta, {c_ptr_t} * restrict Y, {c_d}, {c_eps_t} eps);\n"
+        else:
+            ir = (
+                f"declare void @{ciface}(ptr, ptr, ptr, {ll_eps_t})\n"
+                f"define dso_local void @{export_name}(ptr %X, ptr %Gamma, ptr %Y, {ll_d}, {ll_eps_t} %eps) {{\n"
+                "entry:\n" + conv_d
+                + _pack_memref_ir("x", "%X", "%Rows", "%D")
+                + _pack_memref1d_ir("g", "%Gamma", "%D")
+                + _pack_memref_ir("y", "%Y", "%Rows", "%D")
+                + f"  call void @{ciface}(ptr %x_slot, ptr %g_slot, ptr %y_slot, {ll_eps_t} %eps)\n"
+                + "  ret void\n}\n"
+            )
+            decl = f"void {export_name}(const {c_ptr_t} * restrict X, const {c_ptr_t} * restrict Gamma, {c_ptr_t} * restrict Y, {c_d}, {c_eps_t} eps);\n"
         return ir, decl
 
     if kernel_kind == "batched_mha_attention_bf16":
@@ -226,7 +273,7 @@ def attach_c_abi_shim(
     ir_txt, c_decl = render_c_abi_shim_ir(export_name, kernel_kind, dtype=dtype, generalized=generalized, dim_bits=dim_bits)
     shim_ll.write_text(ir_txt, encoding="utf-8")
     run(["llc-22", "-O3", "-mcpu=tigerlake", "-relocation-model=pic", "-filetype=obj", shim_ll, "-o", shim_o])
-    link_flags = ["-lm"] if kernel_kind in ("batched_mha_attention", "batched_mha_attention_bf16") else ["-nostdlib", "-Wl,--no-undefined"]
+    link_flags = ["-lm"] if (kernel_kind in ("batched_mha_attention", "batched_mha_attention_bf16") or kernel_kind.startswith("fused_")) else ["-nostdlib", "-Wl,--no-undefined"]
     run([
         "clang-22", "-shared", *link_flags,
         "-Wl,--hash-style=both", "-Wl,-z,noexecstack", "-Wl,-z,relro",

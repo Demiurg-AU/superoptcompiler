@@ -92,3 +92,6 @@ superoptcompiler/
 
 ## 16. Release v0.47.0 Additions (Z3-Verified BF16 Batched Multi-Head Self-Attention)
  Adds batched_mha_fused_attention_bf16 (memref<?x?x?xbf16> with 16-lane f32 Safe Softmax accumulation, CLI compile-attention --dtype bf16, native uint16_t* C-ABI, and Rust FFI).
+
+## 17. Release v0.48.0 Additions (Z3-Verified Fused RMSNorm & LayerNorm on f64 and bf16)
+ Adds frontend/fused_norm_avx512.py (rmsnorm and layernorm on f64 and bf16 with Z3 eps > 0 division-by-zero freedom proof), CLI compile-norm, native C-ABI, and Rust FFI.
