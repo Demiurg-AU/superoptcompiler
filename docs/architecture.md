@@ -71,3 +71,6 @@ superoptcompiler/
 * **Unified Native-ABI Rust FFI Generator (`R2-TASK-02`):** Exports standalone Rust FFI crates across `u64`/`f32`/`f64` and tensor kernels directly over native C-ABI symbols.
 * **Cross-Tile Boundary Translation Validation (`R2-TASK-03`):** Extends differential validation beyond `kc=128` (`131x135x133`) to verify L1/L2 tile transitions.
 * **8x16 ZMM Packed-A+B Parallel GEMM (`R2-TASK-04`):** Implements 16-accumulator (`8x16` ZMM) micro-kernel with L1 `pack_A + pack_B` (`64 KB` stack budget) scaling to **99.35 GF/s** across 8 OS threads.
+
+## 10. Release v0.41.0 Additions (Section C Closure)
+* Vectorized 8x8 ZMM Pack-A Transpose (>100.17 GF/s on 8 threads) & ParametricAvx512Builder 3D Batched GEMM.
