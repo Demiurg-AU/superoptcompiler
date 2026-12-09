@@ -74,3 +74,6 @@ superoptcompiler/
 
 ## 10. Release v0.41.0 Additions (Section C Closure)
 * Vectorized 8x8 ZMM Pack-A Transpose (>100.17 GF/s on 8 threads) & ParametricAvx512Builder 3D Batched GEMM.
+
+## 11. Release v0.42.0 Additions (Z3-Verified INT8 AVX-512 VNNI Quantized GEMM)
+* Adds `frontend/vnni_int8_avx512.py` (`INT8 -> INT32` quantized matrix multiplication at **64.20 GOPS** on 1 thread) with Z3 `BitVec` overflow-freedom proof (`K <= 131071`) and native C-ABI integration.

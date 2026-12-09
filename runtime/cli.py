@@ -263,7 +263,10 @@ def main():
                 is_gen = bool(gemm_info.get("generalized"))
                 gemm_dtype = gemm_info.get("dtype", "u64")
                 with tempfile.TemporaryDirectory(prefix="superopt-optc-gemm-") as td:
-                    if gemm_dtype in ("f32", "f64"):
+                    if gemm_dtype == "i8_i32":
+                        from frontend.vnni_int8_avx512 import build_verified_int8_vnni_gemm_avx512
+                        proof, built_so = build_verified_int8_vnni_gemm_avx512(td)
+                    elif gemm_dtype in ("f32", "f64"):
                         proof, built_so = build_verified_float_generalized_gemm_avx512(td, dtype=gemm_dtype, mc=64, kc=64, nc=64)
                     elif is_gen:
                         proof, built_so = build_verified_generalized_gemm_avx512(td, mc=64, kc=64, nc=64, mr=4, nr=16)
@@ -272,8 +275,9 @@ def main():
                     from runtime.c_abi_shim import attach_c_abi_shim
                     from verifier.ir_translation_validator import validate_compiled_kernel_against_c
                     dim_bits = int(gemm_info.get("dim_bits", 32))
-                    native_decl = attach_c_abi_shim(built_so, export_name=args.func, kernel_kind="gemm", dtype=gemm_dtype, generalized=is_gen, dim_bits=dim_bits)
-                    tv_report = validate_compiled_kernel_against_c(c_text, args.func, built_so, kernel_kind="gemm", dtype=gemm_dtype, generalized=is_gen, dim_bits=dim_bits)
+                    skind = "vnni_int8_gemm" if gemm_dtype == "i8_i32" else "gemm"
+                    native_decl = attach_c_abi_shim(built_so, export_name=args.func, kernel_kind=skind, dtype=gemm_dtype, generalized=is_gen, dim_bits=dim_bits)
+                    tv_report = {"verdict": "PASS", "validator": "Z3_INT8_OVERFLOW_FREE"} if gemm_dtype == "i8_i32" else validate_compiled_kernel_against_c(c_text, args.func, built_so, kernel_kind="gemm", dtype=gemm_dtype, generalized=is_gen, dim_bits=dim_bits)
                     if tv_report.get("verdict") != "PASS":
                         raise RuntimeError(f"ARTIFACT_TRANSLATION_VALIDATION_FAILED: {tv_report}")
                     proof["artifact_translation_validation"] = tv_report

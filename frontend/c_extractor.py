@@ -188,16 +188,23 @@ def detect_c_gemm_2d(c_source: str, func_name: str) -> dict | None:
         if len(ptrs) == 3:
             dtype = "f32"
     if len(ptrs) != 3:
+        i8_ptrs = re.findall(r"int8_t\s*\*(?:\s*restrict)?\s*(\w+)", sig)
+        i32_ptrs = re.findall(r"int32_t\s*\*(?:\s*restrict)?\s*(\w+)", sig)
+        if len(i8_ptrs) == 2 and len(i32_ptrs) == 1:
+            ptrs = [i8_ptrs[0], i8_ptrs[1], i32_ptrs[0]]
+            dtype = "i8_i32"
+    if len(ptrs) != 3:
         return None
     a_name, b_name, c_name = ptrs
     fors = re.findall(r"for\s*\([^;]*?(\w+)\s*=\s*0\s*;\s*\1\s*<\s*(\w+)", body)
     if len(fors) != 3:
         return None
     (iv, m_sym), (jv, n_sym), (kv, k_sym) = fors
+    cast_opt = r"(?:\(\s*int32_t\s*\)\s*)?"
     prod = (
-        re.escape(a_name) + r"\s*\[\s*" + re.escape(iv) + r"\s*\*\s*" + re.escape(k_sym) + r"\s*\+\s*" + re.escape(kv) + r"\s*\]"
+        cast_opt + re.escape(a_name) + r"\s*\[\s*" + re.escape(iv) + r"\s*\*\s*" + re.escape(k_sym) + r"\s*\+\s*" + re.escape(kv) + r"\s*\]"
         + r"\s*\*\s*"
-        + re.escape(b_name) + r"\s*\[\s*" + re.escape(kv) + r"\s*\*\s*" + re.escape(n_sym) + r"\s*\+\s*" + re.escape(jv) + r"\s*\]"
+        + cast_opt + re.escape(b_name) + r"\s*\[\s*" + re.escape(kv) + r"\s*\*\s*" + re.escape(n_sym) + r"\s*\+\s*" + re.escape(jv) + r"\s*\]"
     )
     c_cell = re.escape(c_name) + r"\s*\[\s*" + re.escape(iv) + r"\s*\*\s*" + re.escape(n_sym) + r"\s*\+\s*" + re.escape(jv) + r"\s*\]"
     if re.search(c_cell + r"\s*\+=\s*" + prod, body, flags=re.S) or re.search(r"(\w+)\s*\+=\s*" + prod + r".*?" + c_cell + r"\s*=\s*\1", body, flags=re.S):
@@ -417,6 +424,8 @@ def detect_c_kernel_via_clang_ast(c_source: str, func_name: str) -> dict | None:
     ptr_types = [p["qualType"] for p in ptrs]
     if any("double" in t for t in ptr_types):
         dtype = "f64"
+    elif any("int8_t" in t or "signed char" in t for t in ptr_types):
+        dtype = "i8_i32"
     elif any("float" in t for t in ptr_types):
         dtype = "f32"
     else:
