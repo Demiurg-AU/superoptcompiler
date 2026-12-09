@@ -203,7 +203,12 @@ def main():
                         proof, built_so = build_verified_conv2d_avx512(td)
                         sig_str = "void _mlir_ciface_conv2d_kernel(void *In_memref, void *K_memref, void *Out_memref);\n"
                     from runtime.c_abi_shim import attach_c_abi_shim
+                    from verifier.ir_translation_validator import validate_compiled_kernel_against_c
                     native_decl = attach_c_abi_shim(built_so, export_name=args.func, kernel_kind=tkind, dtype="f64", generalized=False)
+                    tv_report = validate_compiled_kernel_against_c(c_text, args.func, built_so, kernel_kind=tkind, dtype="f64", generalized=False)
+                    if tv_report.get("verdict") != "PASS":
+                        raise RuntimeError(f"ARTIFACT_TRANSLATION_VALIDATION_FAILED: {tv_report}")
+                    proof["artifact_translation_validation"] = tv_report
                     sig_str = native_decl + sig_str
                     shutil.copy2(built_so, out_so)
                 so_sha = digest(out_so)
@@ -258,7 +263,12 @@ def main():
                     else:
                         proof, built_so = build_verified_cache_blocked_gemm_avx512(td, mc=64, kc=64, nc=64, mr=4, nr=16)
                     from runtime.c_abi_shim import attach_c_abi_shim
+                    from verifier.ir_translation_validator import validate_compiled_kernel_against_c
                     native_decl = attach_c_abi_shim(built_so, export_name=args.func, kernel_kind="gemm", dtype=gemm_dtype, generalized=is_gen)
+                    tv_report = validate_compiled_kernel_against_c(c_text, args.func, built_so, kernel_kind="gemm", dtype=gemm_dtype, generalized=is_gen)
+                    if tv_report.get("verdict") != "PASS":
+                        raise RuntimeError(f"ARTIFACT_TRANSLATION_VALIDATION_FAILED: {tv_report}")
+                    proof["artifact_translation_validation"] = tv_report
                     shutil.copy2(built_so, out_so)
                 so_sha = digest(out_so)
                 mca_report = analyze_so_mca(out_so)

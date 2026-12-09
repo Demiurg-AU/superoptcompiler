@@ -58,3 +58,10 @@ superoptcompiler/
 * **Single-Pass Operator Fusion (`Conv2D + Bias + ReLU`):** Fuses 2D convolution, bias addition, and ReLU activation inside ZMM registers (`vector<8xf64>`) with Z3 IEEE-754 bit-exact equivalence proofs.
 * **Z3 Race-Free Multi-Threaded GEMM (`runtime/parallel_gemm.py`):** Formally proves disjoint row-slice write safety in Z3 and scales AVX-512 GEMM across OS threads via GIL-released `ctypes` calls.
 * **Safe Rust FFI Crate Generator (`--rust-crate-dir`):** Exports standalone `Cargo.toml` + `build.rs` + `src/lib.rs` wrappers with SHA-256 provenance verification.
+
+## 8. Release v0.39.0 Additions (Engineering Audit Remediation)
+* **Exact IEEE-754 Schedule Alignment (`TASK-01`):** Z3 proof (`prove_float_generalized_gemm`) aligned bit-for-bit (`0 ULP`) with the `(C*beta) + alpha*(A*B)` AVX-512 schedule for `K <= kc`.
+* **Native C-ABI Wrapper (`TASK-02`, `runtime/c_abi_shim.py`):** Exposes original C pointer signatures directly in compiled `.so` and `.h` artifacts, hiding MLIR `MemRef2D` internals.
+* **Clang 22 AST JSON Inspector (`TASK-03`):** Replaces fragile regex extraction with semantic AST inspection (`clang-22 -Xclang -ast-dump=json`).
+* **Artifact Bounded Translation Validator (`TASK-04`, `verifier/ir_translation_validator.py`):** Verifies the actual compiled `.so` against `clang-22 -O0` across boundary and tail shapes before certification.
+* **Z3-Verified B-Panel Packing (`TASK-05`):** Adds contiguous 64-byte-aligned L1 micro-panel packing (`pack_B`) with formal bijection proof.

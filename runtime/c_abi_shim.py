@@ -30,84 +30,82 @@ def render_c_abi_shim_ir(
         if generalized or dtype in ("f32", "f64"):
             ir = (
                 f"declare void @_mlir_ciface_gemm_kernel(ptr, ptr, ptr, {ll_scalar}, {ll_scalar})\n"
-                f"define dso_local void @{export_name}(ptr %A, ptr %B, ptr %C, i64 %M, i64 %N, i64 %K, {ll_scalar} %alpha, {ll_scalar} %beta) {{\n"
-                "entry:\n"
+                f"define dso_local void @{export_name}(ptr %A, ptr %B, ptr %C, i32 %M32, i32 %N32, i32 %K32, {ll_scalar} %alpha, {ll_scalar} %beta) {{\n"
+                "entry:\n  %M = sext i32 %M32 to i64\n  %N = sext i32 %N32 to i64\n  %K = sext i32 %K32 to i64\n"
                 + _pack_memref_ir("a", "%A", "%M", "%K")
                 + _pack_memref_ir("b", "%B", "%K", "%N")
                 + _pack_memref_ir("c", "%C", "%M", "%N")
                 + f"  call void @_mlir_ciface_gemm_kernel(ptr %a_slot, ptr %b_slot, ptr %c_slot, {ll_scalar} %alpha, {ll_scalar} %beta)\n"
                 + "  ret void\n}\n"
             )
-            decl = f"void {export_name}(const {c_type} * restrict A, const {c_type} * restrict B, {c_type} * restrict C, int64_t M, int64_t N, int64_t K, {c_type} alpha, {c_type} beta);\n"
+            decl = f"void {export_name}(const {c_type} * restrict A, const {c_type} * restrict B, {c_type} * restrict C, int M, int N, int K, {c_type} alpha, {c_type} beta);\n"
             return ir, decl
         ir = (
             "declare void @_mlir_ciface_gemm_kernel(ptr, ptr, ptr)\n"
-            f"define dso_local void @{export_name}(ptr %A, ptr %B, ptr %C, i64 %M, i64 %N, i64 %K) {{\n"
-            "entry:\n"
+            f"define dso_local void @{export_name}(ptr %A, ptr %B, ptr %C, i32 %M32, i32 %N32, i32 %K32) {{\n"
+            "entry:\n  %M = sext i32 %M32 to i64\n  %N = sext i32 %N32 to i64\n  %K = sext i32 %K32 to i64\n"
             + _pack_memref_ir("a", "%A", "%M", "%K")
             + _pack_memref_ir("b", "%B", "%K", "%N")
             + _pack_memref_ir("c", "%C", "%M", "%N")
             + "  call void @_mlir_ciface_gemm_kernel(ptr %a_slot, ptr %b_slot, ptr %c_slot)\n"
             + "  ret void\n}\n"
         )
-        decl = f"void {export_name}(const {c_type} * restrict A, const {c_type} * restrict B, {c_type} * restrict C, int64_t M, int64_t N, int64_t K);\n"
+        decl = f"void {export_name}(const {c_type} * restrict A, const {c_type} * restrict B, {c_type} * restrict C, int M, int N, int K);\n"
         return ir, decl
 
     if kernel_kind == "transpose_2d":
         ir = (
             "declare void @_mlir_ciface_transpose_kernel(ptr, ptr)\n"
-            f"define dso_local void @{export_name}(ptr %A, ptr %B, i64 %M, i64 %N) {{\n"
-            "entry:\n"
+            f"define dso_local void @{export_name}(ptr %A, ptr %B, i32 %M32, i32 %N32) {{\n"
+            "entry:\n  %M = sext i32 %M32 to i64\n  %N = sext i32 %N32 to i64\n"
             + _pack_memref_ir("a", "%A", "%M", "%N")
             + _pack_memref_ir("b", "%B", "%N", "%M")
             + "  call void @_mlir_ciface_transpose_kernel(ptr %a_slot, ptr %b_slot)\n"
             + "  ret void\n}\n"
         )
-        decl = f"void {export_name}(const double * restrict A, double * restrict B, int64_t M, int64_t N);\n"
+        decl = f"void {export_name}(const double * restrict A, double * restrict B, int M, int N);\n"
         return ir, decl
 
     if kernel_kind == "conv2d":
         ir = (
             "declare void @_mlir_ciface_conv2d_kernel(ptr, ptr, ptr)\n"
-            f"define dso_local void @{export_name}(ptr %In, ptr %K, ptr %Out, i64 %Hout, i64 %Wout, i64 %Win, i64 %Kh, i64 %Kw) {{\n"
-            "entry:\n"
-            "  %Hin = add i64 %Hout, %Kh\n"
+            f"define dso_local void @{export_name}(ptr %In, ptr %K, ptr %Out, i32 %Hout32, i32 %Wout32, i32 %Win32, i32 %Kh32, i32 %Kw32) {{\n"
+            "entry:\n  %Hout = sext i32 %Hout32 to i64\n  %Wout = sext i32 %Wout32 to i64\n  %Win = sext i32 %Win32 to i64\n  %Kh = sext i32 %Kh32 to i64\n  %Kw = sext i32 %Kw32 to i64\n  %Hin = add i64 %Hout, %Kh\n"
             + _pack_memref_ir("in", "%In", "%Hin", "%Win")
             + _pack_memref_ir("k", "%K", "%Kh", "%Kw")
             + _pack_memref_ir("out", "%Out", "%Hout", "%Wout")
             + "  call void @_mlir_ciface_conv2d_kernel(ptr %in_slot, ptr %k_slot, ptr %out_slot)\n"
             + "  ret void\n}\n"
         )
-        decl = f"void {export_name}(const double * restrict In, const double * restrict K, double * restrict Out, int64_t Hout, int64_t Wout, int64_t Win, int64_t Kh, int64_t Kw);\n"
+        decl = f"void {export_name}(const double * restrict In, const double * restrict K, double * restrict Out, int Hout, int Wout, int Win, int Kh, int Kw);\n"
         return ir, decl
 
     if kernel_kind == "conv2d_bias_relu":
         ir = (
             "declare void @_mlir_ciface_conv2d_bias_relu_kernel(ptr, ptr, double, ptr)\n"
-            f"define dso_local void @{export_name}(ptr %In, ptr %K, ptr %Out, i64 %Hout, i64 %Wout, i64 %Win, i64 %Kh, i64 %Kw, double %bias) {{\n"
-            "entry:\n"
-            "  %Hin = add i64 %Hout, %Kh\n"
+            f"define dso_local void @{export_name}(ptr %In, ptr %K, ptr %Out, i32 %Hout32, i32 %Wout32, i32 %Win32, i32 %Kh32, i32 %Kw32, double %bias) {{\n"
+            "entry:\n  %Hout = sext i32 %Hout32 to i64\n  %Wout = sext i32 %Wout32 to i64\n  %Win = sext i32 %Win32 to i64\n  %Kh = sext i32 %Kh32 to i64\n  %Kw = sext i32 %Kw32 to i64\n  %Hin = add i64 %Hout, %Kh\n"
             + _pack_memref_ir("in", "%In", "%Hin", "%Win")
             + _pack_memref_ir("k", "%K", "%Kh", "%Kw")
             + _pack_memref_ir("out", "%Out", "%Hout", "%Wout")
             + "  call void @_mlir_ciface_conv2d_bias_relu_kernel(ptr %in_slot, ptr %k_slot, double %bias, ptr %out_slot)\n"
             + "  ret void\n}\n"
         )
-        decl = f"void {export_name}(const double * restrict In, const double * restrict K, double * restrict Out, int64_t Hout, int64_t Wout, int64_t Win, int64_t Kh, int64_t Kw, double bias);\n"
+        decl = f"void {export_name}(const double * restrict In, const double * restrict K, double * restrict Out, int Hout, int Wout, int Win, int Kh, int Kw, double bias);\n"
         return ir, decl
 
     if kernel_kind in ("maxpool2d", "avgpool2d"):
         pmode = "max" if kernel_kind == "maxpool2d" else "avg"
         ir = (
             f"declare void @_mlir_ciface_{pmode}pool2d_kernel(ptr, ptr, i64, i64, i64)\n"
-            f"define dso_local void @{export_name}(ptr %In, ptr %Out, i64 %Hin, i64 %Win, i64 %Hout, i64 %Wout, i64 %Kh, i64 %Kw, i64 %stride) {{\n"
-            "entry:\n"
+            f"define dso_local void @{export_name}(ptr %In, ptr %Out, i32 %Hin32, i32 %Win32, i32 %Hout32, i32 %Wout32, i32 %Kh32, i32 %Kw32, i32 %stride32) {{\n"
+            "entry:\n  %Hin = sext i32 %Hin32 to i64\n  %Win = sext i32 %Win32 to i64\n  %Hout = sext i32 %Hout32 to i64\n  %Wout = sext i32 %Wout32 to i64\n  %Kh = sext i32 %Kh32 to i64\n  %Kw = sext i32 %Kw32 to i64\n  %stride = sext i32 %stride32 to i64\n"
             + _pack_memref_ir("in", "%In", "%Hin", "%Win")
             + _pack_memref_ir("out", "%Out", "%Hout", "%Wout")
             + f"  call void @_mlir_ciface_{pmode}pool2d_kernel(ptr %in_slot, ptr %out_slot, i64 %Kh, i64 %Kw, i64 %stride)\n"
             + "  ret void\n}\n"
         )
-        decl = f"void {export_name}(const double * restrict In, double * restrict Out, int64_t Hin, int64_t Win, int64_t Hout, int64_t Wout, int64_t Kh, int64_t Kw, int64_t stride);\n"
+        decl = f"void {export_name}(const double * restrict In, double * restrict Out, int Hin, int Win, int Hout, int Wout, int Kh, int Kw, int stride);\n"
         return ir, decl
 
     raise ValueError(f"UNSUPPORTED_SHIM_KERNEL: {kernel_kind}")
