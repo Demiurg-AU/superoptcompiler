@@ -98,6 +98,21 @@ def render_c_abi_shim_ir(
         decl = f"void {export_name}(const double * restrict Q, const double * restrict K, const double * restrict V, double * restrict O, {c_d}, double scale);\n"
         return ir, decl
 
+    if kernel_kind == "bf16_gemm":
+        ll_d, conv_d, c_d = _dim_prologue(["M", "N", "K"], dim_bits)
+        ir = (
+            "declare void @_mlir_ciface_bf16_gemm_f32_kernel(ptr, ptr, ptr, float, float)\n"
+            f"define dso_local void @{export_name}(ptr %A, ptr %B, ptr %C, {ll_d}, float %alpha, float %beta) {{\n"
+            "entry:\n" + conv_d
+            + _pack_memref_ir("a", "%A", "%M", "%K")
+            + _pack_memref_ir("b", "%B", "%K", "%N")
+            + _pack_memref_ir("c", "%C", "%M", "%N")
+            + "  call void @_mlir_ciface_bf16_gemm_f32_kernel(ptr %a_slot, ptr %b_slot, ptr %c_slot, float %alpha, float %beta)\n"
+            + "  ret void\n}\n"
+        )
+        decl = f"void {export_name}(const uint16_t * restrict A, const uint16_t * restrict B, float * restrict C, {c_d}, float alpha, float beta);\n"
+        return ir, decl
+
     if kernel_kind == "vnni_int8_gemm":
         ll_d, conv_d, c_d = _dim_prologue(["M", "N", "K"], dim_bits)
         ir = (

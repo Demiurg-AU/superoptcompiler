@@ -86,3 +86,6 @@ superoptcompiler/
 
 ## 14. Release v0.45.0 Additions (Z3-Verified BF16 AVX-512 GEMM & CLI Batched Multi-Head Attention)
 * Adds frontend/bf16_avx512.py (bf16 -> f32 AVX-512 GEMM with Z3 bit-embedding proof) and compile-attention CLI command for 3D Batched Multi-Head Self-Attention with native C-ABI.
+
+## 15. Release v0.46.0 Additions (CLI compile-bf16, optimize-c BF16 Autodetect & Rust FFI for Attention/GPU)
+ Adds compile-bf16 CLI subcommand, bf16 autodetect in optimize-c, and Rust FFI crate exporters for bf16_gemm, batched_mha_attention, and NVIDIA PTX kernels.
