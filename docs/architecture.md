@@ -80,3 +80,6 @@ superoptcompiler/
 
 ## 12. Release v0.43.0 Additions (Z3-Verified Fused Single-Pass Safe Self-Attention)
 * Adds frontend/fused_attention_avx512.py (Q * K^T -> Scale -> Safe Softmax -> V) with Z3 overflow-freedom & shift-invariance proof.
+
+## 13. Release v0.44.0 Additions (Z3-Verified GPU / CUDA PTX Backend)
+* Adds `backend/gpu_ptx_backend.py` (`nvptx64-nvidia-cuda` PTX ISA generation via `llc-22 -march=nvptx64`) with Z3 formal proofs of 2D grid out-of-bounds freedom and write-race freedom.
