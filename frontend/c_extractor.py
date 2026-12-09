@@ -321,3 +321,80 @@ def detect_c_tensor_kernel(c_source: str, func_name: str) -> dict | None:
             }
 
     return None
+
+
+def inspect_c_function_clang_ast(c_source: str, func_name: str) -> dict | None:
+    """TASK-03: Parse C source via clang-22 -Xclang -ast-dump=json to extract exact AST parameters, loops, and ops."""
+    import json
+    import shutil
+    import subprocess
+    import tempfile
+
+    if not shutil.which("clang-22"):
+        return None
+    with tempfile.TemporaryDirectory(prefix="superopt-ast-") as td:
+        src = pathlib.Path(td) / "kernel.c"
+        # Prepend stdint.h if uint64_t/int64_t used without include
+        prefix = "#include <stdint.h>\n" if ("uint64_t" in c_source or "int64_t" in c_source) and "stdint.h" not in c_source else ""
+        src.write_text(prefix + c_source, encoding="utf-8")
+        proc = subprocess.run(
+            ["clang-22", "-fsyntax-only", "-Xclang", "-ast-dump=json", str(src)],
+            capture_output=True,
+            text=True,
+        )
+        if proc.returncode != 0 or not proc.stdout.strip():
+            return None
+        ast_root = json.loads(proc.stdout)
+
+    fn_node = None
+    for node in ast_root.get("inner", []):
+        if node.get("kind") == "FunctionDecl" and node.get("name") == func_name and "inner" in node:
+            fn_node = node
+            break
+    if fn_node is None:
+        return None
+
+    params = []
+    body_node = None
+    for child in fn_node.get("inner", []):
+        if child.get("kind") == "ParmVarDecl":
+            qtype = child.get("type", {}).get("qualType", "")
+            params.append({"name": child.get("name", ""), "qualType": qtype})
+        elif child.get("kind") == "CompoundStmt":
+            body_node = child
+
+    if body_node is None:
+        return None
+
+    for_loops = []
+    ops = set()
+
+    def _walk(n):
+        if not isinstance(n, dict):
+            return
+        k = n.get("kind", "")
+        if k == "ForStmt":
+            for_loops.append(n)
+        elif k in ("IfStmt", "ConditionalOperator"):
+            ops.add("branch_or_select")
+        elif k == "BinaryOperator":
+            ops.add(f"binop:{n.get('opcode', '')}")
+        elif k == "CompoundAssignOperator":
+            ops.add(f"assignop:{n.get('opcode', '')}")
+        elif k == "CallExpr":
+            ops.add("call")
+        for sub in n.get("inner", []):
+            _walk(sub)
+
+    _walk(body_node)
+    ptr_params = [p for p in params if "*" in p["qualType"]]
+    scalar_params = [p for p in params if "*" not in p["qualType"]]
+    return {
+        "parser": "clang-22-ast-json",
+        "function": func_name,
+        "params": params,
+        "pointer_params": ptr_params,
+        "scalar_params": scalar_params,
+        "for_loop_count": len(for_loops),
+        "ops": sorted(ops),
+    }
