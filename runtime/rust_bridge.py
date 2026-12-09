@@ -90,6 +90,15 @@ def export_rust_ffi_crate(
             f"    unsafe {{ {symbol_name}(a.as_ptr(), b.as_ptr(), c.as_mut_ptr(), m as {rust_d}, n as {rust_d}, k as {rust_d}, alpha, beta); }}\n"
             "    Ok(())\n}\n"
         )
+    elif kind == "batched_mha_attention_bf16":
+        extern_sig = f"    pub fn {symbol_name}(q: *const u16, k: *const u16, v: *const u16, o: *mut u16, bh: {rust_d}, s: {rust_d}, d: {rust_d}, scale: f32);\n"
+        safe_fn = (
+            "pub fn invoke_verified(q: &[u16], k: &[u16], v: &[u16], o: &mut [u16], bh: usize, s: usize, d: usize, scale: f32) -> Result<(), &'static str> {\n"
+            "    let total = bh * s * d;\n"
+            "    if q.len() != total || k.len() != total || v.len() != total || o.len() != total { return Err(\"INVALID_ATTENTION_DIMENSIONS\"); }\n"
+            f"    unsafe {{ {symbol_name}(q.as_ptr(), k.as_ptr(), v.as_ptr(), o.as_mut_ptr(), bh as {rust_d}, s as {rust_d}, d as {rust_d}, scale); }}\n"
+            "    Ok(())\n}\n"
+        )
     elif kind == "batched_mha_attention":
         extern_sig = f"    pub fn {symbol_name}(q: *const f64, k: *const f64, v: *const f64, o: *mut f64, bh: {rust_d}, s: {rust_d}, d: {rust_d}, scale: f64);\n"
         safe_fn = (

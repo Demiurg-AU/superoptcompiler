@@ -89,3 +89,6 @@ superoptcompiler/
 
 ## 15. Release v0.46.0 Additions (CLI compile-bf16, optimize-c BF16 Autodetect & Rust FFI for Attention/GPU)
  Adds compile-bf16 CLI subcommand, bf16 autodetect in optimize-c, and Rust FFI crate exporters for bf16_gemm, batched_mha_attention, and NVIDIA PTX kernels.
+
+## 16. Release v0.47.0 Additions (Z3-Verified BF16 Batched Multi-Head Self-Attention)
+ Adds batched_mha_fused_attention_bf16 (memref<?x?x?xbf16> with 16-lane f32 Safe Softmax accumulation, CLI compile-attention --dtype bf16, native uint16_t* C-ABI, and Rust FFI).

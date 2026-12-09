@@ -86,6 +86,7 @@ def main():
 
     p_attn = commands.add_parser("compile-attention", help="Compile Z3-verified Batched Multi-Head Self-Attention AVX-512 .so + .h + cert")
     p_attn.add_argument("--func", default="batched_mha_attention", help="Native C-ABI exported function name")
+    p_attn.add_argument("--dtype", choices=["f64", "bf16"], default="f64", help="Attention tensor element type (f64 or bf16)")
     p_attn.add_argument("--max-seq-len", type=int, default=2048, help="Maximum sequence length supported in L1 score buffer")
     p_attn.add_argument("-o", "--output", required=True, help="Output shared library .so path")
     p_attn.add_argument("--header", default=None, help="Optional output C header path")
@@ -209,15 +210,20 @@ def main():
             return 0
 
         elif args.command == "compile-attention":
-            from frontend.fused_attention_avx512 import build_verified_batched_mha_attention_avx512
+            from frontend.fused_attention_avx512 import build_verified_batched_mha_attention_avx512, build_verified_batched_mha_attention_bf16_avx512
             from runtime.c_abi_shim import attach_c_abi_shim
+            attn_dt = getattr(args, "dtype", "f64")
+            attn_kind = "batched_mha_attention_bf16" if attn_dt == "bf16" else "batched_mha_attention"
             out_so = pathlib.Path(args.output).resolve()
             out_so.parent.mkdir(parents=True, exist_ok=True)
             out_hdr = pathlib.Path(args.header).resolve() if args.header else out_so.with_suffix(".h")
             out_cert = pathlib.Path(args.cert).resolve() if args.cert else pathlib.Path(str(out_so) + ".cert.json")
             with tempfile.TemporaryDirectory(prefix="superopt-attn-") as td:
-                proof, built_so = build_verified_batched_mha_attention_avx512(td, max_seq_len=args.max_seq_len)
-                native_decl = attach_c_abi_shim(built_so, export_name=args.func, kernel_kind="batched_mha_attention", dtype="f64", generalized=False, dim_bits=32)
+                if attn_dt == "bf16":
+                    proof, built_so = build_verified_batched_mha_attention_bf16_avx512(td, max_seq_len=args.max_seq_len)
+                else:
+                    proof, built_so = build_verified_batched_mha_attention_avx512(td, max_seq_len=args.max_seq_len)
+                native_decl = attach_c_abi_shim(built_so, export_name=args.func, kernel_kind=attn_kind, dtype=attn_dt, generalized=False, dim_bits=32)
                 shutil.copy2(built_so, out_so)
             so_sha = digest(out_so)
             cert_obj = {
@@ -245,7 +251,7 @@ def main():
             }
             if getattr(args, "rust_crate_dir", None):
                 from runtime.rust_bridge import export_rust_ffi_crate
-                result["rust_crate"] = export_rust_ffi_crate(so_path=out_so, out_dir=args.rust_crate_dir, crate_name=f"superopt_{args.func}", symbol_name=args.func, kind="batched_mha_attention", dtype="f64", generalized=False, dim_bits=32)
+                result["rust_crate"] = export_rust_ffi_crate(so_path=out_so, out_dir=args.rust_crate_dir, crate_name=f"superopt_{args.func}", symbol_name=args.func, kind=attn_kind, dtype=attn_dt, generalized=False, dim_bits=32)
             print(json.dumps(result, indent=2))
             return 0
 

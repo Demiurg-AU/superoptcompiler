@@ -82,6 +82,22 @@ def render_c_abi_shim_ir(
         decl = f"void {export_name}(const {c_type} * restrict A, const {c_type} * restrict B, {c_type} * restrict C, {c_d});\n"
         return ir, decl
 
+    if kernel_kind == "batched_mha_attention_bf16":
+        ll_d, conv_d, c_d = _dim_prologue(["BH", "S", "D"], dim_bits)
+        ir = (
+            "declare void @_mlir_ciface_batched_mha_fused_attention_bf16_kernel(ptr, ptr, ptr, ptr, float)\n"
+            f"define dso_local void @{export_name}(ptr %Q, ptr %K, ptr %V, ptr %O, {ll_d}, float %scale) {{\n"
+            "entry:\n" + conv_d
+            + _pack_memref3d_ir("q", "%Q", "%BH", "%S", "%D")
+            + _pack_memref3d_ir("k", "%K", "%BH", "%S", "%D")
+            + _pack_memref3d_ir("v", "%V", "%BH", "%S", "%D")
+            + _pack_memref3d_ir("o", "%O", "%BH", "%S", "%D")
+            + "  call void @_mlir_ciface_batched_mha_fused_attention_bf16_kernel(ptr %q_slot, ptr %k_slot, ptr %v_slot, ptr %o_slot, float %scale)\n"
+            + "  ret void\n}\n"
+        )
+        decl = f"void {export_name}(const uint16_t * restrict Q, const uint16_t * restrict K, const uint16_t * restrict V, uint16_t * restrict O, {c_d}, float scale);\n"
+        return ir, decl
+
     if kernel_kind == "batched_mha_attention":
         ll_d, conv_d, c_d = _dim_prologue(["BH", "S", "D"], dim_bits)
         ir = (
@@ -210,7 +226,7 @@ def attach_c_abi_shim(
     ir_txt, c_decl = render_c_abi_shim_ir(export_name, kernel_kind, dtype=dtype, generalized=generalized, dim_bits=dim_bits)
     shim_ll.write_text(ir_txt, encoding="utf-8")
     run(["llc-22", "-O3", "-mcpu=tigerlake", "-relocation-model=pic", "-filetype=obj", shim_ll, "-o", shim_o])
-    link_flags = ["-lm"] if kernel_kind == "batched_mha_attention" else ["-nostdlib", "-Wl,--no-undefined"]
+    link_flags = ["-lm"] if kernel_kind in ("batched_mha_attention", "batched_mha_attention_bf16") else ["-nostdlib", "-Wl,--no-undefined"]
     run([
         "clang-22", "-shared", *link_flags,
         "-Wl,--hash-style=both", "-Wl,-z,noexecstack", "-Wl,-z,relro",
