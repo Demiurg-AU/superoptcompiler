@@ -108,3 +108,14 @@ def test_r2_task04_8x16_packed_ab_parallel_with_tails(tmp_path):
     C_out = C0.copy()
     ex.run_f64(A, B, C_out, alpha=1.25, beta=-0.5)
     np.testing.assert_allclose(C_out, 1.25 * (A @ B) - 0.5 * C0, rtol=1e-11, atol=1e-11)
+
+def test_section_b1_alive2_llvm_ir_translation_verifier(tmp_path):
+    from verifier.ir_translation_validator import verify_llvm_ir_pass_with_alive2
+    src = tmp_path / "src.ll"
+    opt = tmp_path / "opt.ll"
+    bad = tmp_path / "bad.ll"
+    src.write_text("define i64 @f(i64 %x) {\n  %a = add i64 %x, %x\n  ret i64 %a\n}\n")
+    opt.write_text("define i64 @f(i64 %x) {\n  %a = shl i64 %x, 1\n  ret i64 %a\n}\n")
+    bad.write_text("define i64 @f(i64 %x) {\n  %a = add i64 %x, 1\n  ret i64 %a\n}\n")
+    assert verify_llvm_ir_pass_with_alive2(src, opt)["verdict"] == "PASS"
+    assert verify_llvm_ir_pass_with_alive2(src, bad)["verdict"] == "FAIL"

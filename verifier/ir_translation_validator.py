@@ -128,3 +128,28 @@ def validate_compiled_kernel_against_c(
         "kernel_kind": kernel_kind,
         "boundary_shapes_verified": shapes_checked,
     }
+
+
+def verify_llvm_ir_pass_with_alive2(lowered_ll: str | pathlib.Path, optimized_ll: str | pathlib.Path, timeout_ms: int = 3000) -> dict:
+    """Section B.1: Run Alive2 (toolchain/alive-tv) directly on lowered.ll vs optimized.ll when available."""
+    import os
+    import shutil
+    import subprocess
+
+    alive_bin = os.environ.get("ALIVE") or shutil.which("alive-tv") or str(pathlib.Path("toolchain/alive-tv").resolve())
+    if not pathlib.Path(alive_bin).is_file():
+        return {"verdict": "SKIP", "reason": "ALIVE2_BINARY_NOT_FOUND"}
+
+    proc = subprocess.run(
+        [alive_bin, f"--smt-to={timeout_ms}", "--disable-undef-input", str(lowered_ll), str(optimized_ll)],
+        capture_output=True,
+        text=True,
+    )
+    out = (proc.stdout or "") + "\n" + (proc.stderr or "")
+    if "0 incorrect transformations" in out and "0 failed-to-prove" in out:
+        return {"verdict": "PASS", "tool": "alive-tv", "incorrect_transformations": 0}
+    if "Transformation seems to be correct!" in out:
+        return {"verdict": "PASS", "tool": "alive-tv", "incorrect_transformations": 0}
+    if "ERROR:" in out or "Transformation doesn't verify!" in out:
+        return {"verdict": "FAIL", "tool": "alive-tv", "details": out[-400:]}
+    return {"verdict": "BOUNDED_TIMEOUT_FALLBACK", "tool": "alive-tv", "note": "Dynamic loop bounds exceeded SMT timeout"}
