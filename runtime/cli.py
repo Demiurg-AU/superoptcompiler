@@ -175,12 +175,25 @@ def main():
             out_ptx = pathlib.Path(args.output).resolve()
             out_ptx.parent.mkdir(parents=True, exist_ok=True)
             out_cert = pathlib.Path(args.cert).resolve() if args.cert else pathlib.Path(str(out_ptx) + ".cert.json")
+            from backend.gpu_ptx_backend import render_cuda_driver_wrapper
+            out_hdr = out_ptx.with_suffix(".h")
+            out_c = out_ptx.with_suffix(".driver.c")
             with tempfile.TemporaryDirectory(prefix="superopt-gpu-ptx-") as td:
                 proof, built_ptx = build_verified_gpu_ptx_gemm(
                     td, kernel_name=args.kernel, sm_arch=args.sm, block_x=args.block_x, block_y=args.block_y
                 )
                 shutil.copy2(built_ptx, out_ptx)
             ptx_sha = digest(out_ptx)
+            hdr_txt, drv_txt = render_cuda_driver_wrapper(
+                kernel_name=args.kernel,
+                ptx_filename=out_ptx.name,
+                sm_arch=args.sm,
+                block_x=args.block_x,
+                block_y=args.block_y,
+                ptx_sha256=ptx_sha,
+            )
+            out_hdr.write_text(hdr_txt)
+            out_c.write_text(drv_txt)
             cert_obj = {
                 "schema_version": VERSION,
                 "compiler_version": VERSION,
@@ -188,6 +201,8 @@ def main():
                 "sm_arch": args.sm,
                 "output_ptx": str(out_ptx),
                 "output_ptx_sha256": ptx_sha,
+                "cuda_driver_header": str(out_hdr),
+                "cuda_driver_source": str(out_c),
                 "z3_proof": proof,
             }
             out_cert.write_text(json.dumps(cert_obj, indent=2))
@@ -197,6 +212,8 @@ def main():
                 "sm_arch": args.sm,
                 "output_ptx": str(out_ptx),
                 "output_ptx_sha256": ptx_sha,
+                "cuda_driver_header": str(out_hdr),
+                "cuda_driver_source": str(out_c),
                 "certificate": str(out_cert),
                 "certificate_sha256": digest(out_cert),
                 "z3_proof": proof,
