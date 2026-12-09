@@ -17,3 +17,28 @@ def test_build_verified_nvidia_ptx_kernel_via_llc22(tmp_path):
     assert ".visible .entry superopt_gpu_gemm_f32" in ptx_txt
     assert "%ctaid.x" in ptx_txt and "%tid.x" in ptx_txt
     assert "fma.rn.f32" in ptx_txt or "mul.rn.f32" in ptx_txt
+
+def test_cli_compile_gpu_ptx_command(tmp_path):
+    import json
+    import subprocess
+    import sys
+
+    out_ptx = tmp_path / "gemm_sm89.ptx"
+    proc = subprocess.run(
+        [
+            sys.executable, "-m", "runtime.cli", "compile-gpu",
+            "--kernel", "my_custom_gemm", "--sm", "sm_89",
+            "--block-x", "32", "--block-y", "8",
+            "-o", str(out_ptx),
+        ],
+        capture_output=True, text=True, check=True,
+    )
+    res = json.loads(proc.stdout)
+    assert res["verdict"] == "PASS"
+    assert res["sm_arch"] == "sm_89"
+    assert res["z3_proof"]["gpu_oob_free"] is True
+    assert res["z3_proof"]["gpu_write_race_free"] is True
+    assert out_ptx.is_file()
+    assert ".visible .entry my_custom_gemm" in out_ptx.read_text()
+    cert = json.loads((tmp_path / "gemm_sm89.ptx.cert.json").read_text())
+    assert cert["output_ptx_sha256"] == res["output_ptx_sha256"]

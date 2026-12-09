@@ -77,6 +77,14 @@ def main():
         required=True,
     )
 
+    p_gpu = commands.add_parser("compile-gpu", help="Compile Z3-verified NVIDIA CUDA PTX kernel (.ptx + .cert.json)")
+    p_gpu.add_argument("--kernel", default="superopt_gpu_gemm_f32", help="CUDA PTX kernel entry symbol name")
+    p_gpu.add_argument("--sm", default="sm_80", help="Target NVIDIA SM architecture (e.g., sm_75, sm_80, sm_89, sm_90)")
+    p_gpu.add_argument("--block-x", type=int, default=16, help="CUDA thread block X dimension")
+    p_gpu.add_argument("--block-y", type=int, default=16, help="CUDA thread block Y dimension")
+    p_gpu.add_argument("-o", "--output", required=True, help="Output .ptx path")
+    p_gpu.add_argument("--cert", default=None, help="Optional output certificate JSON path")
+
     opt_c = commands.add_parser(
         "optimize-c",
         help="Extract C loop/branch kernel, verify with Z3, and compile AVX-512 .so + kernel.h + certificate",
@@ -161,6 +169,40 @@ def main():
                     ),
                 ]
             )
+
+        elif args.command == "compile-gpu":
+            from backend.gpu_ptx_backend import build_verified_gpu_ptx_gemm
+            out_ptx = pathlib.Path(args.output).resolve()
+            out_ptx.parent.mkdir(parents=True, exist_ok=True)
+            out_cert = pathlib.Path(args.cert).resolve() if args.cert else pathlib.Path(str(out_ptx) + ".cert.json")
+            with tempfile.TemporaryDirectory(prefix="superopt-gpu-ptx-") as td:
+                proof, built_ptx = build_verified_gpu_ptx_gemm(
+                    td, kernel_name=args.kernel, sm_arch=args.sm, block_x=args.block_x, block_y=args.block_y
+                )
+                shutil.copy2(built_ptx, out_ptx)
+            ptx_sha = digest(out_ptx)
+            cert_obj = {
+                "schema_version": VERSION,
+                "compiler_version": VERSION,
+                "kernel_name": args.kernel,
+                "sm_arch": args.sm,
+                "output_ptx": str(out_ptx),
+                "output_ptx_sha256": ptx_sha,
+                "z3_proof": proof,
+            }
+            out_cert.write_text(json.dumps(cert_obj, indent=2))
+            result = {
+                "verdict": "PASS",
+                "kernel_name": args.kernel,
+                "sm_arch": args.sm,
+                "output_ptx": str(out_ptx),
+                "output_ptx_sha256": ptx_sha,
+                "certificate": str(out_cert),
+                "certificate_sha256": digest(out_cert),
+                "z3_proof": proof,
+            }
+            print(json.dumps(result, indent=2))
+            return 0
 
         elif args.command == "optimize-c":
             from frontend.c_extractor import compile_c_source_avx512, detect_c_gemm_2d
