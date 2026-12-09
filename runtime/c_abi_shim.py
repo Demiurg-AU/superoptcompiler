@@ -1,4 +1,4 @@
-"""TASK-02: Native C-ABI Wrapper Generator (hides MLIR MemRef2D behind standard C pointer signatures)."""
+"""TASK-02 & R2-TASK-01: Native C-ABI Wrapper Generator supporting both 32-bit `int` and 64-bit `int64_t` dimensions."""
 import pathlib
 
 MEMREF2D_LL = "{ ptr, ptr, i64, [2 x i64], [2 x i64] }"
@@ -16,101 +16,126 @@ def _pack_memref_ir(prefix: str, ptr_val: str, rows_val: str, cols_val: str) -> 
         f"  store {MEMREF2D_LL} %{prefix}_desc, ptr %{prefix}_slot, align 8\n"
     )
 
+def _dim_prologue(names: list[str], dim_bits: int) -> tuple[str, str, str]:
+    if dim_bits == 64:
+        ll_args = ", ".join(f"i64 %{n}" for n in names)
+        c_args = ", ".join(f"int64_t {n}" for n in names)
+        return ll_args, "", c_args
+    ll_args = ", ".join(f"i32 %{n}32" for n in names)
+    conv = "".join(f"  %{n} = sext i32 %{n}32 to i64\n" for n in names)
+    c_args = ", ".join(f"int {n}" for n in names)
+    return ll_args, conv, c_args
+
 def render_c_abi_shim_ir(
     export_name: str,
     kernel_kind: str,
     dtype: str = "u64",
     generalized: bool = False,
+    dim_bits: int = 32,
 ) -> tuple[str, str]:
-    """Return (llvm_ir_shim, c_header_declaration) exposing standard C pointer ABI."""
+    """Return (llvm_ir_shim, c_header_declaration) matching exact C pointer & integer dimension types."""
     c_type = {"u64": "uint64_t", "f32": "float", "f64": "double"}.get(dtype, "double")
     ll_scalar = {"u64": "i64", "f32": "float", "f64": "double"}.get(dtype, "double")
 
     if kernel_kind == "gemm":
+        ll_d, conv_d, c_d = _dim_prologue(["M", "N", "K"], dim_bits)
         if generalized or dtype in ("f32", "f64"):
             ir = (
                 f"declare void @_mlir_ciface_gemm_kernel(ptr, ptr, ptr, {ll_scalar}, {ll_scalar})\n"
-                f"define dso_local void @{export_name}(ptr %A, ptr %B, ptr %C, i32 %M32, i32 %N32, i32 %K32, {ll_scalar} %alpha, {ll_scalar} %beta) {{\n"
-                "entry:\n  %M = sext i32 %M32 to i64\n  %N = sext i32 %N32 to i64\n  %K = sext i32 %K32 to i64\n"
+                f"define dso_local void @{export_name}(ptr %A, ptr %B, ptr %C, {ll_d}, {ll_scalar} %alpha, {ll_scalar} %beta) {{\n"
+                "entry:\n" + conv_d
                 + _pack_memref_ir("a", "%A", "%M", "%K")
                 + _pack_memref_ir("b", "%B", "%K", "%N")
                 + _pack_memref_ir("c", "%C", "%M", "%N")
                 + f"  call void @_mlir_ciface_gemm_kernel(ptr %a_slot, ptr %b_slot, ptr %c_slot, {ll_scalar} %alpha, {ll_scalar} %beta)\n"
                 + "  ret void\n}\n"
             )
-            decl = f"void {export_name}(const {c_type} * restrict A, const {c_type} * restrict B, {c_type} * restrict C, int M, int N, int K, {c_type} alpha, {c_type} beta);\n"
+            decl = f"void {export_name}(const {c_type} * restrict A, const {c_type} * restrict B, {c_type} * restrict C, {c_d}, {c_type} alpha, {c_type} beta);\n"
             return ir, decl
         ir = (
             "declare void @_mlir_ciface_gemm_kernel(ptr, ptr, ptr)\n"
-            f"define dso_local void @{export_name}(ptr %A, ptr %B, ptr %C, i32 %M32, i32 %N32, i32 %K32) {{\n"
-            "entry:\n  %M = sext i32 %M32 to i64\n  %N = sext i32 %N32 to i64\n  %K = sext i32 %K32 to i64\n"
+            f"define dso_local void @{export_name}(ptr %A, ptr %B, ptr %C, {ll_d}) {{\n"
+            "entry:\n" + conv_d
             + _pack_memref_ir("a", "%A", "%M", "%K")
             + _pack_memref_ir("b", "%B", "%K", "%N")
             + _pack_memref_ir("c", "%C", "%M", "%N")
             + "  call void @_mlir_ciface_gemm_kernel(ptr %a_slot, ptr %b_slot, ptr %c_slot)\n"
             + "  ret void\n}\n"
         )
-        decl = f"void {export_name}(const {c_type} * restrict A, const {c_type} * restrict B, {c_type} * restrict C, int M, int N, int K);\n"
+        decl = f"void {export_name}(const {c_type} * restrict A, const {c_type} * restrict B, {c_type} * restrict C, {c_d});\n"
         return ir, decl
 
     if kernel_kind == "transpose_2d":
+        ll_d, conv_d, c_d = _dim_prologue(["M", "N"], dim_bits)
         ir = (
             "declare void @_mlir_ciface_transpose_kernel(ptr, ptr)\n"
-            f"define dso_local void @{export_name}(ptr %A, ptr %B, i32 %M32, i32 %N32) {{\n"
-            "entry:\n  %M = sext i32 %M32 to i64\n  %N = sext i32 %N32 to i64\n"
+            f"define dso_local void @{export_name}(ptr %A, ptr %B, {ll_d}) {{\n"
+            "entry:\n" + conv_d
             + _pack_memref_ir("a", "%A", "%M", "%N")
             + _pack_memref_ir("b", "%B", "%N", "%M")
             + "  call void @_mlir_ciface_transpose_kernel(ptr %a_slot, ptr %b_slot)\n"
             + "  ret void\n}\n"
         )
-        decl = f"void {export_name}(const double * restrict A, double * restrict B, int M, int N);\n"
+        decl = f"void {export_name}(const double * restrict A, double * restrict B, {c_d});\n"
         return ir, decl
 
     if kernel_kind == "conv2d":
+        ll_d, conv_d, c_d = _dim_prologue(["Hout", "Wout", "Win", "Kh", "Kw"], dim_bits)
         ir = (
             "declare void @_mlir_ciface_conv2d_kernel(ptr, ptr, ptr)\n"
-            f"define dso_local void @{export_name}(ptr %In, ptr %K, ptr %Out, i32 %Hout32, i32 %Wout32, i32 %Win32, i32 %Kh32, i32 %Kw32) {{\n"
-            "entry:\n  %Hout = sext i32 %Hout32 to i64\n  %Wout = sext i32 %Wout32 to i64\n  %Win = sext i32 %Win32 to i64\n  %Kh = sext i32 %Kh32 to i64\n  %Kw = sext i32 %Kw32 to i64\n  %Hin = add i64 %Hout, %Kh\n"
+            f"define dso_local void @{export_name}(ptr %In, ptr %K, ptr %Out, {ll_d}) {{\n"
+            "entry:\n" + conv_d
+            + "  %Hin = add i64 %Hout, %Kh\n"
             + _pack_memref_ir("in", "%In", "%Hin", "%Win")
             + _pack_memref_ir("k", "%K", "%Kh", "%Kw")
             + _pack_memref_ir("out", "%Out", "%Hout", "%Wout")
             + "  call void @_mlir_ciface_conv2d_kernel(ptr %in_slot, ptr %k_slot, ptr %out_slot)\n"
             + "  ret void\n}\n"
         )
-        decl = f"void {export_name}(const double * restrict In, const double * restrict K, double * restrict Out, int Hout, int Wout, int Win, int Kh, int Kw);\n"
+        decl = f"void {export_name}(const double * restrict In, const double * restrict K, double * restrict Out, {c_d});\n"
         return ir, decl
 
     if kernel_kind == "conv2d_bias_relu":
+        ll_d, conv_d, c_d = _dim_prologue(["Hout", "Wout", "Win", "Kh", "Kw"], dim_bits)
         ir = (
             "declare void @_mlir_ciface_conv2d_bias_relu_kernel(ptr, ptr, double, ptr)\n"
-            f"define dso_local void @{export_name}(ptr %In, ptr %K, ptr %Out, i32 %Hout32, i32 %Wout32, i32 %Win32, i32 %Kh32, i32 %Kw32, double %bias) {{\n"
-            "entry:\n  %Hout = sext i32 %Hout32 to i64\n  %Wout = sext i32 %Wout32 to i64\n  %Win = sext i32 %Win32 to i64\n  %Kh = sext i32 %Kh32 to i64\n  %Kw = sext i32 %Kw32 to i64\n  %Hin = add i64 %Hout, %Kh\n"
+            f"define dso_local void @{export_name}(ptr %In, ptr %K, ptr %Out, {ll_d}, double %bias) {{\n"
+            "entry:\n" + conv_d
+            + "  %Hin = add i64 %Hout, %Kh\n"
             + _pack_memref_ir("in", "%In", "%Hin", "%Win")
             + _pack_memref_ir("k", "%K", "%Kh", "%Kw")
             + _pack_memref_ir("out", "%Out", "%Hout", "%Wout")
             + "  call void @_mlir_ciface_conv2d_bias_relu_kernel(ptr %in_slot, ptr %k_slot, double %bias, ptr %out_slot)\n"
             + "  ret void\n}\n"
         )
-        decl = f"void {export_name}(const double * restrict In, const double * restrict K, double * restrict Out, int Hout, int Wout, int Win, int Kh, int Kw, double bias);\n"
+        decl = f"void {export_name}(const double * restrict In, const double * restrict K, double * restrict Out, {c_d}, double bias);\n"
         return ir, decl
 
     if kernel_kind in ("maxpool2d", "avgpool2d"):
         pmode = "max" if kernel_kind == "maxpool2d" else "avg"
+        ll_d, conv_d, c_d = _dim_prologue(["Hin", "Win", "Hout", "Wout", "Kh", "Kw", "stride"], dim_bits)
         ir = (
             f"declare void @_mlir_ciface_{pmode}pool2d_kernel(ptr, ptr, i64, i64, i64)\n"
-            f"define dso_local void @{export_name}(ptr %In, ptr %Out, i32 %Hin32, i32 %Win32, i32 %Hout32, i32 %Wout32, i32 %Kh32, i32 %Kw32, i32 %stride32) {{\n"
-            "entry:\n  %Hin = sext i32 %Hin32 to i64\n  %Win = sext i32 %Win32 to i64\n  %Hout = sext i32 %Hout32 to i64\n  %Wout = sext i32 %Wout32 to i64\n  %Kh = sext i32 %Kh32 to i64\n  %Kw = sext i32 %Kw32 to i64\n  %stride = sext i32 %stride32 to i64\n"
+            f"define dso_local void @{export_name}(ptr %In, ptr %Out, {ll_d}) {{\n"
+            "entry:\n" + conv_d
             + _pack_memref_ir("in", "%In", "%Hin", "%Win")
             + _pack_memref_ir("out", "%Out", "%Hout", "%Wout")
             + f"  call void @_mlir_ciface_{pmode}pool2d_kernel(ptr %in_slot, ptr %out_slot, i64 %Kh, i64 %Kw, i64 %stride)\n"
             + "  ret void\n}\n"
         )
-        decl = f"void {export_name}(const double * restrict In, double * restrict Out, int Hin, int Win, int Hout, int Wout, int Kh, int Kw, int stride);\n"
+        decl = f"void {export_name}(const double * restrict In, double * restrict Out, {c_d});\n"
         return ir, decl
 
     raise ValueError(f"UNSUPPORTED_SHIM_KERNEL: {kernel_kind}")
 
-def attach_c_abi_shim(so_path: str | pathlib.Path, export_name: str, kernel_kind: str, dtype: str = "u64", generalized: bool = False) -> str:
+def attach_c_abi_shim(
+    so_path: str | pathlib.Path,
+    export_name: str,
+    kernel_kind: str,
+    dtype: str = "u64",
+    generalized: bool = False,
+    dim_bits: int = 32,
+) -> str:
     """Link C-ABI shim + core object file into a single standalone shared object and return C header declaration."""
     from frontend.array_compiler import run
     so_p = pathlib.Path(so_path)
@@ -119,7 +144,7 @@ def attach_c_abi_shim(so_path: str | pathlib.Path, export_name: str, kernel_kind
         raise FileNotFoundError(f"CORE_OBJECT_NOT_FOUND: {core_obj}")
     shim_ll = so_p.with_suffix(".shim.ll")
     shim_o = so_p.with_suffix(".shim.o")
-    ir_txt, c_decl = render_c_abi_shim_ir(export_name, kernel_kind, dtype=dtype, generalized=generalized)
+    ir_txt, c_decl = render_c_abi_shim_ir(export_name, kernel_kind, dtype=dtype, generalized=generalized, dim_bits=dim_bits)
     shim_ll.write_text(ir_txt, encoding="utf-8")
     run(["llc-22", "-O3", "-mcpu=tigerlake", "-relocation-model=pic", "-filetype=obj", shim_ll, "-o", shim_o])
     run([

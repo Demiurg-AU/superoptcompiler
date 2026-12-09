@@ -65,3 +65,9 @@ superoptcompiler/
 * **Clang 22 AST JSON Inspector (`TASK-03`):** Replaces fragile regex extraction with semantic AST inspection (`clang-22 -Xclang -ast-dump=json`).
 * **Artifact Bounded Translation Validator (`TASK-04`, `verifier/ir_translation_validator.py`):** Verifies the actual compiled `.so` against `clang-22 -O0` across boundary and tail shapes before certification.
 * **Z3-Verified B-Panel Packing (`TASK-05`):** Adds contiguous 64-byte-aligned L1 micro-panel packing (`pack_B`) with formal bijection proof.
+
+## 9. Release v0.40.0 Additions (Round-2 Audit Remediation & 8x16 ZMM Packed-A+B)
+* **Clang 22 AST Dispatch & 32/64-bit Dimension ABI (`R2-TASK-01`):** Activates `detect_c_kernel_via_clang_ast` in `optimize-c` with automatic `int` (`i32`) vs `int64_t`/`size_t` (`i64`) C-ABI generation.
+* **Unified Native-ABI Rust FFI Generator (`R2-TASK-02`):** Exports standalone Rust FFI crates across `u64`/`f32`/`f64` and tensor kernels directly over native C-ABI symbols.
+* **Cross-Tile Boundary Translation Validation (`R2-TASK-03`):** Extends differential validation beyond `kc=128` (`131x135x133`) to verify L1/L2 tile transitions.
+* **8x16 ZMM Packed-A+B Parallel GEMM (`R2-TASK-04`):** Implements 16-accumulator (`8x16` ZMM) micro-kernel with L1 `pack_A + pack_B` (`64 KB` stack budget) scaling to **99.35 GF/s** across 8 OS threads.

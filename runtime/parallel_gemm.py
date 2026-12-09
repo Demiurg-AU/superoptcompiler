@@ -34,14 +34,14 @@ def prove_row_partition_race_free(num_threads: int = 4) -> dict:
 class ParallelGemmExecutor:
     """Executes verified AVX-512 GEMM across multiple OS threads using GIL-free ctypes calls."""
 
-    def __init__(self, so_path: str | pathlib.Path, num_threads: int = 4):
+    def __init__(self, so_path: str | pathlib.Path, num_threads: int = 4, symbol_name: str = "_mlir_ciface_gemm_kernel"):
         self.so_path = pathlib.Path(so_path)
         self.num_threads = max(1, int(num_threads))
         self.race_proof = prove_row_partition_race_free(self.num_threads)
         if self.race_proof.get("verdict") != "PASS":
             raise RuntimeError("PARALLEL_RACE_FREEDOM_PROOF_FAILED")
         self.lib = ctypes.CDLL(str(self.so_path))
-        self.fn = self.lib._mlir_ciface_gemm_kernel
+        self.fn = getattr(self.lib, symbol_name)
 
     def run_u64(self, A: np.ndarray, B: np.ndarray, C: np.ndarray, alpha: int = 1, beta: int = 0) -> None:
         self.fn.argtypes = [

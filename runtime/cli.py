@@ -176,10 +176,16 @@ def main():
             out_hdr = pathlib.Path(args.header).resolve() if args.header else out_so.with_suffix(".h")
             out_cert = pathlib.Path(args.cert).resolve() if args.cert else pathlib.Path(str(out_so) + ".cert.json")
 
-            from frontend.c_extractor import detect_c_tensor_kernel
+            from frontend.c_extractor import detect_c_kernel_via_clang_ast, detect_c_tensor_kernel
             c_text = in_path.read_text()
-            tensor_info = detect_c_tensor_kernel(c_text, args.func)
-            gemm_info = None if tensor_info is not None else detect_c_gemm_2d(c_text, args.func)
+            ast_det = detect_c_kernel_via_clang_ast(c_text, args.func)
+            if ast_det is not None and "kernel_kind" in ast_det:
+                gemm_info, tensor_info = None, ast_det
+            elif ast_det is not None:
+                gemm_info, tensor_info = ast_det, None
+            else:
+                tensor_info = detect_c_tensor_kernel(c_text, args.func)
+                gemm_info = None if tensor_info is not None else detect_c_gemm_2d(c_text, args.func)
             if tensor_info is not None:
                 from frontend.tensor_kernels_avx512 import (
                     build_verified_conv2d_avx512,
@@ -204,8 +210,9 @@ def main():
                         sig_str = "void _mlir_ciface_conv2d_kernel(void *In_memref, void *K_memref, void *Out_memref);\n"
                     from runtime.c_abi_shim import attach_c_abi_shim
                     from verifier.ir_translation_validator import validate_compiled_kernel_against_c
-                    native_decl = attach_c_abi_shim(built_so, export_name=args.func, kernel_kind=tkind, dtype="f64", generalized=False)
-                    tv_report = validate_compiled_kernel_against_c(c_text, args.func, built_so, kernel_kind=tkind, dtype="f64", generalized=False)
+                    dim_bits = int(tensor_info.get("dim_bits", 32))
+                    native_decl = attach_c_abi_shim(built_so, export_name=args.func, kernel_kind=tkind, dtype="f64", generalized=False, dim_bits=dim_bits)
+                    tv_report = validate_compiled_kernel_against_c(c_text, args.func, built_so, kernel_kind=tkind, dtype="f64", generalized=False, dim_bits=dim_bits)
                     if tv_report.get("verdict") != "PASS":
                         raise RuntimeError(f"ARTIFACT_TRANSLATION_VALIDATION_FAILED: {tv_report}")
                     proof["artifact_translation_validation"] = tv_report
@@ -264,8 +271,9 @@ def main():
                         proof, built_so = build_verified_cache_blocked_gemm_avx512(td, mc=64, kc=64, nc=64, mr=4, nr=16)
                     from runtime.c_abi_shim import attach_c_abi_shim
                     from verifier.ir_translation_validator import validate_compiled_kernel_against_c
-                    native_decl = attach_c_abi_shim(built_so, export_name=args.func, kernel_kind="gemm", dtype=gemm_dtype, generalized=is_gen)
-                    tv_report = validate_compiled_kernel_against_c(c_text, args.func, built_so, kernel_kind="gemm", dtype=gemm_dtype, generalized=is_gen)
+                    dim_bits = int(gemm_info.get("dim_bits", 32))
+                    native_decl = attach_c_abi_shim(built_so, export_name=args.func, kernel_kind="gemm", dtype=gemm_dtype, generalized=is_gen, dim_bits=dim_bits)
+                    tv_report = validate_compiled_kernel_against_c(c_text, args.func, built_so, kernel_kind="gemm", dtype=gemm_dtype, generalized=is_gen, dim_bits=dim_bits)
                     if tv_report.get("verdict") != "PASS":
                         raise RuntimeError(f"ARTIFACT_TRANSLATION_VALIDATION_FAILED: {tv_report}")
                     proof["artifact_translation_validation"] = tv_report
@@ -364,10 +372,19 @@ def main():
                 )
             if getattr(args, "rust_crate_dir", None):
                 from runtime.rust_bridge import export_rust_ffi_crate
+                rk = tensor_info["kernel_kind"] if tensor_info is not None else "gemm"
+                rdt = "f64" if tensor_info is not None else gemm_dtype
+                rgen = False if tensor_info is not None else is_gen
+                rdb = int((tensor_info or gemm_info or {}).get("dim_bits", 32))
                 result["rust_crate"] = export_rust_ffi_crate(
                     so_path=out_so,
                     out_dir=args.rust_crate_dir,
                     crate_name=f"superopt_{args.func}",
+                    symbol_name=args.func,
+                    kind=rk,
+                    dtype=rdt,
+                    generalized=rgen,
+                    dim_bits=rdb,
                 )
 
         elif args.command == "optimize-gemm":

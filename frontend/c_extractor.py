@@ -398,3 +398,43 @@ def inspect_c_function_clang_ast(c_source: str, func_name: str) -> dict | None:
         "for_loop_count": len(for_loops),
         "ops": sorted(ops),
     }
+
+
+def detect_c_kernel_via_clang_ast(c_source: str, func_name: str) -> dict | None:
+    """R2-TASK-01: Classify C kernel and extract exact pointer dtype + integer dimension bitwidth (32 vs 64) via Clang 22 AST."""
+    ast_info = inspect_c_function_clang_ast(c_source, func_name)
+    if ast_info is None:
+        return None
+    ptrs = ast_info["pointer_params"]
+    scalars = ast_info["scalar_params"]
+    loops = ast_info["for_loop_count"]
+    ops = set(ast_info["ops"])
+
+    # Determine integer dimension width (32-bit int vs 64-bit int64_t / size_t / long)
+    int_scalars = [s for s in scalars if any(tok in s["qualType"] for tok in ("int", "long", "size_t"))]
+    dim_bits = 64 if any(any(tok in s["qualType"] for tok in ("long", "int64_t", "size_t")) for s in int_scalars) else 32
+
+    ptr_types = [p["qualType"] for p in ptrs]
+    if any("double" in t for t in ptr_types):
+        dtype = "f64"
+    elif any("float" in t for t in ptr_types):
+        dtype = "f32"
+    else:
+        dtype = "u64"
+
+    # Extract function body slice for operator disambiguation
+    base = detect_c_gemm_2d(c_source, func_name)
+    if base is not None and len(ptrs) == 3 and loops == 3:
+        base["parser"] = "clang-22-ast-json"
+        base["dim_bits"] = dim_bits
+        base["dtype"] = dtype
+        return base
+
+    t_base = detect_c_tensor_kernel(c_source, func_name)
+    if t_base is not None:
+        t_base["parser"] = "clang-22-ast-json"
+        t_base["dim_bits"] = dim_bits
+        t_base["dtype"] = dtype
+        return t_base
+
+    return None

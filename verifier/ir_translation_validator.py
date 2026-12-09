@@ -12,6 +12,7 @@ def validate_compiled_kernel_against_c(
     kernel_kind: str,
     dtype: str = "u64",
     generalized: bool = False,
+    dim_bits: int = 32,
 ) -> dict:
     """Verify the actual compiled AVX-512 .so artifact against clang-22 -O0 C reference across boundary & basis shapes."""
     so_path = pathlib.Path(compiled_so)
@@ -45,14 +46,14 @@ def validate_compiled_kernel_against_c(
             c_scal = {"u64": ctypes.c_uint64, "f32": ctypes.c_float, "f64": ctypes.c_double}[dtype]
 
             if generalized or dtype in ("f32", "f64"):
-                fn_ref.argtypes = [c_ptr, c_ptr, c_ptr, ctypes.c_int, ctypes.c_int, ctypes.c_int, c_scal, c_scal]
-                fn_opt.argtypes = [c_ptr, c_ptr, c_ptr, ctypes.c_int, ctypes.c_int, ctypes.c_int, c_scal, c_scal]
+                fn_ref.argtypes = [c_ptr, c_ptr, c_ptr, (ctypes.c_int64 if dim_bits == 64 else ctypes.c_int), (ctypes.c_int64 if dim_bits == 64 else ctypes.c_int), (ctypes.c_int64 if dim_bits == 64 else ctypes.c_int), c_scal, c_scal]
+                fn_opt.argtypes = [c_ptr, c_ptr, c_ptr, (ctypes.c_int64 if dim_bits == 64 else ctypes.c_int), (ctypes.c_int64 if dim_bits == 64 else ctypes.c_int), (ctypes.c_int64 if dim_bits == 64 else ctypes.c_int), c_scal, c_scal]
             else:
-                fn_ref.argtypes = [c_ptr, c_ptr, c_ptr, ctypes.c_int, ctypes.c_int, ctypes.c_int]
-                fn_opt.argtypes = [c_ptr, c_ptr, c_ptr, ctypes.c_int, ctypes.c_int, ctypes.c_int]
+                fn_ref.argtypes = [c_ptr, c_ptr, c_ptr, (ctypes.c_int64 if dim_bits == 64 else ctypes.c_int), (ctypes.c_int64 if dim_bits == 64 else ctypes.c_int), (ctypes.c_int64 if dim_bits == 64 else ctypes.c_int)]
+                fn_opt.argtypes = [c_ptr, c_ptr, c_ptr, (ctypes.c_int64 if dim_bits == 64 else ctypes.c_int), (ctypes.c_int64 if dim_bits == 64 else ctypes.c_int), (ctypes.c_int64 if dim_bits == 64 else ctypes.c_int)]
 
             # Boundary shapes covering scalar tails, partial ZMM vectors, and full 4x16/4x32 micro-tiles
-            for (M, N, K) in [(1, 1, 1), (3, 5, 4), (4, 16, 8), (5, 33, 9), (9, 37, 11)]:
+            for (M, N, K) in [(1, 1, 1), (3, 5, 4), (4, 16, 8), (5, 33, 9), (9, 37, 11), (131, 135, 133)]:
                 if dtype == "u64":
                     A = rng.integers(0, 1000, size=(M, K), dtype=np.uint64)
                     B = rng.integers(0, 1000, size=(K, N), dtype=np.uint64)
@@ -83,8 +84,8 @@ def validate_compiled_kernel_against_c(
 
         elif kernel_kind == "transpose_2d":
             c_ptr = ctypes.POINTER(ctypes.c_double)
-            fn_ref.argtypes = [c_ptr, c_ptr, ctypes.c_int, ctypes.c_int]
-            fn_opt.argtypes = [c_ptr, c_ptr, ctypes.c_int, ctypes.c_int]
+            fn_ref.argtypes = [c_ptr, c_ptr, (ctypes.c_int64 if dim_bits == 64 else ctypes.c_int), (ctypes.c_int64 if dim_bits == 64 else ctypes.c_int)]
+            fn_opt.argtypes = [c_ptr, c_ptr, (ctypes.c_int64 if dim_bits == 64 else ctypes.c_int), (ctypes.c_int64 if dim_bits == 64 else ctypes.c_int)]
             for (M, N) in [(1, 1), (7, 9), (8, 8), (17, 35)]:
                 A = rng.uniform(-10.0, 10.0, size=(M, N)).astype(np.float64)
                 B_ref = np.zeros((N, M), dtype=np.float64)
@@ -98,11 +99,11 @@ def validate_compiled_kernel_against_c(
         elif kernel_kind in ("conv2d", "conv2d_bias_relu"):
             c_ptr = ctypes.POINTER(ctypes.c_double)
             if kernel_kind == "conv2d_bias_relu":
-                fn_ref.argtypes = [c_ptr, c_ptr, c_ptr, ctypes.c_int, ctypes.c_int, ctypes.c_int, ctypes.c_int, ctypes.c_int, ctypes.c_double]
-                fn_opt.argtypes = [c_ptr, c_ptr, c_ptr, ctypes.c_int, ctypes.c_int, ctypes.c_int, ctypes.c_int, ctypes.c_int, ctypes.c_double]
+                fn_ref.argtypes = [c_ptr, c_ptr, c_ptr, (ctypes.c_int64 if dim_bits == 64 else ctypes.c_int), (ctypes.c_int64 if dim_bits == 64 else ctypes.c_int), (ctypes.c_int64 if dim_bits == 64 else ctypes.c_int), (ctypes.c_int64 if dim_bits == 64 else ctypes.c_int), (ctypes.c_int64 if dim_bits == 64 else ctypes.c_int), ctypes.c_double]
+                fn_opt.argtypes = [c_ptr, c_ptr, c_ptr, (ctypes.c_int64 if dim_bits == 64 else ctypes.c_int), (ctypes.c_int64 if dim_bits == 64 else ctypes.c_int), (ctypes.c_int64 if dim_bits == 64 else ctypes.c_int), (ctypes.c_int64 if dim_bits == 64 else ctypes.c_int), (ctypes.c_int64 if dim_bits == 64 else ctypes.c_int), ctypes.c_double]
             else:
-                fn_ref.argtypes = [c_ptr, c_ptr, c_ptr, ctypes.c_int, ctypes.c_int, ctypes.c_int, ctypes.c_int, ctypes.c_int]
-                fn_opt.argtypes = [c_ptr, c_ptr, c_ptr, ctypes.c_int, ctypes.c_int, ctypes.c_int, ctypes.c_int, ctypes.c_int]
+                fn_ref.argtypes = [c_ptr, c_ptr, c_ptr, (ctypes.c_int64 if dim_bits == 64 else ctypes.c_int), (ctypes.c_int64 if dim_bits == 64 else ctypes.c_int), (ctypes.c_int64 if dim_bits == 64 else ctypes.c_int), (ctypes.c_int64 if dim_bits == 64 else ctypes.c_int), (ctypes.c_int64 if dim_bits == 64 else ctypes.c_int)]
+                fn_opt.argtypes = [c_ptr, c_ptr, c_ptr, (ctypes.c_int64 if dim_bits == 64 else ctypes.c_int), (ctypes.c_int64 if dim_bits == 64 else ctypes.c_int), (ctypes.c_int64 if dim_bits == 64 else ctypes.c_int), (ctypes.c_int64 if dim_bits == 64 else ctypes.c_int), (ctypes.c_int64 if dim_bits == 64 else ctypes.c_int)]
 
             for (Hin, Win, Kh, Kw) in [(3, 3, 3, 3), (5, 11, 3, 3), (12, 19, 3, 3)]:
                 Hout, Wout = Hin - Kh + 1, Win - Kw + 1
