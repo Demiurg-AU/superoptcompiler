@@ -103,6 +103,7 @@ def main():
     sl_cmd.add_argument("--M", type=int, default=128)
     sl_cmd.add_argument("--N", type=int, default=128)
     sl_cmd.add_argument("--K", type=int, default=128)
+    sl_cmd.add_argument("--kernel", choices=["gemm", "transpose", "conv2d"], default="gemm")
     sl_cmd.add_argument("--generalized", action="store_true")
     sl_cmd.add_argument("--store", default="/home/adminwslconfig/SUPEROPT_SAVED_WORK/LATEST/self_learning_experience.jsonl")
     sl_cmd.add_argument("--mirror", default=None, help="Optional Local-First Cloud Mirror path or rclone remote")
@@ -181,13 +182,18 @@ def main():
             if tensor_info is not None:
                 from frontend.tensor_kernels_avx512 import (
                     build_verified_conv2d_avx512,
+                    build_verified_pool2d_avx512,
                     build_verified_transpose_2d_avx512,
                 )
                 tkind = tensor_info["kernel_kind"]
                 with tempfile.TemporaryDirectory(prefix="superopt-optc-tensor-") as td:
                     if tkind == "transpose_2d":
-                        proof, built_so = build_verified_transpose_2d_avx512(td, bm=16, bn=16)
+                        proof, built_so = build_verified_transpose_2d_avx512(td, bm=32, bn=32)
                         sig_str = "void _mlir_ciface_transpose_kernel(void *A_memref, void *B_memref);\n"
+                    elif tkind in ("maxpool2d", "avgpool2d"):
+                        pmode = "max" if tkind == "maxpool2d" else "avg"
+                        proof, built_so = build_verified_pool2d_avx512(td, mode=pmode)
+                        sig_str = f"void _mlir_ciface_{pmode}pool2d_kernel(void *In_memref, void *Out_memref, int64_t Kh, int64_t Kw, int64_t stride);\n"
                     else:
                         proof, built_so = build_verified_conv2d_avx512(td)
                         sig_str = "void _mlir_ciface_conv2d_kernel(void *In_memref, void *K_memref, void *Out_memref);\n"
@@ -392,13 +398,21 @@ def main():
             }
 
         elif args.command == "self-learn":
-            from optimizer.self_learning import learn_best_gemm_tiling
-            result = learn_best_gemm_tiling(
-                M=args.M, N=args.N, K=args.K,
-                generalized=args.generalized,
-                store_path=args.store,
-                mirror_target=args.mirror,
-            )
+            kchoice = getattr(args, "kernel", "gemm")
+            if kchoice == "transpose":
+                from optimizer.self_learning import learn_best_transpose_tiling
+                result = learn_best_transpose_tiling(M=args.M, N=args.N, store_path=args.store)
+            elif kchoice == "conv2d":
+                from optimizer.self_learning import learn_best_conv2d_policy
+                result = learn_best_conv2d_policy(Hin=args.M, Win=args.N, store_path=args.store)
+            else:
+                from optimizer.self_learning import learn_best_gemm_tiling
+                result = learn_best_gemm_tiling(
+                    M=args.M, N=args.N, K=args.K,
+                    generalized=args.generalized,
+                    store_path=args.store,
+                    mirror_target=args.mirror,
+                )
         elif args.command == "mirror-sync":
             from runtime.cloud_mirror import CloudMirrorClient
             client = CloudMirrorClient(args.mirror)

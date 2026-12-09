@@ -290,4 +290,24 @@ def detect_c_tensor_kernel(c_source: str, func_name: str) -> dict | None:
                 "dims": [hout, wout, kh_sym, kw_sym],
             }
 
+
+    # Pattern C: 2D Pooling (MaxPool2D / AvgPool2D) with 2 double pointers (In, Out) and 4 nested loops
+    if len(ptrs) == 2 and len(fors) == 4:
+        in_name, out_name = ptrs
+        (oh, hout), (ow, wout), (kh, kh_sym), (kw, kw_sym) = fors
+        if "fmax" in body or ">" in body:
+            return {
+                "pattern": "2D_MAXPOOL_F64_AVX512",
+                "kernel_kind": "maxpool2d",
+                "buffers": [in_name, out_name],
+                "dims": [hout, wout, kh_sym, kw_sym],
+            }
+        if "+=" in body and "/" in body:
+            return {
+                "pattern": "2D_AVGPOOL_F64_AVX512",
+                "kernel_kind": "avgpool2d",
+                "buffers": [in_name, out_name],
+                "dims": [hout, wout, kh_sym, kw_sym],
+            }
+
     return None

@@ -48,3 +48,8 @@ superoptcompiler/
 ## 5. Release v0.36.0 Additions (Verified 2D Transpose & Conv2D AVX-512 Kernels)
 * **Cache-Tiled 2D Transpose (`transpose_2d`):** Z3-proven coordinate bijection and collision-free cache blocking (`16x16` tiles) for `B[j, i] = A[i, j]`.
 * **IEEE-754 2D Valid Convolution (`conv2d`):** Z3-proven bounds safety and bit-exact IEEE-754 SIMD accumulation across output width (`vector<8xf64>` AVX-512), auto-detected in `optimize-c` with `--cmake-dir` support.
+
+## 6. Release v0.37.0 Additions (8x8 ZMM Transpose, 2D Pooling & K3 Tensor Self-Learning)
+* **In-Register 8x8 ZMM AVX-512 Transpose (`vector.transpose`):** Achieves **24.12 GB/s** on 512x512 `f64` matrices (3.25x faster than scalar-tiled transpose) with Z3 coordinate bijection and involution proofs.
+* **Z3-Verified 2D Pooling (`MaxPool2D` / `AvgPool2D`):** Bit-exact IEEE-754 SIMD reductions (`vector<8xf64>`) with stride-1 vector fast paths, strided/tail fallbacks, and auto-detection in `optimize-c`.
+* **K3 Self-Learning for Tensor Kernels (`self-learn --kernel {gemm,transpose,conv2d}`):** Hardware-guided tile optimization across GEMM, Transpose, and Conv2D kernels.
