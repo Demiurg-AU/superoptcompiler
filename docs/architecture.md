@@ -83,3 +83,6 @@ superoptcompiler/
 
 ## 13. Release v0.44.0 Additions (Z3-Verified GPU / CUDA PTX Backend)
 * Adds `backend/gpu_ptx_backend.py` (`nvptx64-nvidia-cuda` PTX ISA generation via `llc-22 -march=nvptx64`) with Z3 formal proofs of 2D grid out-of-bounds freedom and write-race freedom.
+
+## 14. Release v0.45.0 Additions (Z3-Verified BF16 AVX-512 GEMM & CLI Batched Multi-Head Attention)
+* Adds frontend/bf16_avx512.py (bf16 -> f32 AVX-512 GEMM with Z3 bit-embedding proof) and compile-attention CLI command for 3D Batched Multi-Head Self-Attention with native C-ABI.

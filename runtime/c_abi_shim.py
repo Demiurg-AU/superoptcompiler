@@ -2,6 +2,7 @@
 import pathlib
 
 MEMREF2D_LL = "{ ptr, ptr, i64, [2 x i64], [2 x i64] }"
+MEMREF3D_LL = "{ ptr, ptr, i64, [3 x i64], [3 x i64] }"
 
 def _pack_memref_ir(prefix: str, ptr_val: str, rows_val: str, cols_val: str) -> str:
     return (
@@ -14,6 +15,22 @@ def _pack_memref_ir(prefix: str, ptr_val: str, rows_val: str, cols_val: str) -> 
         f"  %{prefix}_desc = insertvalue {MEMREF2D_LL} %{prefix}_d5, i64 1, 4, 1\n"
         f"  %{prefix}_slot = alloca {MEMREF2D_LL}, align 8\n"
         f"  store {MEMREF2D_LL} %{prefix}_desc, ptr %{prefix}_slot, align 8\n"
+    )
+
+def _pack_memref3d_ir(prefix: str, ptr_val: str, d0: str, d1: str, d2: str) -> str:
+    return (
+        f"  %{prefix}_s1 = mul i64 {d1}, {d2}\n"
+        f"  %{prefix}_d0 = insertvalue {MEMREF3D_LL} poison, ptr {ptr_val}, 0\n"
+        f"  %{prefix}_d1 = insertvalue {MEMREF3D_LL} %{prefix}_d0, ptr {ptr_val}, 1\n"
+        f"  %{prefix}_d2 = insertvalue {MEMREF3D_LL} %{prefix}_d1, i64 0, 2\n"
+        f"  %{prefix}_d3 = insertvalue {MEMREF3D_LL} %{prefix}_d2, i64 {d0}, 3, 0\n"
+        f"  %{prefix}_d4 = insertvalue {MEMREF3D_LL} %{prefix}_d3, i64 {d1}, 3, 1\n"
+        f"  %{prefix}_d5 = insertvalue {MEMREF3D_LL} %{prefix}_d4, i64 {d2}, 3, 2\n"
+        f"  %{prefix}_d6 = insertvalue {MEMREF3D_LL} %{prefix}_d5, i64 %{prefix}_s1, 4, 0\n"
+        f"  %{prefix}_d7 = insertvalue {MEMREF3D_LL} %{prefix}_d6, i64 {d2}, 4, 1\n"
+        f"  %{prefix}_desc = insertvalue {MEMREF3D_LL} %{prefix}_d7, i64 1, 4, 2\n"
+        f"  %{prefix}_slot = alloca {MEMREF3D_LL}, align 8\n"
+        f"  store {MEMREF3D_LL} %{prefix}_desc, ptr %{prefix}_slot, align 8\n"
     )
 
 def _dim_prologue(names: list[str], dim_bits: int) -> tuple[str, str, str]:
@@ -63,6 +80,22 @@ def render_c_abi_shim_ir(
             + "  ret void\n}\n"
         )
         decl = f"void {export_name}(const {c_type} * restrict A, const {c_type} * restrict B, {c_type} * restrict C, {c_d});\n"
+        return ir, decl
+
+    if kernel_kind == "batched_mha_attention":
+        ll_d, conv_d, c_d = _dim_prologue(["BH", "S", "D"], dim_bits)
+        ir = (
+            "declare void @_mlir_ciface_batched_mha_fused_attention_kernel(ptr, ptr, ptr, ptr, double)\n"
+            f"define dso_local void @{export_name}(ptr %Q, ptr %K, ptr %V, ptr %O, {ll_d}, double %scale) {{\n"
+            "entry:\n" + conv_d
+            + _pack_memref3d_ir("q", "%Q", "%BH", "%S", "%D")
+            + _pack_memref3d_ir("k", "%K", "%BH", "%S", "%D")
+            + _pack_memref3d_ir("v", "%V", "%BH", "%S", "%D")
+            + _pack_memref3d_ir("o", "%O", "%BH", "%S", "%D")
+            + "  call void @_mlir_ciface_batched_mha_fused_attention_kernel(ptr %q_slot, ptr %k_slot, ptr %v_slot, ptr %o_slot, double %scale)\n"
+            + "  ret void\n}\n"
+        )
+        decl = f"void {export_name}(const double * restrict Q, const double * restrict K, const double * restrict V, double * restrict O, {c_d}, double scale);\n"
         return ir, decl
 
     if kernel_kind == "vnni_int8_gemm":
@@ -154,7 +187,7 @@ def attach_c_abi_shim(
     """Link C-ABI shim + core object file into a single standalone shared object and return C header declaration."""
     from frontend.array_compiler import run
     so_p = pathlib.Path(so_path)
-    core_obj = so_p.parent / "optimized.o"
+    core_obj = so_p.with_suffix(".o") if so_p.with_suffix(".o").is_file() else (so_p.parent / "optimized.o")
     if not core_obj.is_file():
         raise FileNotFoundError(f"CORE_OBJECT_NOT_FOUND: {core_obj}")
     shim_ll = so_p.with_suffix(".shim.ll")
@@ -162,8 +195,9 @@ def attach_c_abi_shim(
     ir_txt, c_decl = render_c_abi_shim_ir(export_name, kernel_kind, dtype=dtype, generalized=generalized, dim_bits=dim_bits)
     shim_ll.write_text(ir_txt, encoding="utf-8")
     run(["llc-22", "-O3", "-mcpu=tigerlake", "-relocation-model=pic", "-filetype=obj", shim_ll, "-o", shim_o])
+    link_flags = ["-lm"] if kernel_kind == "batched_mha_attention" else ["-nostdlib", "-Wl,--no-undefined"]
     run([
-        "clang-22", "-shared", "-nostdlib", "-Wl,--no-undefined",
+        "clang-22", "-shared", *link_flags,
         "-Wl,--hash-style=both", "-Wl,-z,noexecstack", "-Wl,-z,relro",
         shim_o, core_obj, "-o", so_p,
     ])

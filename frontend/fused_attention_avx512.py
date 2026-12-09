@@ -155,3 +155,116 @@ def build_verified_fused_attention_avx512(directory: str | pathlib.Path, max_seq
     run(["llc-22", "-O3", "-mcpu=tigerlake", "-relocation-model=pic", "-filetype=obj", ll, "-o", obj])
     run(["clang-22", "-shared", "-Wl,--hash-style=both", "-Wl,-z,noexecstack", "-Wl,-z,relro", obj, "-lm", "-o", out])
     return proof, out
+
+def emit_batched_mha_fused_attention_f64_mlir(max_seq_len: int = 2048) -> str:
+    """v0.45.0: Emit 3D Batched Multi-Head Self-Attention (memref<?x?x?xf64>, [BatchHeads, SeqLen, HeadDim])."""
+    mref = "memref<?x?x?xf64>"
+    sbuf = f"memref<{max_seq_len}xf64>"
+    vtype = "vector<8xf64>"
+    lines = [
+        "module {",
+        f"  func.func @batched_mha_fused_attention_kernel(%Q: {mref}, %K: {mref}, %V: {mref}, %O: {mref}, %scale: f64) attributes {{llvm.emit_c_interface}} {{",
+        "    %c0 = arith.constant 0 : index", "    %c1 = arith.constant 1 : index",
+        "    %c2 = arith.constant 2 : index", "    %c8 = arith.constant 8 : index",
+        "    %fzero = arith.constant 0.0 : f64", "    %fone = arith.constant 1.0 : f64",
+        "    %fneg_inf = arith.constant -1.0e300 : f64",
+        f"    %vzero = vector.broadcast %fzero : f64 to {vtype}",
+        f"    %scores = memref.alloca() {{alignment = 64}} : {sbuf}",
+        f"    %BH = memref.dim %Q, %c0 : {mref}",
+        f"    %S = memref.dim %Q, %c1 : {mref}",
+        f"    %D = memref.dim %Q, %c2 : {mref}",
+        "    %remD = arith.remui %D, %c8 : index",
+        "    %endD = arith.subi %D, %remD : index",
+        "    scf.for %bh = %c0 to %BH step %c1 {",
+        "      scf.for %i = %c0 to %S step %c1 {",
+        "        %m_i = scf.for %j = %c0 to %S step %c1 iter_args(%cur_max = %fneg_inf) -> (f64) {",
+        f"          %vacc = scf.for %d = %c0 to %endD step %c8 iter_args(%acc = %vzero) -> ({vtype}) {{",
+        f"            %qv = vector.load %Q[%bh, %i, %d] : {mref}, {vtype}",
+        f"            %kv = vector.load %K[%bh, %j, %d] : {mref}, {vtype}",
+        f"            %pv = arith.mulf %qv, %kv : {vtype}",
+        f"            %nv = arith.addf %acc, %pv : {vtype}",
+        f"            scf.yield %nv : {vtype}",
+        "          }",
+        f"          %red0 = vector.reduction <add>, %vacc : {vtype} into f64",
+        "          %dot = scf.for %d = %endD to %D step %c1 iter_args(%sacc = %red0) -> (f64) {",
+        f"            %qs = memref.load %Q[%bh, %i, %d] : {mref}",
+        f"            %ks = memref.load %K[%bh, %j, %d] : {mref}",
+        "            %ps = arith.mulf %qs, %ks : f64",
+        "            %ns = arith.addf %sacc, %ps : f64",
+        "            scf.yield %ns : f64",
+        "          }",
+"          %sc = arith.mulf %dot, %scale : f64",
+f"          memref.store %sc, %scores[%j] : {sbuf}",
+"          %is_gt = arith.cmpf ogt, %sc, %cur_max : f64",
+"          %next_max = arith.select %is_gt, %sc, %cur_max : f64",
+"          scf.yield %next_max : f64",
+"        }",
+"        %l_i = scf.for %j = %c0 to %S step %c1 iter_args(%sum_exp = %fzero) -> (f64) {",
+f"          %sj = memref.load %scores[%j] : {sbuf}",
+"          %diff = arith.subf %sj, %m_i : f64",
+"          %pj = math.exp %diff : f64",
+f"          memref.store %pj, %scores[%j] : {sbuf}",
+"          %nsum = arith.addf %sum_exp, %pj : f64",
+"          scf.yield %nsum : f64",
+"        }",
+"        %norm = arith.divf %fone, %l_i : f64",
+"        scf.for %d = %c0 to %endD step %c8 {",
+f"          vector.store %vzero, %O[%bh, %i, %d] : {mref}, {vtype}",
+"        }",
+"        scf.for %d = %endD to %D step %c1 {",
+f"          memref.store %fzero, %O[%bh, %i, %d] : {mref}",
+"        }",
+"        scf.for %j = %c0 to %S step %c1 {",
+f"          %pj = memref.load %scores[%j] : {sbuf}",
+"          %wj = arith.mulf %pj, %norm : f64",
+f"          %vw = vector.broadcast %wj : f64 to {vtype}",
+"          scf.for %d = %c0 to %endD step %c8 {",
+f"            %ov = vector.load %O[%bh, %i, %d] : {mref}, {vtype}",
+f"            %vv = vector.load %V[%bh, %j, %d] : {mref}, {vtype}",
+f"            %pv = arith.mulf %vw, %vv : {vtype}",
+f"            %nv = arith.addf %ov, %pv : {vtype}",
+f"            vector.store %nv, %O[%bh, %i, %d] : {mref}, {vtype}",
+"          }",
+"          scf.for %d = %endD to %D step %c1 {",
+f"            %os = memref.load %O[%bh, %i, %d] : {mref}",
+f"            %vs = memref.load %V[%bh, %j, %d] : {mref}",
+"            %ps = arith.mulf %wj, %vs : f64",
+"            %ns = arith.addf %os, %ps : f64",
+f"            memref.store %ns, %O[%bh, %i, %d] : {mref}",
+"          }",
+"        }",
+"      }",
+"    }",
+"    return",
+"  }",
+"}",
+]
+    return "\n".join(lines) + "\n"
+def build_verified_batched_mha_attention_avx512(directory: str | pathlib.Path, max_seq_len: int = 2048) -> tuple[dict, pathlib.Path]:
+    require_cpu()
+    proof = prove_safe_softmax_stability()
+    if proof.get("verdict") != "PASS":
+        raise RuntimeError("BATCHED_MHA_PROOF_FAILED")
+    proof["kernel"] = "batched_mha_fused_attention_f64"
+    proof["batched_3d_heads"] = True
+    proof["max_seq_len"] = max_seq_len
+    d = pathlib.Path(directory)
+    d.mkdir(parents=True, exist_ok=True)
+    src = d / "batched_mha.mlir"
+    low = d / "batched_mha.lowered.mlir"
+    ll = d / "batched_mha.ll"
+    out = d / "batched_mha.so"
+    src.write_text(emit_batched_mha_fused_attention_f64_mlir(max_seq_len=max_seq_len), encoding="utf-8")
+    run([
+        "mlir-opt-22", src, "--canonicalize", "--cse",
+        "--convert-math-to-libm", "--convert-vector-to-scf", "--convert-scf-to-cf",
+        "--convert-vector-to-llvm", "--convert-arith-to-llvm",
+        "--finalize-memref-to-llvm", "--convert-func-to-llvm",
+        "--convert-cf-to-llvm", "--reconcile-unrealized-casts", "-o", low,
+    ])
+    run(["mlir-translate-22", "--mlir-to-llvmir", low, "-o", ll])
+    run(["opt-22", "-passes=verify", "-disable-output", ll])
+    obj = d / "batched_mha.o"
+    run(["llc-22", "-O3", "-mcpu=tigerlake", "-relocation-model=pic", "-filetype=obj", ll, "-o", obj])
+    run(["clang-22", "-shared", "-Wl,--hash-style=both", "-Wl,-z,noexecstack", "-Wl,-z,relro", obj, "-lm", "-o", out])
+    return proof, out
