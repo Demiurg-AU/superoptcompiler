@@ -116,3 +116,6 @@ superoptcompiler/
 
 ## 24. Release v1.3.0 Additions (Proof-Carrying Paged KV-Cache GQA Attention)
 * Adds `frontend/paged_kv_attention_avx512.py` (vLLM/SGLang-style Paged KV-Cache GQA decode attention with Z3 formal verification of page-offset bounds, physical pool bounds, and cross-request page isolation), CLI `compile-paged-kv`, C-ABI, and Rust FFI with runtime page-collision guard.
+
+## 25. Release v1.4.0 Additions (Certified Adaptive Execution: Independent SMT2 Verifier, Adaptive Block-Sparse Attention & Transactional CoW KV-Cache)
+* Adds `verifier/independent_smt_checker.py` (SMT-LIB2 proof object export + isolated solver verification), `frontend/certified_adaptive_sparse_attn.py` (`2*V_max*delta <= eps` truncation bound, dense fallback, and `z_(1)-z_(2) > 2*eps` Argmax-Preservation gate), and `frontend/transactional_kv_cache.py` (`BEGIN/FORK/WRITE/COMMIT/ROLLBACK/RECLAIM` Copy-on-Write KV-cache).
