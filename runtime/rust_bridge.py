@@ -130,6 +130,15 @@ def export_rust_ffi_crate(
             f"    unsafe {{ {symbol_name}(x.as_ptr(), gamma.as_ptr(), beta.as_ptr(), y.as_mut_ptr(), rows as {rust_d}, d as {rust_d}, eps); }}\n"
             "    Ok(())\n}\n"
         )
+    elif kind in ("fused_swiglu_f64", "fused_swiglu_bf16", "fused_geglu_f64", "fused_geglu_bf16"):
+        rt = "u16" if kind.endswith("_bf16") else "f64"
+        extern_sig = f"    pub fn {symbol_name}(gate: *const {rt}, up: *const {rt}, y: *mut {rt}, rows: {rust_d}, d: {rust_d});\n"
+        safe_fn = (
+            f"pub fn invoke_verified(gate: &[{rt}], up: &[{rt}], y: &mut [{rt}], rows: usize, d: usize) -> Result<(), &'static str> {{\n"
+            "    if gate.len() != rows * d || up.len() != rows * d || y.len() != rows * d { return Err(\"INVALID_MLP_DIMENSIONS\"); }\n"
+            f"    unsafe {{ {symbol_name}(gate.as_ptr(), up.as_ptr(), y.as_mut_ptr(), rows as {rust_d}, d as {rust_d}); }}\n"
+            "    Ok(())\n}\n"
+        )
     elif kind == "transpose_2d":
         extern_sig = f"    pub fn {symbol_name}(a: *const f64, b: *mut f64, m: {rust_d}, n: {rust_d});\n"
         safe_fn = (

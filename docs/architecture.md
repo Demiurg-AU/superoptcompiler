@@ -95,3 +95,6 @@ superoptcompiler/
 
 ## 17. Release v0.48.0 Additions (Z3-Verified Fused RMSNorm & LayerNorm on f64 and bf16)
  Adds frontend/fused_norm_avx512.py (rmsnorm and layernorm on f64 and bf16 with Z3 eps > 0 division-by-zero freedom proof), CLI compile-norm, native C-ABI, and Rust FFI.
+
+## 18. Release v0.49.0 Additions (Z3-Verified Fused SwiGLU & GeGLU Gated MLP on f64 and bf16)
+* Adds frontend/fused_mlp_avx512.py (swiglu and geglu on f64 and bf16 with Z3 activation boundedness proof), CLI compile-mlp, native C-ABI, and Rust FFI.

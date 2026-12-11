@@ -129,6 +129,24 @@ def render_c_abi_shim_ir(
             decl = f"void {export_name}(const {c_ptr_t} * restrict X, const {c_ptr_t} * restrict Gamma, {c_ptr_t} * restrict Y, {c_d}, {c_eps_t} eps);\n"
         return ir, decl
 
+    if kernel_kind in ("fused_swiglu_f64", "fused_swiglu_bf16", "fused_geglu_f64", "fused_geglu_bf16"):
+        ll_d, conv_d, c_d = _dim_prologue(["Rows", "D"], dim_bits)
+        is_bf16 = kernel_kind.endswith("_bf16")
+        c_ptr_t = "uint16_t" if is_bf16 else "double"
+        ciface = f"_mlir_ciface_{kernel_kind}_kernel"
+        ir = (
+            f"declare void @{ciface}(ptr, ptr, ptr)\n"
+            f"define dso_local void @{export_name}(ptr %Gate, ptr %Up, ptr %Y, {ll_d}) {{\n"
+            "entry:\n" + conv_d
+            + _pack_memref_ir("g", "%Gate", "%Rows", "%D")
+            + _pack_memref_ir("u", "%Up", "%Rows", "%D")
+            + _pack_memref_ir("y", "%Y", "%Rows", "%D")
+            + f"  call void @{ciface}(ptr %g_slot, ptr %u_slot, ptr %y_slot)\n"
+            + "  ret void\n}\n"
+        )
+        decl = f"void {export_name}(const {c_ptr_t} * restrict Gate, const {c_ptr_t} * restrict Up, {c_ptr_t} * restrict Y, {c_d});\n"
+        return ir, decl
+
     if kernel_kind == "batched_mha_attention_bf16":
         ll_d, conv_d, c_d = _dim_prologue(["BH", "S", "D"], dim_bits)
         ir = (
