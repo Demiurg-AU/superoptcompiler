@@ -113,3 +113,6 @@ superoptcompiler/
 
 ## 23. Release v1.2.0 Additions (Z3-Verified Online Hadamard / SpinQuant Rotation & OCP MXFP4 4-Bit GEMM)
 * Adds `frontend/hadamard_mxfp4_avx512.py` (normalized Fast Walsh-Hadamard Transform with Z3 L2-orthogonality & outlier-suppression proofs + packed 4-bit OCP MXFP4 E2M1 GEMM), CLI `compile-hadamard-mxfp4`, C-ABI, and Rust FFI.
+
+## 24. Release v1.3.0 Additions (Proof-Carrying Paged KV-Cache GQA Attention)
+* Adds `frontend/paged_kv_attention_avx512.py` (vLLM/SGLang-style Paged KV-Cache GQA decode attention with Z3 formal verification of page-offset bounds, physical pool bounds, and cross-request page isolation), CLI `compile-paged-kv`, C-ABI, and Rust FFI with runtime page-collision guard.

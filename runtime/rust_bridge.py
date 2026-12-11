@@ -197,6 +197,28 @@ def export_rust_ffi_crate(
             f"    unsafe {{ {symbol_name}(a.as_ptr(), bt.as_ptr(), c.as_mut_ptr(), lut.as_ptr(), m as {rust_d}, n as {rust_d}, khalf as {rust_d}, alpha, beta); }}\n"
             "    Ok(())\n}\n"
         )
+    elif kind == "paged_kv_gqa_attention_f64":
+        extern_sig = f"    pub fn {symbol_name}(q: *const f64, kc: *const f64, vc: *const f64, bt: *const i32, cl: *const i32, o: *mut f64, b: {rust_d}, hq: {rust_d}, hkv: {rust_d}, num_blocks: {rust_d}, block_size: {rust_d}, max_blocks: {rust_d}, d: {rust_d}, scale: f64);\n"
+        safe_fn = (
+            "pub fn invoke_verified(q: &[f64], kc: &[f64], vc: &[f64], bt: &[i32], cl: &[i32], o: &mut [f64], b: usize, hq: usize, hkv: usize, num_blocks: usize, block_size: usize, max_blocks: usize, d: usize, scale: f64) -> Result<(), &'static str> {\n"
+            "    if hkv == 0 || hq == 0 || hq % hkv != 0 || block_size == 0 { return Err(\"INVALID_PAGED_KV_CONFIG\"); }\n"
+            "    if q.len() != b * hq * d || o.len() != b * hq * d || bt.len() != b * max_blocks || cl.len() != b { return Err(\"INVALID_PAGED_KV_DIMENSIONS\"); }\n"
+            "    let pool_tot = num_blocks * hkv * block_size * d;\n"
+            "    if kc.len() != pool_tot || vc.len() != pool_tot { return Err(\"INVALID_KV_POOL_DIMENSIONS\"); }\n"
+            "    let mut used = std::collections::BTreeSet::new();\n"
+            "    for r in 0..b {\n"
+            "        let c = cl[r]; if c < 1 { return Err(\"CONTEXT_LEN_NON_POSITIVE\"); }\n"
+            "        let nb = ((c as usize) + block_size - 1) / block_size;\n"
+            "        if nb > max_blocks { return Err(\"CONTEXT_EXCEEDS_MAX_BLOCKS\"); }\n"
+            "        for lb in 0..nb {\n"
+            "            let pb = bt[r * max_blocks + lb];\n"
+            "            if pb < 0 || (pb as usize) >= num_blocks { return Err(\"PHYSICAL_BLOCK_OUT_OF_BOUNDS\"); }\n"
+            "            if !used.insert(pb) { return Err(\"CROSS_REQUEST_PAGE_COLLISION\"); }\n"
+            "        }\n"
+            "    }\n"
+            f"    unsafe {{ {symbol_name}(q.as_ptr(), kc.as_ptr(), vc.as_ptr(), bt.as_ptr(), cl.as_ptr(), o.as_mut_ptr(), b as {rust_d}, hq as {rust_d}, hkv as {rust_d}, num_blocks as {rust_d}, block_size as {rust_d}, max_blocks as {rust_d}, d as {rust_d}, scale); }}\n"
+            "    Ok(())\n}\n"
+        )
     elif kind == "transpose_2d":
         extern_sig = f"    pub fn {symbol_name}(a: *const f64, b: *mut f64, m: {rust_d}, n: {rust_d});\n"
         safe_fn = (

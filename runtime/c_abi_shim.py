@@ -188,6 +188,24 @@ def render_c_abi_shim_ir(
         decl = f"void {export_name}(const {c_ptr_t} * restrict Q, const {c_ptr_t} * restrict K, const {c_ptr_t} * restrict V, {c_ptr_t} * restrict O, {c_d}, {c_sc_t} scale);\n"
         return ir, decl
 
+    if kernel_kind == "paged_kv_gqa_attention_f64":
+        ll_d, conv_d, c_d = _dim_prologue(["B", "Hq", "Hkv", "NumBlocks", "BlockSize", "MaxBlocks", "D"], dim_bits)
+        ir = (
+            "declare void @_mlir_ciface_paged_kv_gqa_attention_f64_kernel(ptr, ptr, ptr, ptr, ptr, ptr, double)\n"
+            f"define dso_local void @{export_name}(ptr %Q, ptr %K_cache, ptr %V_cache, ptr %BlockTables, ptr %ContextLens, ptr %O, {ll_d}, double %scale) {{\n"
+            "entry:\n" + conv_d
+            + _pack_memref3d_ir("q", "%Q", "%B", "%Hq", "%D")
+            + _pack_memref4d_ir("kc", "%K_cache", "%NumBlocks", "%Hkv", "%BlockSize", "%D")
+            + _pack_memref4d_ir("vc", "%V_cache", "%NumBlocks", "%Hkv", "%BlockSize", "%D")
+            + _pack_memref_ir("bt", "%BlockTables", "%B", "%MaxBlocks")
+            + _pack_memref1d_ir("cl", "%ContextLens", "%B")
+            + _pack_memref3d_ir("o", "%O", "%B", "%Hq", "%D")
+            + "  call void @_mlir_ciface_paged_kv_gqa_attention_f64_kernel(ptr %q_slot, ptr %kc_slot, ptr %vc_slot, ptr %bt_slot, ptr %cl_slot, ptr %o_slot, double %scale)\n"
+            + "  ret void\n}\n"
+        )
+        decl = f"void {export_name}(const double * restrict Q, const double * restrict K_cache, const double * restrict V_cache, const int32_t * restrict BlockTables, const int32_t * restrict ContextLens, double * restrict O, {c_d}, double scale);\n"
+        return ir, decl
+
     if kernel_kind == "speculative_tree_attention_f64":
         ll_d, conv_d, c_d = _dim_prologue(["BH", "S", "D"], dim_bits)
         ir = (
@@ -433,7 +451,7 @@ def attach_c_abi_shim(
     ir_txt, c_decl = render_c_abi_shim_ir(export_name, kernel_kind, dtype=dtype, generalized=generalized, dim_bits=dim_bits)
     shim_ll.write_text(ir_txt, encoding="utf-8")
     run(["llc-22", "-O3", "-mcpu=tigerlake", "-relocation-model=pic", "-filetype=obj", shim_ll, "-o", shim_o])
-    link_flags = ["-lm"] if (kernel_kind in ("batched_mha_attention", "batched_mha_attention_bf16", "rope_4d_bf16", "speculative_tree_attention_f64") or kernel_kind.startswith("fused_") or kernel_kind.startswith("online_flash_gqa")) else ["-nostdlib", "-Wl,--no-undefined"]
+    link_flags = ["-lm"] if (kernel_kind in ("batched_mha_attention", "batched_mha_attention_bf16", "rope_4d_bf16", "speculative_tree_attention_f64", "paged_kv_gqa_attention_f64") or kernel_kind.startswith("fused_") or kernel_kind.startswith("online_flash_gqa")) else ["-nostdlib", "-Wl,--no-undefined"]
     run([
         "clang-22", "-shared", *link_flags,
         "-Wl,--hash-style=both", "-Wl,-z,noexecstack", "-Wl,-z,relro",
