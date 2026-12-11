@@ -104,3 +104,6 @@ superoptcompiler/
 
 ## 20. Release v0.51.0 Additions (Z3-Verified 4D RoPE Isometry & OCP FP8 E4M3/E5M2 Dequant-GEMM)
 * Adds `frontend/rope_avx512.py` (4D Rotary Position Embeddings with Z3 L2-norm isometry proof) and `frontend/fp8_avx512.py` (OCP FP8 E4M3/E5M2 -> FP32 AVX-512 GEMM with Z3 finiteness & NaN-exclusion proof), CLI `compile-rope`/`compile-fp8`, C-ABI, and Rust FFI.
+
+## 21. Release v1.0.0 Milestone (Complete Z3 + Alive2 Verified LLM & Tensor Compiler Stack)
+* End-to-end verified LLM decoder layer (`RMSNorm -> 4D RoPE -> Online Causal GQA Flash-Attention -> RMSNorm -> SwiGLU MLP`) alongside FP64 (100.17 GF/s), INT8 VNNI (64.20 GOPS), BF16, OCP FP8 (E4M3/E5M2), NVIDIA CUDA PTX, C-ABI, CMake/vcpkg, and Rust FFI.

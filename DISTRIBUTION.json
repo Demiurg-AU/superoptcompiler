@@ -1,0 +1,71 @@
+{
+  "alive2_revision": "913e1556032ee70a9ebf147b5a0c7e10086b7490",
+  "alive2_sha256": "bb27afe5e62cf64f9b6ca957a9e63aa9d44ca96b8c2c8ddb32c8da8ba667b9ed",
+  "baseline_sha256": "53c86e1eefda7bd2bb12f6d1a18a48f57542d9d627b87948ea85ab7839726483",
+  "cargo_lock_sha256": "aa2ad68f4d11c43c69fa9eca62b6106c753618e0f862748ba5bd153d9a95ea32",
+  "dependency_manifest_sha256": "9eba3fee404dd57aae08075e1ec816d574d2afbe9e2cc01a7fc95bef20982ada",
+  "dispatch_policy_sha256": "671ed2b270dafdd84398d625ffed1b5e56307247e3a3b93b5435ccaad296b88c",
+  "egraph_sha256": "9b7ec0ea7e648176ed7155d1033a70d94beea2b4f4fc674e751b0e418dbf760e",
+  "global_target_110": "NOT_PROVEN",
+  "production_release": "HOLD",
+  "python_hash_lock_sha256": "3b761d5e3eb1ba639adac1383b3eebfe5105babb6ee453aa61799e1e3756891a",
+  "python_version": "3.14.4",
+  "source_commit": "7014a2e1ffb8397d29b4baca82f710adb4a45236",
+  "source_rebuild": "ALIVE2_EGRAPH_RUNTIME_FROM_SOURCE_PYTHON_HASH_LOCKED_WHEELS",
+  "source_tree": "1b9b05923f7379a70d2a9609d5208a2d8ddcde43",
+  "system_tools": {
+    "clang++-21": {
+      "path": "/usr/lib/llvm-21/bin/clang",
+      "sha256": "412bbe8c60571a1eb06f48fde89635033621caeb01a9b4ee76d46711bae8e932"
+    },
+    "clang-21": {
+      "path": "/usr/lib/llvm-21/bin/clang",
+      "sha256": "412bbe8c60571a1eb06f48fde89635033621caeb01a9b4ee76d46711bae8e932"
+    },
+    "clang-22": {
+      "path": "/usr/lib/llvm-22/bin/clang",
+      "sha256": "97b50a720cf5b662ebd3f5e7f64f995dc5f13999132124faaef37d7ddd6afbba"
+    },
+    "cmake": {
+      "path": "/usr/bin/cmake",
+      "sha256": "6e1dccda39845415d68eabb934c598998949c99ec4668625d571aee1827b05c7"
+    },
+    "llc-22": {
+      "path": "/usr/lib/llvm-22/bin/llc",
+      "sha256": "b79b986d97e50d6b805666c630cb0a85e20988cd163134f1ed5e7a2d783c35ad"
+    },
+    "llvm-config-21": {
+      "path": "/usr/lib/llvm-21/bin/llvm-config",
+      "sha256": "468041f4a8308fb02842ff28ef6d2f1a4ec39c788f22c844b61aeb8e2a6c4a26"
+    },
+    "llvm-mca-22": {
+      "path": "/usr/lib/llvm-22/bin/llvm-mca",
+      "sha256": "2cd15b1ba5f90509777e8ce2db1dd5073f00e9dded12a7d5fc46511ef37bd334"
+    },
+    "llvm-objdump-22": {
+      "path": "/usr/lib/llvm-22/bin/llvm-objdump",
+      "sha256": "ab352bca3942a2c9965fd2c7baf761df192d9c112fe9ce1e6509af944972c819"
+    },
+    "mlir-opt-22": {
+      "path": "/usr/lib/llvm-22/bin/mlir-opt",
+      "sha256": "2e9eec83008f7d1d3b225fb1951b2c66e80653621927db13b3e4e4bca7f28d4e"
+    },
+    "mlir-translate-22": {
+      "path": "/usr/lib/llvm-22/bin/mlir-translate",
+      "sha256": "972ca49580e4c6bc8b77338ecc0e74ba0ee4ec3d3c236463282c07c68024d100"
+    },
+    "ninja": {
+      "path": "/usr/bin/ninja",
+      "sha256": "91e9548850cda2799facfdaa7abe33f9e978832f85e98212255708a7bbe437f2"
+    },
+    "opt-22": {
+      "path": "/usr/lib/llvm-22/bin/opt",
+      "sha256": "20353e9fbd1286802950c40bd2b73ba508ad277f3669ae3f90af858aa22aeb97"
+    },
+    "z3": {
+      "path": "/usr/bin/z3",
+      "sha256": "07892eb6f7874b9842fb1a4de74fb712f15a7c67f005a9abb028fe4ba5041af4"
+    }
+  },
+  "version": "1.0.0"
+}
