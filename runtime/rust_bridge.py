@@ -180,6 +180,23 @@ def export_rust_ffi_crate(
             f"    unsafe {{ {symbol_name}(q.as_ptr(), k.as_ptr(), v.as_ptr(), tree_mask.as_ptr(), o.as_mut_ptr(), bh as {rust_d}, s as {rust_d}, d as {rust_d}, scale); }}\n"
             "    Ok(())\n}\n"
         )
+    elif kind == "hadamard_fwht_f64":
+        extern_sig = f"    pub fn {symbol_name}(x: *const f64, y: *mut f64, rows: {rust_d}, d: {rust_d}, inv_sqrt_d: f64);\n"
+        safe_fn = (
+            "pub fn invoke_verified(x: &[f64], y: &mut [f64], rows: usize, d: usize, inv_sqrt_d: f64) -> Result<(), &'static str> {\n"
+            "    if d == 0 || (d & (d - 1)) != 0 { return Err(\"HADAMARD_DIM_MUST_BE_POWER_OF_TWO\"); }\n"
+            "    if x.len() != rows * d || y.len() != rows * d { return Err(\"INVALID_HADAMARD_DIMENSIONS\"); }\n"
+            f"    unsafe {{ {symbol_name}(x.as_ptr(), y.as_mut_ptr(), rows as {rust_d}, d as {rust_d}, inv_sqrt_d); }}\n"
+            "    Ok(())\n}\n"
+        )
+    elif kind == "mxfp4_gemm_f32":
+        extern_sig = f"    pub fn {symbol_name}(a: *const u8, bt: *const u8, c: *mut f32, lut: *const f32, m: {rust_d}, n: {rust_d}, khalf: {rust_d}, alpha: f32, beta: f32);\n"
+        safe_fn = (
+            "pub fn invoke_verified(a: &[u8], bt: &[u8], c: &mut [f32], lut: &[f32; 16], m: usize, n: usize, khalf: usize, alpha: f32, beta: f32) -> Result<(), &'static str> {\n"
+            "    if a.len() != m * khalf || bt.len() != n * khalf || c.len() != m * n { return Err(\"INVALID_MXFP4_DIMENSIONS\"); }\n"
+            f"    unsafe {{ {symbol_name}(a.as_ptr(), bt.as_ptr(), c.as_mut_ptr(), lut.as_ptr(), m as {rust_d}, n as {rust_d}, khalf as {rust_d}, alpha, beta); }}\n"
+            "    Ok(())\n}\n"
+        )
     elif kind == "transpose_2d":
         extern_sig = f"    pub fn {symbol_name}(a: *const f64, b: *mut f64, m: {rust_d}, n: {rust_d});\n"
         safe_fn = (

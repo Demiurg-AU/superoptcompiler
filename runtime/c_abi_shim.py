@@ -205,6 +205,36 @@ def render_c_abi_shim_ir(
         decl = f"void {export_name}(const double * restrict Q, const double * restrict K, const double * restrict V, const uint8_t * restrict TreeMask, double * restrict O, {c_d}, double scale);\n"
         return ir, decl
 
+    if kernel_kind == "hadamard_fwht_f64":
+        ll_d, conv_d, c_d = _dim_prologue(["Rows", "D"], dim_bits)
+        ir = (
+            "declare void @_mlir_ciface_hadamard_fwht_f64_kernel(ptr, ptr, double)\n"
+            f"define dso_local void @{export_name}(ptr %X, ptr %Y, {ll_d}, double %inv_sqrt_d) {{\n"
+            "entry:\n" + conv_d
+            + _pack_memref_ir("x", "%X", "%Rows", "%D")
+            + _pack_memref_ir("y", "%Y", "%Rows", "%D")
+            + "  call void @_mlir_ciface_hadamard_fwht_f64_kernel(ptr %x_slot, ptr %y_slot, double %inv_sqrt_d)\n"
+            + "  ret void\n}\n"
+        )
+        decl = f"void {export_name}(const double * restrict X, double * restrict Y, {c_d}, double inv_sqrt_d);\n"
+        return ir, decl
+
+    if kernel_kind == "mxfp4_gemm_f32":
+        ll_d, conv_d, c_d = _dim_prologue(["M", "N", "Khalf"], dim_bits)
+        ir = (
+            "declare void @_mlir_ciface_mxfp4_gemm_f32_kernel(ptr, ptr, ptr, ptr, float, float)\n"
+            f"define dso_local void @{export_name}(ptr %A, ptr %BT, ptr %C, ptr %LUT, {ll_d}, float %alpha, float %beta) {{\n"
+            "entry:\n" + conv_d
+            + _pack_memref_ir("a", "%A", "%M", "%Khalf")
+            + _pack_memref_ir("b", "%BT", "%N", "%Khalf")
+            + _pack_memref_ir("c", "%C", "%M", "%N")
+            + _pack_memref1d_ir("l", "%LUT", "16")
+            + "  call void @_mlir_ciface_mxfp4_gemm_f32_kernel(ptr %a_slot, ptr %b_slot, ptr %c_slot, ptr %l_slot, float %alpha, float %beta)\n"
+            + "  ret void\n}\n"
+        )
+        decl = f"void {export_name}(const uint8_t * restrict A, const uint8_t * restrict BT, float * restrict C, const float * restrict LUT, {c_d}, float alpha, float beta);\n"
+        return ir, decl
+
     if kernel_kind in ("rope_4d_f64", "rope_4d_bf16"):
         ll_d, conv_d, c_d = _dim_prologue(["B", "H", "S", "D"], dim_bits)
         is_bf16 = kernel_kind.endswith("_bf16")

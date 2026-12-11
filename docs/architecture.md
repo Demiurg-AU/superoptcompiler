@@ -110,3 +110,6 @@ superoptcompiler/
 
 ## 22. Release v1.1.0 Additions (Proof-Carrying Speculative Tree Attention for EAGLE-3 / Medusa)
  Adds frontend/speculative_tree_attention_avx512.py with Z3 formal verification of speculative tree masks (reflexivity, anti-future/sibling leakage, and ancestor transitivity), CLI compile-tree-attn, C-ABI, and Rust FFI with runtime leak guard.
+
+## 23. Release v1.2.0 Additions (Z3-Verified Online Hadamard / SpinQuant Rotation & OCP MXFP4 4-Bit GEMM)
+* Adds `frontend/hadamard_mxfp4_avx512.py` (normalized Fast Walsh-Hadamard Transform with Z3 L2-orthogonality & outlier-suppression proofs + packed 4-bit OCP MXFP4 E2M1 GEMM), CLI `compile-hadamard-mxfp4`, C-ABI, and Rust FFI.
