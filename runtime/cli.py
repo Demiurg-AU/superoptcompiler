@@ -194,6 +194,12 @@ def main():
     p_attn.add_argument("--cert", default=None, help="Optional output Z3 certificate JSON path")
     p_attn.add_argument("--rust-crate-dir", default=None, help="Optional Rust FFI crate output directory")
 
+    p_mma = commands.add_parser("compile-gpu-mma", help="Compile Z3+SMT2 verified NVIDIA CUDA Tensor Core (mma.sync.aligned.m16n8k16) + Shared Memory PTX")
+    p_mma.add_argument("--arch", default="sm_86", help="Target NVIDIA SM architecture (e.g., sm_86 for RTX 3060, sm_89, sm_90)")
+    p_mma.add_argument("--func", default="superopt_mma_m16n8k16", help="Exported PTX .entry kernel name")
+    p_mma.add_argument("-o", "--output", required=True, help="Output .ptx file path")
+    p_mma.add_argument("--cert", default=None, help="Optional output Z3+SMT2 certificate JSON path")
+
     p_gpu = commands.add_parser("compile-gpu", help="Compile Z3-verified NVIDIA CUDA PTX kernel (.ptx + .cert.json)")
     p_gpu.add_argument("--kernel", default="superopt_gpu_gemm_f32", help="CUDA PTX kernel entry symbol name")
     p_gpu.add_argument("--sm", default="sm_80", help="Target NVIDIA SM architecture (e.g., sm_75, sm_80, sm_89, sm_90)")
@@ -609,6 +615,17 @@ def main():
                 from runtime.rust_bridge import export_rust_ffi_crate
                 result["rust_crate"] = export_rust_ffi_crate(so_path=out_so, out_dir=args.rust_crate_dir, crate_name=f"superopt_{args.func}", symbol_name=args.func, kind=attn_kind, dtype=attn_dt, generalized=False, dim_bits=32)
             print(json.dumps(result, indent=2))
+            return 0
+
+        elif args.command == "compile-gpu-mma":
+            from backend.cuda_tensor_core_ptx import build_verified_tensor_core_mma_ptx
+            out_ptx = pathlib.Path(args.output).resolve()
+            out_cert = pathlib.Path(args.cert).resolve() if args.cert else pathlib.Path(str(out_ptx) + ".cert.json")
+            proof = build_verified_tensor_core_mma_ptx(out_ptx, kernel_name=args.func, sm_arch=args.arch)
+            ptx_sha = digest(out_ptx)
+            cert_obj = {"schema_version": VERSION, "compiler_version": VERSION, "function": args.func, "output_ptx": str(out_ptx), "output_ptx_sha256": ptx_sha, "z3_proof": proof}
+            out_cert.write_text(json.dumps(cert_obj, indent=2))
+            print(json.dumps({"verdict": "PASS", "function": args.func, "output_ptx": str(out_ptx), "output_ptx_sha256": ptx_sha, "certificate": str(out_cert), "z3_proof": proof}, indent=2))
             return 0
 
         elif args.command == "compile-gpu":
