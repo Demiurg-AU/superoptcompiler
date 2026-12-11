@@ -188,6 +188,43 @@ def render_c_abi_shim_ir(
         decl = f"void {export_name}(const {c_ptr_t} * restrict Q, const {c_ptr_t} * restrict K, const {c_ptr_t} * restrict V, {c_ptr_t} * restrict O, {c_d}, {c_sc_t} scale);\n"
         return ir, decl
 
+    if kernel_kind in ("rope_4d_f64", "rope_4d_bf16"):
+        ll_d, conv_d, c_d = _dim_prologue(["B", "H", "S", "D"], dim_bits)
+        is_bf16 = kernel_kind.endswith("_bf16")
+        c_ptr_t = "uint16_t" if is_bf16 else "double"
+        ciface = f"_mlir_ciface_{kernel_kind}_kernel"
+        ir = (
+            f"declare void @{ciface}(ptr, ptr, ptr, ptr)\n"
+            f"define dso_local void @{export_name}(ptr %X, ptr %Cos, ptr %Sin, ptr %Out, {ll_d}) {{\n"
+            "entry:\n" + conv_d
+            + "  %halfD = udiv i64 %D, 2\n"
+            + _pack_memref4d_ir("x", "%X", "%B", "%H", "%S", "%D")
+            + _pack_memref_ir("c", "%Cos", "%S", "%halfD")
+            + _pack_memref_ir("s", "%Sin", "%S", "%halfD")
+            + _pack_memref4d_ir("o", "%Out", "%B", "%H", "%S", "%D")
+            + f"  call void @{ciface}(ptr %x_slot, ptr %c_slot, ptr %s_slot, ptr %o_slot)\n"
+            + "  ret void\n}\n"
+        )
+        decl = f"void {export_name}(const {c_ptr_t} * restrict X, const {c_ptr_t} * restrict Cos, const {c_ptr_t} * restrict Sin, {c_ptr_t} * restrict Out, {c_d});\n"
+        return ir, decl
+
+    if kernel_kind in ("fp8_e4m3_gemm", "fp8_e5m2_gemm"):
+        ll_d, conv_d, c_d = _dim_prologue(["M", "N", "K"], dim_bits)
+        ciface = f"_mlir_ciface_{kernel_kind}_f32_kernel"
+        ir = (
+            f"declare void @{ciface}(ptr, ptr, ptr, ptr, float, float)\n"
+            f"define dso_local void @{export_name}(ptr %A, ptr %B, ptr %C, ptr %LUT, {ll_d}, float %alpha, float %beta) {{\n"
+            "entry:\n" + conv_d
+            + _pack_memref_ir("a", "%A", "%M", "%K")
+            + _pack_memref_ir("b", "%B", "%K", "%N")
+            + _pack_memref_ir("c", "%C", "%M", "%N")
+            + _pack_memref1d_ir("l", "%LUT", "256")
+            + f"  call void @{ciface}(ptr %a_slot, ptr %b_slot, ptr %c_slot, ptr %l_slot, float %alpha, float %beta)\n"
+            + "  ret void\n}\n"
+        )
+        decl = f"void {export_name}(const uint8_t * restrict A, const uint8_t * restrict B, float * restrict C, const float * restrict LUT, {c_d}, float alpha, float beta);\n"
+        return ir, decl
+
     if kernel_kind == "batched_mha_attention_bf16":
         ll_d, conv_d, c_d = _dim_prologue(["BH", "S", "D"], dim_bits)
         ir = (
@@ -332,7 +369,7 @@ def attach_c_abi_shim(
     ir_txt, c_decl = render_c_abi_shim_ir(export_name, kernel_kind, dtype=dtype, generalized=generalized, dim_bits=dim_bits)
     shim_ll.write_text(ir_txt, encoding="utf-8")
     run(["llc-22", "-O3", "-mcpu=tigerlake", "-relocation-model=pic", "-filetype=obj", shim_ll, "-o", shim_o])
-    link_flags = ["-lm"] if (kernel_kind in ("batched_mha_attention", "batched_mha_attention_bf16") or (kernel_kind.startswith("fused_") or kernel_kind.startswith("online_flash_gqa"))) else ["-nostdlib", "-Wl,--no-undefined"]
+    link_flags = ["-lm"] if (kernel_kind in ("batched_mha_attention", "batched_mha_attention_bf16", "rope_4d_bf16") or kernel_kind.startswith("fused_") or kernel_kind.startswith("online_flash_gqa")) else ["-nostdlib", "-Wl,--no-undefined"]
     run([
         "clang-22", "-shared", *link_flags,
         "-Wl,--hash-style=both", "-Wl,-z,noexecstack", "-Wl,-z,relro",

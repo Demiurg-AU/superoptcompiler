@@ -151,6 +151,25 @@ def export_rust_ffi_crate(
             f"    unsafe {{ {symbol_name}(q.as_ptr(), k.as_ptr(), v.as_ptr(), o.as_mut_ptr(), b as {rust_d}, hq as {rust_d}, hkv as {rust_d}, s as {rust_d}, d as {rust_d}, scale); }}\n"
             "    Ok(())\n}\n"
         )
+    elif kind in ("rope_4d_f64", "rope_4d_bf16"):
+        rt = "u16" if kind.endswith("_bf16") else "f64"
+        extern_sig = f"    pub fn {symbol_name}(x: *const {rt}, cos: *const {rt}, sin: *const {rt}, out: *mut {rt}, b: {rust_d}, h: {rust_d}, s: {rust_d}, d: {rust_d});\n"
+        safe_fn = (
+            f"pub fn invoke_verified(x: &[{rt}], cos: &[{rt}], sin: &[{rt}], out: &mut [{rt}], b: usize, h: usize, s: usize, d: usize) -> Result<(), &'static str> {{\n"
+            "    if d % 2 != 0 { return Err(\"ROPE_HEAD_DIM_MUST_BE_EVEN\"); }\n"
+            "    let tot = b * h * s * d; let trig = s * (d / 2);\n"
+            "    if x.len() != tot || out.len() != tot || cos.len() != trig || sin.len() != trig { return Err(\"INVALID_ROPE_DIMENSIONS\"); }\n"
+            f"    unsafe {{ {symbol_name}(x.as_ptr(), cos.as_ptr(), sin.as_ptr(), out.as_mut_ptr(), b as {rust_d}, h as {rust_d}, s as {rust_d}, d as {rust_d}); }}\n"
+            "    Ok(())\n}\n"
+        )
+    elif kind in ("fp8_e4m3_gemm", "fp8_e5m2_gemm"):
+        extern_sig = f"    pub fn {symbol_name}(a: *const u8, b: *const u8, c: *mut f32, lut: *const f32, m: {rust_d}, n: {rust_d}, k: {rust_d}, alpha: f32, beta: f32);\n"
+        safe_fn = (
+            "pub fn invoke_verified(a: &[u8], b: &[u8], c: &mut [f32], lut: &[f32; 256], m: usize, n: usize, k: usize, alpha: f32, beta: f32) -> Result<(), &'static str> {\n"
+            "    if a.len() != m * k || b.len() != k * n || c.len() != m * n { return Err(\"INVALID_MATRIX_DIMENSIONS\"); }\n"
+            f"    unsafe {{ {symbol_name}(a.as_ptr(), b.as_ptr(), c.as_mut_ptr(), lut.as_ptr(), m as {rust_d}, n as {rust_d}, k as {rust_d}, alpha, beta); }}\n"
+            "    Ok(())\n}\n"
+        )
     elif kind == "transpose_2d":
         extern_sig = f"    pub fn {symbol_name}(a: *const f64, b: *mut f64, m: {rust_d}, n: {rust_d});\n"
         safe_fn = (
