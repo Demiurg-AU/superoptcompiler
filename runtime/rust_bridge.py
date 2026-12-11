@@ -139,6 +139,18 @@ def export_rust_ffi_crate(
             f"    unsafe {{ {symbol_name}(gate.as_ptr(), up.as_ptr(), y.as_mut_ptr(), rows as {rust_d}, d as {rust_d}); }}\n"
             "    Ok(())\n}\n"
         )
+    elif kind in ("online_flash_gqa_f64", "online_flash_gqa_bf16"):
+        rt = "u16" if kind.endswith("_bf16") else "f64"
+        st = "f32" if kind.endswith("_bf16") else "f64"
+        extern_sig = f"    pub fn {symbol_name}(q: *const {rt}, k: *const {rt}, v: *const {rt}, o: *mut {rt}, b: {rust_d}, hq: {rust_d}, hkv: {rust_d}, s: {rust_d}, d: {rust_d}, scale: {st});\n"
+        safe_fn = (
+            f"pub fn invoke_verified(q: &[{rt}], k: &[{rt}], v: &[{rt}], o: &mut [{rt}], b: usize, hq: usize, hkv: usize, s: usize, d: usize, scale: {st}) -> Result<(), &'static str> {{\n"
+            "    if hkv == 0 || hq == 0 || hq % hkv != 0 { return Err(\"INVALID_GQA_HEAD_GROUPING\"); }\n"
+            "    let q_tot = b * hq * s * d; let kv_tot = b * hkv * s * d;\n"
+            "    if q.len() != q_tot || o.len() != q_tot || k.len() != kv_tot || v.len() != kv_tot { return Err(\"INVALID_FLASH_GQA_DIMENSIONS\"); }\n"
+            f"    unsafe {{ {symbol_name}(q.as_ptr(), k.as_ptr(), v.as_ptr(), o.as_mut_ptr(), b as {rust_d}, hq as {rust_d}, hkv as {rust_d}, s as {rust_d}, d as {rust_d}, scale); }}\n"
+            "    Ok(())\n}\n"
+        )
     elif kind == "transpose_2d":
         extern_sig = f"    pub fn {symbol_name}(a: *const f64, b: *mut f64, m: {rust_d}, n: {rust_d});\n"
         safe_fn = (

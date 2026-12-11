@@ -98,3 +98,6 @@ superoptcompiler/
 
 ## 18. Release v0.49.0 Additions (Z3-Verified Fused SwiGLU & GeGLU Gated MLP on f64 and bf16)
 * Adds frontend/fused_mlp_avx512.py (swiglu and geglu on f64 and bf16 with Z3 activation boundedness proof), CLI compile-mlp, native C-ABI, and Rust FFI.
+
+## 19. Release v0.50.0 Additions (Z3-Verified 1-Pass Online-Tiled Causal GQA Flash-Attention)
+ Adds frontend/online_flash_gqa_avx512.py (1-pass Online Softmax tile-merge with O(1) sequence memory, Grouped-Query Attention, Causal Masking, Z3 tile-merge/GQA/causal proofs, CLI compile-flash-gqa, 4D C-ABI, and Rust FFI).

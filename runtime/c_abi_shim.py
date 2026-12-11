@@ -4,6 +4,7 @@ import pathlib
 MEMREF1D_LL = "{ ptr, ptr, i64, [1 x i64], [1 x i64] }"
 MEMREF2D_LL = "{ ptr, ptr, i64, [2 x i64], [2 x i64] }"
 MEMREF3D_LL = "{ ptr, ptr, i64, [3 x i64], [3 x i64] }"
+MEMREF4D_LL = "{ ptr, ptr, i64, [4 x i64], [4 x i64] }"
 
 def _pack_memref1d_ir(prefix: str, ptr_val: str, d0: str) -> str:
     return (
@@ -43,6 +44,25 @@ def _pack_memref3d_ir(prefix: str, ptr_val: str, d0: str, d1: str, d2: str) -> s
         f"  %{prefix}_desc = insertvalue {MEMREF3D_LL} %{prefix}_d7, i64 1, 4, 2\n"
         f"  %{prefix}_slot = alloca {MEMREF3D_LL}, align 8\n"
         f"  store {MEMREF3D_LL} %{prefix}_desc, ptr %{prefix}_slot, align 8\n"
+    )
+
+def _pack_memref4d_ir(prefix: str, ptr_val: str, d0: str, d1: str, d2: str, d3: str) -> str:
+    return (
+        f"  %{prefix}_s2 = mul i64 {d2}, {d3}\n"
+        f"  %{prefix}_s1 = mul i64 {d1}, %{prefix}_s2\n"
+        f"  %{prefix}_d0 = insertvalue {MEMREF4D_LL} poison, ptr {ptr_val}, 0\n"
+        f"  %{prefix}_d1 = insertvalue {MEMREF4D_LL} %{prefix}_d0, ptr {ptr_val}, 1\n"
+        f"  %{prefix}_d2 = insertvalue {MEMREF4D_LL} %{prefix}_d1, i64 0, 2\n"
+        f"  %{prefix}_d3 = insertvalue {MEMREF4D_LL} %{prefix}_d2, i64 {d0}, 3, 0\n"
+        f"  %{prefix}_d4 = insertvalue {MEMREF4D_LL} %{prefix}_d3, i64 {d1}, 3, 1\n"
+        f"  %{prefix}_d5 = insertvalue {MEMREF4D_LL} %{prefix}_d4, i64 {d2}, 3, 2\n"
+        f"  %{prefix}_d6 = insertvalue {MEMREF4D_LL} %{prefix}_d5, i64 {d3}, 3, 3\n"
+        f"  %{prefix}_d7 = insertvalue {MEMREF4D_LL} %{prefix}_d6, i64 %{prefix}_s1, 4, 0\n"
+        f"  %{prefix}_d8 = insertvalue {MEMREF4D_LL} %{prefix}_d7, i64 %{prefix}_s2, 4, 1\n"
+        f"  %{prefix}_d9 = insertvalue {MEMREF4D_LL} %{prefix}_d8, i64 {d3}, 4, 2\n"
+        f"  %{prefix}_desc = insertvalue {MEMREF4D_LL} %{prefix}_d9, i64 1, 4, 3\n"
+        f"  %{prefix}_slot = alloca {MEMREF4D_LL}, align 8\n"
+        f"  store {MEMREF4D_LL} %{prefix}_desc, ptr %{prefix}_slot, align 8\n"
     )
 
 def _dim_prologue(names: list[str], dim_bits: int) -> tuple[str, str, str]:
@@ -145,6 +165,27 @@ def render_c_abi_shim_ir(
             + "  ret void\n}\n"
         )
         decl = f"void {export_name}(const {c_ptr_t} * restrict Gate, const {c_ptr_t} * restrict Up, {c_ptr_t} * restrict Y, {c_d});\n"
+        return ir, decl
+
+    if kernel_kind in ("online_flash_gqa_f64", "online_flash_gqa_bf16"):
+        ll_d, conv_d, c_d = _dim_prologue(["B", "Hq", "Hkv", "S", "D"], dim_bits)
+        is_bf16 = kernel_kind.endswith("_bf16")
+        c_ptr_t = "uint16_t" if is_bf16 else "double"
+        ll_sc_t = "float" if is_bf16 else "double"
+        c_sc_t = "float" if is_bf16 else "double"
+        ciface = f"_mlir_ciface_{kernel_kind}_kernel"
+        ir = (
+            f"declare void @{ciface}(ptr, ptr, ptr, ptr, {ll_sc_t})\n"
+            f"define dso_local void @{export_name}(ptr %Q, ptr %K, ptr %V, ptr %O, {ll_d}, {ll_sc_t} %scale) {{\n"
+            "entry:\n" + conv_d
+            + _pack_memref4d_ir("q", "%Q", "%B", "%Hq", "%S", "%D")
+            + _pack_memref4d_ir("k", "%K", "%B", "%Hkv", "%S", "%D")
+            + _pack_memref4d_ir("v", "%V", "%B", "%Hkv", "%S", "%D")
+            + _pack_memref4d_ir("o", "%O", "%B", "%Hq", "%S", "%D")
+            + f"  call void @{ciface}(ptr %q_slot, ptr %k_slot, ptr %v_slot, ptr %o_slot, {ll_sc_t} %scale)\n"
+            + "  ret void\n}\n"
+        )
+        decl = f"void {export_name}(const {c_ptr_t} * restrict Q, const {c_ptr_t} * restrict K, const {c_ptr_t} * restrict V, {c_ptr_t} * restrict O, {c_d}, {c_sc_t} scale);\n"
         return ir, decl
 
     if kernel_kind == "batched_mha_attention_bf16":
@@ -291,7 +332,7 @@ def attach_c_abi_shim(
     ir_txt, c_decl = render_c_abi_shim_ir(export_name, kernel_kind, dtype=dtype, generalized=generalized, dim_bits=dim_bits)
     shim_ll.write_text(ir_txt, encoding="utf-8")
     run(["llc-22", "-O3", "-mcpu=tigerlake", "-relocation-model=pic", "-filetype=obj", shim_ll, "-o", shim_o])
-    link_flags = ["-lm"] if (kernel_kind in ("batched_mha_attention", "batched_mha_attention_bf16") or kernel_kind.startswith("fused_")) else ["-nostdlib", "-Wl,--no-undefined"]
+    link_flags = ["-lm"] if (kernel_kind in ("batched_mha_attention", "batched_mha_attention_bf16") or (kernel_kind.startswith("fused_") or kernel_kind.startswith("online_flash_gqa"))) else ["-nostdlib", "-Wl,--no-undefined"]
     run([
         "clang-22", "-shared", *link_flags,
         "-Wl,--hash-style=both", "-Wl,-z,noexecstack", "-Wl,-z,relro",
