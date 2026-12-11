@@ -119,3 +119,6 @@ superoptcompiler/
 
 ## 25. Release v1.4.0 Additions (Certified Adaptive Execution: Independent SMT2 Verifier, Adaptive Block-Sparse Attention & Transactional CoW KV-Cache)
 * Adds `verifier/independent_smt_checker.py` (SMT-LIB2 proof object export + isolated solver verification), `frontend/certified_adaptive_sparse_attn.py` (`2*V_max*delta <= eps` truncation bound, dense fallback, and `z_(1)-z_(2) > 2*eps` Argmax-Preservation gate), and `frontend/transactional_kv_cache.py` (`BEGIN/FORK/WRITE/COMMIT/ROLLBACK/RECLAIM` Copy-on-Write KV-cache).
+
+## 26. Release v1.5.0 Additions (Proof-Carrying DeepSeek MLA Weight Absorption & Batch-Invariant Deterministic Reduction)
+* Adds frontend/mla_absorption_avx512.py (bilinear absorption of W_uk into Q directly in compressed latent space d_c with Z3+SMT2 proof) and frontend/batch_invariant_reduction.py (0-ULP bitwise IEEE-754 batch-size invariant reduction).

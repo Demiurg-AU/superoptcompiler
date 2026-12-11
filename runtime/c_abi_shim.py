@@ -188,6 +188,36 @@ def render_c_abi_shim_ir(
         decl = f"void {export_name}(const {c_ptr_t} * restrict Q, const {c_ptr_t} * restrict K, const {c_ptr_t} * restrict V, {c_ptr_t} * restrict O, {c_d}, {c_sc_t} scale);\n"
         return ir, decl
 
+    if kernel_kind == "mla_absorbed_attention_f64":
+        ll_d, conv_d, c_d = _dim_prologue(["BH", "S", "Dc", "Dv"], dim_bits)
+        ir = (
+            "declare void @_mlir_ciface_mla_absorbed_attention_f64_kernel(ptr, ptr, ptr, ptr, double)\n"
+            f"define dso_local void @{export_name}(ptr %Q_abs, ptr %C_kv, ptr %V, ptr %O, {ll_d}, double %scale) {{\n"
+            "entry:\n" + conv_d
+            + _pack_memref3d_ir("q", "%Q_abs", "%BH", "%S", "%Dc")
+            + _pack_memref_ir("c", "%C_kv", "%S", "%Dc")
+            + _pack_memref3d_ir("v", "%V", "%BH", "%S", "%Dv")
+            + _pack_memref3d_ir("o", "%O", "%BH", "%S", "%Dv")
+            + "  call void @_mlir_ciface_mla_absorbed_attention_f64_kernel(ptr %q_slot, ptr %c_slot, ptr %v_slot, ptr %o_slot, double %scale)\n"
+            + "  ret void\n}\n"
+        )
+        decl = f"void {export_name}(const double * restrict Q_abs, const double * restrict C_kv, const double * restrict V, double * restrict O, {c_d}, double scale);\n"
+        return ir, decl
+
+    if kernel_kind == "batch_invariant_row_sum_f64":
+        ll_d, conv_d, c_d = _dim_prologue(["B", "D"], dim_bits)
+        ir = (
+            "declare void @_mlir_ciface_batch_invariant_row_sum_f64_kernel(ptr, ptr)\n"
+            f"define dso_local void @{export_name}(ptr %X, ptr %Y, {ll_d}) {{\n"
+            "entry:\n" + conv_d
+            + _pack_memref_ir("x", "%X", "%B", "%D")
+            + _pack_memref1d_ir("y", "%Y", "%B")
+            + "  call void @_mlir_ciface_batch_invariant_row_sum_f64_kernel(ptr %x_slot, ptr %y_slot)\n"
+            + "  ret void\n}\n"
+        )
+        decl = f"void {export_name}(const double * restrict X, double * restrict Y, {c_d});\n"
+        return ir, decl
+
     if kernel_kind == "certified_adaptive_sparse_attn_f64":
         ll_d, conv_d, c_d = _dim_prologue(["BH", "S", "D"], dim_bits)
         ir = (
@@ -467,7 +497,7 @@ def attach_c_abi_shim(
     ir_txt, c_decl = render_c_abi_shim_ir(export_name, kernel_kind, dtype=dtype, generalized=generalized, dim_bits=dim_bits)
     shim_ll.write_text(ir_txt, encoding="utf-8")
     run(["llc-22", "-O3", "-mcpu=tigerlake", "-relocation-model=pic", "-filetype=obj", shim_ll, "-o", shim_o])
-    link_flags = ["-lm"] if (kernel_kind in ("batched_mha_attention", "batched_mha_attention_bf16", "rope_4d_bf16", "speculative_tree_attention_f64", "paged_kv_gqa_attention_f64", "certified_adaptive_sparse_attn_f64") or kernel_kind.startswith("fused_") or kernel_kind.startswith("online_flash_gqa")) else ["-nostdlib", "-Wl,--no-undefined"]
+    link_flags = ["-lm"] if (kernel_kind in ("batched_mha_attention", "batched_mha_attention_bf16", "rope_4d_bf16", "speculative_tree_attention_f64", "paged_kv_gqa_attention_f64", "certified_adaptive_sparse_attn_f64", "mla_absorbed_attention_f64") or kernel_kind.startswith("fused_") or kernel_kind.startswith("online_flash_gqa")) else ["-nostdlib", "-Wl,--no-undefined"]
     run([
         "clang-22", "-shared", *link_flags,
         "-Wl,--hash-style=both", "-Wl,-z,noexecstack", "-Wl,-z,relro",
