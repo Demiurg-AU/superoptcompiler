@@ -170,6 +170,16 @@ def export_rust_ffi_crate(
             f"    unsafe {{ {symbol_name}(a.as_ptr(), b.as_ptr(), c.as_mut_ptr(), lut.as_ptr(), m as {rust_d}, n as {rust_d}, k as {rust_d}, alpha, beta); }}\n"
             "    Ok(())\n}\n"
         )
+    elif kind == "speculative_tree_attention_f64":
+        extern_sig = f"    pub fn {symbol_name}(q: *const f64, k: *const f64, v: *const f64, mask: *const u8, o: *mut f64, bh: {rust_d}, s: {rust_d}, d: {rust_d}, scale: f64);\n"
+        safe_fn = (
+            "pub fn invoke_verified(q: &[f64], k: &[f64], v: &[f64], tree_mask: &[u8], o: &mut [f64], bh: usize, s: usize, d: usize, scale: f64) -> Result<(), &'static str> {\n"
+            "    let tot = bh * s * d;\n"
+            "    if q.len() != tot || k.len() != tot || v.len() != tot || o.len() != tot || tree_mask.len() != s * s { return Err(\"INVALID_TREE_ATTENTION_DIMENSIONS\"); }\n"
+            "    for i in 0..s { if tree_mask[i * s + i] == 0 { return Err(\"TREE_MASK_NOT_REFLEXIVE\"); } for j in (i + 1)..s { if tree_mask[i * s + j] != 0 { return Err(\"TREE_MASK_FUTURE_LEAK\"); } } }\n"
+            f"    unsafe {{ {symbol_name}(q.as_ptr(), k.as_ptr(), v.as_ptr(), tree_mask.as_ptr(), o.as_mut_ptr(), bh as {rust_d}, s as {rust_d}, d as {rust_d}, scale); }}\n"
+            "    Ok(())\n}\n"
+        )
     elif kind == "transpose_2d":
         extern_sig = f"    pub fn {symbol_name}(a: *const f64, b: *mut f64, m: {rust_d}, n: {rust_d});\n"
         safe_fn = (

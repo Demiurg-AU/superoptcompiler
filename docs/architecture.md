@@ -107,3 +107,6 @@ superoptcompiler/
 
 ## 21. Release v1.0.0 Milestone (Complete Z3 + Alive2 Verified LLM & Tensor Compiler Stack)
 * End-to-end verified LLM decoder layer (`RMSNorm -> 4D RoPE -> Online Causal GQA Flash-Attention -> RMSNorm -> SwiGLU MLP`) alongside FP64 (100.17 GF/s), INT8 VNNI (64.20 GOPS), BF16, OCP FP8 (E4M3/E5M2), NVIDIA CUDA PTX, C-ABI, CMake/vcpkg, and Rust FFI.
+
+## 22. Release v1.1.0 Additions (Proof-Carrying Speculative Tree Attention for EAGLE-3 / Medusa)
+ Adds frontend/speculative_tree_attention_avx512.py with Z3 formal verification of speculative tree masks (reflexivity, anti-future/sibling leakage, and ancestor transitivity), CLI compile-tree-attn, C-ABI, and Rust FFI with runtime leak guard.
