@@ -1,16 +1,26 @@
+import shutil
 import numpy as np
+from optimizer.lean_differential_fuser import differential_check_against_lean
 from runtime.onnx_execution_provider import SuperOptExecutionProvider, evaluate_mxfp4_outlier_crest_guard
-from verifier.nonlinear_taylor_ulp import prove_nonlinear_taylor_error_bound, prove_xor_swizzle_bank_conflict_free
+from verifier.nonlinear_taylor_ulp import estimate_nonlinear_taylor_error_bound, verify_shared_memory_swizzle_model
 
-def test_v250_taylor_ulp_xor_swizzle_and_onnx_ep():
-    r_silu = prove_nonlinear_taylor_error_bound("silu", input_bound=4.0, input_delta=1e-4, dtype="f32")
-    assert r_silu["verdict"] == "PASS"
-    assert r_silu["certified_nonlinear_error_bound"] < 2e-4
+def test_v250_taylor_estimate_and_non_vacuous_swizzle_mutants():
+    r_silu = estimate_nonlinear_taylor_error_bound("silu", input_bound=4.0, input_delta=1e-4, dtype="f32")
+    assert r_silu["verdict"] == "ESTIMATE"
+    assert r_silu["estimated_nonlinear_error_bound"] < 2e-4
 
-    r_swz = prove_xor_swizzle_bank_conflict_free(16, 16)
-    assert r_swz["verdict"] == "PASS"
-    assert r_swz["bank_conflicts_proven_zero"] is True
-    assert r_swz["independent_verification"]["verdict"] == "PASS"
+    r_none = verify_shared_memory_swizzle_model("none")
+    assert r_none["verdict"] == "FAIL"
+    assert r_none["bank_conflicts_proven_zero"] is False
+
+    r_bad = verify_shared_memory_swizzle_model("xor_row_bit0")
+    assert r_bad["verdict"] == "FAIL"
+    assert r_bad["bank_conflicts_proven_zero"] is False
+
+    r_good = verify_shared_memory_swizzle_model("xor_row_bit2")
+    assert r_good["verdict"] == "PASS"
+    assert r_good["bank_conflicts_proven_zero"] is True
+    assert r_good["independent_verification"]["verdict"] == "PASS"
 
     rng = np.random.default_rng(2501)
     normal_x = rng.normal(0.0, 1.0, size=(256,))
@@ -28,3 +38,11 @@ def test_v250_taylor_ulp_xor_swizzle_and_onnx_ep():
     ])
     assert part["claimed_by_superopt"] == 3
     assert part["fallback_nodes"] == 1
+
+def test_differential_python_fuser_matches_lean4_verified_model():
+    res = differential_check_against_lean(num_samples=25, seed=42)
+    if shutil.which("lean"):
+        assert res["verdict"] == "PASS"
+        assert res["samples_verified"] == 25
+    else:
+        assert res["verdict"] == "ABSTAIN"

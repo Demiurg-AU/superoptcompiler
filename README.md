@@ -1,9 +1,11 @@
-# SuperOptCompiler — Formally Verified & Translation-Validated ML/LLM Compiler
 
-SuperOptCompiler combines **Lean 4.36.0** denotational lowering proofs, **Z3 SMT** verification, **Alive2** LLVM IR refinement checks, and a **Rust E-Graph** core to compile and verify ML/LLM tensor kernels.
+SuperOptCompiler — Translation-Validated & SMT-Backed ML/LLM Compiler
 
-## Verified Architecture & Guarantees
-* **Lean 4.36.0 Lowering Soundness (`lean/SuperOpt/TensorLower.lean`, pinned via `lean-toolchain`):** Machine-checked structural induction proofs of `fuseMatmulSilu_sound` and `lower_correct` (`execLow env (lowerExpr (fuseMatmulSilu e)) [] = some [evalHigh ops env e]`). Fails closed (`ABSTAIN`) if `lean` is absent.
-* **TENSAT-Style E-Class ILP Extractor (`optimizer/cse_ilp_extractor.py`):** Exact `Z3 Optimize` extraction enforcing `sum(x_n) == y_C` (one e-node per active e-class), topological acyclicity (`lvl[parent] > lvl[child]`), and Common Subexpression Elimination (CSE).
-* **Symbolic Shape Guards & Unified Graph Lowering (`backend/cgc_mlir_exporter.py`):** Proves `forall m, n, k` tile alignment invariants over free symbolic integers in Z3 (`QF_LIA`) and lowers identical `TensorGraphIR` semantics (`dtype` + op sequence) into either Microsoft `cgc.partition` or OpenXLA `StableHLO`.
-* **Alive2, IEEE-754 ULP & Native Kernels:** LLVM IR translation validation (`alive-tv`), `QF_FP` dot-product finiteness + Higham bounds (`verify-ieee754`), and verified AVX-512 / VNNI / CUDA Tensor Core PTX generators.
+SuperOptCompiler is an experimental optimizing compiler and verification harness for ML/LLM kernels (MLIR/LLVM + Z3 + Alive2 + Lean 4.36.0 + Rust egg).
+
+Honest Scope & Test Coverage
+
+• CI Coverage: GitHub Actions CI runs a fast self-contained verification subset (12 tests covering Lean 4.36.0 lowering theorems + differential Python↔Lean bridge, Rust egg → Z3 TENSAT ILP, symbolic ∀ m,n,k guards, IEEE-754 dot-product bounds, and non-vacuous shared-memory swizzle checks) out of 485 total tests in the repository. The remaining tests require local LLVM-22 (mlir-opt-22), alive-tv, or specific AVX-512/GPU hardware.
+• Lean 4.36.0 Model & Differential Bridge (lean/SuperOpt/TensorLower.lean, optimizer/lean_differential_fuser.py): Proves fuseOps_sound and lower_correct over scalar-abstracted ASTs (HighExpr) and differentially tests the executable Python fuser (py_fuse_ops) against Lean #eval on random ASTs.
+• Non-Vacuous Shared-Memory Bank Check (verifier/nonlinear_taylor_ulp.py): Models an 8-row ldmatrix phase in Z3 QF_BV where unswizzled (none) and broken (xor_row_bit0) layouts fail with bank conflicts, while xor_row_bit2 (chunk ^ ((r >> 2) & 1)) proves conflict-freedom. Nonlinear Taylor error bounds return verdict: "ESTIMATE".
+• References & Patent Index: See CITATIONS_AND_PATENTS.md for academic origins and related patent literature.
