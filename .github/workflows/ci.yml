@@ -7,7 +7,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Install Lean 4.36.0 via elan and typecheck TensorLower.lean
         run: |
-          curl -sSf https://lean-lang.org | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0
+          curl -sSf https://githubusercontent.com | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0
           "$HOME/.elan/bin/lean" --version
           "$HOME/.elan/bin/lean" lean/SuperOpt/TensorLower.lean
 
@@ -23,7 +23,7 @@ jobs:
           python-version: '3.12'
       - name: Install Lean 4.36.0 for end-to-end Python+Lean4 tests
         run: |
-          curl -sSf https://lean-lang.org | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0
+          curl -sSf https://githubusercontent.com | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0
           echo "$HOME/.elan/bin" >> $GITHUB_PATH
       - name: Install Python verification dependencies
         run: pip install z3-solver numpy pytest
