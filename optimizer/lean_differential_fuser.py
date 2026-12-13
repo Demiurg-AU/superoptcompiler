@@ -75,9 +75,9 @@ def differential_check_against_lean(num_samples: int = 25, seed: int = 42) -> di
         proc = subprocess.run([lean_bin, str(diff_file)], capture_output=True, text=True)
         if proc.returncode != 0:
             raise RuntimeError(f"LEAN_DIFF_EXEC_FAILED: {proc.stderr}")
-        out = proc.stdout
+        out_lines = set(proc.stdout.splitlines())
         for idx in range(num_samples):
-            if f"DIFF_OK_{idx}" not in out or f"DIFF_MISMATCH_{idx}" in out:
-                raise AssertionError(f"DIFFERENTIAL_MISMATCH_ON_SAMPLE_{idx}: {out}")
+            if f'"DIFF_OK_{idx}"' not in out_lines or f'"DIFF_MISMATCH_{idx}"' in out_lines:
+                raise AssertionError(f"DIFFERENTIAL_MISMATCH_ON_SAMPLE_{idx}: {proc.stdout}")
 
     return {"verdict": "PASS", "samples_verified": num_samples, "seed": seed}

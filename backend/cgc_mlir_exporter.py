@@ -122,6 +122,16 @@ def apply_verified_fusion_to_graph(graph: TensorGraphIR) -> TensorGraphIR:
             k_sym=graph.k_sym,
             ops=[GraphOpNode("fused_matmul_silu", mm_op.inputs, last_out)],
         )
+    if fused_ast.kind == "fused_rmsnorm_matmul" and len(graph.ops) == 2:
+        rn_op, mm_op = graph.ops[0], graph.ops[1]
+        return TensorGraphIR(
+            graph_name=graph.graph_name,
+            dtype=graph.dtype,
+            m_sym=graph.m_sym,
+            n_sym=graph.n_sym,
+            k_sym=graph.k_sym,
+            ops=[GraphOpNode("fused_rmsnorm_matmul", (rn_op.inputs[0], rn_op.inputs[1], mm_op.inputs[1]), last_out)],
+        )
     return graph
 
 def lower_graph_to_target_ir(
@@ -159,6 +169,8 @@ def lower_graph_to_target_ir(
                 lines.append(f"    %{op.output} = cgc_op.silu %{op.inputs[0]} : (!cgc.tensor<?x?x{dt}>) -> !cgc.tensor<?x?x{dt}>")
             elif op.op_name == "fused_matmul_silu":
                 lines.append(f"    %{op.output} = cgc_op.fused_matmul_silu %{op.inputs[0]}, %{op.inputs[1]} : (!cgc.tensor<?x?x{dt}>, !cgc.tensor<?x?x{dt}>) -> !cgc.tensor<?x?x{dt}>")
+            elif op.op_name == "fused_rmsnorm_matmul":
+                lines.append(f"    %{op.output} = cgc_op.fused_rmsnorm_matmul %{op.inputs[0]}, %{op.inputs[1]}, %{op.inputs[2]} : (!cgc.tensor<?x?x{dt}>, !cgc.tensor<?x?x{dt}>, !cgc.tensor<?x?x{dt}>) -> !cgc.tensor<?x?x{dt}>")
             elif op.op_name == "add":
                 lines.append(f"    %{op.output} = cgc_op.add %{op.inputs[0]}, %{op.inputs[1]} : (!cgc.tensor<?x?x{dt}>, !cgc.tensor<?x?x{dt}>) -> !cgc.tensor<?x?x{dt}>")
             else:
@@ -176,6 +188,8 @@ def lower_graph_to_target_ir(
                 lines.append(f"    %{op.output} = stablehlo.multiply %{op.inputs[0]}, %sig_{op.output} : tensor<?x?x{dt}>")
             elif op.op_name == "fused_matmul_silu":
                 lines.append(f"    %{op.output} = stablehlo.custom_call @fused_matmul_silu(%{op.inputs[0]}, %{op.inputs[1]}) : (tensor<?x?x{dt}>, tensor<?x?x{dt}>) -> tensor<?x?x{dt}>")
+            elif op.op_name == "fused_rmsnorm_matmul":
+                lines.append(f"    %{op.output} = stablehlo.custom_call @fused_rmsnorm_matmul(%{op.inputs[0]}, %{op.inputs[1]}, %{op.inputs[2]}) : (tensor<?x?x{dt}>, tensor<?x?x{dt}>, tensor<?x?x{dt}>) -> tensor<?x?x{dt}>")
             elif op.op_name == "add":
                 lines.append(f"    %{op.output} = stablehlo.add %{op.inputs[0]}, %{op.inputs[1]} : tensor<?x?x{dt}>")
             else:

@@ -35,3 +35,18 @@ def test_cgc_and_stablehlo_lower_identical_graph_and_dtype():
     assert out_cgc["op_sequence"] == out_shlo["op_sequence"] == ["fused_matmul_silu"]
     assert "cgc_op.fused_matmul_silu" in out_cgc["ir_text"]
     assert "stablehlo.custom_call @fused_matmul_silu" in out_shlo["ir_text"]
+
+def test_cgc_and_stablehlo_lower_fused_rmsnorm_matmul():
+    g = TensorGraphIR(
+        graph_name="attn_in_proj",
+        dtype="bf16",
+        ops=[
+            GraphOpNode("rmsnorm", ("x", "gamma"), "normed"),
+            GraphOpNode("matmul", ("normed", "wq"), "q"),
+        ],
+    )
+    out_cgc = lower_graph_to_target_ir(g, target_format="cgc")
+    out_shlo = lower_graph_to_target_ir(g, target_format="stablehlo")
+    assert out_cgc["op_sequence"] == out_shlo["op_sequence"] == ["fused_rmsnorm_matmul"]
+    assert "cgc_op.fused_rmsnorm_matmul" in out_cgc["ir_text"]
+    assert "stablehlo.custom_call @fused_rmsnorm_matmul" in out_shlo["ir_text"]
