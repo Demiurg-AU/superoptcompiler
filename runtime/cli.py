@@ -155,6 +155,10 @@ def main():
     p_fpe.add_argument("--max-abs", type=float, default=4.0, help="Maximum input magnitude bound")
     p_fpe.add_argument("--cert", default=None, help="Optional output certificate JSON path")
 
+    p_l4 = commands.add_parser("export-lean4", help="Export formal Lean 4 theorem & certificate for a verified rewrite")
+    p_l4.add_argument("--theorem", default="superopt_carry_identity", help="Lean 4 theorem identifier")
+    p_l4.add_argument("-o", "--output", required=True, help="Output .lean theorem path")
+
     p_ns = commands.add_parser("neuro-symbolic-opt", help="Run LLM-proposed MLIR optimization loop with Z3+Alive2 filtering")
     p_ns.add_argument("--mlir", required=True, help="Path to baseline .mlir file")
     p_ns.add_argument("--endpoint", default=None, help="Optional OpenAI-compatible LLM endpoint URL")
@@ -497,6 +501,16 @@ def main():
                 p_c = pathlib.Path(args.cert).resolve()
                 p_c.parent.mkdir(parents=True, exist_ok=True)
                 p_c.write_text(json.dumps(res, indent=2))
+            print(json.dumps(res, indent=2))
+            return 0
+
+        elif args.command == "export-lean4":
+            from verifier.lean4_proof_exporter import export_lean4_certificate
+            res = export_lean4_certificate(
+                theorem_name=args.theorem,
+                lean_statement="(z1 z2 eps : Int) (h : z1 - z2 > 2 * eps) : z1 - eps > z2 + eps",
+                out_lean_path=args.output,
+            )
             print(json.dumps(res, indent=2))
             return 0
 
