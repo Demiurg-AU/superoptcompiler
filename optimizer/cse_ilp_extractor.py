@@ -95,3 +95,63 @@ def extract_optimal_egraph_ilp(
         "active_eclasses": active_eclasses,
         "optimal_cse_cost": opt_cost,
     }
+
+
+def saturate_rust_and_extract_ilp(
+    expr: str,
+    op_costs: dict[str, int] | None = None,
+    egraph_bin: str | None = None,
+) -> dict:
+    """Run Rust `egg` equality saturation (`engine/egraph`) and extract the optimal CSE DAG via Z3 ILP."""
+    import json
+    import pathlib
+    import shutil
+    import subprocess
+
+    if op_costs is None:
+        op_costs = {"+": 2, "-": 2, "*": 6, "^": 1, "&": 1, "|": 1}
+
+    bin_path = pathlib.Path(egraph_bin) if egraph_bin else pathlib.Path("engine/egraph/target/release/superopt-egraph")
+    if not bin_path.exists():
+        cargo = shutil.which("cargo")
+        if not cargo:
+            raise FileNotFoundError("SUPEROPT_EGRAPH_BINARY_AND_CARGO_NOT_FOUND")
+        subprocess.run([cargo, "build", "--release"], cwd="engine/egraph", check=True, capture_output=True, text=True)
+
+    proc = subprocess.run([str(bin_path), expr, "--dump-egraph-json"], check=True, capture_output=True, text=True)
+    raw = json.loads(proc.stdout.strip())
+
+    enodes: list[ENode] = []
+    for item in raw["enodes"]:
+        op = item["op"]
+        children = tuple(item["children_eclasses"])
+        cost = 0 if not children else int(op_costs.get(op, 2))
+        enodes.append(ENode(
+            node_id=item["node_id"],
+            eclass_id=item["eclass_id"],
+            op=op,
+            children_eclasses=children,
+            base_cost=cost,
+        ))
+
+    eg = EGraphSpec(enodes=enodes, root_eclasses=[raw["root_eclass"]])
+    ilp_res = extract_optimal_egraph_ilp(eg)
+    selected_set = set(ilp_res["selected_enodes"])
+    node_map = {n.node_id: n for n in enodes}
+    class_to_node = {n.eclass_id: n for n in enodes if n.node_id in selected_set}
+
+    def reconstruct(cid: str) -> str:
+        nd = class_to_node[cid]
+        if not nd.children_eclasses:
+            return nd.op
+        args = " ".join(reconstruct(c) for c in nd.children_eclasses)
+        return f"({nd.op} {args})"
+
+    return {
+        "verdict": "PASS",
+        "input_expr": expr,
+        "extracted_expr": reconstruct(raw["root_eclass"]),
+        "egraph_total_enodes": len(enodes),
+        "optimal_cse_cost": ilp_res["optimal_cse_cost"],
+        "selected_enodes": ilp_res["selected_enodes"],
+    }

@@ -49,3 +49,17 @@ def test_tensat_eclass_ilp_unsat_on_pure_cycle():
     )
     with pytest.raises(RuntimeError, match="EGRAPH_ILP_EXTRACTION_UNSAT"):
         extract_optimal_egraph_ilp(eg)
+
+
+def test_rust_egg_saturation_to_z3_ilp_cse_bridge():
+    import pathlib, shutil
+    from optimizer.cse_ilp_extractor import saturate_rust_and_extract_ilp
+    if not pathlib.Path("engine/egraph/target/release/superopt-egraph").exists() and not shutil.which("cargo"):
+        pytest.skip("Rust egraph binary and cargo unavailable")
+    # MBA identity: (+ (^ x y) (* 2 (& x y))) saturates in Rust egg to (+ x y) and many variants;
+    # Z3 ILP extractor must pick the minimal CSE cost (+ x y) of cost 2 instead of cost 2+6+1=9.
+    res = saturate_rust_and_extract_ilp("(+ (^ x y) (* 2 (& x y)))")
+    assert res["verdict"] == "PASS"
+    assert res["egraph_total_enodes"] >= 5
+    assert res["optimal_cse_cost"] == 2
+    assert res["extracted_expr"] in ("(+ x y)", "(+ y x)")

@@ -1,7 +1,7 @@
-name: SuperOptCompiler Verification CI
+name: SuperOptCompiler CI
 on: [push, pull_request]
 jobs:
-  verify-smt-ilp-lean4:
+  lean4-kernel-proofs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -9,8 +9,24 @@ jobs:
         with:
           build: false
       - run: lean lean/SuperOpt/TensorLower.lean
+
+  rust-egraph-and-z3-verification:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - run: cargo build --release --manifest-path engine/egraph/Cargo.toml
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - run: pip install z3-solver numpy pytest
-      - run: pytest tests/test_eclass_ilp_extractor.py tests/test_symbolic_guard_and_unified_ir.py tests/test_lean4_tensor_lower_correct.py -v
+      - run: |
+          pytest -v \
+            tests/test_core.py \
+            tests/test_known_bits_v026.py \
+            tests/test_v160_ieee754_ulp_verifier.py \
+            tests/test_v220_neuro_symbolic_loop.py \
+            tests/test_eclass_ilp_extractor.py \
+            tests/test_symbolic_guard_and_unified_ir.py \
+            tests/test_lean4_tensor_lower_correct.py \
+            tests/test_v250_nonlinear_swizzle_onnx.py

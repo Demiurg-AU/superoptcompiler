@@ -133,6 +133,28 @@ fn main() {
         .with_time_limit(Duration::from_secs(3))
         .run(&rules());
 
+
+    if std::env::args().any(|arg| arg == "--dump-egraph-json") {
+        let root_id = runner.egraph.find(runner.roots[0]);
+        let mut class_strs = Vec::new();
+        for class in runner.egraph.classes() {
+            let cid = usize::from(class.id);
+            let mut node_strs = Vec::new();
+            for (idx, node) in class.nodes.iter().enumerate() {
+                let op_escaped = node.op.to_string().replace('\\', "\\\\").replace('"', "\\\"");
+                let children: Vec<String> = node.children.iter().map(|c| format!("\"e{}\"", usize::from(runner.egraph.find(*c)))).collect();
+                node_strs.push(format!(
+                    "{{\"node_id\":\"e{}_n{}\",\"eclass_id\":\"e{}\",\"op\":\"{}\",\"children_eclasses\":[{}]}}",
+                    cid, idx, cid, op_escaped, children.join(",")
+                ));
+            }
+            class_strs.push(format!("[{}]", node_strs.join(",")));
+        }
+        let all_nodes: Vec<String> = class_strs.into_iter().map(|s| s.trim_start_matches('[').trim_end_matches(']').to_string()).filter(|s| !s.is_empty()).collect();
+        println!("{{\"root_eclass\":\"e{}\",\"enodes\":[{}]}}", usize::from(root_id), all_nodes.join(","));
+        return;
+    }
+
     let extractor =
         Extractor::new(&runner.egraph, AstSize);
 
