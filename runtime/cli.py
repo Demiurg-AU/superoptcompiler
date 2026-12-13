@@ -155,6 +155,10 @@ def main():
     p_fpe.add_argument("--max-abs", type=float, default=4.0, help="Maximum input magnitude bound")
     p_fpe.add_argument("--cert", default=None, help="Optional output certificate JSON path")
 
+    p_ns = commands.add_parser("neuro-symbolic-opt", help="Run LLM-proposed MLIR optimization loop with Z3+Alive2 filtering")
+    p_ns.add_argument("--mlir", required=True, help="Path to baseline .mlir file")
+    p_ns.add_argument("--endpoint", default=None, help="Optional OpenAI-compatible LLM endpoint URL")
+
     p_vsmt = commands.add_parser("verify-smt2", help="Independently verify SMT-LIB2 proof object inside a .cert.json file")
     p_vsmt.add_argument("cert_path", help="Path to .cert.json containing smt2_proof_object")
 
@@ -495,6 +499,13 @@ def main():
                 p_c.write_text(json.dumps(res, indent=2))
             print(json.dumps(res, indent=2))
             return 0
+
+        elif args.command == "neuro-symbolic-opt":
+            from optimizer.neuro_symbolic_loop import run_neuro_symbolic_mlir_loop
+            src_mlir = pathlib.Path(args.mlir).read_text(encoding="utf-8")
+            res = run_neuro_symbolic_mlir_loop(src_mlir, llm_endpoint=args.endpoint)
+            print(json.dumps(res, indent=2))
+            return 0 if res.get("verdict") == "PASS" else 2
 
         elif args.command == "verify-smt2":
             from verifier.independent_smt_checker import verify_smt2_proof_independently
