@@ -91,10 +91,19 @@ def prove_symbolic_mma_shape_guard(tile_m: int = 16, tile_n: int = 8, tile_k: in
 
 
 def apply_verified_fusion_to_graph(graph: TensorGraphIR) -> tuple[TensorGraphIR, str]:
-    """Convert a DAG/chain of supported ops in TensorGraphIR into PyHighExpr, run `py_fuse_ops`
-    (differentially verified against Lean 4.36.0 `SuperOpt.fuseOps`), and recursively serialize the
-    resulting fused AST back into GraphOpNodes of arbitrary length.
+    """Convert a DAG of supported ops in TensorGraphIR into PyHighExpr, run `py_fuse_ops`
+    (differentially verified against Lean 4.36.0 `SuperOpt.fuseOps`) ONLY on single-use
+    (use_count == 1) intermediate nodes, and memoize shared subexpressions (CSE) so multi-use
+    nodes like `add(silu(m), m)` or SwiGLU shared `rmsnorm` are NEVER duplicated.
     """
+    use_counts: dict[str, int] = {}
+    for op in graph.ops:
+        for inp in op.inputs:
+            use_counts[inp] = use_counts.get(inp, 0) + 1
+    if graph.ops:
+        final_out = graph.ops[-1].output
+        use_counts[final_out] = use_counts.get(final_out, 0) + 1
+
     var_names: dict[int, str] = {}
     name_to_id: dict[str, int] = {}
 
@@ -105,38 +114,52 @@ def apply_verified_fusion_to_graph(graph: TensorGraphIR) -> tuple[TensorGraphIR,
             var_names[vid] = name
         return PyHighExpr("var", var_id=name_to_id[name])
 
+    # Build ASTs only across single-use intermediate edges; multi-use nodes act as CSE boundaries
     expr_map: dict[str, PyHighExpr] = {}
+    single_use_expr: dict[str, PyHighExpr] = {}
     for op in graph.ops:
         if op.op_name in ("matmul", "add", "rmsnorm") and len(op.inputs) == 2:
-            a = expr_map.get(op.inputs[0]) or get_var(op.inputs[0])
-            b = expr_map.get(op.inputs[1]) or get_var(op.inputs[1])
-            expr_map[op.output] = PyHighExpr(op.op_name, args=(a, b))
+            a = single_use_expr.get(op.inputs[0]) or get_var(op.inputs[0])
+            b = single_use_expr.get(op.inputs[1]) or get_var(op.inputs[1])
+            node = PyHighExpr(op.op_name, args=(a, b))
         elif op.op_name == "silu" and len(op.inputs) == 1:
-            x = expr_map.get(op.inputs[0]) or get_var(op.inputs[0])
-            expr_map[op.output] = PyHighExpr("silu", args=(x,))
+            x = single_use_expr.get(op.inputs[0]) or get_var(op.inputs[0])
+            node = PyHighExpr("silu", args=(x,))
         else:
             return graph, "unmodified"
 
-    last_out = graph.ops[-1].output
-    fused_ast = py_fuse_ops(expr_map[last_out])
+        expr_map[op.output] = node
+        if use_counts.get(op.output, 0) == 1:
+            single_use_expr[op.output] = node
 
     emitted_ops: list[GraphOpNode] = []
+    emitted_memo: dict[PyHighExpr, str] = {}
     counter = [0]
 
     def emit_ast(node: PyHighExpr, target_name: str | None = None) -> str:
         if node.kind == "var":
             assert node.var_id is not None
             return var_names[node.var_id]
+        if target_name is None and node in emitted_memo:
+            return emitted_memo[node]
         child_outs = tuple(emit_ast(c) for c in node.args)
         if target_name is None:
-            out_name = f"v_fused_{counter[0]}"
+            out_name = f"v_cse_{counter[0]}"
             counter[0] += 1
         else:
             out_name = target_name
         emitted_ops.append(GraphOpNode(node.kind, child_outs, out_name))
+        emitted_memo[node] = out_name
         return out_name
 
-    emit_ast(fused_ast, target_name=last_out)
+    # Emit every multi-use boundary node (and the final output) in topological order
+    last_fused_lean = "unmodified"
+    for op in graph.ops:
+        if use_counts.get(op.output, 0) > 1 or op.output == graph.ops[-1].output:
+            fused_ast = py_fuse_ops(expr_map[op.output])
+            last_fused_lean = fused_ast.to_lean()
+            emit_ast(fused_ast, target_name=op.output)
+
     return (
         TensorGraphIR(
             graph_name=graph.graph_name,
@@ -146,7 +169,7 @@ def apply_verified_fusion_to_graph(graph: TensorGraphIR) -> tuple[TensorGraphIR,
             k_sym=graph.k_sym,
             ops=emitted_ops,
         ),
-        fused_ast.to_lean(),
+        last_fused_lean,
     )
 
 def lower_graph_to_target_ir(
