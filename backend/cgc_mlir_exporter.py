@@ -31,7 +31,7 @@ def prove_partition_and_shape_contract(m: int, n: int, k: int, tile_m: int = 16,
             out_lean_path=pathlib.Path(td) / "ShapeContract.lean",
         )
     return {
-        "verdict": "PASS",
+        "verdict": "PASS" if lean_cert.get("verdict") == "PASS" else "ABSTAIN",
         "execution_path": path_mode,
         "dimensions": {"M": m, "N": n, "K": k},
         "smt2_proof_object": smt2_obj,
@@ -83,7 +83,7 @@ def export_verified_graph_ir(
         p.write_text(ir_text, encoding="utf-8")
 
     return {
-        "verdict": "PASS",
+        "verdict": proof["verdict"],
         "target_format": target_format,
         "ir_sha256": ir_sha,
         "bound_certificate_sha256": cert_sha,

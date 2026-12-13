@@ -1,3 +1,4 @@
+import shutil
 import json
 import subprocess
 import sys
@@ -7,9 +8,12 @@ from optimizer.cse_ilp_extractor import extract_optimal_dag_with_cse, plan_conte
 def test_v240_cgc_stablehlo_ilp_cse_and_contention_aware_memory(tmp_path):
     cgc_out = tmp_path / "model.cgc.mlir"
     res_cgc = export_verified_graph_ir("cgc", m=128, n=128, k=128, out_path=cgc_out)
-    assert res_cgc["verdict"] == "PASS"
     assert res_cgc["proof"]["execution_path"] == "HARDWARE_MMA_TENSOR_CORE_ALIGNED"
-    assert res_cgc["proof"]["lean4_certificate"]["lean4_verification"] == "LEAN4_KERNEL_TYPECHECKED_OK"
+    if shutil.which("lean"):
+        assert res_cgc["verdict"] == "PASS"
+        assert res_cgc["proof"]["lean4_certificate"]["lean4_verification"] == "LEAN4_KERNEL_TYPECHECKED_OK"
+    else:
+        assert res_cgc["verdict"] == "ABSTAIN"
     assert "cgc.partition" in cgc_out.read_text()
 
     res_tail = export_verified_graph_ir("stablehlo", m=130, n=64, k=32)
@@ -37,4 +41,5 @@ def test_v240_cgc_stablehlo_ilp_cse_and_contention_aware_memory(tmp_path):
         [sys.executable, "-m", "runtime.cli", "export-cgc", "--format", "cgc", "--m", "64", "--n", "64", "--k", "64", "-o", str(tmp_path / "cli.cgc.mlir")],
         check=True, capture_output=True, text=True,
     )
-    assert json.loads(p_cli.stdout)["verdict"] == "PASS"
+    expected_v = "PASS" if shutil.which("lean") else "ABSTAIN"
+    assert json.loads(p_cli.stdout)["verdict"] == expected_v
