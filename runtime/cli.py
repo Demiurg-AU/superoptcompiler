@@ -155,6 +155,13 @@ def main():
     p_fpe.add_argument("--max-abs", type=float, default=4.0, help="Maximum input magnitude bound")
     p_fpe.add_argument("--cert", default=None, help="Optional output certificate JSON path")
 
+    p_cgc = commands.add_parser("export-cgc", help="Export verified graph to Microsoft CGC Input IR or OpenXLA StableHLO")
+    p_cgc.add_argument("--format", choices=["cgc", "stablehlo"], default="cgc")
+    p_cgc.add_argument("--m", type=int, default=128)
+    p_cgc.add_argument("--n", type=int, default=128)
+    p_cgc.add_argument("--k", type=int, default=128)
+    p_cgc.add_argument("-o", "--output", required=True)
+
     p_l4 = commands.add_parser("export-lean4", help="Export formal Lean 4 theorem & certificate for a verified rewrite")
     p_l4.add_argument("--theorem", default="superopt_carry_identity", help="Lean 4 theorem identifier")
     p_l4.add_argument("-o", "--output", required=True, help="Output .lean theorem path")
@@ -501,6 +508,12 @@ def main():
                 p_c = pathlib.Path(args.cert).resolve()
                 p_c.parent.mkdir(parents=True, exist_ok=True)
                 p_c.write_text(json.dumps(res, indent=2))
+            print(json.dumps(res, indent=2))
+            return 0
+
+        elif args.command == "export-cgc":
+            from backend.cgc_mlir_exporter import export_verified_graph_ir
+            res = export_verified_graph_ir(target_format=args.format, m=args.m, n=args.n, k=args.k, out_path=args.output)
             print(json.dumps(res, indent=2))
             return 0
 
