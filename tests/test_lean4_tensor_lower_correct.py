@@ -12,5 +12,5 @@ def test_lean4_tensor_lower_correct_kernel_typechecks():
     proc = subprocess.run([lean_bin, str(lean_file)], capture_output=True, text=True)
     assert proc.returncode == 0, f"Lean 4 proof failed: {proc.stderr}"
     src = lean_file.read_text(encoding="utf-8")
-    assert "theorem fuseMatmulSilu_sound" in src
+    assert "theorem fuseOps_sound" in src
     assert "theorem lower_correct" in src
