@@ -90,49 +90,64 @@ def prove_symbolic_mma_shape_guard(tile_m: int = 16, tile_n: int = 8, tile_k: in
     }
 
 
-def apply_verified_fusion_to_graph(graph: TensorGraphIR) -> TensorGraphIR:
-    """Convert linear chain in TensorGraphIR to PyHighExpr, run `py_fuse_ops` (differentially
-    verified against Lean 4.36.0 `SuperOpt.fuseOps`), and emit fused GraphOpNodes.
+def apply_verified_fusion_to_graph(graph: TensorGraphIR) -> tuple[TensorGraphIR, str]:
+    """Convert a DAG/chain of supported ops in TensorGraphIR into PyHighExpr, run `py_fuse_ops`
+    (differentially verified against Lean 4.36.0 `SuperOpt.fuseOps`), and recursively serialize the
+    resulting fused AST back into GraphOpNodes of arbitrary length.
     """
+    var_names: dict[int, str] = {}
+    name_to_id: dict[str, int] = {}
+
+    def get_var(name: str) -> PyHighExpr:
+        if name not in name_to_id:
+            vid = len(name_to_id)
+            name_to_id[name] = vid
+            var_names[vid] = name
+        return PyHighExpr("var", var_id=name_to_id[name])
+
     expr_map: dict[str, PyHighExpr] = {}
     for op in graph.ops:
-        if op.op_name == "matmul":
-            a = expr_map.get(op.inputs[0], PyHighExpr("var", var_id=0))
-            b = expr_map.get(op.inputs[1], PyHighExpr("var", var_id=1))
-            expr_map[op.output] = PyHighExpr("matmul", args=(a, b))
-        elif op.op_name == "silu":
-            x = expr_map.get(op.inputs[0], PyHighExpr("var", var_id=0))
+        if op.op_name in ("matmul", "add", "rmsnorm") and len(op.inputs) == 2:
+            a = expr_map.get(op.inputs[0]) or get_var(op.inputs[0])
+            b = expr_map.get(op.inputs[1]) or get_var(op.inputs[1])
+            expr_map[op.output] = PyHighExpr(op.op_name, args=(a, b))
+        elif op.op_name == "silu" and len(op.inputs) == 1:
+            x = expr_map.get(op.inputs[0]) or get_var(op.inputs[0])
             expr_map[op.output] = PyHighExpr("silu", args=(x,))
-        elif op.op_name == "rmsnorm":
-            x = expr_map.get(op.inputs[0], PyHighExpr("var", var_id=0))
-            g = expr_map.get(op.inputs[1], PyHighExpr("var", var_id=2))
-            expr_map[op.output] = PyHighExpr("rmsnorm", args=(x, g))
         else:
-            return graph
+            return graph, "unmodified"
 
     last_out = graph.ops[-1].output
     fused_ast = py_fuse_ops(expr_map[last_out])
-    if fused_ast.kind == "fused_matmul_silu" and len(graph.ops) == 2:
-        mm_op = graph.ops[0]
-        return TensorGraphIR(
+
+    emitted_ops: list[GraphOpNode] = []
+    counter = [0]
+
+    def emit_ast(node: PyHighExpr, target_name: str | None = None) -> str:
+        if node.kind == "var":
+            assert node.var_id is not None
+            return var_names[node.var_id]
+        child_outs = tuple(emit_ast(c) for c in node.args)
+        if target_name is None:
+            out_name = f"v_fused_{counter[0]}"
+            counter[0] += 1
+        else:
+            out_name = target_name
+        emitted_ops.append(GraphOpNode(node.kind, child_outs, out_name))
+        return out_name
+
+    emit_ast(fused_ast, target_name=last_out)
+    return (
+        TensorGraphIR(
             graph_name=graph.graph_name,
             dtype=graph.dtype,
             m_sym=graph.m_sym,
             n_sym=graph.n_sym,
             k_sym=graph.k_sym,
-            ops=[GraphOpNode("fused_matmul_silu", mm_op.inputs, last_out)],
-        )
-    if fused_ast.kind == "fused_rmsnorm_matmul" and len(graph.ops) == 2:
-        rn_op, mm_op = graph.ops[0], graph.ops[1]
-        return TensorGraphIR(
-            graph_name=graph.graph_name,
-            dtype=graph.dtype,
-            m_sym=graph.m_sym,
-            n_sym=graph.n_sym,
-            k_sym=graph.k_sym,
-            ops=[GraphOpNode("fused_rmsnorm_matmul", (rn_op.inputs[0], rn_op.inputs[1], mm_op.inputs[1]), last_out)],
-        )
-    return graph
+            ops=emitted_ops,
+        ),
+        fused_ast.to_lean(),
+    )
 
 def lower_graph_to_target_ir(
     graph: TensorGraphIR,
@@ -147,7 +162,7 @@ def lower_graph_to_target_ir(
     if not graph.ops:
         raise ValueError("EMPTY_TENSOR_GRAPH")
 
-    graph = apply_verified_fusion_to_graph(graph)
+    graph, fused_lean_ast = apply_verified_fusion_to_graph(graph)
     guard_proof = prove_symbolic_mma_shape_guard(16, 8, 16)
     smt_sha = guard_proof["smt2_proof_object"]["smt2_sha256"]
     graph_sha = graph.canonical_sha256()
@@ -157,7 +172,7 @@ def lower_graph_to_target_ir(
         f"// SuperOptCompiler | Target: {target_format} | Graph: {graph.graph_name} | dtype: {dt}",
         f"// Input-Graph-SHA256: {graph_sha}",
         f"// Symbolic-Guard-SMT2-SHA256: {smt_sha}",
-        f'module @{graph.graph_name} attributes {{superopt.graph_sha256 = "{graph_sha}", superopt.smt2_sha256 = "{smt_sha}", superopt.guard = "{guard_proof["guard_predicate"]}"}} {{',
+        f'module @{graph.graph_name} attributes {{superopt.graph_sha256 = "{graph_sha}", superopt.smt2_sha256 = "{smt_sha}", superopt.guard = "{guard_proof["guard_predicate"]}", superopt.verified_fused_ast = "{fused_lean_ast}"}} {{',
     ]
 
     if target_format == "cgc":
@@ -167,10 +182,14 @@ def lower_graph_to_target_ir(
                 lines.append(f"    %{op.output} = cgc_op.matmul %{op.inputs[0]}, %{op.inputs[1]} : (!cgc.tensor<?x?x{dt}>, !cgc.tensor<?x?x{dt}>) -> !cgc.tensor<?x?x{dt}>")
             elif op.op_name == "silu":
                 lines.append(f"    %{op.output} = cgc_op.silu %{op.inputs[0]} : (!cgc.tensor<?x?x{dt}>) -> !cgc.tensor<?x?x{dt}>")
+            elif op.op_name == "rmsnorm":
+                lines.append(f"    %{op.output} = cgc_op.rmsnorm %{op.inputs[0]}, %{op.inputs[1]} : (!cgc.tensor<?x?x{dt}>, !cgc.tensor<?x?x{dt}>) -> !cgc.tensor<?x?x{dt}>")
             elif op.op_name == "fused_matmul_silu":
-                lines.append(f"    %{op.output} = cgc_op.fused_matmul_silu %{op.inputs[0]}, %{op.inputs[1]} : (!cgc.tensor<?x?x{dt}>, !cgc.tensor<?x?x{dt}>) -> !cgc.tensor<?x?x{dt}>")
+                lines.append(f"    %mm_{op.output} = cgc_op.matmul %{op.inputs[0]}, %{op.inputs[1]} : (!cgc.tensor<?x?x{dt}>, !cgc.tensor<?x?x{dt}>) -> !cgc.tensor<?x?x{dt}>")
+                lines.append(f"    %{op.output} = cgc_op.silu %mm_{op.output} : (!cgc.tensor<?x?x{dt}>) -> !cgc.tensor<?x?x{dt}>")
             elif op.op_name == "fused_rmsnorm_matmul":
-                lines.append(f"    %{op.output} = cgc_op.fused_rmsnorm_matmul %{op.inputs[0]}, %{op.inputs[1]}, %{op.inputs[2]} : (!cgc.tensor<?x?x{dt}>, !cgc.tensor<?x?x{dt}>, !cgc.tensor<?x?x{dt}>) -> !cgc.tensor<?x?x{dt}>")
+                lines.append(f"    %rn_{op.output} = cgc_op.rmsnorm %{op.inputs[0]}, %{op.inputs[1]} : (!cgc.tensor<?x?x{dt}>, !cgc.tensor<?x?x{dt}>) -> !cgc.tensor<?x?x{dt}>")
+                lines.append(f"    %{op.output} = cgc_op.matmul %rn_{op.output}, %{op.inputs[2]} : (!cgc.tensor<?x?x{dt}>, !cgc.tensor<?x?x{dt}>) -> !cgc.tensor<?x?x{dt}>")
             elif op.op_name == "add":
                 lines.append(f"    %{op.output} = cgc_op.add %{op.inputs[0]}, %{op.inputs[1]} : (!cgc.tensor<?x?x{dt}>, !cgc.tensor<?x?x{dt}>) -> !cgc.tensor<?x?x{dt}>")
             else:
@@ -192,6 +211,8 @@ def lower_graph_to_target_ir(
                 lines.append(f"    %{op.output} = stablehlo.custom_call @fused_rmsnorm_matmul(%{op.inputs[0]}, %{op.inputs[1]}, %{op.inputs[2]}) : (tensor<?x?x{dt}>, tensor<?x?x{dt}>, tensor<?x?x{dt}>) -> tensor<?x?x{dt}>")
             elif op.op_name == "add":
                 lines.append(f"    %{op.output} = stablehlo.add %{op.inputs[0]}, %{op.inputs[1]} : tensor<?x?x{dt}>")
+            elif op.op_name == "rmsnorm":
+                lines.append(f"    %{op.output} = stablehlo.custom_call @rmsnorm(%{op.inputs[0]}, %{op.inputs[1]}) : (tensor<?x?x{dt}>, tensor<?x?x{dt}>) -> tensor<?x?x{dt}>")
             else:
                 raise ValueError(f"UNSUPPORTED_OP_IN_STABLEHLO: {op.op_name}")
         last_out = graph.ops[-1].output
