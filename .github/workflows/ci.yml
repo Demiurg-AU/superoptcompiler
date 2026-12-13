@@ -1,0 +1,16 @@
+name: SuperOptCompiler Verification CI
+on: [push, pull_request]
+jobs:
+  verify-smt-ilp-lean4:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+        with:
+          build: false
+      - run: lean lean/SuperOpt/TensorLower.lean
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install z3-solver numpy pytest
+      - run: pytest tests/test_eclass_ilp_extractor.py tests/test_symbolic_guard_and_unified_ir.py tests/test_lean4_tensor_lower_correct.py -v

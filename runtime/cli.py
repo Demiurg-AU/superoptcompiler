@@ -512,10 +512,15 @@ def main():
             return 0
 
         elif args.command == "export-cgc":
-            from backend.cgc_mlir_exporter import export_verified_graph_ir
-            res = export_verified_graph_ir(target_format=args.format, m=args.m, n=args.n, k=args.k, out_path=args.output)
+            from backend.cgc_mlir_exporter import GraphOpNode, TensorGraphIR, lower_graph_to_target_ir
+            g = TensorGraphIR(
+                graph_name="cli_mlp_gate",
+                dtype="f16",
+                ops=[GraphOpNode("matmul", ("x", "w"), "mm"), GraphOpNode("silu", ("mm",), "act")],
+            )
+            res = lower_graph_to_target_ir(g, target_format=args.format, out_path=args.output)
             print(json.dumps(res, indent=2))
-            return 0
+            return 0 if res.get("verdict") == "PASS" else 2
 
         elif args.command == "export-lean4":
             from verifier.lean4_proof_exporter import export_lean4_certificate
