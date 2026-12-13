@@ -5,9 +5,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Install Lean 4.36.0 via elan and typecheck TensorLower.lean
+      - name: Install Lean 4.36.0 via elan release archive and typecheck TensorLower.lean
         run: |
-          curl -sSf https://githubusercontent.com | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0
+          mkdir -p /tmp/elan-bin
+          curl -sSfL https://github.com | tar -xz -C /tmp/elan-bin
+          /tmp/elan-bin/elan-init -y --default-toolchain leanprover/lean4:v4.36.0
           "$HOME/.elan/bin/lean" --version
           "$HOME/.elan/bin/lean" lean/SuperOpt/TensorLower.lean
 
@@ -23,13 +25,15 @@ jobs:
           python-version: '3.12'
       - name: Install Lean 4.36.0 for end-to-end Python+Lean4 tests
         run: |
-          curl -sSf https://githubusercontent.com | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0
+          mkdir -p /tmp/elan-bin
+          curl -sSfL https://github.com | tar -xz -C /tmp/elan-bin
+          /tmp/elan-bin/elan-init -y --default-toolchain leanprover/lean4:v4.36.0
           echo "$HOME/.elan/bin" >> $GITHUB_PATH
       - name: Install Python verification dependencies
         run: pip install z3-solver numpy pytest
       - name: Run Z3, Rust E-Graph ILP, Known-Bits, IEEE-754 & Lean 4 test suites
         run: |
-          pytest -v \
+          python -m pytest -v \
             tests/test_known_bits_v026.py \
             tests/test_v160_ieee754_ulp_verifier.py \
             tests/test_v220_neuro_symbolic_loop.py \
