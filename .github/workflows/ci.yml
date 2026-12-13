@@ -8,7 +8,7 @@ jobs:
       - name: Install Lean 4.36.0 and typecheck TensorLower.lean
         run: |
           mkdir -p "$HOME/.local/lean"
-          curl -sSfL "https://https://github.com" | tar --zstd -xf - -C "$HOME/.local/lean" --strip-components=1
+          curl -sSfL "https://github.com/leanprover/lean4/releases/download/v4.36.0/lean-4.36.0-linux.tar.zst" | tar --zstd -xf - -C "$HOME/.local/lean" --strip-components=1
           "$HOME/.local/lean/bin/lean" --version
           "$HOME/.local/lean/bin/lean" lean/SuperOpt/TensorLower.lean
 
@@ -25,7 +25,7 @@ jobs:
       - name: Install Lean 4.36.0 for end-to-end Python+Lean4 tests
         run: |
           mkdir -p "$HOME/.local/lean"
-          curl -sSfL "https://https://github.com" | tar --zstd -xf - -C "$HOME/.local/lean" --strip-components=1
+          curl -sSfL "https://github.com/leanprover/lean4/releases/download/v4.36.0/lean-4.36.0-linux.tar.zst" | tar --zstd -xf - -C "$HOME/.local/lean" --strip-components=1
           echo "$HOME/.local/lean/bin" >> $GITHUB_PATH
       - name: Install Python verification dependencies
         run: pip install z3-solver numpy pytest
