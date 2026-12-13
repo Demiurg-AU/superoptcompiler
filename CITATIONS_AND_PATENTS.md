@@ -14,6 +14,11 @@
 | `backend/cgc_mlir_exporter.py` | Microsoft DirectX *Compute Graph Compiler (DXCGC)* & *OpenXLA StableHLO* | Public specifications | Symbolic Z3 `forall m,n,k` tile guards and template IR lowering for `cgc.partition` / `StableHLO`. |
 | `lean/SuperOpt/TensorLower.lean` | Moura & Ullrich, *The Lean 4 Theorem Prover and Programming Language*, CADE 2021 | Apache-2.0 (`Lean 4.36.0`) | Denotational semantics of `HighExpr`, `fuseOps_sound`, `lower_correct`, and differential `#eval` bridge. |
 
+| `lean/SuperOpt/F2Memory.lean`, `F2SubByteRMW.lean` | Zhou et al., *Linear Layouts: Robust Code Generation of Efficient Tensor Computation Using F2*, ASPLOS 2026 | Academic reference | Formal $\mathbb{F}_2$ layout rank & sub-byte read-modify-write conflict lemmas. |
+| `optimizer/rule_generalizer.py` | Mukherjee & Regehr, *Hydra: Generalizing Peephole Optimizations with Program Synthesis*, OOPSLA 2024 | Academic reference | Precondition-guarded rewrite template prototype (`C1 == C2`). |
+| `verifier/`, `optimizer/cse_ilp_extractor.py` | de Moura & Bjørner, *Z3: An Efficient SMT Solver*, TACAS 2008 | MIT (`z3-solver`) | `QF_LIA`, `QF_BV`, `QF_FP`, and `Optimize` ILP backend. |
+| `optimizer/cse_ilp_extractor.py` | *EquiForge* (`arXiv:2609.12330`) & *SmoothE* (ASPLOS 2025) | Related work (not implemented) | Referenced as future direction for empirical hardware cost calibration. |
+
 ## 2. Related Patent Literature (Technical Reference Only)
 
 | Patent Number | Assignee | Technical Area | Relevant Features in Codebase |

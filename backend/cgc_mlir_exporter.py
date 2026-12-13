@@ -1,3 +1,4 @@
+from optimizer.lean_differential_fuser import PyHighExpr, py_fuse_ops
 """Symbolic Z3 Shape-Guard Verifier & Unified Graph Exporter (Microsoft CGC Input IR & OpenXLA StableHLO)."""
 from dataclasses import dataclass, field
 import hashlib
@@ -88,6 +89,41 @@ def prove_symbolic_mma_shape_guard(tile_m: int = 16, tile_n: int = 8, tile_k: in
         "lean4_certificate": lean_cert,
     }
 
+
+def apply_verified_fusion_to_graph(graph: TensorGraphIR) -> TensorGraphIR:
+    """Convert linear chain in TensorGraphIR to PyHighExpr, run `py_fuse_ops` (differentially
+    verified against Lean 4.36.0 `SuperOpt.fuseOps`), and emit fused GraphOpNodes.
+    """
+    expr_map: dict[str, PyHighExpr] = {}
+    for op in graph.ops:
+        if op.op_name == "matmul":
+            a = expr_map.get(op.inputs[0], PyHighExpr("var", var_id=0))
+            b = expr_map.get(op.inputs[1], PyHighExpr("var", var_id=1))
+            expr_map[op.output] = PyHighExpr("matmul", args=(a, b))
+        elif op.op_name == "silu":
+            x = expr_map.get(op.inputs[0], PyHighExpr("var", var_id=0))
+            expr_map[op.output] = PyHighExpr("silu", args=(x,))
+        elif op.op_name == "rmsnorm":
+            x = expr_map.get(op.inputs[0], PyHighExpr("var", var_id=0))
+            g = expr_map.get(op.inputs[1], PyHighExpr("var", var_id=2))
+            expr_map[op.output] = PyHighExpr("rmsnorm", args=(x, g))
+        else:
+            return graph
+
+    last_out = graph.ops[-1].output
+    fused_ast = py_fuse_ops(expr_map[last_out])
+    if fused_ast.kind == "fused_matmul_silu" and len(graph.ops) == 2:
+        mm_op = graph.ops[0]
+        return TensorGraphIR(
+            graph_name=graph.graph_name,
+            dtype=graph.dtype,
+            m_sym=graph.m_sym,
+            n_sym=graph.n_sym,
+            k_sym=graph.k_sym,
+            ops=[GraphOpNode("fused_matmul_silu", mm_op.inputs, last_out)],
+        )
+    return graph
+
 def lower_graph_to_target_ir(
     graph: TensorGraphIR,
     target_format: str = "cgc",
@@ -101,6 +137,7 @@ def lower_graph_to_target_ir(
     if not graph.ops:
         raise ValueError("EMPTY_TENSOR_GRAPH")
 
+    graph = apply_verified_fusion_to_graph(graph)
     guard_proof = prove_symbolic_mma_shape_guard(16, 8, 16)
     smt_sha = guard_proof["smt2_proof_object"]["smt2_sha256"]
     graph_sha = graph.canonical_sha256()
@@ -120,6 +157,8 @@ def lower_graph_to_target_ir(
                 lines.append(f"    %{op.output} = cgc_op.matmul %{op.inputs[0]}, %{op.inputs[1]} : (!cgc.tensor<?x?x{dt}>, !cgc.tensor<?x?x{dt}>) -> !cgc.tensor<?x?x{dt}>")
             elif op.op_name == "silu":
                 lines.append(f"    %{op.output} = cgc_op.silu %{op.inputs[0]} : (!cgc.tensor<?x?x{dt}>) -> !cgc.tensor<?x?x{dt}>")
+            elif op.op_name == "fused_matmul_silu":
+                lines.append(f"    %{op.output} = cgc_op.fused_matmul_silu %{op.inputs[0]}, %{op.inputs[1]} : (!cgc.tensor<?x?x{dt}>, !cgc.tensor<?x?x{dt}>) -> !cgc.tensor<?x?x{dt}>")
             elif op.op_name == "add":
                 lines.append(f"    %{op.output} = cgc_op.add %{op.inputs[0]}, %{op.inputs[1]} : (!cgc.tensor<?x?x{dt}>, !cgc.tensor<?x?x{dt}>) -> !cgc.tensor<?x?x{dt}>")
             else:
@@ -135,6 +174,8 @@ def lower_graph_to_target_ir(
             elif op.op_name == "silu":
                 lines.append(f"    %sig_{op.output} = stablehlo.logistic %{op.inputs[0]} : tensor<?x?x{dt}>")
                 lines.append(f"    %{op.output} = stablehlo.multiply %{op.inputs[0]}, %sig_{op.output} : tensor<?x?x{dt}>")
+            elif op.op_name == "fused_matmul_silu":
+                lines.append(f"    %{op.output} = stablehlo.custom_call @fused_matmul_silu(%{op.inputs[0]}, %{op.inputs[1]}) : (tensor<?x?x{dt}>, tensor<?x?x{dt}>) -> tensor<?x?x{dt}>")
             elif op.op_name == "add":
                 lines.append(f"    %{op.output} = stablehlo.add %{op.inputs[0]}, %{op.inputs[1]} : tensor<?x?x{dt}>")
             else:

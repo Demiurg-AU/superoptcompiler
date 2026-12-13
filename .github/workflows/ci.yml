@@ -10,7 +10,7 @@ jobs:
           mkdir -p "$HOME/.local/lean"
           curl -sSfL "https://github.com/leanprover/lean4/releases/download/v4.36.0/lean-4.36.0-linux.tar.zst" | tar --zstd -xf - -C "$HOME/.local/lean" --strip-components=1
           "$HOME/.local/lean/bin/lean" --version
-          "$HOME/.local/lean/bin/lean" lean/SuperOpt/TensorLower.lean
+          "$HOME/.local/lean/bin/lake" build
 
   rust-egraph-and-z3-verification:
     runs-on: ubuntu-latest

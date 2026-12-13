@@ -32,6 +32,6 @@ def test_cgc_and_stablehlo_lower_identical_graph_and_dtype():
     assert out_cgc["input_graph_sha256"] == out_shlo["input_graph_sha256"]
     assert out_cgc["symbolic_guard_smt2_sha256"] == out_shlo["symbolic_guard_smt2_sha256"]
     assert out_cgc["dtype"] == out_shlo["dtype"] == "f16"
-    assert out_cgc["op_sequence"] == out_shlo["op_sequence"] == ["matmul", "silu"]
-    assert "cgc_op.matmul" in out_cgc["ir_text"] and "cgc_op.silu" in out_cgc["ir_text"]
-    assert "stablehlo.dot_general" in out_shlo["ir_text"] and "stablehlo.logistic" in out_shlo["ir_text"]
+    assert out_cgc["op_sequence"] == out_shlo["op_sequence"] == ["fused_matmul_silu"]
+    assert "cgc_op.fused_matmul_silu" in out_cgc["ir_text"]
+    assert "stablehlo.custom_call @fused_matmul_silu" in out_shlo["ir_text"]

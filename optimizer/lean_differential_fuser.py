@@ -36,9 +36,15 @@ def py_fuse_ops(e: PyHighExpr) -> PyHighExpr:
     return PyHighExpr(e.kind, args=fargs)
 
 def gen_random_expr(rng: random.Random, depth: int = 3) -> PyHighExpr:
-    if depth <= 0 or rng.random() < 0.35:
+    if depth <= 0 or rng.random() < 0.25:
         return PyHighExpr("var", var_id=rng.randint(0, 7))
-    choice = rng.choice(["matmul", "silu", "rmsnorm", "add"])
+    choice = rng.choice(["matmul", "silu", "rmsnorm", "add", "fuse_cand_silu", "fuse_cand_rms"])
+    if choice == "fuse_cand_silu":
+        mm = PyHighExpr("matmul", args=(gen_random_expr(rng, depth - 1), gen_random_expr(rng, depth - 1)))
+        return PyHighExpr("silu", args=(mm,))
+    if choice == "fuse_cand_rms":
+        rn = PyHighExpr("rmsnorm", args=(gen_random_expr(rng, depth - 1), gen_random_expr(rng, depth - 1)))
+        return PyHighExpr("matmul", args=(rn, gen_random_expr(rng, depth - 1)))
     if choice == "silu":
         return PyHighExpr("silu", args=(gen_random_expr(rng, depth - 1),))
     return PyHighExpr(choice, args=(gen_random_expr(rng, depth - 1), gen_random_expr(rng, depth - 1)))
