@@ -5,13 +5,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Install Lean 4.36.0 via elan release archive and typecheck TensorLower.lean
+      - name: Install Lean 4.36.0 and typecheck TensorLower.lean
         run: |
-          mkdir -p /tmp/elan-bin
-          curl -sSfL https://github.com | tar -xz -C /tmp/elan-bin
-          /tmp/elan-bin/elan-init -y --default-toolchain leanprover/lean4:v4.36.0
-          "$HOME/.elan/bin/lean" --version
-          "$HOME/.elan/bin/lean" lean/SuperOpt/TensorLower.lean
+          mkdir -p "$HOME/.local/lean"
+          curl -sSfL "https://https://github.com" | tar --zstd -xf - -C "$HOME/.local/lean" --strip-components=1
+          "$HOME/.local/lean/bin/lean" --version
+          "$HOME/.local/lean/bin/lean" lean/SuperOpt/TensorLower.lean
 
   rust-egraph-and-z3-verification:
     runs-on: ubuntu-latest
@@ -22,13 +21,12 @@ jobs:
         run: cargo build --release --manifest-path engine/egraph/Cargo.toml
       - uses: actions/setup-python@v5
         with:
-          python-version: '3.12'
+          python-version: "3.12"
       - name: Install Lean 4.36.0 for end-to-end Python+Lean4 tests
         run: |
-          mkdir -p /tmp/elan-bin
-          curl -sSfL https://github.com | tar -xz -C /tmp/elan-bin
-          /tmp/elan-bin/elan-init -y --default-toolchain leanprover/lean4:v4.36.0
-          echo "$HOME/.elan/bin" >> $GITHUB_PATH
+          mkdir -p "$HOME/.local/lean"
+          curl -sSfL "https://https://github.com" | tar --zstd -xf - -C "$HOME/.local/lean" --strip-components=1
+          echo "$HOME/.local/lean/bin" >> $GITHUB_PATH
       - name: Install Python verification dependencies
         run: pip install z3-solver numpy pytest
       - name: Run Z3, Rust E-Graph ILP, Known-Bits, IEEE-754 & Lean 4 test suites
