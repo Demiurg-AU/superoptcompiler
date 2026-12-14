@@ -27,10 +27,25 @@ def _spec(op, dtype, shape):
 
 # ---- S07-F01 ----
 
+def _clang_major() -> int:
+    from runtime.toolchain_contract import evaluate_toolchain_contract
+    import re
+    banner = evaluate_toolchain_contract()["tools"]["clang"].get("version_banner") or ""
+    m = re.search(r"clang version (\d+)", banner)
+    return int(m.group(1)) if m else 0
+
+
 @pytest.mark.parametrize("target", ["aarch64_neon", "riscv64_rvv"])
 @pytest.mark.parametrize("op,dtype,shape", EXEC_OPS)
 def test_cross_kernel_really_executes_under_qemu_or_abstains(tmp_path, target, op, dtype, shape):
-    rep = cp.cross_compile_and_verify_isa(_spec(op, dtype, shape), tmp_path, target=target)
+    try:
+        rep = cp.cross_compile_and_verify_isa(_spec(op, dtype, shape), tmp_path, target=target)
+    except AssertionError as e:
+        # S07-F02 is strict: an object without vector ARITHMETIC is refused. Observed: clang 14 (ubuntu-22.04 runners)
+        # emits no RVV arithmetic for these kernels and no NEON arithmetic for the f64 dot product; clang 18 does.
+        # The refusal is accepted only from a clang older than the one verified here; newer clangs must vectorize.
+        assert "CROSS_TARGET_ISA_NOT_EMITTED" in str(e) and _clang_major() < 18, (str(e), _clang_major())
+        return
     assert rep.execution_status != "QEMU_AVAILABLE"
     qemu = shutil.which(cp.CROSS_TARGETS[target]["qemu_bin"])
     if qemu and shutil.which("ld.lld"):

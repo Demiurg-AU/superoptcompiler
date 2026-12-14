@@ -1,0 +1,8 @@
+{
+ "what": "follow-up to ACCEPT (gate-result.json unchanged)",
+ "ci_run": "49416450296, ubuntu-22.04 only (ubuntu-24.04 green)",
+ "finding": "clang 14 (ubuntu-22.04 runner) emits no RVV vector arithmetic for fma/dot/matmul/rope/add and no NEON arithmetic for the float64 dot product; the S07-F02 operand check therefore refuses those objects (CROSS_TARGET_ISA_NOT_EMITTED). The former substring check would have accepted them because of scalar 'fadd'/'fmul' text - the S07-F02 defect, now visible on a real older compiler.",
+ "test_change": "tests/test_int_rest.py: the refusal is accepted only from a clang OLDER than the verified major version 18; with clang >= 18 the kernel must be vectorized, executed under qemu or explicitly ABSTAIN",
+ "product_behaviour": "unchanged: refusing an unvectorized object is the intended result",
+ "open": "stage07 cross tests (not in CI) also fail with clang 14 for the same reason; RVV autovectorization requires a newer LLVM"
+}
