@@ -1,0 +1,4 @@
+PASSED tests/test_portx_dispatch_lean_bridge.py::test_domain_sizes_match
+PASSED tests/test_portx_dispatch_lean_bridge.py::test_python_satisfies_equals_lean_model_on_all_pairs
+PASSED tests/test_portx_dispatch_lean_bridge.py::test_python_order_is_preorder_on_domain
+3 passed in 0.93s

@@ -1,0 +1,57 @@
+"""INT ACCEPT: OWNER-NATIVE-02 preparation - preregistered expected status per new test, evidence integrity."""
+import json
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from scripts.portability import owner_native_check as onc  # noqa: E402
+from scripts.portability.owner_gate import evaluate  # noqa: E402
+
+FROZEN = ROOT / "evidence/portability/INT-port02e/ACCEPT/expected-new-test-ids.v2.json"
+BASE_IDS = ROOT / "evidence/portability/INT-port02e/ACCEPT/test-ids-at-base-8e463b9.txt"
+
+
+def _rep(new: dict) -> dict:
+    return {"committed_checksums": {"x": True}, "pytest_branch": {"rc": 1, "junit_ok": True, "n_tests": 5},
+            "pytest_base": {"rc": 1, "junit_ok": True, "n_tests": 3},
+            "delta": {"existing_transitions": [], "new_tests": new}}
+
+
+def test_expected_status_rules():
+    ids = ["t.a::p", "t.b::f", "t.c::e"]
+    exp = {"t.a::p": "PASS", "t.b::f": "FAIL:UNPROVEN_CLAIM", "t.c::e": "ENV_DEPENDENT"}
+    ok = evaluate(_rep({"t.a::p": "PASS", "t.b::f": "FAIL", "t.c::e": "FAIL"}), ids, expected_new_status=exp)
+    assert ok["PREREGISTRATION"]["status"] == "PASS"
+    a_fails = evaluate(_rep({"t.a::p": "FAIL", "t.b::f": "FAIL", "t.c::e": "PASS"}), ids, expected_new_status=exp)
+    assert a_fails["PREREGISTRATION"]["status"] == "FAIL" and a_fails["PREREGISTRATION"]["detail"]["not_as_registered"] == ["t.a::p"]
+    unproven_passes = evaluate(_rep({"t.a::p": "PASS", "t.b::f": "PASS", "t.c::e": "PASS"}), ids, expected_new_status=exp)
+    assert unproven_passes["PREREGISTRATION"]["status"] == "FAIL"     # an unregistered change, either way
+    old_rule = evaluate(_rep({"t.a::p": "PASS", "t.b::f": "FAIL", "t.c::e": "PASS"}), ids)
+    assert old_rule["PREREGISTRATION"]["status"] == "FAIL"           # without the map every new test must PASS
+
+
+def test_frozen_list_is_consistent_with_this_checkout():
+    d = json.loads(FROZEN.read_text())
+    assert d["count"] == len(d["ids"]) == len(set(d["ids"])) == len(d["expected"])
+    assert set(d["expected"]) == set(d["ids"])
+    assert all(v == "PASS" or v.startswith(("FAIL:", "ENV_DEPENDENT")) for v in d["expected"].values())
+    out = subprocess.run([sys.executable, "-m", "pytest", "--collect-only", "-q", "-p", "no:cacheprovider"],
+                         cwd=ROOT, capture_output=True, text=True).stdout
+    here = set()
+    for line in out.splitlines():
+        if "::" in line:
+            parts = line.strip().split("::")
+            mod = parts[0][:-3].replace("/", ".")
+            here.add((mod + "." + ".".join(parts[1:-1]) if len(parts) > 2 else mod) + "::" + parts[-1])
+    base = {x.strip() for x in BASE_IDS.read_text().splitlines() if x.strip()}
+    assert here == base | set(d["ids"]), ("collection != base + frozen new ids: a test was added or removed after freezing",
+                                         sorted(here - base - set(d["ids"]))[:5], sorted((base | set(d["ids"])) - here)[:5])
+
+
+def test_owner_check_uses_the_new_list_and_verifies_integration_evidence():
+    assert onc.FROZEN == FROZEN
+    res = onc.verify_committed()
+    ints = {k: v for k, v in res.items() if k.startswith("INT-port02e/")}
+    assert len(ints) == 7 and all(ints.values()), ints

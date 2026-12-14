@@ -1,0 +1,36 @@
+{
+ "before_counts": {
+  "ERROR": 16,
+  "FAIL": 127,
+  "PASS": 643,
+  "SKIP": 4
+ },
+ "after_counts": {
+  "ERROR": 16,
+  "FAIL": 127,
+  "PASS": 646,
+  "SKIP": 4
+ },
+ "transitions": [
+  {
+   "id": "tests.test_int_accept::test_expected_status_rules",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_int_accept::test_frozen_list_is_consistent_with_this_checkout",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_int_accept::test_owner_check_uses_the_new_list_and_verifies_integration_evidence",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  }
+ ],
+ "unregistered": [],
+ "verdict": "PASS"
+}

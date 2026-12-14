@@ -131,7 +131,8 @@ def _pytest_run_ok(run: dict | None) -> tuple[bool, str]:
 
 
 def evaluate(rep: dict, frozen_new_ids: list[str], allowed_fail_to_pass: list[str] | None = None,
-             allowed_cause_change: list[str] | None = None, classification: list[dict] | None = None) -> dict:
+             allowed_cause_change: list[str] | None = None, classification: list[dict] | None = None,
+             expected_new_status: dict | None = None) -> dict:
     allowed = set(allowed_fail_to_pass or [])
     allowed_cc = set(allowed_cause_change or [])
     g: dict[str, dict] = {}
@@ -214,12 +215,23 @@ def evaluate(rep: dict, frozen_new_ids: list[str], allowed_fail_to_pass: list[st
         new = d.get("new_tests", {})
         missing = sorted(set(frozen_new_ids) - set(new))
         extra = sorted(set(new) - set(frozen_new_ids))
-        not_pass = sorted(t for t, s in new.items() if s != PASS)
+        exp = expected_new_status or {}
+
+        def _meets(t: str, s: str) -> bool:          # INT ACCEPT: preregistered expected status per new test
+            e = exp.get(t, PASS)
+            if e.startswith("ENV_DEPENDENT"):
+                return True
+            if e.startswith("FAIL"):
+                return s in (FAIL, "ERROR")
+            return s == PASS
+        not_pass = sorted(t for t, s in new.items() if not _meets(t, s))
         ok = bool(frozen_new_ids) and not missing and not extra and not not_pass
         g["PREREGISTRATION"] = {"status": PASS if ok else FAIL,
                                 "detail": {"expected": len(frozen_new_ids), "actual": len(new),
                                            "missing": missing[:20], "extra": extra[:20],
-                                           "not_pass": not_pass[:20]}}
+                                           "not_as_registered": not_pass[:20],
+                                           "env_dependent": {t: new.get(t) for t in exp if exp[t].startswith("ENV_DEPENDENT")},
+                                           "registered_fail": sorted(t for t in exp if exp[t].startswith("FAIL"))}}
 
     for k in INFORMATIONAL:
         g[k] = {"status": DEFERRED, "target_stage": _DEFERRED[k], "detail": _DEFERRED_WHY, "required": False}

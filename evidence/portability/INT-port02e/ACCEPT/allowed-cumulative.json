@@ -1,0 +1,65 @@
+{
+ "transitions": [
+  {
+   "id": "tests.test_stage05_universal_kernel::test_stage05_silu_float32_differential_against_scalar_reference",
+   "class": "REGRESSION"
+  },
+  {
+   "id": "tests.test_stage06_universal_dispatch::test_stage06_transformer_layers_certified_on_avx512[2-rmsnorm]",
+   "class": "REGRESSION"
+  },
+  {
+   "id": "tests.test_stage06_universal_dispatch::test_stage06_transformer_layers_certified_on_avx512[2-softmax]",
+   "class": "REGRESSION"
+  },
+  {
+   "id": "tests.test_stage06_universal_dispatch::test_stage06_transformer_layers_certified_on_avx512[2-fused_swiglu]",
+   "class": "REGRESSION"
+  },
+  {
+   "id": "tests.test_stage06_universal_dispatch::test_stage06_transformer_layers_certified_on_avx512[18-rmsnorm]",
+   "class": "REGRESSION"
+  },
+  {
+   "id": "tests.test_stage06_universal_dispatch::test_stage06_transformer_layers_certified_on_avx512[18-softmax]",
+   "class": "REGRESSION"
+  },
+  {
+   "id": "tests.test_stage06_universal_dispatch::test_stage06_transformer_layers_certified_on_avx512[18-fused_swiglu]",
+   "class": "REGRESSION"
+  },
+  {
+   "id": "tests.test_stage06_universal_dispatch::test_stage06_transformer_layers_certified_on_avx512[130-rmsnorm]",
+   "class": "REGRESSION"
+  },
+  {
+   "id": "tests.test_stage06_universal_dispatch::test_stage06_transformer_layers_certified_on_avx512[130-softmax]",
+   "class": "REGRESSION"
+  },
+  {
+   "id": "tests.test_stage06_universal_dispatch::test_stage06_transformer_layers_certified_on_avx512[130-fused_swiglu]",
+   "class": "REGRESSION"
+  },
+  {
+   "id": "tests.test_stage06_universal_dispatch::test_stage06_auto_dispatch_adapts_to_avx2_only_and_arm64_hardware",
+   "class": "REGRESSION"
+  },
+  {
+   "id": "tests.test_stage07_cross_platform::test_stage07_composed_transformer_block_end_to_end_certified[16]",
+   "class": "REGRESSION"
+  },
+  {
+   "id": "tests.test_stage07_cross_platform::test_stage07_composed_transformer_block_end_to_end_certified[130]",
+   "class": "REGRESSION"
+  }
+ ],
+ "new_tests": [
+  "tests.test_port02e_witness_abi::",
+  "tests.test_int_f13_memref_safety::",
+  "tests.test_int_tc01_toolchain::",
+  "tests.test_int_numeric_contracts::",
+  "tests.test_int_causal_witness::",
+  "tests.test_int_rest::",
+  "tests.test_int_accept::"
+ ]
+}

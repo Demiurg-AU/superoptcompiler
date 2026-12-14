@@ -1,0 +1,22 @@
+{
+ "gate": "INT ACCEPT - integration acceptance (developer contour) + OWNER-NATIVE-02 preparation",
+ "verdict": "PASS_SCOPED; OWNER_ACCEPTANCE pending OWNER-NATIVE-02; MAIN_MERGE HOLD; STAGE_08 LOCKED; PRODUCTION HOLD",
+ "cumulative_vs_INT-01_baseline (1f560f6, same container)": {
+  "before": "PASS 536 / FAIL 114 / ERROR 16 / SKIP 4 (670)",
+  "after": "PASS 646 / FAIL 127 / ERROR 16 / SKIP 4 (793)",
+  "transitions": "123 NEW, 13 REGRESSION (all preregistered in S07-F03/F04: tests demanding PROVEN_BOUNDED without derivation or the removed x10 composite), 0 unregistered, 0 cause changes, 0 LOST, 0 MASKING",
+  "file": "transitions-cumulative-vs-INT-01-baseline.json"
+ },
+ "owner_like_path (Lean bundled clang first)": {"stage04-07 + INT toolchain/numeric/rest + Lean bridge": "103 PASS / 15 FAIL (13 registered + 2 env); at 1f560f6 the stage tests were 4 PASS / 46 FAIL in the same setting",
+  "lean_bridge": "3/3 PASS with Lean available: Python contract order still equals the Lean-verified model after the EMPIRICAL/kind extension"},
+ "implemented_in_this_step": {
+  "owner_gate": "optional expected_new_status: PASS ids must PASS, FAIL: ids must fail, ENV_DEPENDENT reported; old rule without the map",
+  "owner_native_check": "frozen list v2 (306 ids with expected status); integrity of the 7 INT evidence dirs; harness isa_level_instances=1",
+  "harness": "isa_level_instances parameter"
+ },
+ "deviations_from_preregistration": [
+  {"what": "frozen list v2 (306 ids) supersedes v1 (303 ids, unchanged in git)", "why": "the 3 acceptance tests of tests/test_int_accept.py are new tests themselves; without them OWNER-NATIVE-02 would report them as 'extra'"},
+  {"what": "base id list stored (test-ids-at-base-8e463b9.txt)", "why": "lets a test prove collection == base + frozen new ids on a shallow CI checkout"}
+ ],
+ "independent_acceptance": "pending: auditor review of this branch, then OWNER-NATIVE-02"
+}

@@ -1,0 +1,30 @@
+{
+ "as_of": "2026-12-15, integration/port02e ACCEPT commit",
+ "closed_in_developer_contour (PASS_SCOPED, production confirmation in OWNER-NATIVE-02)": {
+  "INT-01": "branch, baseline, preregistration, snapshot/diff tool",
+  "F13": "safe MemRef recognition; dtype matrix int8..float64; explicit ABSTAIN; self-test",
+  "F14": "KEEP_B (ids stable across pytest 9.1.1/9.2.0; B's ids kept)",
+  "TC-01": "purpose-specific fitness; Lean header-less clang rejected (real control); CI reproduces the case",
+  "S07-F06": "identity vs fitness vs mode; RESEARCH non-certifying",
+  "S07-F03/F04": "EMPIRICALLY_BOUNDED, error kinds, PROVEN only with derivation; 13 registered red tests",
+  "F11": "causal numeric assertion rule",
+  "F10": "ISA_EXECUTION / ISA_OUTPUT_STORE / ISA_COMPUTATION by causal register perturbation",
+  "F16": "two-axis expectation from generator contracts (fixtures + universal kernels)",
+  "S07-F01": "real qemu-user execution, 10/12 kernels matched on aarch64/riscv64",
+  "S07-F02": "vector ISA by arithmetic operands",
+  "S07-F05": "safe refusal; hardware-derived expectations",
+  "F15/F17": "one failure-domain table"
+ },
+ "open": {
+  "EVID-01 / K-FAIL-11 / M-FAIL-2 / K-M overlap": "BLOCKED: OWNER-NATIVE-01 archive",
+  "OWNER-NATIVE-02": "owner run on Tiger Lake (commands in OWNER-NATIVE-02.md)",
+  "D-04 Symbolic Guard necessity": "DISPUTED: failing SMT script not provided",
+  "FLAKE-01": "wall-clock z3 timeouts in verifier/ieee754_ulp_verifier.py (seen once in a full run)",
+  "F16 coverage": "frontend/*_avx512 generators lack generator contracts (gate keeps factual I)",
+  "proofs for libm ops / composite block": "11+2 registered red tests until a real derivation exists",
+  "functional probes": "llvm-mca, lake, cargo, alive-tv only identity+version (NOT_TESTED)",
+  "CI qemu": "runners have no qemu-user/lld; real cross execution evidence is from the developer container"
+ },
+ "locked": {"main": "unchanged", "Stage 08": "LOCKED", "production": "HOLD", "branches A and B": "unchanged"},
+ "carried_from_master_audit (status per auditor, not re-checked here)": ["SuperOptCompiler v7-v7.5c history", "e-graphs/superoptimization trace", "GNN/MCTS FROZEN", "FP8/BF16/INT4 contracts", "Lean/SMT/Alive2 registry", "SOLVER-VALIDATION-01 DEFERRED", "proof-carrying compilation", "LLVM/GCC/XLA/TVM comparison", "global 110% NOT_PROVEN", "industrial readiness HOLD"]
+}

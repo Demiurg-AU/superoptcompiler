@@ -66,7 +66,7 @@ def causal_outcome(evs: list[dict], reg: dict, test_file: str) -> str:
 
 
 def run(repo: Path, ids: list[str], isa_prefixes=("avx512",), out_dir: Path | None = None,
-        extra_paths=(), isa_levels: bool = True) -> dict:
+        extra_paths=(), isa_levels: bool = True, isa_level_instances: int = 2) -> dict:
     out_dir = Path(out_dir or tempfile.mkdtemp(prefix="witness-"))
     out_dir.mkdir(parents=True, exist_ok=True)
     from numeric_assertions import registry as _num_registry
@@ -136,7 +136,7 @@ def run(repo: Path, ids: list[str], isa_prefixes=("avx512",), out_dir: Path | No
         if isa_levels and gdb and w["I"] == PASS and w["N"] == PASS:
             for cls, key in (("arith", "ISA_COMPUTATION"), ("store", "ISA_OUTPUT_STORE")):
                 tries = []
-                for skip in (0, 1):
+                for skip in range(max(1, isa_level_instances)):
                     clog = out_dir / f"causal-{cls}-{skip}-{abs(hash(t))}.jsonl"
                     cout = out_dir / f"causal-{cls}-{skip}-{abs(hash(t))}.json"
                     env = dict(os.environ, WITNESS_GDB_SYMBOLS=json.dumps(syms), WITNESS_ISA_PREFIXES=json.dumps(list(isa_prefixes)),

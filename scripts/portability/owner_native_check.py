@@ -39,8 +39,12 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 EV = ROOT / "evidence" / "portability"
 BASE_COMMIT = "8e463b9"
-STAGES = ("PORT-00", "PORT-01", "PORT-02", "PORT-02a", "PORT-02b", "PORT-02c", "PORT-02d", "OWNER-CHECK")
-FROZEN = EV / "OWNER-CHECK" / "expected-new-test-ids.json"
+STAGES = ("PORT-00", "PORT-01", "PORT-02", "PORT-02a", "PORT-02b", "PORT-02c", "PORT-02d", "OWNER-CHECK",
+          "INT-port02e/INT-01", "INT-port02e/F13", "INT-port02e/TC-01", "INT-port02e/S07-F03-F04",
+          "INT-port02e/CAUSAL-F11-F10-F16", "INT-port02e/REST", "INT-port02e/ACCEPT")
+# OWNER-NATIVE-02 (INT ACCEPT): frozen list with the preregistered status of every new test;
+# the PORT-02d/OWNER-CHECK list (131 ids) stays in git unchanged
+FROZEN = EV / "INT-port02e" / "ACCEPT" / "expected-new-test-ids.v2.json"
 _NAME = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$")
 
 sys.path.insert(0, str(ROOT))
@@ -254,7 +258,8 @@ def main() -> int:
     else:
         sys.path.insert(0, str(WITNESS_DIR))
         import harness  # noqa: PLC0415
-        rows = harness.run(ROOT, [junit_to_nodeid(i) for i in wit_ids], ("avx512",), run_dir / "witness")
+        rows = harness.run(ROOT, [junit_to_nodeid(i) for i in wit_ids], ("avx512",), run_dir / "witness",
+                           isa_level_instances=1)
         rep["witness"] = {"status": "RUN", "gdb": shutil.which("gdb"),
                           "rows": {nodeid_to_junit(k): v for k, v in rows.items()}}
 
@@ -312,7 +317,8 @@ def finish(run_dir: Path, rep: dict, frozen: list[str]) -> int:
     pre = json.loads(PRE02D.read_text())
     allowed_cc = pre["allowed_in_owner_gate"]["CAUSE_CHANGE"]["ids"]
     cls = json.loads(CLS02D.read_text())["rows"]
-    rep["gate"] = evaluate(rep, frozen, allowed, allowed_cc, cls)
+    exp = json.loads(FROZEN.read_text()).get("expected") if FROZEN.exists() else None
+    rep["gate"] = evaluate(rep, frozen, allowed, allowed_cc, cls, expected_new_status=exp)
     rep["verdict"] = rep["gate"]["OWNER_ACCEPTANCE"]["status"]
     (run_dir / "owner-check.json").write_text(json.dumps(rep, indent=2) + "\n")
     files = sorted(p for p in run_dir.rglob("*") if p.is_file() and p.name != "SHA256SUMS")
