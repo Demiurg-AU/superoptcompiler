@@ -1,0 +1,23 @@
+{
+  "task": "PORT-02 + PORT-X (owner authorisation 2026-12-14: work on everything possible without the owner's machine; no merge to main)",
+  "base": "port/00-01 @ d3ee0d0",
+  "preregistered_before": "any source change on branch port/02-next (this file is the first commit)",
+  "planned_changes": [
+    "PORT-02: replace 9 hard-coded /home/adminwslconfig defaults (runtime/cli.py x3, runtime/cloud_mirror.py x2, runtime/distributed_compute.py x1, optimizer/self_learning.py x3) by one resolver runtime/paths.py; on the owner's machine the existing ~/SUPEROPT_SAVED_WORK/LATEST store keeps being used",
+    "PORT-X1: CPUID decoding of AVX10 (7.1:EDX[19], leaf 0x24 version) and APX_F (7.1:EDX[21]) with fail-closed OS-state rules",
+    "PORT-X2: Lean 4 model of the dispatcher's contract order and selection with machine-checked preorder and selection-soundness theorems; exhaustive Python<->Lean differential test",
+    "PORT-X3: binary ISA inventory (objdump) that infers R_K of a built artifact and fails closed on unknown SIMD mnemonics"
+  ],
+  "expected_existing_tests": {
+    "rule": "every test present at d3ee0d0 keeps its status",
+    "fail_to_pass": [],
+    "pass_to_fail": [],
+    "reason": "no default path is used by a currently failing test (PORT-00 baseline messages contain no /home path); decoder additions only add feature names; Lean additions are new modules"
+  },
+  "expected_new_tests": {
+    "files": ["tests/test_port02_paths.py", "tests/test_portx_avx10_apx.py",
+              "tests/test_portx_dispatch_lean_bridge.py", "tests/test_portx_isa_inventory.py"],
+    "expected_status": "PASS for every test"
+  },
+  "lean": "lake build must succeed with the new module; no existing Lean file changes except one import line in lean/SuperOpt.lean"
+}
