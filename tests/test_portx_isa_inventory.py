@@ -28,8 +28,8 @@ def _obj(tmp: Path, name: str, src: str, flags: list[str]) -> Path:
     ("base", LOOP, ["-O3"], set(), {"avx", "avx2", "avx512f"}),
     ("avx2", LOOP, ["-O3", "-mavx2"], {"avx", "avx2"}, {"avx512f"}),
     ("a512", LOOP, ["-O3", "-mavx512f", "-mprefer-vector-width=512"], {"avx512f", "avx2"}, {"avx512_vp2intersect"}),
-    ("vp2", VP2, ["-O2", "-mavx512vp2intersect"], {"avx512_vp2intersect", "avx512f"}, set()),
-    ("gf", GF, ["-O2", "-mgfni", "-mpopcnt"], {"gfni", "popcnt"}, {"avx"}),
+    pytest.param("vp2", VP2, ["-O2", "-mavx512vp2intersect"], {"avx512_vp2intersect", "avx512f"}, set(), id=f"vp2-{VP2}-flags3-need3-absent3"),
+    pytest.param("gf", GF, ["-O2", "-mgfni", "-mpopcnt"], {"gfni", "popcnt"}, {"avx"}, id=f"gf-{GF}-flags4-need4-absent4"),
 ])
 def test_inferred_requirements(tmp_path, name, src, flags, need, absent):
     inv = inventory(_obj(tmp_path, name, src, flags))

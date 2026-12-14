@@ -27,6 +27,32 @@ def test_v200_verified_llama_decoder_runtime_and_decorator(tmp_path):
     out = rt.forward_transformer_block(x, weights, num_q_heads=Hq, num_kv_heads=Hkv)
     assert out.shape == (B, S, D)
     assert np.all(np.isfinite(out))
+    # Independent pure-NumPy reference check (catches any silent numerical perturbation in pt_* kernels)
+    def _ref_rmsnorm(v, g, eps=1e-6):
+        return v * (1.0 / np.sqrt(np.mean(v * v, axis=-1, keepdims=True) + eps)) * g
+    def _ref_rope(q_in, cos_t, sin_t):
+        q_even, q_odd = q_in[..., 0::2], q_in[..., 1::2]
+        out_r = np.empty_like(q_in)
+        out_r[..., 0::2] = q_even * cos_t[None, :, None, :] - q_odd * sin_t[None, :, None, :]
+        out_r[..., 1::2] = q_even * sin_t[None, :, None, :] + q_odd * cos_t[None, :, None, :]
+        return out_r
+    h1 = _ref_rmsnorm(x, weights["norm1_gamma"])
+    q = _ref_rope((h1 @ weights["wq"]).reshape(B, S, Hq, Hd), weights["cos"], weights["sin"])
+    k = _ref_rope((h1 @ weights["wk"]).reshape(B, S, Hkv, Hd), weights["cos"], weights["sin"])
+    v = (h1 @ weights["wv"]).reshape(B, S, Hkv, Hd)
+    rep = Hq // Hkv
+    k_rep, v_rep = np.repeat(k, rep, axis=2), np.repeat(v, rep, axis=2)
+    mask = np.triu(np.full((S, S), -1e9), k=1)
+    scores = np.einsum("bshd,bthd->bhst", q, k_rep) / np.sqrt(Hd) + mask[None, None, :, :]
+    probs = np.exp(scores - np.max(scores, axis=-1, keepdims=True))
+    probs /= np.sum(probs, axis=-1, keepdims=True)
+    attn_out = np.einsum("bhst,bthd->bshd", probs, v_rep).reshape(B, S, D) @ weights["wo"]
+    h2 = x + attn_out
+    n2 = _ref_rmsnorm(h2, weights["norm2_gamma"])
+    gate = n2 @ weights["w_gate"]
+    silu_gate = gate / (1.0 + np.exp(-gate))
+    ref_out = h2 + ((silu_gate * (n2 @ weights["w_up"])) @ weights["w_down"])
+    np.testing.assert_allclose(out, ref_out, rtol=1e-5, atol=1e-5)
     assert (tmp_path / "certs" / "model_graph.cert.json").exists()
     assert rt.certificates["ieee754_ulp_audit"]["verdict"] == "PASS"
 

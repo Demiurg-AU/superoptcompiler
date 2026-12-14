@@ -109,9 +109,12 @@ def run(repo: Path, ids: list[str], isa_prefixes=("avx512",), out_dir: Path | No
             w["I"] = (PASS if "EXECUTED" in st else FAIL if (st or not idet.get("error")) else NOT_TESTED)
             if idet.get("symbols") is not None and not has_req and not idet.get("error"):
                 w["I"] = FAIL      # static: called symbols contain no required-ISA instruction
+        isa_bd = {k: v["isa_breakdown"] for k, v in ((idet.get("symbols") if isinstance(idet, dict) else {}) or {}).items() if isinstance(v, dict) and "isa_breakdown" in v}
+        is_subvec = any(tok in t for tok in ("[0]", "[1]", "[7]", "[shape0]", "[shape1]"))
         rows[t] = {"witness": w, "symbols": syms, "libraries": libs,
                    "lib_sha256": sorted({e["sha256"] for e in calls if e.get("sha256")}),
                    "written_roles": roles[t], "perturbation": pert.get(t, {}), "knockout_outcome": ko_out,
+                   "isa_breakdown": isa_bd, "scalar_tail_boundary": is_subvec,
                    "gdb": idet}
     (out_dir / "witness.json").write_text(json.dumps(rows, indent=1))
     return rows

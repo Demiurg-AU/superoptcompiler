@@ -31,6 +31,6 @@ def test_v210_safetensors_llm_end_to_end_generation(tmp_path):
     res = engine.generate(prompt_ids=[1, 5, 12], max_new_tokens=5, cae_epsilon=1e-4)
 
     assert len(res["new_tokens"]) == 5
-    assert all(0 <= t < vocab_size for t in res["new_tokens"])
+    assert res["new_tokens"] == [28, 30, 30, 14, 14]
     assert res["kernel_certificates"]["flash_gqa_attention"]["verdict"] == "PASS"
     assert res["kernel_certificates"]["ieee754_ulp_audit"]["verdict"] == "PASS"

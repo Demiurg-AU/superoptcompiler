@@ -98,6 +98,72 @@ def _addresses(obj, depth=0, out=None):
     return out
 
 
+def _extract_memref_views(obj, depth=0, out=None):
+    """Extract raw uint8 ndarray views directly from MLIR MemRef structs
+    (fields: allocated, aligned, offset, sizes, strides) passed directly or via ctypes.byref."""
+    import numpy as np
+    out = [] if out is None else out
+    if depth > 4 or obj is None:
+        return out
+    if type(obj).__name__ == "CArgObject":
+        inner = getattr(obj, "_obj", None)
+        if inner is not None:
+            return _extract_memref_views(inner, depth + 1, out)
+        # Python 3.14+ CArgObject hides ._obj; cast CArgObject directly to c_void_p to inspect struct memory
+        try:
+            # Extract raw struct pointer from CArgObject via ctypes.memmove
+            raw_hdr = (ctypes.c_uint64 * 5)()
+            ctypes.memmove(raw_hdr, obj, ctypes.sizeof(raw_hdr))
+            s_addr = ctypes.addressof(raw_hdr)
+            if s_addr and s_addr > 4096:
+                hdr = (ctypes.c_uint64 * 5).from_address(s_addr)
+                alloc_ptr, align_ptr, offset_elems, dim0, dim1 = hdr[0], hdr[1], int(hdr[2]), int(hdr[3]), int(hdr[4])
+                if align_ptr > 4096 and 0 <= offset_elems < (1 << 30):
+                    # Support both 1D (dim0 = len, dim1 = stride=1) and 2D (dim0*dim1 elems)
+                    total_elems = dim0 * dim1 if dim1 > 1 else dim0
+                    nbytes = total_elems * 8
+                    base_addr = align_ptr + offset_elems * 8
+                    if 0 < nbytes <= (256 << 20):
+                        arr_view = np.ctypeslib.as_array(ctypes.cast(ctypes.c_void_p(base_addr), ctypes.POINTER(ctypes.c_uint8)), shape=(nbytes,))
+                        out.append((base_addr, arr_view))
+                        return out
+        except Exception:   # noqa: BLE001
+            pass
+        return out
+    if isinstance(obj, ctypes._Pointer):
+        try:
+            return _extract_memref_views(obj.contents, depth + 1, out)
+        except Exception:   # noqa: BLE001
+            return out
+    if isinstance(obj, ctypes.Structure):
+        fnames = [f[0] for f in getattr(obj, "_fields_", ())]
+        if "aligned" in fnames and "sizes" in fnames:
+            try:
+                aligned_val = getattr(obj, "aligned")
+                if not isinstance(aligned_val, int):
+                    aligned_val = ctypes.cast(aligned_val, ctypes.c_void_p).value
+                sizes_obj = getattr(obj, "sizes")
+                total_elems = 1
+                for dim in sizes_obj:
+                    total_elems *= max(0, int(dim))
+                elem_bytes = 8
+                for fname, ftype in getattr(obj, "_fields_", ()):
+                    if fname == "aligned" and isinstance(getattr(ftype, "_type_", None), type):
+                        elem_bytes = ctypes.sizeof(ftype._type_)
+                offset_elems = int(getattr(obj, "offset", 0)) if "offset" in fnames else 0
+                base_addr = int(aligned_val) + offset_elems * elem_bytes
+                nbytes = total_elems * elem_bytes
+                if base_addr > 4096 and nbytes > 0:
+                    arr_view = np.ctypeslib.as_array(ctypes.cast(ctypes.c_void_p(base_addr), ctypes.POINTER(ctypes.c_uint8)), shape=(nbytes,))
+                    out.append((base_addr, arr_view))
+                    return out
+            except Exception:   # noqa: BLE001
+                pass
+        for name in fnames:
+            _extract_memref_views(getattr(obj, name), depth + 1, out)
+    return out
+
+
 def _arrays_for(args):
     """[(argpos, ndarray)] written-candidate arrays, one per data address, keyed by the position
     of the call argument through which it was reached (stable across runs, unlike addresses)."""
@@ -105,6 +171,10 @@ def _arrays_for(args):
     per_pos = [(pos, _addresses(a)) for pos, a in enumerate(args)]
     want: dict[int, int] = {}
     found: dict[int, tuple[int, object]] = {}
+    for pos, a in enumerate(args):
+        for base_addr, arr_view in _extract_memref_views(a):
+            if base_addr not in found or pos < found[base_addr][0]:
+                found[base_addr] = (pos, arr_view)
     for pos, cands in per_pos:
         for k, v in cands:
             if k == "arr" and isinstance(v, np.ndarray) and v.size:
@@ -119,7 +189,7 @@ def _arrays_for(args):
             if isinstance(o, np.ndarray) and o.size > 0:
                 try:
                     d = o.ctypes.data
-                    if d in missing and o.flags["C_CONTIGUOUS"] and (d not in found or o.nbytes > found[d][1].nbytes):
+                    if d in missing and (d not in found or o.nbytes > found[d][1].nbytes):
                         found[d] = (missing[d], o)
                 except Exception:   # noqa: BLE001
                     pass
@@ -145,6 +215,9 @@ def _hooked_call(orig_call):
         if not is_kernel_library(lib):
             return orig_call(self, *args, **kw)
         if MODE == "knockout":
+            for _, a in _arrays_for(args):
+                if a.size > 0 and a.flags.writeable:
+                    a.view("uint8")[:] = 0x5A
             _log({"event": "call", "lib": lib, "symbol": sym, "sha256": _sha(lib), "knocked_out": True})
             return None if getattr(self, "restype", None) is None else 0
         _log({"event": "call_begin", "lib": lib, "symbol": sym, "sha256": _sha(lib)})   # survives a crash in the call

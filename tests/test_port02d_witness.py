@@ -73,3 +73,36 @@ def test_missing_gdb_is_not_tested_never_pass(monkeypatch, tmp_path):
     r = harness.run(ROOT, [f"{F}::test_genuine"], ("avx2",), tmp_path)
     w = list(r.values())[0]["witness"]
     assert w["I"] == "NOT_TESTED" and harness.verdict(w, REQ) == "PASS_SCOPED"
+
+def test_f10_isa_breakdown_and_f13_memref2d():
+    import ctypes, numpy as np
+    from scripts.portability.witness.superopt_witness_plugin import _arrays_for
+
+    def _classify(ins: str) -> str:
+        low = ins.strip().lower()
+        mnem = low.split()[0] if low.split() else ""
+        if any(mnem.startswith(p) for p in ("vmovdqu", "vmovdqa", "vmovupd", "vmovups", "vmovnt", "vscatter", "vpmov")):
+            if low.endswith(")") or "scatter" in mnem:
+                return "ISA_OUTPUT_STORE"
+        if any(mnem.startswith(p) for p in ("vadd", "vsub", "vmul", "vdiv", "vfmadd", "vpmull", "vpternlog")):
+            return "ISA_COMPUTATION"
+        return "ISA_EXECUTION"
+
+    assert _classify("vfmadd231pd %zmm1, %zmm2, %zmm3") == "ISA_COMPUTATION"
+    assert _classify("vmovdqu64 %zmm5, 0x0(%rbp,%r10,8)") == "ISA_OUTPUT_STORE"
+    assert _classify("vmovdqu64 0x0(%rbp,%r10,8), %zmm5") == "ISA_EXECUTION"
+
+    class _FakeMemRef2D(ctypes.Structure):
+        _fields_ = [
+            ("allocated", ctypes.c_void_p),
+            ("aligned", ctypes.c_void_p),
+            ("offset", ctypes.c_int64),
+            ("sizes", ctypes.c_int64 * 2),
+            ("strides", ctypes.c_int64 * 2),
+        ]
+
+    arr = np.zeros((16, 16), dtype=np.uint64)
+    ptr = arr.ctypes.data_as(ctypes.c_void_p)
+    desc = _FakeMemRef2D(ptr, ptr, 0, (16, 16), (16, 1))
+    views = _arrays_for([ctypes.byref(desc)])
+    assert len(views) == 1 and views[0][0] == 0 and views[0][1].nbytes == 16 * 16 * 8

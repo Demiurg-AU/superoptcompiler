@@ -219,3 +219,19 @@ def evaluate(rep: dict, frozen_new_ids: list[str], allowed_fail_to_pass: list[st
     g["OWNER_ACCEPTANCE"] = {"status": PASS if all(g[k]["status"] == PASS for k in REQUIRED) else HOLD,
                              "required": list(REQUIRED)}
     return g
+
+
+def classify_failure_domain(text: str) -> dict[str, str]:
+    import re
+    msg = text or ""
+    if "DISTRIBUTION_VERSION_MISMATCH" in msg:
+        return {"domain": "TOOLCHAIN_DRIFT", "code": "TOOLCHAIN_DRIFT:DISTRIBUTION_VERSION_MISMATCH"}
+    if "CPU_COMPATIBILITY_HOLD" in msg:
+        return {"domain": "CPU_CONTRACT", "code": "CPU_CONTRACT_TIGERLAKE_ONLY"}
+    if "ALIVE_TV_MISSING" in msg or "alive-tv" in msg.lower() or "alive2" in msg.lower():
+        return {"domain": "ENV_MISSING", "code": "ENV_MISSING:ALIVE2_MISSING"}
+    if re.search(r"No such file or directory: '[A-Za-z0-9+._-]+-22'", msg):
+        return {"domain": "ENV_MISSING", "code": "ENV_MISSING:LLVM22_TOOL_MISSING"}
+    if "'ABSTAIN' ==" in msg or "VERIFIER_ABSTAIN" in msg:
+        return {"domain": "VERIFIER_ABSTAIN", "code": "VERIFIER_ABSTAIN"}
+    return {"domain": "COMPILER_OR_TEST_FAILURE", "code": "COMPILER_DEFECT_CANDIDATE"}

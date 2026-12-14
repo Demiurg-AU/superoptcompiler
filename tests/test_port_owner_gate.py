@@ -218,3 +218,9 @@ def test_t7_only_test_needs_no_execution_witness():
     """A dispatch-only test (T7) must not be required to execute a kernel (auditor item 3)."""
     g = ev(good())
     assert "tests.k::dispatch" not in g["KERNEL_EXECUTION"]["detail"]["per_test"]
+
+def test_f15_f17_failure_domain_separation():
+    from scripts.portability.owner_gate import classify_failure_domain
+    assert classify_failure_domain("RuntimeError: DISTRIBUTION_VERSION_MISMATCH")["code"] == "TOOLCHAIN_DRIFT:DISTRIBUTION_VERSION_MISMATCH"
+    assert classify_failure_domain("ENV_CHECK_FAILED:ALIVE_TV_MISSING")["code"] == "ENV_MISSING:ALIVE2_MISSING"
+    assert classify_failure_domain("AssertionError: assert 'ABSTAIN' == 'PASS'")["code"] == "VERIFIER_ABSTAIN"

@@ -41,6 +41,22 @@ def _base(lib: str) -> int | None:
     return None
 
 
+_COMPUTE_MNEMONICS = (
+    "vadd", "vsub", "vmul", "vdiv", "vfmadd", "vfmsub", "vfnmadd", "vfnmsub",
+    "vpmull", "vpmuludq", "vpadd", "vpsub", "vpternlog", "vpxor", "vpand", "vpor",
+    "vmax", "vmin", "vreduce", "vdpbf16ps", "vcvt", "vpermi2", "vshuf", "vrcp", "vrsqrt",
+)
+
+def _classify_isa_role(ins: str) -> str:
+    low = ins.strip().lower()
+    mnem = low.split()[0] if low.split() else ""
+    if any(mnem.startswith(p) for p in ("vmovdqu", "vmovdqa", "vmovupd", "vmovups", "vmovnt", "vscatter", "vpmov")):
+        if low.endswith(")") or "scatter" in mnem:
+            return "ISA_OUTPUT_STORE"
+    if any(mnem.startswith(p) for p in _COMPUTE_MNEMONICS):
+        return "ISA_COMPUTATION"
+    return "ISA_EXECUTION"
+
 def _arm(lib: str):
     """Arm every required-ISA instruction of a kernel library (all symbols: an entry wrapper such as
     _mlir_ciface_kernel calls the internal kernel). SYMS (entry points called) are recorded for context."""
@@ -58,7 +74,7 @@ def _arm(lib: str):
     key = os.path.basename(lib)
     rec = result["symbols"].setdefault(key, {"lib": lib, "entry_symbols_called": sorted(SYMS),
                                              "required_isa_instructions": 0, "status": "NOT_REACHED",
-                                             "evidence": None, "inventory_complete": inv.complete})
+                                             "evidence": None, "isa_breakdown": {"ISA_EXECUTION": None, "ISA_COMPUTATION": None, "ISA_OUTPUT_STORE": None}, "inventory_complete": inv.complete})
     for sym, addr, nxt, ins in rows:
         needs = (inv.per_instruction.get(ins) or {}).get("needs", [])
         if any(n.startswith(PREFIXES) for n in needs):
@@ -66,7 +82,7 @@ def _arm(lib: str):
             a = base + addr
             if a not in bps:
                 bp = gdb.Breakpoint(f"*{a:#x}", internal=True)
-                bps[a] = {"bp": bp, "key": key, "next": base + nxt, "insn": ins, "symbol": sym}
+                bps[a] = {"bp": bp, "key": key, "next": base + nxt, "insn": ins, "symbol": sym, "role": _classify_isa_role(ins)}
 
 
 def _scan_new_libs():
@@ -79,8 +95,8 @@ def _scan_new_libs():
                 _arm(lib)
 
 
-def _drop(key):
-    for a in [a for a, v in bps.items() if v["key"] == key]:
+def _drop(key, role=None):
+    for a in [a for a, v in bps.items() if v["key"] == key and (role is None or v.get("role") == role)]:
         bps[a]["bp"].delete()
         del bps[a]
 
@@ -109,9 +125,15 @@ while gdb.selected_inferior().pid and steps < 100000:
             pc2 = int(gdb.parse_and_eval("$pc"))
             sig = "signal" in out.lower() and "SIG" in out
             if pc2 == info["next"] and not sig:
+                ev_obj = {"insn": info["insn"], "symbol": info["symbol"], "addr": hex(frame_pc), "next_pc": hex(pc2)}
                 rec["status"] = "EXECUTED"
-                rec["evidence"] = {"insn": info["insn"], "symbol": info["symbol"], "addr": hex(frame_pc), "next_pc": hex(pc2)}
-                _drop(info["key"])
+                if rec["evidence"] is None:
+                    rec["evidence"] = ev_obj
+                role = info.get("role", "ISA_EXECUTION")
+                rec["isa_breakdown"]["ISA_EXECUTION"] = rec["isa_breakdown"]["ISA_EXECUTION"] or ev_obj
+                if role in rec["isa_breakdown"] and rec["isa_breakdown"][role] is None:
+                    rec["isa_breakdown"][role] = ev_obj
+                _drop(info["key"], role=role)
             else:
                 rec["status"] = "REACHED_ONLY"
                 rec["evidence"] = {"insn": info["insn"], "addr": hex(frame_pc), "after_step": hex(pc2), "out": out[-200:]}
