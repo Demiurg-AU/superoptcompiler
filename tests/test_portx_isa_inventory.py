@@ -51,3 +51,22 @@ def test_unknown_extension_fails_closed(tmp_path):
         pytest.skip("assembler too old for AVX-VNNI-INT8")
     inv = inventory(o)
     assert not inv.complete and inv.unknown
+
+
+def test_old_assembler_fails_closed(monkeypatch, tmp_path):
+    """Simulate binutils that does not know AVX-512: AVX-512 code must become UNKNOWN
+    (inventory incomplete), never be reported as needing only AVX2."""
+    import runtime.hw.isa_inventory as inv
+    real = inv._supported_extensions
+    def old(w):
+        ok, bad = real(w)
+        drop = [x for x in ok if x.startswith("avx512") or x.startswith("amx")]
+        return [x for x in ok if x not in drop], bad + drop
+    monkeypatch.setattr(inv, "_supported_extensions", old)
+    src = tmp_path / "k.s"
+    src.write_text(".text\n.globl f\nf:\n vpaddd %zmm1,%zmm2,%zmm3\n vpaddd %ymm1,%ymm2,%ymm3\n ret\n")
+    obj = tmp_path / "k.o"
+    subprocess.run(["as", "--64", "-o", str(obj), str(src)], check=True)
+    r = inv.inventory(obj)
+    assert not r.complete and any("zmm" in u for u in r.unknown)
+    assert "avx512f" in r.assembler_unsupported

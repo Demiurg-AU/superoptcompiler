@@ -25,5 +25,18 @@
   "Intel SDE AVX-512/AMX/APX emulation \u2014 NOT_TESTED (download 403)",
   "143 pre-existing failures: environmental (clang-22/alive2/llvm toolchain absent in sandbox) \u2014 not changed, not hidden"
  ],
- "scope_note": "no merge to main; no change to frozen proofs; DispatchContract.lean is a new file"
+ "scope_note": "no merge to main; no change to frozen proofs; DispatchContract.lean is a new file",
+ "deviations_from_preregistration": [
+  {
+   "what": "new test test_old_assembler_fails_closed + fix in isa_inventory._supported_extensions",
+   "why": "CI ubuntu-22.04 (binutils 2.38) aborted on unknown -march extensions: 6 failures in test_portx_isa_inventory; found AFTER preregistration d1fe36f",
+   "effect": "existing-test transitions unchanged (0); new tests 21 instead of 20"
+  }
+ ],
+ "ci_witness": {
+  "run": 49231599797,
+  "arm64_native": "32 passed (aarch64, source NATIVE, all kernels ineligible -> SAFE_REFUSAL as designed)",
+  "ubuntu-24.04": "pass",
+  "ubuntu-22.04": "FAIL before fix"
+ }
 }

@@ -47,10 +47,13 @@ class Inventory:
     unknown: tuple[str, ...]           # instructions no single extension accepts
     per_instruction: dict              # instruction -> sorted requirement (linux names)
     instructions_examined: int
+    assembler_unsupported: tuple[str, ...] = ()   # gas extensions this binutils does not know
 
     def to_json(self) -> dict:
         return {"required": sorted(self.required), "complete": self.complete,
-                "unknown": list(self.unknown), "instructions_examined": self.instructions_examined,
+                "unknown": list(self.unknown),
+                "assembler_unsupported": list(self.assembler_unsupported),
+                "instructions_examined": self.instructions_examined,
                 "per_instruction": self.per_instruction}
 
 
@@ -88,6 +91,21 @@ def _rejected(lines: list[str], march: str, workdir: Path) -> set[int]:
     return bad
 
 
+def _supported_extensions(workdir: Path) -> tuple[list[str], list[str]]:
+    """Older binutils (e.g. 2.38 on Ubuntu 22.04) abort on any unknown `-march=+ext`.
+    Probe each extension alone; unknown ones are left out of FULL and reported. An
+    instruction that needs one of them is then rejected under FULL -> UNKNOWN -> the
+    inventory is incomplete (fail closed), never silently under-reported."""
+    src = workdir / "empty.s"
+    src.write_text("")
+    ok, bad = [], []
+    for x in GAS2LINUX:
+        p = subprocess.run(["as", "--64", f"-march=generic64+{x}", "-o", str(workdir / "e.o"), str(src)],
+                           capture_output=True, text=True)
+        (ok if p.returncode == 0 else bad).append(x)
+    return ok, bad
+
+
 def inventory(binary: str | Path) -> Inventory:
     """Knock-out method: under FULL = generic64 + every known extension, an instruction
     requires X iff it is rejected under FULL+noX (gas also disables everything that depends
@@ -96,13 +114,14 @@ def inventory(binary: str | Path) -> Inventory:
     if shutil.which("as") is None:
         raise RuntimeError("ISA_INVENTORY_NO_ASSEMBLER")
     lines = _disassemble(Path(binary))
-    full = "generic64+" + "+".join(GAS2LINUX)
     with tempfile.TemporaryDirectory() as tmp:
         w = Path(tmp)
+        exts, unsupported = _supported_extensions(w)
+        full = "generic64+" + "+".join(exts)
         base_bad = _rejected(lines, "generic64", w) if lines else set()
         full_bad = _rejected(lines, full, w) if lines else set()
         needs: dict[int, set[str]] = {i: set() for i in base_bad - full_bad}
-        for x in GAS2LINUX:
+        for x in exts:
             for i in _rejected(lines, f"{full}+no{x}", w) & needs.keys():
                 needs[i].add(GAS2LINUX[x])
     per, req = {}, set()
@@ -113,4 +132,4 @@ def inventory(binary: str | Path) -> Inventory:
         per[lines[i]] = sorted(names)
         req.update(names)
     unknown = tuple(lines[i] for i in sorted(full_bad & base_bad))
-    return Inventory(frozenset(req), not unknown, unknown, per, len(lines))
+    return Inventory(frozenset(req), not unknown, unknown, per, len(lines), tuple(unsupported))
