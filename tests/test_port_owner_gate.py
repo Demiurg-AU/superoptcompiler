@@ -103,7 +103,7 @@ def test_out_name_confined_AUD011():
 def test_frozen_id_list_matches_registered_files():
     frozen = json.loads((ROOT / "evidence/portability/OWNER-CHECK/expected-new-test-ids.json").read_text())
     files = set()
-    for st in ("PORT-00", "PORT-02", "PORT-02a"):
+    for st in ("PORT-00", "PORT-02", "PORT-02a", "PORT-02b", "PORT-02c"):
         files |= set(json.loads((ROOT / f"evidence/portability/{st}/expected-transitions.json").read_text())
                      ["expected_new_tests"]["files"])
     mods = {"tests/" + i.split("::")[0].split(".")[-1] + ".py" for i in frozen["ids"]}
@@ -132,3 +132,21 @@ def test_junit_messages_expose_cpu_hold(tmp_path):
                  'CPU_COMPATIBILITY_HOLD:model">tb</failure></testcase></testsuite>')
     msgs = {}
     assert statuses(x, msgs) == {"a::k": "FAIL"} and "CPU_COMPATIBILITY_HOLD" in msgs["a::k"]
+
+
+ALLOWED = ["tests.test_v02::t_z3"]
+
+
+@pytest.mark.parametrize("trans,ok", [
+    ([], True),
+    ([{"test": "tests.test_v02::t_z3", "from": "FAIL", "to": "PASS"}], True),           # registered, env-dependent
+    ([{"test": "tests.test_other::t", "from": "FAIL", "to": "PASS"}], False),           # unregistered improvement
+    ([{"test": "tests.test_v02::t_z3", "from": "PASS", "to": "FAIL"}], False),          # registered id, wrong direction
+    ([{"test": "tests.test_v02::t_z3", "from": "FAIL", "to": "SKIP"}], False),
+    ([{"test": "tests.test_x::t", "from": "PASS", "to": "MISSING"}], False),            # lost test
+])
+def test_regression_allows_only_registered_fail_to_pass(trans, ok):
+    r = good()
+    r["delta"]["existing_transitions"] = trans
+    st = evaluate(r, IDS, ALLOWED)["REGRESSION"]["status"]
+    assert (st == "PASS") == ok

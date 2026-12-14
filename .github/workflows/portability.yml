@@ -19,7 +19,7 @@ jobs:
           curl -sSfL "https://github.com/leanprover/lean4/releases/download/v4.36.0/lean-4.36.0-linux.tar.zst" | tar --zstd -xf - -C "$HOME/.local/lean" --strip-components=1
           echo "$HOME/.local/lean/bin" >> "$GITHUB_PATH"
       - name: Python deps
-        run: pip install pytest
+        run: pip install pytest z3-solver   # z3 CLI is needed by the PORT-02c resolver tests (already a dependency in ci.yml)
       - name: Record runner CPU (the x86 runner model varies between runs)
         run: |
           python3 -c "from runtime.hw.discovery import discover; import json; print(json.dumps(discover().to_json()))" | tee cpu.json
@@ -28,7 +28,8 @@ jobs:
           PYTHONPATH=. python3 -m pytest -v -rs \
             tests/test_port01_hw_contract.py tests/test_port02_paths.py \
             tests/test_portx_avx10_apx.py tests/test_portx_dispatch_lean_bridge.py \
-            tests/test_portx_isa_inventory.py tests/test_port_owner_gate.py
+            tests/test_portx_isa_inventory.py tests/test_port_owner_gate.py \
+            tests/test_port02c_z3_resolver.py tests/test_port02c_superoptc_diag.py
       - name: Evidence (native runner; QEMU not installed -> NOT_TESTED entries)
         run: |
           python3 scripts/portability/port01_evidence.py --out "ci-evidence" \
@@ -50,7 +51,7 @@ jobs:
           curl -sSfL "https://github.com/leanprover/lean4/releases/download/v4.36.0/lean-4.36.0-linux_aarch64.tar.zst" | tar --zstd -xf - -C "$HOME/.local/lean" --strip-components=1
           echo "$HOME/.local/lean/bin" >> "$GITHUB_PATH"
       - name: Python deps
-        run: pip install pytest
+        run: pip install pytest z3-solver   # z3 CLI is needed by the PORT-02c resolver tests (already a dependency in ci.yml)
       - name: Native ARM64 discovery (getauxval HWCAP)
         run: |
           python3 -c "from runtime.hw.discovery import discover; from runtime.hw.dispatch import eligible; from runtime.hw.registry import REGISTRY; import json; h=discover(); print(json.dumps({'profile': h.to_json(), 'dispatch': [eligible(k,h,None).to_json() for k in REGISTRY.values()]}, indent=1))" | tee arm64.json
@@ -60,6 +61,7 @@ jobs:
           PYTHONPATH=. python3 -m pytest -v -rs \
             tests/test_port01_hw_contract.py tests/test_port02_paths.py \
             tests/test_portx_avx10_apx.py tests/test_portx_dispatch_lean_bridge.py tests/test_port_owner_gate.py \
+            tests/test_port02c_z3_resolver.py tests/test_port02c_superoptc_diag.py \
             -k "not probe and not native_probe_runs"
       - uses: actions/upload-artifact@v4
         with:

@@ -14,7 +14,9 @@ REQUIRED statuses (exactly these ten; OWNER_ACCEPTANCE = PASS iff all ten are PA
                          and asserts array equality against a reference)
   BUILD_INDEPENDENCE     the base commit was built in its own cargo target dir
   PYTEST_RUNS            both runs ended normally (rc 0/1), junit complete, ids unique
-  REGRESSION             0 transitions on existing tests (registered list is empty)
+  REGRESSION             every transition of an existing test is a preregistered FAIL/ERROR->PASS
+                         (PORT-02c: 31 ids, environment-dependent: they flip only where z3 is not
+                         at /usr/bin/z3); any other transition, incl. PASS->FAIL, is FAIL
   PREREGISTRATION        new tests == frozen id list exactly, every one PASS (SKIP = failure)
 INFORMATIONAL, excluded from acceptance (NOT_APPLICABLE until PORT-03/05, because PORT-01
 preregistered that no production call site is rerouted to the new dispatcher, PORT-R13):
@@ -73,8 +75,8 @@ def _pytest_run_ok(run: dict | None) -> tuple[bool, str]:
     return True, "ok"
 
 
-def evaluate(rep: dict, frozen_new_ids: list[str], registered_transitions: list | None = None) -> dict:
-    registered_transitions = registered_transitions or []
+def evaluate(rep: dict, frozen_new_ids: list[str], allowed_fail_to_pass: list[str] | None = None) -> dict:
+    allowed = set(allowed_fail_to_pass or [])
     g: dict[str, dict] = {}
 
     cs = rep.get("committed_checksums") or {}
@@ -125,8 +127,11 @@ def evaluate(rep: dict, frozen_new_ids: list[str], registered_transitions: list 
         g["PREREGISTRATION"] = {"status": NOT_TESTED, "detail": None}
     else:
         trans = d.get("existing_transitions", [])
-        g["REGRESSION"] = {"status": PASS if trans == registered_transitions else FAIL,
-                           "detail": {"transitions": len(trans)}}
+        bad = [t for t in trans if not (t.get("test") in allowed and t.get("from") in ("FAIL", "ERROR")
+                                        and t.get("to") == "PASS")]
+        g["REGRESSION"] = {"status": PASS if not bad else FAIL,
+                           "detail": {"transitions": len(trans), "registered_fail_to_pass": len(trans) - len(bad),
+                                      "unregistered": bad[:20]}}
         new = d.get("new_tests", {})
         missing = sorted(set(frozen_new_ids) - set(new))
         extra = sorted(set(new) - set(frozen_new_ids))

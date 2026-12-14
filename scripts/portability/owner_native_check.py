@@ -39,7 +39,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 EV = ROOT / "evidence" / "portability"
 BASE_COMMIT = "8e463b9"
-STAGES = ("PORT-00", "PORT-01", "PORT-02", "PORT-02a", "PORT-02b", "OWNER-CHECK")
+STAGES = ("PORT-00", "PORT-01", "PORT-02", "PORT-02a", "PORT-02b", "PORT-02c", "OWNER-CHECK")
 FROZEN = EV / "OWNER-CHECK" / "expected-new-test-ids.json"
 _NAME = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$")
 
@@ -260,7 +260,9 @@ def main() -> int:
 
 
 def finish(run_dir: Path, rep: dict, frozen: list[str]) -> int:
-    rep["gate"] = evaluate(rep, frozen)
+    allowed = json.loads((EV / "PORT-02c" / "expected-transitions.json").read_text())[
+        "expected_existing_tests"]["fail_to_pass"]
+    rep["gate"] = evaluate(rep, frozen, allowed)
     rep["verdict"] = rep["gate"]["OWNER_ACCEPTANCE"]["status"]
     (run_dir / "owner-check.json").write_text(json.dumps(rep, indent=2) + "\n")
     files = sorted(p for p in run_dir.rglob("*") if p.is_file() and p.name != "SHA256SUMS")
