@@ -1,11 +1,10 @@
 {
   "task": "PORT-00",
-  "head": "8e463b9e5d78ee949ccfe1588fdf50e9d43d2d39",
+  "head": "6d3088311056f12d2585dc26593e24967f996fb1",
   "worktree_clean": false,
   "uncommitted_entries": [
     "?? .lake/",
-    "?? lake-manifest.json",
-    "?? scripts/portability/"
+    "?? lake-manifest.json"
   ],
   "environment": {
     "kind": "NATIVE_SANDBOX",
@@ -34,5 +33,11 @@
     "qemu-aarch64": "qemu-aarch64 version 8.2.2 (Debian 1:8.2.2+ds-0ubuntu1.20)",
     "z3": "5.5.0"
   },
-  "restore": "git checkout 8e463b9e5d78ee949ccfe1588fdf50e9d43d2d39"
+  "restore": "git checkout 6d3088311056f12d2585dc26593e24967f996fb1",
+  "lake_build": {
+    "tail": [
+      "Build completed successfully (12 jobs).",
+      "exit=0"
+    ]
+  }
 }
