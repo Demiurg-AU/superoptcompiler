@@ -10,13 +10,14 @@
   "skip": 1
  },
  "head_full_suite": {
-  "pass": 369,
+  "commit": "323b3e4",
+  "pass": 371,
   "fail": 143,
   "error": 16,
   "skip": 1
  },
  "transitions_existing_tests": 0,
- "new_tests_pass": 20,
+ "new_tests_pass": 22,
  "preregistration_commit": "d1fe36f",
  "lake_build": "Build completed successfully (14 jobs).",
  "not_closed": [
@@ -30,13 +31,18 @@
   {
    "what": "new test test_old_assembler_fails_closed + fix in isa_inventory._supported_extensions",
    "why": "CI ubuntu-22.04 (binutils 2.38) aborted on unknown -march extensions: 6 failures in test_portx_isa_inventory; found AFTER preregistration d1fe36f",
-   "effect": "existing-test transitions unchanged (0); new tests 21 instead of 20"
+   "effect": "existing-test transitions 0; new tests 22 (2 added after preregistration: old-binutils fail-closed + gas-2.38-like fallback)"
   }
  ],
  "ci_witness": {
-  "run": 49231599797,
-  "arm64_native": "32 passed (aarch64, source NATIVE, all kernels ineligible -> SAFE_REFUSAL as designed)",
-  "ubuntu-24.04": "pass",
-  "ubuntu-22.04": "FAIL before fix"
+  "run": 49232440570,
+  "ubuntu-22.04": "43 passed, 1 skipped (assembler too old for AVX-VNNI-INT8)",
+  "ubuntu-24.04": "44 passed",
+  "arm64_native": "32 passed, 3 x86-only deselected; aarch64 NATIVE; all kernels ineligible -> SAFE_REFUSAL (no ARM kernel implemented)",
+  "earlier_failures": [
+   49231599797,
+   49231873283,
+   49232095484
+  ]
  }
 }
