@@ -1,0 +1,324 @@
+{
+  "task": "PORT-00",
+  "legacy_cpu_contract": {
+    "profile": "linux-x86_64-intel-family6-model141-tigerlake",
+    "required_linux_flags": [
+      "abm",
+      "adx",
+      "aes",
+      "avx",
+      "avx2",
+      "avx512_bitalg",
+      "avx512_vbmi2",
+      "avx512_vnni",
+      "avx512_vp2intersect",
+      "avx512_vpopcntdq",
+      "avx512bw",
+      "avx512cd",
+      "avx512dq",
+      "avx512f",
+      "avx512ifma",
+      "avx512vbmi",
+      "avx512vl",
+      "bmi1",
+      "bmi2",
+      "clflushopt",
+      "clwb",
+      "cmov",
+      "cx16",
+      "cx8",
+      "f16c",
+      "fma",
+      "fpu",
+      "fsgsbase",
+      "fxsr",
+      "gfni",
+      "mmx",
+      "movbe",
+      "movdir64b",
+      "movdiri",
+      "pclmulqdq",
+      "pni",
+      "popcnt",
+      "rdpid",
+      "rdrand",
+      "rdseed",
+      "sha_ni",
+      "sse",
+      "sse2",
+      "sse4_1",
+      "sse4_2",
+      "ssse3",
+      "vaes",
+      "vpclmulqdq",
+      "xsave",
+      "xsavec",
+      "xsaveopt",
+      "xsaves"
+    ],
+    "model_check": "GenuineIntel family 6 model 141"
+  },
+  "compiler_march_tigerlake_features": {
+    "gcc": [
+      "__ADX__",
+      "__AES__",
+      "__AVX2__",
+      "__AVX512BITALG__",
+      "__AVX512BW__",
+      "__AVX512CD__",
+      "__AVX512DQ__",
+      "__AVX512F__",
+      "__AVX512IFMA__",
+      "__AVX512VBMI2__",
+      "__AVX512VBMI__",
+      "__AVX512VL__",
+      "__AVX512VNNI__",
+      "__AVX512VP2INTERSECT__",
+      "__AVX512VPOPCNTDQ__",
+      "__AVX__",
+      "__BMI2__",
+      "__BMI__",
+      "__CLFLUSHOPT__",
+      "__CLWB__",
+      "__CRC32__",
+      "__F16C__",
+      "__FMA__",
+      "__FSGSBASE__",
+      "__GFNI__",
+      "__KL__",
+      "__LAHF_SAHF__",
+      "__LZCNT__",
+      "__MOVBE__",
+      "__MOVDIR64B__",
+      "__MOVDIRI__",
+      "__PCLMUL__",
+      "__PKU__",
+      "__POPCNT__",
+      "__PRFCHW__",
+      "__RDPID__",
+      "__RDRND__",
+      "__RDSEED__",
+      "__SGX__",
+      "__SHA__",
+      "__SSE3__",
+      "__SSE4_1__",
+      "__SSE4_2__",
+      "__SSSE3__",
+      "__VAES__",
+      "__VPCLMULQDQ__",
+      "__WIDEKL__",
+      "__XSAVEC__",
+      "__XSAVEOPT__",
+      "__XSAVES__",
+      "__XSAVE__"
+    ],
+    "clang": [
+      "__ADX__",
+      "__AES__",
+      "__AVX2__",
+      "__AVX512BITALG__",
+      "__AVX512BW__",
+      "__AVX512CD__",
+      "__AVX512DQ__",
+      "__AVX512F__",
+      "__AVX512IFMA__",
+      "__AVX512VBMI2__",
+      "__AVX512VBMI__",
+      "__AVX512VL__",
+      "__AVX512VNNI__",
+      "__AVX512VP2INTERSECT__",
+      "__AVX512VPOPCNTDQ__",
+      "__AVX__",
+      "__BMI2__",
+      "__BMI__",
+      "__CLFLUSHOPT__",
+      "__CLWB__",
+      "__CRC32__",
+      "__F16C__",
+      "__FMA__",
+      "__FSGSBASE__",
+      "__GFNI__",
+      "__INVPCID__",
+      "__KL__",
+      "__LAHF_SAHF__",
+      "__LZCNT__",
+      "__MOVBE__",
+      "__MOVDIR64B__",
+      "__MOVDIRI__",
+      "__PCLMUL__",
+      "__PKU__",
+      "__POPCNT__",
+      "__PRFCHW__",
+      "__RDPID__",
+      "__RDRND__",
+      "__RDSEED__",
+      "__SGX__",
+      "__SHA__",
+      "__SHSTK__",
+      "__SSE3__",
+      "__SSE4_1__",
+      "__SSE4_2__",
+      "__SSSE3__",
+      "__VAES__",
+      "__VPCLMULQDQ__",
+      "__WIDEKL__",
+      "__XSAVEC__",
+      "__XSAVEOPT__",
+      "__XSAVES__",
+      "__XSAVE__"
+    ]
+  },
+  "arch_flag_sites": [
+    {
+      "file": "frontend/array_compiler.py",
+      "line": 226,
+      "flag": "-march=tigerlake"
+    },
+    {
+      "file": "frontend/array_compiler.py",
+      "line": 515,
+      "flag": "-march=tigerlake"
+    },
+    {
+      "file": "frontend/array_compiler.py",
+      "line": 651,
+      "flag": "-march=tigerlake"
+    },
+    {
+      "file": "frontend/array_compiler.py",
+      "line": 651,
+      "flag": "-march=tigerlake"
+    },
+    {
+      "file": "frontend/bf16_avx512.py",
+      "line": 153,
+      "flag": "-march=tigerlake"
+    },
+    {
+      "file": "frontend/c_extractor.py",
+      "line": 151,
+      "flag": "-march=tigerlake"
+    },
+    {
+      "file": "frontend/gemm_avx512.py",
+      "line": 143,
+      "flag": "-march=tigerlake"
+    },
+    {
+      "file": "frontend/gemm_avx512.py",
+      "line": 283,
+      "flag": "-march=tigerlake"
+    },
+    {
+      "file": "frontend/gemm_avx512.py",
+      "line": 419,
+      "flag": "-march=tigerlake"
+    },
+    {
+      "file": "frontend/gemm_avx512.py",
+      "line": 583,
+      "flag": "-march=tigerlake"
+    },
+    {
+      "file": "frontend/gemm_avx512.py",
+      "line": 737,
+      "flag": "-march=tigerlake"
+    },
+    {
+      "file": "frontend/gemm_avx512.py",
+      "line": 956,
+      "flag": "-march=tigerlake"
+    },
+    {
+      "file": "frontend/mlir_frontend.py",
+      "line": 294,
+      "flag": "-march=tigerlake"
+    },
+    {
+      "file": "frontend/parametric_emitter.py",
+      "line": 136,
+      "flag": "-march=tigerlake"
+    },
+    {
+      "file": "frontend/tensor_kernels_avx512.py",
+      "line": 141,
+      "flag": "-march=tigerlake"
+    },
+    {
+      "file": "frontend/tensor_kernels_avx512.py",
+      "line": 271,
+      "flag": "-march=tigerlake"
+    },
+    {
+      "file": "frontend/tensor_kernels_avx512.py",
+      "line": 415,
+      "flag": "-march=tigerlake"
+    },
+    {
+      "file": "frontend/tensor_kernels_avx512.py",
+      "line": 561,
+      "flag": "-march=tigerlake"
+    },
+    {
+      "file": "frontend/vector_i32.py",
+      "line": 362,
+      "flag": "-march=tigerlake"
+    },
+    {
+      "file": "frontend/vnni_int8_avx512.py",
+      "line": 183,
+      "flag": "-march=tigerlake"
+    },
+    {
+      "file": "verifier/final_ir.py",
+      "line": 12,
+      "flag": "-march=tigerlake"
+    },
+    {
+      "file": "backend/gpu_ptx_backend.py",
+      "line": 155,
+      "flag": "-march=nvptx64"
+    },
+    {
+      "file": "scripts/accept_v016.py",
+      "line": 332,
+      "flag": "-march=tigerlake"
+    },
+    {
+      "file": "scripts/accept_v016.py",
+      "line": 418,
+      "flag": "-march=tigerlake"
+    },
+    {
+      "file": "scripts/accept_v0162.py",
+      "line": 240,
+      "flag": "-march=tigerlake"
+    },
+    {
+      "file": "scripts/accept_v0163.py",
+      "line": 160,
+      "flag": "-march=tigerlake"
+    },
+    {
+      "file": "scripts/accept_v020.py",
+      "line": 97,
+      "flag": "-march=tigerlake"
+    },
+    {
+      "file": "scripts/accept_v06.py",
+      "line": 114,
+      "flag": "-march=native"
+    },
+    {
+      "file": "scripts/accept_v08.py",
+      "line": 119,
+      "flag": "-march=tigerlake"
+    }
+  ],
+  "arch_flag_counts": {
+    "-march=native": 1,
+    "-march=nvptx64": 1,
+    "-march=tigerlake": 27
+  },
+  "provenance_note": "Artifacts are built at runtime by these call sites; no inventory of the instructions actually emitted exists yet (PORT-05). Per PORT-R13 the legacy restriction stays in force until that inventory exists."
+}

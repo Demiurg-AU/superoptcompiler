@@ -1,0 +1,17 @@
+{
+  "task": "PORT-00",
+  "preregistered_before": "any PORT-01 source change (see git history: this file is committed first)",
+  "design_decision": "PORT-01 adds a new capability layer (CPUID/XGETBV discovery, kernel-requirements registry, Eligible(K,H,c) evaluator, dispatcher). The legacy runtime.cpu_contract.require_cpu() guards artifacts built with -march=tigerlake whose emitted-instruction inventory does not exist yet; per PORT-R13 its restriction (incl. the family-6/model-141 check) stays unchanged until PORT-05.",
+  "expected_existing_tests": {
+    "rule": "every test present at the PORT-00 HEAD keeps exactly its baseline status (PASS/FAIL/ERROR/SKIP) after PORT-01",
+    "fail_to_pass": [],
+    "pass_to_fail": [],
+    "reason": "no existing call site is rerouted to the new layer in PORT-01; the Tiger Lake restriction is intentionally preserved"
+  },
+  "expected_new_tests": {
+    "files": ["tests/test_port01_hw_contract.py"],
+    "expected_status": "PASS for every test",
+    "forbidden": "new SKIP or ERROR count as failure of PORT-01, not as success"
+  },
+  "any_other_transition": "unexpected FAIL->PASS needs a written cause; PASS->FAIL is a regression until shown otherwise"
+}

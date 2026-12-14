@@ -1,0 +1,95 @@
+{
+  "task": "PORT-00",
+  "rule": "unclear scope -> CONTRACT_UNRESOLVED; no automatic reclassification of @cross to @backend",
+  "summary": {
+    "BIT_EXACT@backend": 5,
+    "BIT_EXACT@cross": 1,
+    "CONTRACT_UNRESOLVED": 6
+  },
+  "entries": [
+    {
+      "file": "frontend/batch_invariant_reduction.py",
+      "line": 1,
+      "text": "\"\"\"v1.5.0: Z3+SMT2 Batch-Invariant Deterministic Row Reduction (Bitwise Identical for B=1 and B=N).\"\"\"",
+      "scope": "BIT_EXACT@backend",
+      "justification": "claim is batch invariance B=1 vs B=N on one reduction schedule"
+    },
+    {
+      "file": "frontend/batch_invariant_reduction.py",
+      "line": 29,
+      "text": "\"bitwise_ieee754_reproducible\": True,",
+      "scope": "BIT_EXACT@backend",
+      "justification": "claim is batch invariance B=1 vs B=N on one reduction schedule"
+    },
+    {
+      "file": "frontend/bf16_avx512.py",
+      "line": 52,
+      "text": "\"zero_ulp_upcast\": True,",
+      "scope": "BIT_EXACT@cross",
+      "justification": "bf16->f32 upcast is an exact widening (append 16 zero bits); holds on any IEEE-754 backend, independent of schedule"
+    },
+    {
+      "file": "frontend/fused_attention_avx512.py",
+      "line": 273,
+      "text": "\"\"\"Combine Z3 bit-exact bf16->f32 upcast proof with Safe Softmax overflow-freedom & shift-invariance proof.\"\"\"",
+      "scope": "CONTRACT_UNRESOLVED",
+      "justification": "claim text does not state between which backends/schedules it holds"
+    },
+    {
+      "file": "frontend/gemm_avx512.py",
+      "line": 424,
+      "text": "\"\"\"Formally prove IEEE-754 bit-exact equivalence matching the exact emitter schedule C_out = (beta*C) + alpha*(A*B).\"\"\"",
+      "scope": "BIT_EXACT@backend",
+      "justification": "docstring binds the claim to 'the exact emitter schedule' (k<=kc); a different reduction order is outside the claim"
+    },
+    {
+      "file": "frontend/gemm_avx512.py",
+      "line": 453,
+      "text": "\"ieee754_bit_exact\": True,",
+      "scope": "BIT_EXACT@backend",
+      "justification": "docstring binds the claim to 'the exact emitter schedule' (k<=kc); a different reduction order is outside the claim"
+    },
+    {
+      "file": "frontend/gemm_avx512.py",
+      "line": 454,
+      "text": "\"ieee754_bit_exact_for_k_le_kc\": True,",
+      "scope": "BIT_EXACT@backend",
+      "justification": "docstring binds the claim to 'the exact emitter schedule' (k<=kc); a different reduction order is outside the claim"
+    },
+    {
+      "file": "frontend/tensor_kernels_avx512.py",
+      "line": 145,
+      "text": "\"\"\"Formally prove IEEE-754 bit-exact accumulation and input bounds safety for valid 2D convolution in Z3.\"\"\"",
+      "scope": "CONTRACT_UNRESOLVED",
+      "justification": "claim text does not state between which backends/schedules it holds"
+    },
+    {
+      "file": "frontend/tensor_kernels_avx512.py",
+      "line": 176,
+      "text": "\"ieee754_bit_exact\": True,",
+      "scope": "CONTRACT_UNRESOLVED",
+      "justification": "claim text does not state between which backends/schedules it holds"
+    },
+    {
+      "file": "frontend/tensor_kernels_avx512.py",
+      "line": 311,
+      "text": "\"ieee754_bit_exact\": True,",
+      "scope": "CONTRACT_UNRESOLVED",
+      "justification": "claim text does not state between which backends/schedules it holds"
+    },
+    {
+      "file": "frontend/tensor_kernels_avx512.py",
+      "line": 420,
+      "text": "\"\"\"Formally prove IEEE-754 bit-exact equivalence and bounds safety for fused Conv2D + Bias + ReLU in Z3.\"\"\"",
+      "scope": "CONTRACT_UNRESOLVED",
+      "justification": "claim text does not state between which backends/schedules it holds"
+    },
+    {
+      "file": "frontend/tensor_kernels_avx512.py",
+      "line": 457,
+      "text": "\"ieee754_bit_exact\": True,",
+      "scope": "CONTRACT_UNRESOLVED",
+      "justification": "claim text does not state between which backends/schedules it holds"
+    }
+  ]
+}

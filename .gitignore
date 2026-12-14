@@ -6,7 +6,8 @@ build/
 third_party/
 *.so
 .coverage
-/evidence/
+/evidence/*
+!/evidence/portability/
 /build/
 /third_party/
 /.venv/

@@ -1,0 +1,38 @@
+{
+  "task": "PORT-00",
+  "head": "8e463b9e5d78ee949ccfe1588fdf50e9d43d2d39",
+  "worktree_clean": false,
+  "uncommitted_entries": [
+    "?? .lake/",
+    "?? lake-manifest.json",
+    "?? scripts/portability/"
+  ],
+  "environment": {
+    "kind": "NATIVE_SANDBOX",
+    "note": "Anthropic cloud sandbox, not the owner's WSL workstation",
+    "platform": "Linux-6.18.44-fc-v1607-x86_64-with-glibc2.39",
+    "machine": "x86_64",
+    "cpu": {
+      "vendor_id": "GenuineIntel",
+      "cpu family": "6",
+      "model": "173",
+      "model name": "Intel(R) Xeon(R) Processor @ 2.30GHz"
+    }
+  },
+  "tools": {
+    "python": "3.13.18",
+    "gcc": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+    "clang": "clang version 23.1.1 (https://github.com/llvm/llvm-project 6dfe1677ab8dffbc6ec13d53a1e0215d75147689)",
+    "clang-22": null,
+    "mlir-opt-22": null,
+    "alive-tv": null,
+    "cargo": "cargo 1.97.0 (c980f4866 2026-06-30)",
+    "rustc": "rustc 1.97.0 (2d8144b78 2026-07-07)",
+    "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+    "lake": "Lake version 5.0.0-src+611c117 (Lean version 4.36.0)",
+    "qemu-x86_64": "qemu-x86_64 version 8.2.2 (Debian 1:8.2.2+ds-0ubuntu1.20)",
+    "qemu-aarch64": "qemu-aarch64 version 8.2.2 (Debian 1:8.2.2+ds-0ubuntu1.20)",
+    "z3": "5.5.0"
+  },
+  "restore": "git checkout 8e463b9e5d78ee949ccfe1588fdf50e9d43d2d39"
+}
