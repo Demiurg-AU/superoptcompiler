@@ -84,6 +84,10 @@
   {
    "what": "cause code granularity: the 2 clang-AST tests get ASSERTION_FAILED (message 'assert None is not None'); the ledger (code-reading) attributes them to LLVM-22",
    "why": "message-based coding cannot see inside a returned None; stable either way (no false transition)"
+  },
+  {
+   "what": "negative-control tests now require N=PASS and L=PASS before accepting a FAILED verdict; harness keeps each sub-run's pytest log",
+   "why": "CI run 49273814541 (numpy missing on the runner) showed 3 negative controls passing VACUOUSLY: a broken harness also yields FAILED; reproduced locally with numpy hidden"
   }
  ],
  "remaining_obligations": [
@@ -93,5 +97,11 @@
   "END_TO_END -> PORT-05 (DEFERRED)",
   "LLVM ToolchainContract / TOOLCHAIN_DRIFT modes -> PORT-03",
   "kernels executed via subprocess/CLI (e.g. tests marked executes_via_subprocess) cannot get in-process witnesses C,I,K,M -> PASS_SCOPED at best"
- ]
+ ],
+ "ci_witness": {
+  "failed_run": {
+   "id": 49273814541,
+   "cause": "numpy not installed in portability.yml (8 failures; 3 vacuous passes exposed)"
+  }
+ }
 }

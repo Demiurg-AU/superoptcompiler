@@ -19,7 +19,7 @@ jobs:
           curl -sSfL "https://github.com/leanprover/lean4/releases/download/v4.36.0/lean-4.36.0-linux.tar.zst" | tar --zstd -xf - -C "$HOME/.local/lean" --strip-components=1
           echo "$HOME/.local/lean/bin" >> "$GITHUB_PATH"
       - name: Python deps
-        run: pip install pytest z3-solver   # z3 CLI is needed by the PORT-02c resolver tests (already a dependency in ci.yml)
+        run: pip install pytest z3-solver numpy   # z3 CLI: PORT-02c resolver tests; numpy: PORT-02d witness fixtures (both already deps in ci.yml)
       - name: gdb for the PORT-02d execution witness (I); installed only if the runner image lacks it
         run: command -v gdb || (sudo apt-get update -q && sudo apt-get install -y -q gdb)
       - name: Record runner CPU (the x86 runner model varies between runs)
@@ -54,7 +54,7 @@ jobs:
           curl -sSfL "https://github.com/leanprover/lean4/releases/download/v4.36.0/lean-4.36.0-linux_aarch64.tar.zst" | tar --zstd -xf - -C "$HOME/.local/lean" --strip-components=1
           echo "$HOME/.local/lean/bin" >> "$GITHUB_PATH"
       - name: Python deps
-        run: pip install pytest z3-solver   # z3 CLI is needed by the PORT-02c resolver tests (already a dependency in ci.yml)
+        run: pip install pytest z3-solver numpy   # z3 CLI: PORT-02c resolver tests; numpy: PORT-02d witness fixtures (both already deps in ci.yml)
       - name: Native ARM64 discovery (getauxval HWCAP)
         run: |
           python3 -c "from runtime.hw.discovery import discover; from runtime.hw.dispatch import eligible; from runtime.hw.registry import REGISTRY; import json; h=discover(); print(json.dumps({'profile': h.to_json(), 'dispatch': [eligible(k,h,None).to_json() for k in REGISTRY.values()]}, indent=1))" | tee arm64.json

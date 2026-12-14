@@ -38,6 +38,9 @@ def rows(tmp_path_factory):
 def test_witness_verdicts(rows, case):
     want, specific = EXPECT[case]
     w = rows[f"{F}::{case}"]["witness"]
+    # guard against VACUOUS rejection: the test itself must have run and passed normally, so a
+    # FAILED verdict comes from the specific witness, not from a broken harness/environment
+    assert w["N"] == "PASS" and w["L"] == "PASS", ("harness/environment broken, not a witness result", w)
     assert harness.verdict(w, REQ) == want, w
     for k, v in specific.items():
         assert w[k] == v, (k, w)
@@ -46,6 +49,7 @@ def test_witness_verdicts(rows, case):
 def test_reached_but_faulted_is_not_executed(rows):
     """F08: breakpoint reached, single step does not reach the next instruction -> REACHED_ONLY."""
     r = rows[f"{FF}::test_reached_but_faults"]
+    assert r["witness"]["C"] == "PASS", ("call not observed: harness broken", r["witness"])
     st = [s["status"] for s in r["gdb"]["symbols"].values()]
     assert r["witness"]["I"] == "FAIL" and "REACHED_ONLY" in st and "EXECUTED" not in st
 

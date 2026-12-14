@@ -29,6 +29,7 @@ def _pytest(repo: Path, ids: list[str], env_extra: dict, log: Path, extra_paths=
     env["PYTHONPATH"] = os.pathsep.join([str(repo), str(HERE), *map(str, extra_paths)])
     p = subprocess.run([sys.executable, "-m", "pytest", "-q", "-p", "no:cacheprovider", "-p", "superopt_witness_plugin",
                         *ids], cwd=repo, env=env, capture_output=True, text=True, timeout=7200)
+    log.with_suffix(".pytest.log").write_text(f"rc={p.returncode}\n--- stdout\n{p.stdout[-20000:]}\n--- stderr\n{p.stderr[-5000:]}")
     return p.returncode
 
 
