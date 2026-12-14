@@ -1,0 +1,50 @@
+{
+ "task": "INT steps F11 (causal numeric assertion), F10 (three ISA evidence levels), F16 (two-axis expectation from a generator contract)",
+ "preregistered_before": "the code commit of these steps on integration/port02e",
+ "base": "integration/port02e @ 9d0c1b1",
+ "F11": {
+  "rule": "M=PASS for a written role only if (a) the unmutated run passed (N=PASS) and (b) the mutated run failed with AssertionError whose last traceback frame in the test's own file is a REGISTERED numeric assertion line. A mutated run that fails any other way -> INCONCLUSIVE (counts as NOT_TESTED). A mutated run that passes -> FAIL (as before).",
+  "registry": "scripts/portability/witness/numeric_assertions.py, static (python ast) from the test file BEFORE the run, written to the run directory as numeric-assertions.json. Numeric = an assert statement containing a call to array_equal/allclose/isclose/array_almost_equal/assert_*(np.testing) or an ordering comparison (<, <=, >, >=), or a np.testing.assert_* call statement. Plain == between non-numpy values is NOT numeric.",
+  "plugin": "outcome events carry failure_site {exc, file, line} (last traceback entry inside the test file)",
+  "controls": {
+   "existing fixtures (np.array_equal)": "unchanged M verdicts",
+   "mutation causes a foreign exception (KeyError)": "M not PASS (INCONCLUSIVE)",
+   "mutation caught only by a non-numeric string comparison": "M not PASS (INCONCLUSIVE)",
+   "test fails even without mutation": "M not PASS"
+  }
+ },
+ "F10": {
+  "levels": {
+   "ISA_EXECUTION": "unchanged: a required-ISA instruction was single-stepped to its successor (= witness I)",
+   "ISA_OUTPUT_STORE": "PASS only if perturbing the SOURCE register of a required-ISA store instruction (before it executes) makes the test fail at a registered numeric assertion (F11 rule)",
+   "ISA_COMPUTATION": "PASS only if perturbing the DESTINATION register of a required-ISA arithmetic instruction (after it executes) makes the test fail at a registered numeric assertion; moves, shuffles/permutes and zeroing idioms (vpxor/vxorps/vxorpd/vpsub* with identical operands) are not arithmetic"
+  },
+  "otherwise": "NOT_TESTED with a reason (no instance, not causal in the tried instances, inconclusive); never FAIL of the kernel and never inferred from execution or mnemonic",
+  "instances": "at most 2 instances per class per test (first hit, then second hit)",
+  "isa_roles": "classify_isa_role keeps its outputs for existing callers but a zeroing idiom is no longer ISA_COMPUTATION; new instruction_class(): ARITH | STORE | ZERO_IDIOM | MOVE | OTHER",
+  "controls": {
+   "vector add kernel (wf_abi, wf_int_f13)": "ISA_COMPUTATION PASS, ISA_OUTPUT_STORE PASS",
+   "new fixture: scalar computation, AVX vector copy to the output": "ISA_EXECUTION PASS, ISA_OUTPUT_STORE PASS, ISA_COMPUTATION NOT_TESTED (no arithmetic instance) - the auditor's case",
+   "zero idiom": "instruction_class('vpxor %ymm0,%ymm0,%ymm0') == ZERO_IDIOM"
+  }
+ },
+ "F16": {
+  "axes": {"computation_expected": "YES | NO | UNKNOWN (from element counts seen at the call: written region size, descriptor sizes, sizes of reachable arrays incl. empty ones)",
+           "isa_expectation": "REQUIRED | OPTIONAL | FORBIDDEN | UNKNOWN (from scripts/portability/witness/generator_contracts.json, matched by library file name, BEFORE the run)"},
+  "contract": "vector_path MANDATORY with vector_bytes V: REQUIRED if elements >= V/itemsize else OPTIONAL; COMPILER_DEPENDENT: OPTIONAL; SCALAR_ONLY: FORBIDDEN for the vector prefixes; no matching entry: UNKNOWN",
+  "I_EXPECTATION": "PASS if the expectation is met (REQUIRED and executed, OPTIONAL, FORBIDDEN and not executed, computation NO and not FORBIDDEN-violated); FAIL if REQUIRED and not executed or FORBIDDEN and executed; NOT_TESTED if UNKNOWN",
+  "I": "unchanged (factual: required-ISA executed or not)",
+  "gate": "owner_gate KERNEL_EXECUTION uses I_EXPECTATION in place of I where it is PASS or FAIL; where it is NOT_TESTED (no generator contract) the factual I is kept (no weakening)",
+  "controls": {
+   "wf_cases test_scalar_tail_only (n=5 < 8 int32 lanes)": "I = FAIL (unchanged), I_EXPECTATION = PASS (OPTIONAL)",
+   "wf_cases test_genuine (n=37)": "REQUIRED, executed -> PASS",
+   "wf_cases test_symbol_without_required_isa (scalar library)": "FORBIDDEN, not executed -> PASS; I = FAIL (unchanged)",
+   "new: empty call (n=0) on the AVX2 library": "computation NO -> I_EXPECTATION PASS",
+   "new: scalar-only library that executes AVX2 (contract says SCALAR_ONLY)": "FORBIDDEN executed -> FAIL",
+   "no contract entry": "NOT_TESTED, gate falls back to I"
+  }
+ },
+ "new_tests": ["tests.test_int_causal_witness::"],
+ "expected_existing_tests": {"rule": "zero status and cause transitions vs the S07-F03/F04 snapshot (PORT-02d, PORT-02e ABI and F13 witness tests keep their verdicts)"},
+ "allowed_transitions": []
+}
