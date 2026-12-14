@@ -1,0 +1,17 @@
+{
+ "task": "INT ACCEPT: integration acceptance + OWNER-NATIVE-02 preparation",
+ "preregistered_before": "the ACCEPT code commit",
+ "changes": [
+  "owner_gate.evaluate: optional expected_new_status map. PASS ids must PASS; 'FAIL:' ids must FAIL or ERROR (a pass would be an unregistered change and fails the gate too); ENV_DEPENDENT ids accept any status and are listed. Without the map the old rule holds (every frozen id must PASS).",
+  "owner_native_check.py: frozen list = evidence/portability/INT-port02e/ACCEPT/expected-new-test-ids.json (303 ids); integrity check also covers PORT-02e-free integration evidence dirs INT-port02e/*; witness harness called with isa_level_instances=1 (one causal instance per class per test, to bound the owner run time)",
+  "harness.run: parameter isa_level_instances (default 2)"
+ ],
+ "new_tests": [
+  "tests.test_int_accept::"
+ ],
+ "expected_existing_tests": {
+  "rule": "zero status and cause transitions vs the REST snapshot"
+ },
+ "cumulative_vs_INT-01_baseline": "NEW = every INT test file + the 11 A ABI tests; REGRESSION = exactly the 13 preregistered S07-F03/F04 tests; nothing else",
+ "allowed_transitions": []
+}
