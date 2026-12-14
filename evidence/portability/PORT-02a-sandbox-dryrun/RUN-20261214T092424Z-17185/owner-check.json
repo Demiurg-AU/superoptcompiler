@@ -1,0 +1,223 @@
+{
+  "env_label": "SANDBOX dry run (Anthropic cloud, NOT owner Tiger Lake)",
+  "env_detected": {
+    "machine": "x86_64",
+    "kernel": "6.18.44-fc-v1607",
+    "python": "3.13.18",
+    "vendor_id": "GenuineIntel",
+    "cpu_family": "6",
+    "model": "173",
+    "model_name": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+    "microcode": "0x1",
+    "hypervisor_flag": true,
+    "wsl": false,
+    "os": "Ubuntu 24.04.5 LTS"
+  },
+  "head": "797546dd8ea7b43ae5d76b91d24af31b672dac5b",
+  "worktree_dirty": false,
+  "frozen_new_ids_sha256": "ec63cba3f9d69a1f771e26d0d01f57fedd49703c9fcc6f3455ccd6732fa80102",
+  "committed_checksums": {
+    "PORT-00": true,
+    "PORT-01": true,
+    "PORT-02": true,
+    "PORT-02a": true,
+    "OWNER-CHECK": true
+  },
+  "evidence_run": {
+    "rc": 0,
+    "stderr_tail": []
+  },
+  "legacy_vs_new": {
+    "legacy_require_cpu": "CPU_COMPATIBILITY_HOLD:UNSUPPORTED_CPU_MODEL:0",
+    "new_evaluator": {
+      "kernel": "legacy_tigerlake_native",
+      "eligible": false,
+      "reasons": [
+        "ISA_MISSING:avx512_vp2intersect",
+        "LEGACY_MODEL_RESTRICTION:provenance_incomplete"
+      ]
+    },
+    "family_model": [
+      6,
+      173
+    ]
+  },
+  "execution_witness": {
+    "compiler": "/usr/bin/gcc",
+    "flags": "-O2 -march=tigerlake",
+    "binary_sha256": "52391e5aaab06a25d81359f5a80f4151d2abcbb7127939112b9bee43f5587013",
+    "zmm_refs": 4,
+    "rc": 0,
+    "stdout": "13824 13824",
+    "result_ok": true,
+    "note": "rc -4 / SIGILL means the CPU or OS cannot execute AVX-512"
+  },
+  "pytest_branch": {
+    "rc": 1,
+    "tail": [
+      "143 failed, 394 passed, 1 skipped, 5 warnings, 16 errors, 29 subtests passed in 93.58s (0:01:33)"
+    ],
+    "junit_ok": true,
+    "n_tests": 554
+  },
+  "engine_build_shared": true,
+  "pytest_base": {
+    "rc": 1,
+    "tail": [
+      "143 failed, 327 passed, 1 skipped, 5 warnings, 16 errors, 29 subtests passed in 85.53s (0:01:25)"
+    ],
+    "junit_ok": true,
+    "n_tests": 487
+  },
+  "delta": {
+    "base_counts": {
+      "ERROR": 16,
+      "FAIL": 143,
+      "PASS": 327,
+      "SKIP": 1
+    },
+    "branch_counts": {
+      "ERROR": 16,
+      "FAIL": 143,
+      "PASS": 394,
+      "SKIP": 1
+    },
+    "existing_transitions": [],
+    "new_tests": {
+      "tests.test_port01_hw_contract::test_decode_levels_and_family_model": "PASS",
+      "tests.test_port01_hw_contract::test_os_state_gates_features": "PASS",
+      "tests.test_port01_hw_contract::test_amx_needs_linux_permission": "PASS",
+      "tests.test_port01_hw_contract::test_arm64_decode": "PASS",
+      "tests.test_port01_hw_contract::test_legacy_flags_fully_decodable": "PASS",
+      "tests.test_port01_hw_contract::test_new_evaluator_agrees_with_legacy_contract[no_avx2]": "PASS",
+      "tests.test_port01_hw_contract::test_new_evaluator_agrees_with_legacy_contract[avx2]": "PASS",
+      "tests.test_port01_hw_contract::test_new_evaluator_agrees_with_legacy_contract[avx512_no_amx]": "PASS",
+      "tests.test_port01_hw_contract::test_new_evaluator_agrees_with_legacy_contract[avx512_amx]": "PASS",
+      "tests.test_port01_hw_contract::test_legacy_artifact_not_unlocked_by_avx512_alone": "PASS",
+      "tests.test_port01_hw_contract::test_contract_partial_order": "PASS",
+      "tests.test_port01_hw_contract::test_hardware_compatible_kernel_refused_on_numerical_contract": "PASS",
+      "tests.test_port01_hw_contract::test_selection_respects_order_and_eligibility": "PASS",
+      "tests.test_port01_hw_contract::test_real_registry_refuses_safely_without_implementations": "PASS",
+      "tests.test_port01_hw_contract::test_forced_backend_cannot_bypass_contract[no_avx2-avx2_generic-ISA_MISSING]": "PASS",
+      "tests.test_port01_hw_contract::test_forced_backend_cannot_bypass_contract[avx2-avx512_generic-ISA_MISSING]": "PASS",
+      "tests.test_port01_hw_contract::test_forced_backend_cannot_bypass_contract[avx512_amx-amx_tile-OS_PERMISSION]": "PASS",
+      "tests.test_port01_hw_contract::test_forced_backend_cannot_bypass_contract[avx2-legacy_tigerlake_native-LEGACY_MODEL_RESTRICTION]": "PASS",
+      "tests.test_port01_hw_contract::test_forced_unknown_backend": "PASS",
+      "tests.test_port01_hw_contract::test_forced_eligible_backend_is_honoured": "PASS",
+      "tests.test_port01_hw_contract::test_probe_object_contains_no_simd_extension_instructions": "PASS",
+      "tests.test_port01_hw_contract::test_native_probe_runs_and_matches_platform": "PASS",
+      "tests.test_port02_paths::test_no_user_home_literals_in_sources": "PASS",
+      "tests.test_port02_paths::test_xdg_default_under_arbitrary_home": "PASS",
+      "tests.test_port02_paths::test_existing_legacy_layout_is_kept": "PASS",
+      "tests.test_port02_paths::test_precedence_explicit_env_xdg": "PASS",
+      "tests.test_port02_paths::test_cloud_mirror_uses_resolver_from_other_cwd_and_home": "PASS",
+      "tests.test_port_owner_gate::test_valid_report_passes": "PASS",
+      "tests.test_port_owner_gate::test_negative_control_never_passes[both_refuse_AUD001-path0-value0-NATIVE_ELIGIBILITY]": "PASS",
+      "tests.test_port_owner_gate::test_negative_control_never_passes[disagree-path1-value1-DISPATCH_AGREEMENT]": "PASS",
+      "tests.test_port_owner_gate::test_negative_control_never_passes[checksum_broken-path2-False-EVIDENCE_INTEGRITY]": "PASS",
+      "tests.test_port_owner_gate::test_negative_control_never_passes[no_checksums-path3-value3-EVIDENCE_INTEGRITY]": "PASS",
+      "tests.test_port_owner_gate::test_negative_control_never_passes[sigill_AUD004-path4--4-NATIVE_EXECUTION]": "PASS",
+      "tests.test_port_owner_gate::test_negative_control_never_passes[scalar_fallback_no_zmm-path5-0-NATIVE_EXECUTION]": "PASS",
+      "tests.test_port_owner_gate::test_negative_control_never_passes[wrong_result-path6-False-NATIVE_EXECUTION]": "PASS",
+      "tests.test_port_owner_gate::test_negative_control_never_passes[no_execution-path7-KeyError-NATIVE_EXECUTION]": "PASS",
+      "tests.test_port_owner_gate::test_negative_control_never_passes[pytest_interrupted_AUD006-path8-2-PYTEST_RUNS]": "PASS",
+      "tests.test_port_owner_gate::test_negative_control_never_passes[pytest_internal-path9-3-PYTEST_RUNS]": "PASS",
+      "tests.test_port_owner_gate::test_negative_control_never_passes[pytest_no_tests-path10-5-PYTEST_RUNS]": "PASS",
+      "tests.test_port_owner_gate::test_negative_control_never_passes[junit_broken-path11-False-PYTEST_RUNS]": "PASS",
+      "tests.test_port_owner_gate::test_negative_control_never_passes[regression-path12-value12-REGRESSION]": "PASS",
+      "tests.test_port_owner_gate::test_negative_control_never_passes[missing_new_test_AUD003-path13-value13-PREREGISTRATION]": "PASS",
+      "tests.test_port_owner_gate::test_negative_control_never_passes[extra_new_test-path14-value14-PREREGISTRATION]": "PASS",
+      "tests.test_port_owner_gate::test_negative_control_never_passes[new_test_skipped-path15-value15-PREREGISTRATION]": "PASS",
+      "tests.test_port_owner_gate::test_negative_control_never_passes[no_delta-path16-NOT_TESTED-REGRESSION]": "PASS",
+      "tests.test_port_owner_gate::test_empty_frozen_list_never_passes": "PASS",
+      "tests.test_port_owner_gate::test_duplicate_junit_ids_rejected_AUD008": "PASS",
+      "tests.test_port_owner_gate::test_out_name_confined_AUD011": "PASS",
+      "tests.test_port_owner_gate::test_frozen_id_list_matches_registered_files": "PASS",
+      "tests.test_portx_avx10_apx::test_avx10_version_levels_cumulative": "PASS",
+      "tests.test_portx_avx10_apx::test_avx10_needs_zmm_state": "PASS",
+      "tests.test_portx_avx10_apx::test_avx10_without_version_leaf_gives_no_level": "PASS",
+      "tests.test_portx_avx10_apx::test_apx_needs_xcr0_component_19": "PASS",
+      "tests.test_portx_avx10_apx::test_native_probe_reports_leaf_0x24_field": "PASS",
+      "tests.test_portx_dispatch_lean_bridge::test_domain_sizes_match": "PASS",
+      "tests.test_portx_dispatch_lean_bridge::test_python_satisfies_equals_lean_model_on_all_pairs": "PASS",
+      "tests.test_portx_dispatch_lean_bridge::test_python_order_is_preorder_on_domain": "PASS",
+      "tests.test_portx_isa_inventory::test_inferred_requirements[base-void add(int *a, const int *b, int n){ for(int i=0;i<n;i++) a[i]+=b[i]; }\\n-flags0-need0-absent0]": "PASS",
+      "tests.test_portx_isa_inventory::test_inferred_requirements[avx2-void add(int *a, const int *b, int n){ for(int i=0;i<n;i++) a[i]+=b[i]; }\\n-flags1-need1-absent1]": "PASS",
+      "tests.test_portx_isa_inventory::test_inferred_requirements[a512-void add(int *a, const int *b, int n){ for(int i=0;i<n;i++) a[i]+=b[i]; }\\n-flags2-need2-absent2]": "PASS",
+      "tests.test_portx_isa_inventory::test_inferred_requirements[vp2-#include <immintrin.h>\\nvoid f(__m512i a, __m512i b, __mmask16 *k0, __mmask16 *k1){ _mm512_2intersect_epi32(a,b,k0,k1); }\\n-flags3-need3-absent3]": "PASS",
+      "tests.test_portx_isa_inventory::test_inferred_requirements[gf-#include <immintrin.h>\\n__m128i g(__m128i a, __m128i b){ return _mm_gf2p8mul_epi8(a,b); }\\nint pc(unsigned long x){ return __builtin_popcountl(x); }\\n-flags4-need4-absent4]": "PASS",
+      "tests.test_portx_isa_inventory::test_march_tigerlake_object_needs_less_than_march": "PASS",
+      "tests.test_portx_isa_inventory::test_unknown_extension_fails_closed": "PASS",
+      "tests.test_portx_isa_inventory::test_old_assembler_fails_closed": "PASS",
+      "tests.test_portx_isa_inventory::test_binutils_238_like_no_knockout_is_exact_or_fail_closed": "PASS",
+      "tests.test_portx_isa_inventory::test_missing_table_entry_cannot_under_report": "PASS"
+    }
+  },
+  "worktree_cleanup": "ok",
+  "gate": {
+    "EVIDENCE_INTEGRITY": {
+      "status": "PASS",
+      "detail": {
+        "PORT-00": true,
+        "PORT-01": true,
+        "PORT-02": true,
+        "PORT-02a": true,
+        "OWNER-CHECK": true
+      }
+    },
+    "DISPATCH_AGREEMENT": {
+      "status": "PASS",
+      "detail": {
+        "legacy_allows": false,
+        "new_allows": false
+      }
+    },
+    "NATIVE_ELIGIBILITY": {
+      "status": "HOLD",
+      "detail": {
+        "legacy_allows": false,
+        "new_allows": false
+      }
+    },
+    "NATIVE_EXECUTION": {
+      "status": "PASS",
+      "detail": {
+        "compiler": "/usr/bin/gcc",
+        "flags": "-O2 -march=tigerlake",
+        "binary_sha256": "52391e5aaab06a25d81359f5a80f4151d2abcbb7127939112b9bee43f5587013",
+        "zmm_refs": 4,
+        "rc": 0,
+        "stdout": "13824 13824",
+        "result_ok": true,
+        "note": "rc -4 / SIGILL means the CPU or OS cannot execute AVX-512"
+      }
+    },
+    "PYTEST_RUNS": {
+      "status": "PASS",
+      "detail": [
+        "ok",
+        "ok"
+      ]
+    },
+    "REGRESSION": {
+      "status": "PASS",
+      "detail": {
+        "transitions": 0
+      }
+    },
+    "PREREGISTRATION": {
+      "status": "PASS",
+      "detail": {
+        "expected": 67,
+        "actual": 67,
+        "missing": [],
+        "extra": [],
+        "not_pass": []
+      }
+    },
+    "OWNER_ACCEPTANCE": {
+      "status": "HOLD"
+    }
+  },
+  "verdict": "HOLD"
+}

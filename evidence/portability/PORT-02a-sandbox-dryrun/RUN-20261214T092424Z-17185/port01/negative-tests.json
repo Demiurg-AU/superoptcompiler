@@ -1,0 +1,154 @@
+{
+  "kernel_isa_witness": {
+    "k_avx2_ymm_refs": 16,
+    "k_avx512_zmm_refs": 16
+  },
+  "sigill_control": [
+    {
+      "qemu_cpu": "qemu64",
+      "kernel": "probe_avx2_kernel",
+      "eligible": false,
+      "unguarded_run": {
+        "cmd": [
+          "-cpu",
+          "qemu64",
+          "/tmp/port01-u_3ierge/k_avx2"
+        ],
+        "rc": -4,
+        "signal": 4,
+        "sigill": true,
+        "stdout": ""
+      },
+      "guarded_run": {
+        "executed": false,
+        "refused_with": [
+          "ISA_MISSING:avx,avx2,bmi1,bmi2,f16c,fma,movbe,popcnt"
+        ]
+      },
+      "consistent": true
+    },
+    {
+      "qemu_cpu": "qemu64",
+      "kernel": "probe_avx512_kernel",
+      "eligible": false,
+      "unguarded_run": {
+        "cmd": [
+          "-cpu",
+          "qemu64",
+          "/tmp/port01-u_3ierge/k_avx512"
+        ],
+        "rc": -4,
+        "signal": 4,
+        "sigill": true,
+        "stdout": ""
+      },
+      "guarded_run": {
+        "executed": false,
+        "refused_with": [
+          "ISA_MISSING:avx,avx2,avx512bw,avx512cd,avx512dq,avx512f,avx512vl,bmi1,bmi2,f16c,fma,movbe,popcnt"
+        ]
+      },
+      "consistent": true
+    },
+    {
+      "qemu_cpu": "Westmere",
+      "kernel": "probe_avx2_kernel",
+      "eligible": false,
+      "unguarded_run": {
+        "cmd": [
+          "-cpu",
+          "Westmere",
+          "/tmp/port01-u_3ierge/k_avx2"
+        ],
+        "rc": -4,
+        "signal": 4,
+        "sigill": true,
+        "stdout": ""
+      },
+      "guarded_run": {
+        "executed": false,
+        "refused_with": [
+          "ISA_MISSING:avx,avx2,bmi1,bmi2,f16c,fma,movbe"
+        ]
+      },
+      "consistent": true
+    },
+    {
+      "qemu_cpu": "Westmere",
+      "kernel": "probe_avx512_kernel",
+      "eligible": false,
+      "unguarded_run": {
+        "cmd": [
+          "-cpu",
+          "Westmere",
+          "/tmp/port01-u_3ierge/k_avx512"
+        ],
+        "rc": -4,
+        "signal": 4,
+        "sigill": true,
+        "stdout": ""
+      },
+      "guarded_run": {
+        "executed": false,
+        "refused_with": [
+          "ISA_MISSING:avx,avx2,avx512bw,avx512cd,avx512dq,avx512f,avx512vl,bmi1,bmi2,f16c,fma,movbe"
+        ]
+      },
+      "consistent": true
+    },
+    {
+      "qemu_cpu": "Haswell",
+      "kernel": "probe_avx2_kernel",
+      "eligible": true,
+      "unguarded_run": {
+        "cmd": [
+          "-cpu",
+          "Haswell",
+          "/tmp/port01-u_3ierge/k_avx2"
+        ],
+        "rc": 0,
+        "signal": null,
+        "sigill": false,
+        "stdout": "6"
+      },
+      "guarded_run": {
+        "executed": true,
+        "cmd": [
+          "-cpu",
+          "Haswell",
+          "/tmp/port01-u_3ierge/k_avx2"
+        ],
+        "rc": 0,
+        "signal": null,
+        "sigill": false,
+        "stdout": "6"
+      },
+      "consistent": true
+    },
+    {
+      "qemu_cpu": "Haswell",
+      "kernel": "probe_avx512_kernel",
+      "eligible": false,
+      "unguarded_run": {
+        "cmd": [
+          "-cpu",
+          "Haswell",
+          "/tmp/port01-u_3ierge/k_avx512"
+        ],
+        "rc": -4,
+        "signal": 4,
+        "sigill": true,
+        "stdout": ""
+      },
+      "guarded_run": {
+        "executed": false,
+        "refused_with": [
+          "ISA_MISSING:avx512bw,avx512cd,avx512dq,avx512f,avx512vl"
+        ]
+      },
+      "consistent": true
+    }
+  ],
+  "all_consistent": true,
+  "note": "eligible=false must coincide with a real SIGILL when run unguarded; the guarded path never executes it"
+}

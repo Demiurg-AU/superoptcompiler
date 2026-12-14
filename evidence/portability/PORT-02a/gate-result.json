@@ -1,0 +1,38 @@
+{
+ "gate": "PORT-02a",
+ "verdict": "PASS_SCOPED",
+ "full_suite": {
+  "base": "4ab878a: 371/143/16/1",
+  "head": "797546d: 394/143/16/1"
+ },
+ "transitions_existing_tests": 0,
+ "new_tests_pass": 23,
+ "sandbox_owner_dryrun": {
+  "dir": "evidence/portability/PORT-02a-sandbox-dryrun",
+  "OWNER_ACCEPTANCE": "HOLD",
+  "why": "NATIVE_ELIGIBILITY=HOLD: sandbox is Xeon model 173 behind a hypervisor, not Tiger Lake; old script reported PASS on the same machine (AUD-001 reproduced)",
+  "NATIVE_EXECUTION": "PASS (zmm_refs=4, rc=0, result 13824==13824)"
+ },
+ "audit_items": {
+  "AUD-001": "fixed",
+  "AUD-002": "fixed (RUN-<utc>-<pid>, exist_ok=False; --overwrite-committed removed)",
+  "AUD-003": "fixed (frozen exact id list, 67 ids)",
+  "AUD-004": "fixed (dedicated execution witness; old name heuristic removed)",
+  "AUD-005": "mitigated (shared only if engine/ identical; here identical)",
+  "AUD-006": "fixed",
+  "AUD-007": "fixed",
+  "AUD-008": "fixed",
+  "AUD-009": "fixed",
+  "AUD-010": "fixed",
+  "AUD-011": "fixed",
+  "AUD-012": "fixed (env_detected incl. hypervisor flag, WSL)"
+ },
+ "own_findings": [
+  "ISA inventory under-report when table lacks a gas-implied extension -> sufficiency witness",
+  "PORT-02 new test SKIPped on Ubuntu 22.04 although prereg demanded PASS -> SKIP removed",
+  "old owner-check docstring claimed avx512-named tests execute native code: CONTRADICTED (installer cpuinfo parsing tests)"
+ ],
+ "not_closed": [
+  "owner native Tiger Lake run \u2014 NO_WITNESS"
+ ]
+}

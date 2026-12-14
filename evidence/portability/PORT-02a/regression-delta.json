@@ -1,0 +1,30 @@
+{
+ "base": "4ab878a",
+ "head": "797546d",
+ "transitions": [],
+ "new_tests": {
+  "tests.test_port_owner_gate::test_valid_report_passes": "PASS",
+  "tests.test_port_owner_gate::test_negative_control_never_passes[both_refuse_AUD001-path0-value0-NATIVE_ELIGIBILITY]": "PASS",
+  "tests.test_port_owner_gate::test_negative_control_never_passes[disagree-path1-value1-DISPATCH_AGREEMENT]": "PASS",
+  "tests.test_port_owner_gate::test_negative_control_never_passes[checksum_broken-path2-False-EVIDENCE_INTEGRITY]": "PASS",
+  "tests.test_port_owner_gate::test_negative_control_never_passes[no_checksums-path3-value3-EVIDENCE_INTEGRITY]": "PASS",
+  "tests.test_port_owner_gate::test_negative_control_never_passes[sigill_AUD004-path4--4-NATIVE_EXECUTION]": "PASS",
+  "tests.test_port_owner_gate::test_negative_control_never_passes[scalar_fallback_no_zmm-path5-0-NATIVE_EXECUTION]": "PASS",
+  "tests.test_port_owner_gate::test_negative_control_never_passes[wrong_result-path6-False-NATIVE_EXECUTION]": "PASS",
+  "tests.test_port_owner_gate::test_negative_control_never_passes[no_execution-path7-KeyError-NATIVE_EXECUTION]": "PASS",
+  "tests.test_port_owner_gate::test_negative_control_never_passes[pytest_interrupted_AUD006-path8-2-PYTEST_RUNS]": "PASS",
+  "tests.test_port_owner_gate::test_negative_control_never_passes[pytest_internal-path9-3-PYTEST_RUNS]": "PASS",
+  "tests.test_port_owner_gate::test_negative_control_never_passes[pytest_no_tests-path10-5-PYTEST_RUNS]": "PASS",
+  "tests.test_port_owner_gate::test_negative_control_never_passes[junit_broken-path11-False-PYTEST_RUNS]": "PASS",
+  "tests.test_port_owner_gate::test_negative_control_never_passes[regression-path12-value12-REGRESSION]": "PASS",
+  "tests.test_port_owner_gate::test_negative_control_never_passes[missing_new_test_AUD003-path13-value13-PREREGISTRATION]": "PASS",
+  "tests.test_port_owner_gate::test_negative_control_never_passes[extra_new_test-path14-value14-PREREGISTRATION]": "PASS",
+  "tests.test_port_owner_gate::test_negative_control_never_passes[new_test_skipped-path15-value15-PREREGISTRATION]": "PASS",
+  "tests.test_port_owner_gate::test_negative_control_never_passes[no_delta-path16-NOT_TESTED-REGRESSION]": "PASS",
+  "tests.test_port_owner_gate::test_empty_frozen_list_never_passes": "PASS",
+  "tests.test_port_owner_gate::test_duplicate_junit_ids_rejected_AUD008": "PASS",
+  "tests.test_port_owner_gate::test_out_name_confined_AUD011": "PASS",
+  "tests.test_port_owner_gate::test_frozen_id_list_matches_registered_files": "PASS",
+  "tests.test_portx_isa_inventory::test_missing_table_entry_cannot_under_report": "PASS"
+ }
+}

@@ -54,3 +54,5 @@ and which AVX-512 kernel tests actually execute and pass on both.
 - `.github/workflows/portability.yml` — Ubuntu 22.04/24.04 x86_64 и `ubuntu-24.04-arm` (нативный ARM64).
 
 Ворота: `evidence/portability/PORT-02/gate-result.json` (PASS_SCOPED, 0 переходов, 20 новых тестов PASS).
+
+**PORT-02a (owner gate).** `owner_native_check.py` пишет каждый запуск в новый `RUN-*`, выдаёт отдельные статусы (EVIDENCE_INTEGRITY, DISPATCH_AGREEMENT, NATIVE_ELIGIBILITY, NATIVE_EXECUTION, PYTEST_RUNS, REGRESSION, PREREGISTRATION) и PASS только если все PASS. Негативные контроли: `tests/test_port_owner_gate.py`.
