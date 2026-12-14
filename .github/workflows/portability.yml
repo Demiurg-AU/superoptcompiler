@@ -34,7 +34,8 @@ jobs:
             tests/test_port02c_z3_resolver.py tests/test_port02c_superoptc_diag.py \
             tests/test_port02d_witness.py tests/test_port02e_witness_abi.py \
             tests/test_int_f13_memref_safety.py tests/test_port02e_remediation.py \
-            tests/test_int_tc01_toolchain.py tests/test_int_numeric_contracts.py
+            tests/test_int_tc01_toolchain.py tests/test_int_numeric_contracts.py \
+            tests/test_int_causal_witness.py
       - name: Evidence (native runner; QEMU not installed -> NOT_TESTED entries)
         run: |
           python3 scripts/portability/port01_evidence.py --out "ci-evidence" \

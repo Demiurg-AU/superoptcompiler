@@ -69,6 +69,14 @@ def classify_transition(f: str, t: str, fc: str | None, tc: str | None) -> str:
     return "OTHER" if f != t else "UNCHANGED"
 
 
+def _with_expectation(w: dict) -> dict:
+    """INT F16: where a generator contract decides (I_EXPECTATION PASS/FAIL), it replaces the factual I for
+    KERNEL_EXECUTION; without a contract (NOT_TESTED/absent) the factual I is kept - no weakening."""
+    if w.get("I_EXPECTATION") in (PASS, FAIL):
+        return dict(w, I=w["I_EXPECTATION"])
+    return w
+
+
 def _row_verdict(w: dict, required: list[str]) -> str:
     vals = [w.get(k, NOT_TESTED) for k in required]
     if any(v == FAIL for v in vals):
@@ -158,7 +166,7 @@ def evaluate(rep: dict, frozen_new_ids: list[str], allowed_fail_to_pass: list[st
         g["NUMERICAL_EMPIRICAL"] = {"status": NOT_TESTED, "detail": why}
     else:
         rows = wit["rows"]
-        kv = {r["id"]: _row_verdict((rows.get(r["id"]) or {}).get("witness", {}), T5_WITNESSES) for r in t5}
+        kv = {r["id"]: _row_verdict(_with_expectation((rows.get(r["id"]) or {}).get("witness", {})), T5_WITNESSES) for r in t5}
         nv = {r["id"]: _row_verdict((rows.get(r["id"]) or {}).get("witness", {}), T6_WITNESSES) for r in t6}
         g["KERNEL_EXECUTION"] = {"status": _aggregate(list(kv.values())),
                                  "detail": {"required": T5_WITNESSES, "tests": len(kv),

@@ -21,6 +21,8 @@ from collections import defaultdict
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+if str(HERE) not in sys.path:
+    sys.path.insert(0, str(HERE))
 PASS, FAIL, NOT_TESTED = "PASS", "FAIL", "NOT_TESTED"
 
 
@@ -47,10 +49,31 @@ def _outcome(evs: list[dict]) -> str:
     return "passed" if o and all(x == "passed" for x in o) else (o[-1] if o else "missing")
 
 
+def _site(evs: list[dict]) -> dict | None:
+    s = [e.get("failure_site") for e in evs if e["event"] == "outcome" and e.get("failure_site")]
+    return s[-1] if s else None
+
+
+def causal_outcome(evs: list[dict], reg: dict, test_file: str) -> str:
+    """INT F11: 'passed' | 'causal' (AssertionError at a registered numeric line) | 'inconclusive'."""
+    o = _outcome(evs)
+    if o == "passed":
+        return "passed"
+    site = _site(evs)
+    if (site and site.get("exc") == "AssertionError" and site.get("line") in set(reg.get(test_file, []))):
+        return "causal"
+    return "inconclusive"
+
+
 def run(repo: Path, ids: list[str], isa_prefixes=("avx512",), out_dir: Path | None = None,
-        extra_paths=()) -> dict:
+        extra_paths=(), isa_levels: bool = True) -> dict:
     out_dir = Path(out_dir or tempfile.mkdtemp(prefix="witness-"))
     out_dir.mkdir(parents=True, exist_ok=True)
+    from numeric_assertions import registry as _num_registry
+    files = sorted({t.split("::")[0] for t in ids})
+    reg = _num_registry([str(Path(repo) / f) for f in files])
+    reg = {str(Path(k).relative_to(repo)) if Path(k).is_absolute() else k: v for k, v in reg.items()}
+    (out_dir / "numeric-assertions.json").write_text(json.dumps(reg, indent=1))     # registered before any run
     _pytest(repo, ids, {"WITNESS_MODE": "record"}, out_dir / "record.jsonl", extra_paths)
     rec = _events(out_dir / "record.jsonl")
     _pytest(repo, ids, {"WITNESS_MODE": "knockout"}, out_dir / "knockout.jsonl", extra_paths)
@@ -66,7 +89,7 @@ def run(repo: Path, ids: list[str], isa_prefixes=("avx512",), out_dir: Path | No
         pe = _events(log)
         for t, role in batch.items():
             applied = any(role in e.get("perturbed", []) for e in pe.get(t, []) if e["event"] == "call")
-            pert[t][role] = _outcome(pe.get(t, [])) if applied else "not_applied"
+            pert[t][role] = causal_outcome(pe.get(t, []), reg, t.split("::")[0]) if applied else "not_applied"
 
     gdb = shutil.which("gdb")
     rows = {}
@@ -84,11 +107,11 @@ def run(repo: Path, ids: list[str], isa_prefixes=("avx512",), out_dir: Path | No
         w["B"] = PASS if calls and all(e.get("sha256") for e in calls) else FAIL
         ko_out = _outcome(ko.get(t, []))
         w["K"] = (NOT_TESTED if not calls else PASS if ko_out in ("failed", "error") else FAIL)
-        if not roles[t]:
-            w["M"] = NOT_TESTED
+        if not roles[t] or w["N"] != PASS:
+            w["M"] = NOT_TESTED                       # F11: no causal claim if the unmutated test does not pass
         else:
             res = pert[t]
-            w["M"] = (PASS if all(v in ("failed", "error") for v in res.values())
+            w["M"] = (PASS if all(v == "causal" for v in res.values())
                       else FAIL if any(v == "passed" for v in res.values()) else NOT_TESTED)
         if not calls:
             w["I"] = FAIL
@@ -109,12 +132,41 @@ def run(repo: Path, ids: list[str], isa_prefixes=("avx512",), out_dir: Path | No
             w["I"] = (PASS if "EXECUTED" in st else FAIL if (st or not idet.get("error")) else NOT_TESTED)
             if idet.get("symbols") is not None and not has_req and not idet.get("error"):
                 w["I"] = FAIL      # static: called symbols contain no required-ISA instruction
+        levels = {"ISA_EXECUTION": w["I"]}
+        if isa_levels and gdb and w["I"] == PASS and w["N"] == PASS:
+            for cls, key in (("arith", "ISA_COMPUTATION"), ("store", "ISA_OUTPUT_STORE")):
+                tries = []
+                for skip in (0, 1):
+                    clog = out_dir / f"causal-{cls}-{skip}-{abs(hash(t))}.jsonl"
+                    cout = out_dir / f"causal-{cls}-{skip}-{abs(hash(t))}.json"
+                    env = dict(os.environ, WITNESS_GDB_SYMBOLS=json.dumps(syms), WITNESS_ISA_PREFIXES=json.dumps(list(isa_prefixes)),
+                               WITNESS_GDB_OUT=str(cout), WITNESS_REPO=str(_repo_root()), WITNESS_ISA_CAUSAL=cls,
+                               WITNESS_ISA_CAUSAL_SKIP=str(skip), WITNESS_MODE="record", WITNESS_LOG=str(clog),
+                               PYTHONPATH=os.pathsep.join([str(repo), str(HERE), *map(str, extra_paths)]))
+                    subprocess.run([gdb, "-q", "-batch", "-x", str(HERE / "gdb_isa.py"), "--args", sys.executable, "-m", "pytest",
+                                    "-q", "-p", "no:cacheprovider", "-p", "superopt_witness_plugin", t],
+                                   cwd=repo, env=env, capture_output=True, text=True, timeout=3600)
+                    cres = (json.loads(cout.read_text()).get("causal") if cout.exists() else None) or {"status": "NO_RESULT"}
+                    oc = causal_outcome(_events(clog).get(t, []), reg, t.split("::")[0]) if cres.get("status") == "PERTURBED" else None
+                    tries.append({"skip": skip, "gdb": cres, "outcome": oc})
+                    if cres.get("status") != "PERTURBED" or oc == "causal":
+                        break
+                ok = any(x["outcome"] == "causal" for x in tries)
+                levels[key] = PASS if ok else NOT_TESTED
+                levels[key + "_detail"] = tries
+        else:
+            levels["ISA_COMPUTATION"] = levels["ISA_OUTPUT_STORE"] = NOT_TESTED
+            levels["reason"] = "ISA_EXECUTION not witnessed or test not passing" if isa_levels else "isa_levels disabled"
+        from isa_expectation import test_expectation
+        executed = None if w["I"] == NOT_TESTED else (w["I"] == PASS)
+        expect = test_expectation(rec.get(t, []), executed)
+        w["I_EXPECTATION"] = expect["I_EXPECTATION"]
         isa_bd = {k: v["isa_breakdown"] for k, v in ((idet.get("symbols") if isinstance(idet, dict) else {}) or {}).items() if isinstance(v, dict) and "isa_breakdown" in v}
         is_subvec = any(tok in t for tok in ("[0]", "[1]", "[7]", "[shape0]", "[shape1]"))
         rows[t] = {"witness": w, "symbols": syms, "libraries": libs,
                    "lib_sha256": sorted({e["sha256"] for e in calls if e.get("sha256")}),
                    "written_roles": roles[t], "perturbation": pert.get(t, {}), "knockout_outcome": ko_out,
-                   "isa_breakdown": isa_bd, "scalar_tail_boundary": is_subvec,
+                   "isa_breakdown": isa_bd, "scalar_tail_boundary": is_subvec, "isa_levels": levels, "isa_expectation": expect,
                    "abstain": sorted({json.dumps({k: v for k, v in x.items() if k != "address"}, sort_keys=True)
                                       for e in calls if e["event"] == "call" for x in e.get("abstain", [])}),
                    "gdb": idet}

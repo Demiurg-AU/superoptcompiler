@@ -263,6 +263,7 @@ def _arrays_and_abstain(args):
     import numpy as np
     found: dict = {}
     abstain, descs_all = [], []
+    sizes: list = []                       # INT F16: element counts of every reachable array, empty ones included
     for pos, a in enumerate(args):
         descs: list = []
         cands = _addresses(a, descs=descs)
@@ -282,6 +283,8 @@ def _arrays_and_abstain(args):
                 arr, why = _view_and_reason(v)
                 if arr is None and kind == "ptr" and v not in (x["address"] for x in abstain):
                     abstain.append({"arg": pos, "address": v, "reason": why})
+            if isinstance(arr, np.ndarray):
+                sizes.append((int(arr.size), int(arr.itemsize)))
             if isinstance(arr, np.ndarray) and arr.size:
                 key = (arr.__array_interface__["data"][0], arr.shape, arr.strides, arr.dtype.str)
                 if key not in found:
@@ -293,7 +296,11 @@ def _arrays_and_abstain(args):
     known = {a.__array_interface__["data"][0] for _, a, _ in found.values()}
     abstain = [x for x in abstain if x["address"] not in known or x["reason"] == "DESCRIPTOR_EXCEEDS_OWNER"]
     entries = sorted(((p, a, sorted(ps)) for p, a, ps in found.values()), key=lambda x: x[0])
+    _last_sizes[:] = sizes
     return entries, abstain, descs_all
+
+
+_last_sizes: list = []
 
 
 def _arrays_for(args):
@@ -341,6 +348,7 @@ def _hooked_call(orig_call):
         _log({"event": "call_begin", "lib": lib, "symbol": sym, "sha256": _sha(lib)})   # survives a crash in the call
         with _CALL_LOCK:                                   # F13-B: no concurrent writer during the diff
             entries, abstain, descs = _arrays_and_abstain(args)
+            _last_sizes_call = list(_last_sizes)
             arrays = [(p, a) for p, a, _ in entries]
             before = [a.copy() for _, a in arrays]
             res = orig_call(self, *args, **kw)
@@ -373,6 +381,10 @@ def _hooked_call(orig_call):
               "written_dtypes": [str(a.dtype) for _, a in written], "perturbed": perturbed,
               "perturbation": pinfo, "aliased_with": [[f"arg{p}", f"arg{q}"] for p, q in aliased],
               "abstain": abstain, "descriptors": descs, "registry_ok": _SELFTEST.get("ok"),
+              "elements": {"written_max": max((int(a.size) for _, a in written), default=None),
+                           "written_itemsize": max((int(a.itemsize) for _, a in written), default=None),
+                           "args": list(_last_sizes_call),
+                           "descriptor_elements": [int(__import__("math").prod(d["sizes"])) for d in descs]},
               "serialized": True})
         return res
     return __call__
@@ -412,7 +424,28 @@ def pytest_runtest_setup(item):
     _current["nodeid"] = item.nodeid
 
 
+_failure_site: dict = {}
+
+
+def pytest_runtest_makereport(item, call):
+    """INT F11: where did the test fail? Last traceback entry inside the test's own file."""
+    if call.when != "call" or call.excinfo is None:
+        return
+    site = {"exc": call.excinfo.type.__name__, "file": None, "line": None}
+    try:
+        tf = os.path.realpath(str(item.path))
+        for entry in call.excinfo.traceback:
+            if os.path.realpath(str(entry.path)) == tf:
+                site["file"], site["line"] = str(item.path), entry.lineno + 1     # 1-based
+    except Exception as e:   # noqa: BLE001
+        site["error"] = str(e)[:120]
+    _failure_site[item.nodeid] = site
+
+
 def pytest_runtest_logreport(report):
     if report.when == "call" or (report.when == "setup" and report.outcome != "passed"):
         _current["nodeid"] = report.nodeid
-        _log({"event": "outcome", "when": report.when, "outcome": report.outcome})
+        ev = {"event": "outcome", "when": report.when, "outcome": report.outcome}
+        if report.when == "call" and report.nodeid in _failure_site:
+            ev["failure_site"] = _failure_site[report.nodeid]
+        _log(ev)

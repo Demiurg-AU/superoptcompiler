@@ -1,0 +1,114 @@
+{
+ "before_counts": {
+  "ERROR": 16,
+  "FAIL": 127,
+  "PASS": 602,
+  "SKIP": 4
+ },
+ "after_counts": {
+  "ERROR": 16,
+  "FAIL": 127,
+  "PASS": 618,
+  "SKIP": 4
+ },
+ "transitions": [
+  {
+   "id": "tests.test_int_causal_witness::test_causal_levels_need_a_passing_test",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_int_causal_witness::test_empty_problem_expects_no_computation",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_int_causal_witness::test_failing_test_has_no_m_claim",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_int_causal_witness::test_forbidden_vector_isa_executed_fails",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_int_causal_witness::test_foreign_failure_is_never_m_pass[test_foreign_exception_on_mismatch]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_int_causal_witness::test_foreign_failure_is_never_m_pass[test_non_numeric_assert]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_int_causal_witness::test_full_vector_problem_requires_isa",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_int_causal_witness::test_gate_uses_contract_where_it_decides",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_int_causal_witness::test_genuine_numeric_failure_is_causal",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_int_causal_witness::test_registry_marks_numeric_not_string_asserts",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_int_causal_witness::test_scalar_library_without_vector_isa_meets_its_contract",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_int_causal_witness::test_scalar_tail_is_optional_not_a_failure",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_int_causal_witness::test_unknown_contract_keeps_factual_i",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_int_causal_witness::test_vector_computation_is_causal",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_int_causal_witness::test_vector_store_of_scalar_result_is_not_computation",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_int_causal_witness::test_zero_idiom_and_moves_are_not_arithmetic",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  }
+ ],
+ "unregistered": [],
+ "verdict": "PASS"
+}

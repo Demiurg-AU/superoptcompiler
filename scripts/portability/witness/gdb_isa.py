@@ -7,7 +7,15 @@ For every non-system shared library loaded, the target symbols' instructions who
 requirement contains a required prefix get a breakpoint at load_base + address. On a hit the
 instruction is single-stepped: EXECUTED only if the pc arrives at the next instruction with no
 signal (reached-but-faulted = REACHED_ONLY, F08). One confirmed instruction per symbol suffices;
-its breakpoints are then removed to keep the run cheap."""
+its breakpoints are then removed to keep the run cheap.
+
+INT F10 causal mode (WITNESS_ISA_CAUSAL = "arith" | "store", WITNESS_ISA_CAUSAL_SKIP = k): only required-ISA
+instructions of that class (isa_roles.instruction_class) are armed. At the (k+1)-th hit:
+  store: the SOURCE vector register is perturbed before the store executes;
+  arith: the instruction is single-stepped, then its DESTINATION vector register is perturbed.
+Perturbation flips bit 30 of every 32-bit lane (exponent MSB for floats, 2^30 for ints). All breakpoints are
+then removed and the program runs to the end; whether the test failed AT A REGISTERED NUMERIC ASSERTION is
+decided by the harness from the plugin log (F11 rule). Nothing here is inferred from mnemonics alone."""
 import json
 import os
 import sys
@@ -20,6 +28,21 @@ from runtime.hw.isa_inventory import analyze, library_instructions  # noqa: E402
 sys.path.insert(0, os.path.join(os.environ["WITNESS_REPO"], "scripts", "portability", "witness"))
 from superopt_witness_plugin import is_kernel_library  # noqa: E402
 from isa_roles import classify_isa_role as _classify_isa_role  # noqa: E402
+from isa_roles import instruction_class, operand_registers  # noqa: E402
+
+CAUSAL = os.environ.get("WITNESS_ISA_CAUSAL", "")
+CAUSAL_SKIP = int(os.environ.get("WITNESS_ISA_CAUSAL_SKIP", "0"))
+_causal = {"mode": CAUSAL, "skip": CAUSAL_SKIP, "hits": 0, "perturbed": None, "status": "NO_INSTANCE"}
+_LANES = {"x": 4, "y": 8, "z": 16}
+
+
+def _perturb_reg(reg: str) -> bool:
+    if not reg:
+        return False
+    n = _LANES[reg[0]]
+    for i in range(n):
+        gdb.execute(f"set var ${reg}.v{n}_int32[{i}] = ${reg}.v{n}_int32[{i}] ^ 0x40000000", to_string=True)
+    return True
 
 SYMS = set(json.loads(os.environ.get("WITNESS_GDB_SYMBOLS", "[]")))
 PREFIXES = tuple(json.loads(os.environ.get("WITNESS_ISA_PREFIXES", '["avx512"]')))
@@ -42,25 +65,11 @@ def _base(lib: str) -> int | None:
     return None
 
 
-_COMPUTE_MNEMONICS = (
-    "vadd", "vsub", "vmul", "vdiv", "vfmadd", "vfmsub", "vfnmadd", "vfnmsub",
-    "vpmull", "vpmuludq", "vpadd", "vpsub", "vpternlog", "vpxor", "vpand", "vpor",
-    "vmax", "vmin", "vreduce", "vdpbf16ps", "vcvt", "vpermi2", "vshuf", "vrcp", "vrsqrt",
-)
-
-def _classify_isa_role(ins: str) -> str:
-    low = ins.strip().lower()
-    mnem = low.split()[0] if low.split() else ""
-    if any(mnem.startswith(p) for p in ("vmovdqu", "vmovdqa", "vmovupd", "vmovups", "vmovnt", "vscatter", "vpmov")):
-        if low.endswith(")") or "scatter" in mnem:
-            return "ISA_OUTPUT_STORE"
-    if any(mnem.startswith(p) for p in _COMPUTE_MNEMONICS):
-        return "ISA_COMPUTATION"
-    return "ISA_EXECUTION"
-
 def _arm(lib: str):
     """Arm every required-ISA instruction of a kernel library (all symbols: an entry wrapper such as
     _mlir_ciface_kernel calls the internal kernel). SYMS (entry points called) are recorded for context."""
+    if CAUSAL and _causal["perturbed"] is not None:
+        return                                   # one perturbation per run
     base = _base(lib)
     if base is None:
         return
@@ -80,6 +89,8 @@ def _arm(lib: str):
         needs = (inv.per_instruction.get(ins) or {}).get("needs", [])
         if any(n.startswith(PREFIXES) for n in needs):
             rec["required_isa_instructions"] += 1
+            if CAUSAL and instruction_class(ins) != {"arith": "ARITH", "store": "STORE"}[CAUSAL]:
+                continue
             a = base + addr
             if a not in bps:
                 bp = gdb.Breakpoint(f"*{a:#x}", internal=True)
@@ -118,7 +129,29 @@ while gdb.selected_inferior().pid and steps < 100000:
     except gdb.error:
         break
     _scan_new_libs()
-    if frame_pc in bps:
+    if CAUSAL and frame_pc in bps:
+        info = bps[frame_pc]
+        _causal["hits"] += 1
+        if _causal["hits"] > CAUSAL_SKIP:
+            src, dst = operand_registers(info["insn"])
+            try:
+                if CAUSAL == "store":
+                    ok = _perturb_reg(src)
+                    reg = src
+                else:
+                    gdb.execute("stepi", to_string=True)
+                    ok = int(gdb.parse_and_eval("$pc")) == info["next"] and _perturb_reg(dst)
+                    reg = dst
+                _causal["perturbed"] = {"insn": info["insn"], "symbol": info["symbol"], "addr": hex(frame_pc),
+                                        "register": reg, "applied": bool(ok)}
+                _causal["status"] = "PERTURBED" if ok else "NOT_APPLIED"
+            except gdb.error as e:
+                _causal["status"] = "ERROR"
+                _causal["perturbed"] = {"insn": info["insn"], "error": str(e)[-200:]}
+            for v in list(bps.values()):
+                v["bp"].delete()
+            bps.clear()
+    elif frame_pc in bps:
         info = bps[frame_pc]
         rec = result["symbols"][info["key"]]
         try:
@@ -150,5 +183,7 @@ while gdb.selected_inferior().pid and steps < 100000:
     if "exited" in out:
         break
 result["exit"] = "ok"
+if CAUSAL:
+    result["causal"] = _causal
 with open(OUT, "w") as f:
     json.dump(result, f, indent=1)

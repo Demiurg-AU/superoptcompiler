@@ -1,0 +1,39 @@
+{
+ "gate": "INT F11 + F10 + F16 - causal verification",
+ "verdict": "PASS_SCOPED (developer container, AVX/AVX2 fixtures; production confirmation in OWNER-NATIVE-02)",
+ "full_suite": {
+  "after S07-F03/F04": "PASS 602 / FAIL 127 / ERROR 16 / SKIP 4",
+  "after": "PASS 618 / FAIL 127 / ERROR 16 / SKIP 4 (182.7 s; causal gdb runs add ~70 s)",
+  "transitions": "16 NEW (tests/test_int_causal_witness.py), 0 status, 0 cause; PORT-02d, PORT-02e ABI and F13 witness verdicts unchanged",
+  "file": "transitions-vs-S07-F03-F04.json"
+ },
+ "F11": {
+  "implemented": "numeric_assertions.py (static registry, written to the run dir before any run as numeric-assertions.json); plugin logs failure_site {exc, file, line}; harness: M=PASS only if N=PASS and every perturbed role fails with AssertionError at a registered numeric line; other failures -> inconclusive -> NOT_TESTED",
+  "controls": "KeyError on mismatch -> NOT_TESTED; string comparison -> NOT_TESTED; failing unmutated test -> NOT_TESTED; genuine vector add -> PASS"
+ },
+ "F10": {
+  "implemented": "isa_roles.instruction_class (ARITH/STORE/ZERO_IDIOM/MOVE/OTHER); gdb_isa.py causal mode: perturb SOURCE register before a required-ISA store, or DESTINATION register after a required-ISA arithmetic instruction (bit 30 of each 32-bit lane), then run to the end; harness: ISA_OUTPUT_STORE / ISA_COMPUTATION = PASS only with an F11-causal failure, else NOT_TESTED with the tried instances (max 2)",
+  "controls": "vector add: COMPUTATION PASS + STORE PASS; scalar compute + AVX vector copy: STORE PASS, COMPUTATION NOT_TESTED (no arithmetic instance) - the auditor's case; zero idioms classified ZERO_IDIOM",
+  "B_code": "B's duplicate in-file classifier removed from gdb_isa.py (it shadowed the imported one); classify_isa_role keeps its output names, a zeroing idiom is no longer ISA_COMPUTATION"
+ },
+ "F16": {
+  "implemented": "generator_contracts.json (written before runs; fixtures + universal kernels; frontend libraries NOT listed -> UNKNOWN); isa_expectation.py: computation_expected from element counts logged by the plugin, isa_expectation from the contract; witness I_EXPECTATION; owner_gate KERNEL_EXECUTION uses I_EXPECTATION where it is PASS/FAIL, otherwise the factual I",
+  "controls": "scalar tail (n=5): I FAIL (factual, unchanged) but I_EXPECTATION PASS (OPTIONAL); n=37: REQUIRED and executed -> PASS; scalar library: FORBIDDEN not executed -> PASS; n=0: computation NO -> PASS; SCALAR_ONLY library executing AVX2 -> FAIL; unknown library -> NOT_TESTED and gate keeps I"
+ },
+ "mutation_checks": {
+  "M1 old M rule (any failure = PASS)": "2 of 16 FAIL",
+  "M2 gdb perturbation is a no-op": "2 of 16 FAIL",
+  "M3 zero idiom counted as arithmetic": "1 of 16 FAIL",
+  "M4 FORBIDDEN ignored": "1 of 16 FAIL",
+  "M5 == counted as numeric": "2 of 16 FAIL"
+ },
+ "deviations_from_preregistration": [
+  {"what": "harness.run got parameter isa_levels (default True)", "why": "lets a caller skip the extra gdb runs; default keeps the preregistered behaviour"},
+  {"what": "CI runs tests/test_int_causal_witness.py", "why": "coverage"}
+ ],
+ "open": [
+  "frontend/*_avx512 generators have no entry in generator_contracts.json: each needs a per-module reading of its emitter before it can be REQUIRED/OPTIONAL; until then the gate keeps the factual I for them",
+  "the numeric-assertion registry is a static heuristic (STATIC_FROM_TEST_SOURCE); an assertion hidden in a helper of ANOTHER file is not registered (M then NOT_TESTED, never PASS)",
+  "causal levels try at most 2 instances per class; a non-causal first instance (e.g. a dead lane) can leave NOT_TESTED"
+ ]
+}

@@ -1,0 +1,14 @@
+{
+ "description": "INT F16: what each kernel generator promises about vector ISA, written BEFORE witness runs. Matched by library file name (fnmatch), first match wins. vector_path: MANDATORY (a vector main loop runs whenever the problem has at least vector_bytes/itemsize elements; scalar tail otherwise), COMPILER_DEPENDENT (auto-vectorized C: vector use allowed, not promised), SCALAR_ONLY (vector ISA of the listed prefixes forbidden). Libraries not listed: UNKNOWN (gate keeps the factual I witness).",
+ "contracts": [
+  {"match": "libwf_avx2.so", "vector_path": "MANDATORY", "vector_bytes": 32, "basis": "tests/witness_fixtures/wf_cases.py k_add: _mm256 main loop for i+8<=n, scalar tail"},
+  {"match": "libwf_abi.so", "vector_path": "MANDATORY", "vector_bytes": 32, "basis": "tests/witness_fixtures/wf_abi.py k_madd: _mm256 loop when unit inner stride"},
+  {"match": "libwf_int_f13.so", "vector_path": "MANDATORY", "vector_bytes": 32, "basis": "tests/witness_fixtures/wf_int_f13.py K macro: _mm256 loop when unit inner stride"},
+  {"match": "libwf_causal.so", "vector_path": "MANDATORY", "vector_bytes": 32, "basis": "tests/witness_fixtures/wf_causal.py: _mm256 loops for i+8<=n"},
+  {"match": "libwf_scalar.so", "vector_path": "SCALAR_ONLY", "basis": "wf_cases.py k_scalar compiled -mno-avx"},
+  {"match": "libwf_causal_scalarclaimed.so", "vector_path": "SCALAR_ONLY", "basis": "negative control: declared scalar, built with AVX2 intrinsics"},
+  {"match": "superopt_*_scalar_c.so", "vector_path": "SCALAR_ONLY", "basis": "runtime/universal_kernel.py scalar_c: -O2 -fno-vectorize -fno-slp-vectorize"},
+  {"match": "superopt_*_avx2_generic.so", "vector_path": "COMPILER_DEPENDENT", "basis": "runtime/universal_kernel.py: auto-vectorized portable C, -O3 -mavx2 -mfma"},
+  {"match": "superopt_*_avx512_generic.so", "vector_path": "COMPILER_DEPENDENT", "basis": "runtime/universal_kernel.py: auto-vectorized portable C, -O3 -mavx512f/vl/dq"}
+ ]
+}
