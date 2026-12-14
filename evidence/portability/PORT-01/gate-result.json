@@ -1,0 +1,33 @@
+{
+  "task": "PORT-01",
+  "head_before": "95872e850bc9216492f30356a835fa17b34c7267",
+  "checks": {
+    "tiger_lake_model_removed_from_universal_contract": true,
+    "legacy_artifact_restriction_preserved": true,
+    "cpu_os_discovery_via_cpuid_xgetbv": true,
+    "probe_baseline_no_simd_instructions": true,
+    "probe_runs_below_avx2_emulated": true,
+    "dispatcher_decisions_correct_on_valid_profiles": true,
+    "forced_backend_cannot_bypass": true,
+    "sigill_control_consistent": true,
+    "no_sigill_in_guarded_runs": true,
+    "amx_native_permission_path": true,
+    "no_unexplained_regressions": true,
+    "numerical_contracts_unchanged": false
+  },
+  "not_tested": [
+    "Intel SDE profiles (AVX-512 without AMX, AVX-512+AMX emulated)",
+    "AVX-512 profiles via QEMU",
+    "native ARM64",
+    "native Tiger Lake (owner's i7-11800H)"
+  ],
+  "files_changed_outside_scope": [
+    "docs/PORTABILITY.md"
+  ],
+  "verdict": "FAIL",
+  "scope": "x86-64: NATIVE (Granite-Rapids-class sandbox, AVX-512+AMX) + EMULATED QEMU (qemu64, Westmere, Haswell) + SYNTHETIC (no-AVX2, AVX2, AVX-512, AVX-512+AMX); ARM64: EMULATED QEMU (cortex-a53, neoverse-n1, max) + SYNTHETIC",
+  "formal_axis": "NOT_RUN (PORT-01 adds no formal claims; existing Lean build unchanged)",
+  "lake_build_tail": [
+    "Build completed successfully (12 jobs)."
+  ]
+}

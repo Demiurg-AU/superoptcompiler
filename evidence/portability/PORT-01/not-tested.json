@@ -1,0 +1,22 @@
+[
+  {
+    "item": "Intel SDE profiles (AVX-512 without AMX, AVX-512+AMX emulated)",
+    "status": "NOT_TESTED",
+    "why": "downloadmirror.intel.com returned HTTP 403 from this sandbox; PORT-R11 allows SDE only in a disposable CI VM or isolated environment"
+  },
+  {
+    "item": "AVX-512 profiles via QEMU",
+    "status": "NOT_TESTED",
+    "why": "QEMU 8.2 TCG does not implement AVX-512 (detected profile lacked avx512f -> test marked INVALID_ENVIRONMENT instead of PASS)"
+  },
+  {
+    "item": "native ARM64",
+    "status": "NOT_TESTED",
+    "why": "PORT-08 (ubuntu-24.04-arm runner)"
+  },
+  {
+    "item": "native Tiger Lake (owner's i7-11800H)",
+    "status": "NOT_TESTED",
+    "why": "only the owner's machine; legacy artifact eligibility there must be re-checked"
+  }
+]

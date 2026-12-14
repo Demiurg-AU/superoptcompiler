@@ -1,0 +1,32 @@
+# Portability program (SUPEROPT-PORTABILITY v1.2.1)
+
+Status of this branch: **PORT-00 done, PORT-01 `PASS_SCOPED`**. PORT-02 to PORT-14 are locked
+until the owner approves. Evidence is in `evidence/portability/PORT-00/` and `PORT-01/`, each with `SHA256SUMS`.
+
+## What PORT-01 adds
+
+`runtime/hw/` is a capability layer that does not depend on a CPU model:
+
+| Module | Role |
+| --- | --- |
+| `probe_x86.c` | CPUID/XGETBV probe, built for baseline x86-64 only (no `-march=tigerlake`, no AVX, no LTO, no auto-vectorisation) |
+| `discovery.py` | Decodes CPU features, OS register state (XCR0), Linux AMX permission (`arch_prctl`), ARM64 HWCAPs; `/proc/cpuinfo` is only a cross-check |
+| `contracts.py` | Numerical contracts and their partial order (`BIT_EXACT@cross`, `BIT_EXACT@backend`, `PROVEN_BOUNDED`, `ESTIMATED_BOUNDED`, `UNVERIFIED`, `CONTRACT_UNRESOLVED`) |
+| `registry.py` | Requirements of each kernel artifact (ISA, OS, ABI, contract, provenance) |
+| `dispatch.py` | `Eligible(K, H, c)`; selection by a fixed order; `SUPEROPT_BACKEND` can only narrow the choice, never bypass it |
+
+What PORT-01 deliberately does **not** change: `runtime/cpu_contract.py` still guards every existing
+call site. The artifacts are built with `-march=tigerlake` and no inventory of the instructions they
+contain exists yet, so their Tiger Lake restriction stays until PORT-05 (PORT-R13).
+
+## Reproduce
+
+```bash
+python3 scripts/portability/port00_registries.py --junit BASELINE.xml   # registries + baseline
+python3 -m pytest -q tests/test_port01_hw_contract.py                   # 22 deterministic tests
+python3 scripts/portability/port01_evidence.py                          # native + QEMU + SIGILL control
+python3 scripts/portability/port01_gate.py --junit AFTER.xml             # delta vs preregistration
+```
+
+`port01_evidence.py` uses `qemu-x86_64`, `qemu-aarch64` and `aarch64-linux-gnu-gcc` when present and
+records `NOT_TESTED` otherwise. It never changes yama/SELinux; Intel SDE is not used locally (PORT-R11).

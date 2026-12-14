@@ -1,0 +1,47 @@
+[
+  {
+    "id": "OBL-01",
+    "what": "Legacy -march=tigerlake artifacts keep the family-6/model-141 restriction",
+    "close_by": "PORT-05 instruction inventory (objdump of every built artifact) -> R_K from inventory"
+  },
+  {
+    "id": "OBL-02",
+    "what": "-march=tigerlake enables KL, WIDEKL, PKU, SGX, SHSTK, INVPCID that the legacy flag list does not require",
+    "close_by": "PORT-05 inventory"
+  },
+  {
+    "id": "OBL-03",
+    "what": "6 numerical claims CONTRACT_UNRESOLVED (see PORT-00/numerical-contracts.json)",
+    "close_by": "owner decision per claim; no automatic reclassification"
+  },
+  {
+    "id": "OBL-04",
+    "what": "No implemented scalar/AVX2/AVX-512/NEON kernels in the registry -> dispatcher refuses safely on every host except a Tiger Lake",
+    "close_by": "PORT-04 / PORT-05 / PORT-09"
+  },
+  {
+    "id": "OBL-05",
+    "what": "Existing call sites (runtime.dispatch, compiler, abi, scalar_session, frontend) still call runtime.cpu_contract.require_cpu, not the new dispatcher",
+    "close_by": "PORT-05, once kernels with known requirements exist"
+  },
+  {
+    "id": "OBL-06",
+    "what": "AVX-512/AMX emulated profiles (Intel SDE)",
+    "close_by": "CI job in a disposable VM (PORT-08)"
+  },
+  {
+    "id": "OBL-07",
+    "what": "Native ARM64",
+    "close_by": "PORT-08 ubuntu-24.04-arm"
+  },
+  {
+    "id": "OBL-08",
+    "what": "Re-run PORT-01 evidence on the owner's Tiger Lake (i7-11800H) to confirm the legacy artifact stays eligible there",
+    "close_by": "owner run of port01_evidence.py"
+  },
+  {
+    "id": "OBL-09",
+    "what": "143 FAIL + 16 ERROR pre-existing in this sandbox (mostly CPU hold and missing LLVM-22/Alive2); unchanged by PORT-01",
+    "close_by": "PORT-03 / PORT-05"
+  }
+]

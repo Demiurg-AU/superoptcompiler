@@ -1,0 +1,44 @@
+{
+  "baseline_counts": {
+    "PASS": 327,
+    "ERROR": 16,
+    "FAIL": 143,
+    "SKIP": 1
+  },
+  "after_counts": {
+    "ERROR": 16,
+    "FAIL": 143,
+    "PASS": 349,
+    "SKIP": 1
+  },
+  "existing_tests_transitions": [],
+  "existing_tests_missing_after": [],
+  "new_tests": {
+    "tests.test_port01_hw_contract::test_decode_levels_and_family_model": "PASS",
+    "tests.test_port01_hw_contract::test_os_state_gates_features": "PASS",
+    "tests.test_port01_hw_contract::test_amx_needs_linux_permission": "PASS",
+    "tests.test_port01_hw_contract::test_arm64_decode": "PASS",
+    "tests.test_port01_hw_contract::test_legacy_flags_fully_decodable": "PASS",
+    "tests.test_port01_hw_contract::test_new_evaluator_agrees_with_legacy_contract[no_avx2]": "PASS",
+    "tests.test_port01_hw_contract::test_new_evaluator_agrees_with_legacy_contract[avx2]": "PASS",
+    "tests.test_port01_hw_contract::test_new_evaluator_agrees_with_legacy_contract[avx512_no_amx]": "PASS",
+    "tests.test_port01_hw_contract::test_new_evaluator_agrees_with_legacy_contract[avx512_amx]": "PASS",
+    "tests.test_port01_hw_contract::test_legacy_artifact_not_unlocked_by_avx512_alone": "PASS",
+    "tests.test_port01_hw_contract::test_contract_partial_order": "PASS",
+    "tests.test_port01_hw_contract::test_hardware_compatible_kernel_refused_on_numerical_contract": "PASS",
+    "tests.test_port01_hw_contract::test_selection_respects_order_and_eligibility": "PASS",
+    "tests.test_port01_hw_contract::test_real_registry_refuses_safely_without_implementations": "PASS",
+    "tests.test_port01_hw_contract::test_forced_backend_cannot_bypass_contract[no_avx2-avx2_generic-ISA_MISSING]": "PASS",
+    "tests.test_port01_hw_contract::test_forced_backend_cannot_bypass_contract[avx2-avx512_generic-ISA_MISSING]": "PASS",
+    "tests.test_port01_hw_contract::test_forced_backend_cannot_bypass_contract[avx512_amx-amx_tile-OS_PERMISSION]": "PASS",
+    "tests.test_port01_hw_contract::test_forced_backend_cannot_bypass_contract[avx2-legacy_tigerlake_native-LEGACY_MODEL_RESTRICTION]": "PASS",
+    "tests.test_port01_hw_contract::test_forced_unknown_backend": "PASS",
+    "tests.test_port01_hw_contract::test_forced_eligible_backend_is_honoured": "PASS",
+    "tests.test_port01_hw_contract::test_probe_object_contains_no_simd_extension_instructions": "PASS",
+    "tests.test_port01_hw_contract::test_native_probe_runs_and_matches_platform": "PASS"
+  },
+  "new_tests_not_pass_or_unregistered": {},
+  "matches_preregistration": true,
+  "pass_to_fail": [],
+  "fail_to_pass": []
+}
