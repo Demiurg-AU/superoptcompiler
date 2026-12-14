@@ -1,0 +1,63 @@
+{
+ "gate": "PORT-02e part 1 (F13, F14)",
+ "verdict": "PASS_SCOPED (developer contour; synthetic + CI; production confirmation only in OWNER-NATIVE-02)",
+ "full_suite": {
+  "before (804f83d)": "489/112/16/1",
+  "after (1acd0de)": "500/112/16/1"
+ },
+ "existing_tests": {
+  "status_transitions": 0,
+  "cause_transitions": 0,
+  "renamed": 5,
+  "renamed_by": "F14 ids= (see f14-id-mapping.json)"
+ },
+ "new_tests": {
+  "count": 11,
+  "file": "tests/test_port02e_witness_abi.py",
+  "all_pass": true
+ },
+ "F13": {
+  "root_cause": "raw arr.ctypes.data addresses in MemRef descriptors; ndarrays not gc-tracked (gc.is_tracked(np.zeros(8)) == False)",
+  "status": "fixed in the witness plugin; verified on synthetic production-ABI fixtures",
+  "mutation_checks": {
+   "registry disabled (804f83d behaviour)": "10 of 10 ABI tests FAIL",
+   "perturb index 0 instead of a changed element": "caught by test_perturbed_element_is_one_the_call_changed (added after an equivalent-mutant finding)"
+  },
+  "risks_addressed": {
+   "F13-A offset/stride/dtype": "exact view reconstruction; strided column block: perturbation inside the view (logged per call)",
+   "F13-A aliasing": "same-region and overlapping arguments reported (aliased_with)",
+   "F13-B parallel calls": "witness modes serialize kernel calls (lock around snapshot/call/diff/perturb); 6 concurrent row-slice calls all recognised"
+  },
+  "open": "whether the 54 production M=NOT_TESTED become PASS/FAIL is known only after OWNER-NATIVE-02; serialized witness runs do not detect races"
+ },
+ "F14": {
+  "root_cause": "pytest 9.2.0 renders multi-line string parameters as srcN, 9.1.1 as text (reproduced: exactly vp2, gf differ)",
+  "fix": "explicit ids= (one line); ids identical under 9.1.1 and 9.2.0 (142 node ids, empty diff)",
+  "mapping": "f14-id-mapping.json (5 one-to-one)"
+ },
+ "frozen_owner_list": {
+  "count": 142,
+  "supersedes": "131-id list (sha256 recorded in the new file); old file in git history"
+ },
+ "deviations_from_preregistration": [
+  {
+   "what": "aliasing detection initially missed fully identical arguments (dedup merged them)",
+   "why": "found by the new control test_inplace_aliasing_is_reported; fixed by keeping all argument positions per region"
+  },
+  {
+   "what": "extra control test_partially_unchanged_output",
+   "why": "mutation 'perturb element 0' was equivalent on the first fixtures; property was untested"
+  },
+  {
+   "what": "prereg field new_controls_file is prose ('<file> with fixture <file>')",
+   "why": "prereg not edited; the gate test takes the first token"
+  },
+  {
+   "what": "owner_native_check STAGES += PORT-02e; CI runs the new file",
+   "why": "needed for the owner run integrity check and CI coverage"
+  }
+ ],
+ "not_in_this_part": [
+  "items 4-8: K=FAIL x11, M=FAIL x2, F16, F11, F10, F15/F17 - waiting for the OWNER-NATIVE-01 archive"
+ ]
+}
