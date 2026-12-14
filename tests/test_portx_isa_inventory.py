@@ -122,12 +122,14 @@ def test_missing_table_entry_cannot_under_report(monkeypatch, tmp_path):
     s.write_text(MIXED)
     subprocess.run(["as", "--64", "-o", str(o), str(s)], check=True)
     full = dict(m.GAS2LINUX)
-    ref = m.inventory(o)
-    assert ref.complete
+    ref = m.inventory(o)     # may itself be incomplete on old binutils (popcnt ambiguous)
     for x in ("avx2", "avx512f", "avx512_vp2intersect", "gfni", "popcnt", "avx512vl"):
         monkeypatch.setattr(m, "GAS2LINUX", {k: v for k, v in full.items() if k != x})
         r = m.inventory(o)
-        if r.complete:   # only allowed loss: x itself, and only where gas implies it from what remains
-            assert ref.required - r.required <= {full[x]}, (x, sorted(r.required))
-        else:
-            assert r.unknown
+        for ins, ref_rec in ref.per_instruction.items():
+            if ins in r.per_instruction:
+                # per instruction: the only allowed loss is x itself (gas-implied by the rest)
+                lost = set(ref_rec["needs"]) - set(r.per_instruction[ins]["needs"])
+                assert lost <= {full[x]}, (x, ins, lost)
+            else:
+                assert ins in r.unknown, (x, ins)
