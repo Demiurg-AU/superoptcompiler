@@ -1,0 +1,29 @@
+{
+ "gate": "PORT-02+X1+X2+X3",
+ "verdict": "PASS_SCOPED",
+ "environment": "SYNTHETIC/NATIVE sandbox Xeon fam6 model173 (not owner Tiger Lake)",
+ "base_full_suite": {
+  "commit": "d3ee0d0",
+  "pass": 349,
+  "fail": 143,
+  "error": 16,
+  "skip": 1
+ },
+ "head_full_suite": {
+  "pass": 369,
+  "fail": 143,
+  "error": 16,
+  "skip": 1
+ },
+ "transitions_existing_tests": 0,
+ "new_tests_pass": 20,
+ "preregistration_commit": "d1fe36f",
+ "lake_build": "Build completed successfully (14 jobs).",
+ "not_closed": [
+  "owner native Tiger Lake check (owner_native_check.py) \u2014 NO_WITNESS",
+  "native ARM64 \u2014 CI workflow added, run not yet observed",
+  "Intel SDE AVX-512/AMX/APX emulation \u2014 NOT_TESTED (download 403)",
+  "143 pre-existing failures: environmental (clang-22/alive2/llvm toolchain absent in sandbox) \u2014 not changed, not hidden"
+ ],
+ "scope_note": "no merge to main; no change to frozen proofs; DispatchContract.lean is a new file"
+}

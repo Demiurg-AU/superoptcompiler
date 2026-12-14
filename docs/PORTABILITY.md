@@ -41,3 +41,16 @@ Verifies the committed checksums, writes new evidence to `evidence/portability/P
 (never over the committed `PORT-01/`), checks that the legacy contract and the new evaluator agree,
 and runs the full test suite on this branch and on the base commit `8e463b9` to show 0 transitions
 and which AVX-512 kernel tests actually execute and pass on both.
+
+## PORT-02 и PORT-X (ветка port/02-next)
+
+- **PORT-02** — `runtime/paths.py`: пути данных без жёсткого `~/SUPEROPT_*`
+  (порядок: `SUPEROPT_DATA_DIR` → унаследованный `~/SUPEROPT_SAVED_WORK/LATEST`, если есть → XDG).
+- **PORT-X1** — обнаружение AVX10 (CPUID.7.1:EDX[19], версия из листа 0x24) и APX_F (EDX[21], XCR0 бит 19).
+- **PORT-X2** — `lean/SuperOpt/DispatchContract.lean`: порядок контрактов и корректность выбора доказаны в Lean;
+  тест сверяет таблицу Python `satisfies` с Lean на 361 паре.
+- **PORT-X3** — `runtime/hw/isa_inventory.py`: инвентарь ISA бинарника через ассемблер-оракул
+  (knock-out `as -march=generic64+all+noX`).
+- `.github/workflows/portability.yml` — Ubuntu 22.04/24.04 x86_64 и `ubuntu-24.04-arm` (нативный ARM64).
+
+Ворота: `evidence/portability/PORT-02/gate-result.json` (PASS_SCOPED, 0 переходов, 20 новых тестов PASS).
