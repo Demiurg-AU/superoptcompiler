@@ -27,8 +27,8 @@ jobs:
         run: |
           PYTHONPATH=. python3 -m pytest -v -rs \
             tests/test_port01_hw_contract.py tests/test_port02_paths.py \
-            tests/test_portx_avx10_apx.py tests/test_portx_dispatch_lean_bridge.py \
-            tests/test_portx_isa_inventory.py
+            tests/test_portx_avx10_apx.py tests/test_portx_dispatch_lean_bridge.py tests/test_port_owner_gate.py \
+            tests/test_portx_isa_inventory.py tests/test_port_owner_gate.py
       - name: Evidence (native runner; QEMU not installed -> NOT_TESTED entries)
         run: |
           python3 scripts/portability/port01_evidence.py --out "ci-evidence" \
@@ -59,7 +59,7 @@ jobs:
         run: |
           PYTHONPATH=. python3 -m pytest -v -rs \
             tests/test_port01_hw_contract.py tests/test_port02_paths.py \
-            tests/test_portx_avx10_apx.py tests/test_portx_dispatch_lean_bridge.py \
+            tests/test_portx_avx10_apx.py tests/test_portx_dispatch_lean_bridge.py tests/test_port_owner_gate.py \
             -k "not probe and not native_probe_runs"
       - uses: actions/upload-artifact@v4
         with:

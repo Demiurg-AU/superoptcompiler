@@ -34,5 +34,16 @@
  ],
  "not_closed": [
   "owner native Tiger Lake run \u2014 NO_WITNESS"
- ]
+ ],
+ "ci_witness": {
+  "run": 49254773508,
+  "ubuntu-22.04": "45 passed, 0 skipped",
+  "ubuntu-24.04": "45 passed",
+  "arm64_native": "32 passed, 3 x86-only deselected",
+  "earlier_failure": {
+   "run": 49254421929,
+   "cause": "test assumed reference inventory complete; binutils 2.38 leaves popcnt ambiguous -> test rewritten per instruction"
+  },
+  "owner_gate_tests_in_ci": "added after this run"
+ }
 }
