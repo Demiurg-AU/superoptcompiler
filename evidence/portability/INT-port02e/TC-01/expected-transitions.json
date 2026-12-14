@@ -1,0 +1,45 @@
+{
+ "task": "INT steps TC-01 (functional toolchain check by purpose) + S07-F06 (identity, hashes, certification modes)",
+ "preregistered_before": "the TC-01/S07-F06 code commit on integration/port02e",
+ "base": "integration/port02e @ 8ff3da2 (after F13)",
+ "root_cause_TC-01": "runtime/toolchain_contract.py accepted any clang whose --version works; Lean's bundled clang (no resource headers) was VERIFIED and kernel builds then failed on <stddef.h>. resolve_executable returns the first existing candidate, so a fit clang later in the search order was never tried.",
+ "root_cause_S07-F06": "all three production call sites passed enforce_manifest_hashes=False; identity was never compared and the mode was not recorded.",
+ "design": {
+  "tool record": "identity {sha256, manifest_expected_sha256, identity: MATCH|MISMATCH|NO_MANIFEST_ENTRY} + fitness {status FIT|UNFIT|NOT_TESTED, checks per purpose} + version banner (compatibility)",
+  "status": "VERIFIED only if fitness is not UNFIT and (mode != EXACT_REPRODUCTION or identity == MATCH); fitness NOT_TESTED is reported in the record and in capabilities.fitness_not_tested, never silently counted as FIT",
+  "candidate search": "every candidate (name x search dir) is tried in order; unfit candidates are recorded in 'rejected' and the next one is tried",
+  "probes": {
+   "clang (native compilation)": "compile + link + run a program including <stddef.h>, <stdint.h>, <math.h>; output must match",
+   "clang (cross compilation)": "aarch64-linux-gnu and riscv64-linux-gnu objects (-ffreestanding -c); ELF e_machine must be 183 / 243 (recorded per target, required only by cross capabilities)",
+   "llc": "compile a one-function IR module to an object; ELF magic",
+   "llvm-objdump": "disassemble an object built by the fit clang; the function symbol must appear (NOT_TESTED without a fit clang)",
+   "mlir-opt": "parse and print an empty module",
+   "mlir-translate": "translate an empty module to LLVM IR",
+   "z3": "a sat AND an unsat problem",
+   "lean": "accept a true example and REJECT a false one",
+   "rustc": "compile + run a program",
+   "llvm-mca, lake, cargo, alive-tv": "identity + version only -> fitness NOT_TESTED (explicit)"
+  },
+  "modes": {
+   "EXACT_REPRODUCTION": "identity must be MATCH (MISMATCH or NO_MANIFEST_ENTRY -> TOOLCHAIN_DRIFT); fitness must not be UNFIT",
+   "VERIFIED_COMPATIBILITY (default)": "identity computed, compared and reported; fitness decides",
+   "RESEARCH": "like VERIFIED_COMPATIBILITY, but every certificate issued under it is non-certifying (UNVERIFIED) and marked research=true"
+  },
+  "selection": "SUPEROPT_TOOLCHAIN_MODE env; enforce_manifest_hashes=True keeps meaning EXACT_REPRODUCTION, False -> VERIFIED_COMPATIBILITY (backward compatible); the three production call sites pass the mode explicitly and record it in their results",
+  "cache": "fitness results cached per (path, sha256) inside one process"
+ },
+ "new_tests": ["tests.test_int_tc01_toolchain::"],
+ "expected_new": {
+  "header-less clang first in the search order (wrapper adding -nostdinc around the real clang)": "rejected (UNFIT, reason names the failing purpose), the next fit clang is selected",
+  "always-unsat z3": "TOOLCHAIN_DRIFT (sat probe fails)",
+  "lean that accepts a false proof (fake)": "UNFIT",
+  "EXACT_REPRODUCTION with a hash mismatch / no manifest entry": "TOOLCHAIN_DRIFT, capability HOLD",
+  "RESEARCH": "kernel certificate is UNVERIFIED with research=true",
+  "mode recorded": "universal_kernel/universal_dispatch/cross_platform results carry toolchain_mode"
+ },
+ "expected_existing_tests": {
+  "rule": "zero status and cause transitions vs INT-01 baseline in this environment",
+  "fixture_change": "tests.test_stage04_toolchain_contract::test_stage04_missing_alive2_degrades_to_abstain_without_blocking_z3: its fake z3 answers 'unsat' to EVERY input; under the sat+unsat probe it would be (correctly) UNFIT. The fake is made honest (sat for the sat probe, unsat otherwise) so the test keeps testing what it names (alive2 missing -> ABSTAIN without blocking z3). Assertions unchanged. The always-unsat case becomes its own negative control in the new file."
+ },
+ "allowed_transitions": []
+}
