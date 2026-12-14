@@ -8,19 +8,22 @@ REQUIRED statuses (exactly these ten; OWNER_ACCEPTANCE = PASS iff all ten are PA
   DISPATCH_AGREEMENT     legacy require_cpu() and new evaluator decide the same
   NATIVE_ELIGIBILITY     on the owner machine both must ALLOW the legacy kernel (AUD-001)
   ISA_EXECUTION          a test AVX-512 binary ran: zmm in it, exit 0, result correct
-  KERNEL_EXECUTION       the 71 production AVX-512 tests of the PORT-00 baseline are no longer
-                         held by the CPU contract, and at least one PASSes
-  NUMERICAL_CORRECTNESS  all 71 PASS (each compiles a real compiler kernel, runs it via ctypes
-                         and asserts array equality against a reference)
+  KERNEL_EXECUTION       PORT-02d: every test preregistered as T5 has witnesses B,L,C,I,K = PASS
+                         (binary hash, load, call, required-ISA instruction executed per gdb
+                         single-step, knock-out makes the test fail)
+  NUMERICAL_EMPIRICAL    PORT-02d: every T6 test has M,N = PASS (perturbing each written buffer
+                         makes it fail; passes unmodified); level/reference/tolerance from the
+                         frozen classification, never higher; empirical only, not formal
   BUILD_INDEPENDENCE     the base commit was built in its own cargo target dir
   PYTEST_RUNS            both runs ended normally (rc 0/1), junit complete, ids unique
-  REGRESSION             every transition of an existing test is a preregistered FAIL/ERROR->PASS
-                         (PORT-02c: 31 ids, environment-dependent: they flip only where z3 is not
-                         at /usr/bin/z3); any other transition, incl. PASS->FAIL, is FAIL
+  REGRESSION             PORT-02d cause-aware: transitions classified FIX / ERROR_FIX / REGRESSION /
+                         PERSISTENT / CAUSE_CHANGE / MASKING / LOST using stable cause codes;
+                         FIX only for the 31 PORT-02c ids, CAUSE_CHANGE only for 4 registered ids,
+                         PERSISTENT allowed; anything else FAIL
   PREREGISTRATION        new tests == frozen id list exactly, every one PASS (SKIP = failure)
-INFORMATIONAL, excluded from acceptance (NOT_APPLICABLE until PORT-03/05, because PORT-01
-preregistered that no production call site is rerouted to the new dispatcher, PORT-R13):
-  DISPATCH_EXECUTION, END_TO_END
+PROJECT OBLIGATIONS, not acceptance criteria of this stage (status DEFERRED with target stage;
+PORT-01 preregistered that no production call site is rerouted to the new dispatcher, PORT-R13):
+  DISPATCH_EXECUTION -> PORT-03/PORT-05, END_TO_END -> PORT-05
 """
 from __future__ import annotations
 
@@ -29,12 +32,56 @@ from pathlib import Path
 
 PYTEST_OK_RC = {0, 1}          # 1 = some tests failed; the baseline has known failures
 PASS, FAIL, HOLD, NOT_TESTED = "PASS", "FAIL", "HOLD", "NOT_TESTED"
-NOT_APPLICABLE = "NOT_APPLICABLE"
+DEFERRED, PASS_SCOPED = "DEFERRED", "PASS_SCOPED"
 REQUIRED = ("EVIDENCE_INTEGRITY", "DISPATCH_AGREEMENT", "NATIVE_ELIGIBILITY", "ISA_EXECUTION",
-            "KERNEL_EXECUTION", "NUMERICAL_CORRECTNESS", "BUILD_INDEPENDENCE", "PYTEST_RUNS",
+            "KERNEL_EXECUTION", "NUMERICAL_EMPIRICAL", "BUILD_INDEPENDENCE", "PYTEST_RUNS",
             "REGRESSION", "PREREGISTRATION")
 INFORMATIONAL = ("DISPATCH_EXECUTION", "END_TO_END")
-_NA_WHY = "PORT-01 preregistered: no production call site rerouted to the new dispatcher (PORT-R13); due PORT-03/05"
+_DEFERRED = {"DISPATCH_EXECUTION": "PORT-03 (routing) / PORT-05 (legacy restriction lifted)",
+             "END_TO_END": "PORT-05"}
+_DEFERRED_WHY = "project obligation, not required in this stage: no production call site is rerouted to the new dispatcher yet (PORT-01 prereg, PORT-R13)"
+LEVELS = {"N0": 0, "N1": 1, "N2": 2, "N3": 3, "N4": 4, "N5": 5}
+T5_WITNESSES = ["B", "L", "C", "I", "K"]
+T6_WITNESSES = ["M", "N"]
+
+
+def cause_code(text: str, rules: list) -> str:
+    """Stable machine cause code: first matching preregistered rule wins (PORT-02d)."""
+    import re
+    for rx, code in rules:
+        m = re.search(rx, text or "")
+        if m:
+            return code.replace("{1}", m.group(1)) if "{1}" in code and m.groups() else code
+    return "UNCLASSIFIED"
+
+
+def classify_transition(f: str, t: str, fc: str | None, tc: str | None) -> str:
+    if t == "MISSING":
+        return "LOST"
+    if t == "SKIP" and f != "SKIP":
+        return "MASKING"
+    if f in ("FAIL", "ERROR") and t == "PASS":
+        return "FIX" if f == "FAIL" else "ERROR_FIX"
+    if f == "PASS" and t in ("FAIL", "ERROR"):
+        return "REGRESSION"
+    if f == t and f in ("FAIL", "ERROR"):
+        return "PERSISTENT" if fc == tc else "CAUSE_CHANGE"
+    return "OTHER" if f != t else "UNCHANGED"
+
+
+def _row_verdict(w: dict, required: list[str]) -> str:
+    vals = [w.get(k, NOT_TESTED) for k in required]
+    if any(v == FAIL for v in vals):
+        return "FAILED"
+    return "WITNESSED" if all(v == PASS for v in vals) else PASS_SCOPED
+
+
+def _aggregate(verdicts: list[str]) -> str:
+    if not verdicts:
+        return NOT_TESTED
+    if any(v == "FAILED" for v in verdicts):
+        return FAIL
+    return PASS if all(v == "WITNESSED" for v in verdicts) else PASS_SCOPED
 
 
 class JunitError(ValueError):
@@ -75,8 +122,10 @@ def _pytest_run_ok(run: dict | None) -> tuple[bool, str]:
     return True, "ok"
 
 
-def evaluate(rep: dict, frozen_new_ids: list[str], allowed_fail_to_pass: list[str] | None = None) -> dict:
+def evaluate(rep: dict, frozen_new_ids: list[str], allowed_fail_to_pass: list[str] | None = None,
+             allowed_cause_change: list[str] | None = None, classification: list[dict] | None = None) -> dict:
     allowed = set(allowed_fail_to_pass or [])
+    allowed_cc = set(allowed_cause_change or [])
     g: dict[str, dict] = {}
 
     cs = rep.get("committed_checksums") or {}
@@ -99,16 +148,33 @@ def evaluate(rep: dict, frozen_new_ids: list[str], allowed_fail_to_pass: list[st
               and bool(ex.get("binary_sha256")))
         g["ISA_EXECUTION"] = {"status": PASS if ok else FAIL, "detail": ex}
 
-    pk = rep.get("production_kernels")
-    if not pk or not pk.get("registered"):
-        g["KERNEL_EXECUTION"] = {"status": NOT_TESTED, "detail": pk}
-        g["NUMERICAL_CORRECTNESS"] = {"status": NOT_TESTED, "detail": pk}
+    wit = rep.get("witness")
+    cls = classification or []
+    t5 = [r for r in cls if "T5" in r["categories"]]
+    t6 = [r for r in cls if "T6" in r["categories"]]
+    if not isinstance(wit, dict) or not wit.get("rows"):
+        why = (wit or {}).get("why", "witness harness not run") if isinstance(wit, dict) else "witness harness not run"
+        g["KERNEL_EXECUTION"] = {"status": NOT_TESTED, "detail": why}
+        g["NUMERICAL_EMPIRICAL"] = {"status": NOT_TESTED, "detail": why}
     else:
-        n = pk["registered"]
-        n_pass, held = pk.get("pass", 0), pk.get("still_held", n)
-        summ = {k: pk.get(k) for k in ("registered", "pass", "still_held", "missing", "other")}
-        g["KERNEL_EXECUTION"] = {"status": PASS if held == 0 and n_pass > 0 else HOLD, "detail": summ}
-        g["NUMERICAL_CORRECTNESS"] = {"status": PASS if n_pass == n else HOLD, "detail": summ}
+        rows = wit["rows"]
+        kv = {r["id"]: _row_verdict((rows.get(r["id"]) or {}).get("witness", {}), T5_WITNESSES) for r in t5}
+        nv = {r["id"]: _row_verdict((rows.get(r["id"]) or {}).get("witness", {}), T6_WITNESSES) for r in t6}
+        g["KERNEL_EXECUTION"] = {"status": _aggregate(list(kv.values())),
+                                 "detail": {"required": T5_WITNESSES, "tests": len(kv),
+                                            "verdicts": {v: list(kv.values()).count(v) for v in set(kv.values())},
+                                            "per_test": kv}}
+        claims = rep.get("numeric_claims") or {}
+        frozen = {r["id"]: (r.get("numeric") or {}) for r in t6}
+        over = sorted(t for t, lv in claims.items()
+                      if LEVELS.get(lv, 9) > LEVELS.get((frozen.get(t) or {}).get("level"), -1))
+        st = _aggregate(list(nv.values()))
+        g["NUMERICAL_EMPIRICAL"] = {"status": FAIL if over else st,
+                                    "detail": {"required": T6_WITNESSES, "tests": len(nv),
+                                               "verdicts": {v: list(nv.values()).count(v) for v in set(nv.values())},
+                                               "unjustified_level_upgrade": over,
+                                               "scope": "empirical (N0-N2) per frozen classification; no formal claim",
+                                               "per_test": {t: {"verdict": v, **frozen.get(t, {})} for t, v in nv.items()}}}
 
     b = rep.get("engine_build")
     if b is None:
@@ -127,11 +193,16 @@ def evaluate(rep: dict, frozen_new_ids: list[str], allowed_fail_to_pass: list[st
         g["PREREGISTRATION"] = {"status": NOT_TESTED, "detail": None}
     else:
         trans = d.get("existing_transitions", [])
-        bad = [t for t in trans if not (t.get("test") in allowed and t.get("from") in ("FAIL", "ERROR")
-                                        and t.get("to") == "PASS")]
+        bad, classes = [], {}
+        for t in trans:
+            c = classify_transition(t.get("from"), t.get("to"), t.get("from_cause"), t.get("to_cause"))
+            classes[c] = classes.get(c, 0) + 1
+            ok = (c in ("FIX", "ERROR_FIX") and t.get("test") in allowed) or c == "PERSISTENT" \
+                or (c == "CAUSE_CHANGE" and t.get("test") in allowed_cc)
+            if not ok:
+                bad.append({**t, "class": c})
         g["REGRESSION"] = {"status": PASS if not bad else FAIL,
-                           "detail": {"transitions": len(trans), "registered_fail_to_pass": len(trans) - len(bad),
-                                      "unregistered": bad[:20]}}
+                           "detail": {"transitions": len(trans), "classes": classes, "unregistered": bad[:20]}}
         new = d.get("new_tests", {})
         missing = sorted(set(frozen_new_ids) - set(new))
         extra = sorted(set(new) - set(frozen_new_ids))
@@ -143,7 +214,7 @@ def evaluate(rep: dict, frozen_new_ids: list[str], allowed_fail_to_pass: list[st
                                            "not_pass": not_pass[:20]}}
 
     for k in INFORMATIONAL:
-        g[k] = {"status": NOT_APPLICABLE, "detail": _NA_WHY, "required": False}
+        g[k] = {"status": DEFERRED, "target_stage": _DEFERRED[k], "detail": _DEFERRED_WHY, "required": False}
     assert set(REQUIRED) | set(INFORMATIONAL) == set(g), sorted(g)
     g["OWNER_ACCEPTANCE"] = {"status": PASS if all(g[k]["status"] == PASS for k in REQUIRED) else HOLD,
                              "required": list(REQUIRED)}

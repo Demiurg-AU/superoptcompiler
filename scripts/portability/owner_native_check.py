@@ -39,12 +39,26 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 EV = ROOT / "evidence" / "portability"
 BASE_COMMIT = "8e463b9"
-STAGES = ("PORT-00", "PORT-01", "PORT-02", "PORT-02a", "PORT-02b", "PORT-02c", "OWNER-CHECK")
+STAGES = ("PORT-00", "PORT-01", "PORT-02", "PORT-02a", "PORT-02b", "PORT-02c", "PORT-02d", "OWNER-CHECK")
 FROZEN = EV / "OWNER-CHECK" / "expected-new-test-ids.json"
 _NAME = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$")
 
 sys.path.insert(0, str(ROOT))
-from scripts.portability.owner_gate import JunitError, evaluate, statuses  # noqa: E402
+from scripts.portability.owner_gate import JunitError, cause_code, evaluate, statuses  # noqa: E402
+
+WITNESS_DIR = ROOT / "scripts" / "portability" / "witness"
+PRE02D = EV / "PORT-02d" / "expected-transitions.json"
+CLS02D = EV / "PORT-02d" / "test-classification.json"
+
+
+def junit_to_nodeid(t: str) -> str:
+    mod, name = t.split("::", 1)
+    return mod.replace(".", "/") + ".py::" + name
+
+
+def nodeid_to_junit(n: str) -> str:
+    path, name = n.split("::", 1)
+    return path[:-3].replace("/", ".") + "::" + name
 
 HOLD_MARK = "CPU_COMPATIBILITY_HOLD"
 
@@ -148,11 +162,14 @@ def execution_witness(work: Path) -> dict:
 
 def run_pytest(cwd: Path, run_dir: Path, tag: str, msgs: dict | None = None) -> tuple[dict, dict]:
     junit = run_dir / f"{tag}.junit.xml"
-    env = dict(os.environ, PYTHONPATH=str(cwd))
+    cause_log = run_dir / f"{tag}.captured-stderr.jsonl"
+    # passive plugin: records stderr of CalledProcessError failures for cause codes (PORT-02d)
+    env = dict(os.environ, PYTHONPATH=os.pathsep.join([str(cwd), str(WITNESS_DIR)]),
+               SUPEROPT_CAUSE_LOG=str(cause_log))
     try:
         p = subprocess.run([sys.executable, "-m", "pytest", "-q", "tests", "-p", "no:cacheprovider",
-                            f"--junitxml={junit}"], cwd=cwd, env=env, capture_output=True, text=True,
-                           timeout=3600)
+                            "-p", "superopt_cause_plugin", f"--junitxml={junit}"], cwd=cwd, env=env,
+                           capture_output=True, text=True, timeout=3600)
         rc, out, err = p.returncode, p.stdout, p.stderr
     except subprocess.TimeoutExpired as e:
         rc, out, err = "TIMEOUT", str(e.stdout or ""), str(e.stderr or "")
@@ -163,6 +180,12 @@ def run_pytest(cwd: Path, run_dir: Path, tag: str, msgs: dict | None = None) -> 
     try:
         st = statuses(junit, msgs)
         meta.update(junit_ok=True, n_tests=len(st))
+        if msgs is not None and cause_log.exists():
+            for line in cause_log.read_text().splitlines():
+                e = json.loads(line)
+                k = nodeid_to_junit(e["nodeid"])
+                msgs[k] = (msgs.get(k) or "") + "\n[captured stderr] " + (e.get("stderr") or "") + \
+                    "\n[captured stdout] " + (e.get("stdout") or "")
     except (OSError, JunitError, Exception) as e:  # noqa: BLE001 - any parse failure invalidates the run
         meta.update(junit_ok=False, junit_error=str(e)[:200], n_tests=0)
     return meta, st
@@ -222,6 +245,19 @@ def main() -> int:
     with tempfile.TemporaryDirectory(prefix="superopt-exec-") as tmp:
         rep["execution_witness"] = execution_witness(Path(tmp))
 
+    # PORT-02d witness chain on the preregistered T5/T6 tests; only meaningful where the CPU
+    # contract lets the production kernels run (otherwise every test is held -> NOT_RUN, HOLD).
+    cls_rows = json.loads(CLS02D.read_text())["rows"]
+    wit_ids = [r["id"] for r in cls_rows if {"T5", "T6"} & set(r["categories"])]
+    if legacy != "PASS":
+        rep["witness"] = {"status": "NOT_RUN", "why": f"CPU contract holds on this machine ({legacy}); production kernels cannot run"}
+    else:
+        sys.path.insert(0, str(WITNESS_DIR))
+        import harness  # noqa: PLC0415
+        rows = harness.run(ROOT, [junit_to_nodeid(i) for i in wit_ids], ("avx512",), run_dir / "witness")
+        rep["witness"] = {"status": "RUN", "gdb": shutil.which("gdb"),
+                          "rows": {nodeid_to_junit(k): v for k, v in rows.items()}}
+
     msgs: dict = {}
     rep["pytest_branch"], after = run_pytest(ROOT, run_dir, "branch", msgs)
     rep["production_kernels"] = production_kernels(after, msgs)
@@ -242,9 +278,20 @@ def main() -> int:
                                        "base_binary_sha256": b.get("binary_sha256"),
                                        "branch_binary_sha256": sha256(head_bin) if head_bin.exists() else None,
                                        "base": b}
-                rep["pytest_base"], base = run_pytest(wt, run_dir, "baseline")
-                trans = [{"test": t, "from": s, "to": after.get(t, "MISSING")}
-                         for t, s in base.items() if after.get(t) != s]
+                base_msgs: dict = {}
+                rep["pytest_base"], base = run_pytest(wt, run_dir, "baseline", base_msgs)
+                rules = json.loads(PRE02D.read_text())["cause_rules"]["rules"]
+
+                def cz(st, m, t):
+                    return cause_code(m.get(t, ""), rules) if st.get(t) in ("FAIL", "ERROR") else None
+                trans = []
+                for t, s0 in base.items():
+                    s1 = after.get(t, "MISSING")
+                    c0, c1 = cz(base, base_msgs, t), cz(after, msgs, t)
+                    if s1 != s0 or (s0 in ("FAIL", "ERROR") and c0 != c1):
+                        trans.append({"test": t, "from": s0, "to": s1, "from_cause": c0, "to_cause": c1})
+                rep["failure_causes"] = {"base": {t: cz(base, base_msgs, t) for t in base if base[t] in ("FAIL", "ERROR")},
+                                         "branch": {t: cz(after, msgs, t) for t in after if after[t] in ("FAIL", "ERROR")}}
                 rep["delta"] = {
                     "base_counts": {s: list(base.values()).count(s) for s in sorted(set(base.values()))},
                     "branch_counts": {s: list(after.values()).count(s) for s in sorted(set(after.values()))},
@@ -262,7 +309,10 @@ def main() -> int:
 def finish(run_dir: Path, rep: dict, frozen: list[str]) -> int:
     allowed = json.loads((EV / "PORT-02c" / "expected-transitions.json").read_text())[
         "expected_existing_tests"]["fail_to_pass"]
-    rep["gate"] = evaluate(rep, frozen, allowed)
+    pre = json.loads(PRE02D.read_text())
+    allowed_cc = pre["allowed_in_owner_gate"]["CAUSE_CHANGE"]["ids"]
+    cls = json.loads(CLS02D.read_text())["rows"]
+    rep["gate"] = evaluate(rep, frozen, allowed, allowed_cc, cls)
     rep["verdict"] = rep["gate"]["OWNER_ACCEPTANCE"]["status"]
     (run_dir / "owner-check.json").write_text(json.dumps(rep, indent=2) + "\n")
     files = sorted(p for p in run_dir.rglob("*") if p.is_file() and p.name != "SHA256SUMS")

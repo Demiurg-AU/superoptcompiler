@@ -58,25 +58,71 @@ class Inventory:
                 "per_instruction": self.per_instruction}
 
 
-def _disassemble(binary: Path) -> list[str]:
+def normalize_insn(raw: str) -> str | None:
+    """objdump instruction text -> normalized form, or None if it is not an extension instruction."""
+    ins = re.sub(r"\s+", " ", raw.split("#", 1)[0].strip())
+    if not ins or "<" in ins:
+        return None
+    mnem = ins.split(" ", 1)[0].lstrip("{").split("}")[-1]
+    if _REG.search(ins) or ins.startswith("{") or mnem.rstrip("lqwb") in LEGACY_EXT or mnem in LEGACY_EXT:
+        return ins
+    return None
+
+
+def _objdump(binary: Path, symbol: str | None = None) -> str:
     od = shutil.which("objdump")
     if od is None:
         raise RuntimeError("ISA_INVENTORY_NO_OBJDUMP")
-    text = subprocess.run([od, "-d", "--no-show-raw-insn", "-M", "suffix", str(binary)],
-                          capture_output=True, text=True, check=True).stdout
+    cmd = [od, "-d", "--no-show-raw-insn", "-M", "suffix", str(binary)]
+    if symbol:
+        cmd.insert(2, f"--disassemble={symbol}")
+    return subprocess.run(cmd, capture_output=True, text=True, check=True).stdout
+
+
+def _disassemble(binary: Path) -> list[str]:
     insns = set()
-    for line in text.splitlines():
+    for line in _objdump(binary).splitlines():
         m = re.match(r"\s+[0-9a-f]+:\t(.*)$", line)
-        if not m:
-            continue
-        ins = m.group(1).split("#", 1)[0].strip()
-        ins = re.sub(r"\s+", " ", ins)
-        if not ins or "<" in ins:
-            continue
-        mnem = ins.split(" ", 1)[0].lstrip("{").split("}")[-1]
-        if _REG.search(ins) or ins.startswith("{") or mnem.rstrip("lqwb") in LEGACY_EXT or mnem in LEGACY_EXT:
+        if m and (ins := normalize_insn(m.group(1))):
             insns.add(ins)
     return sorted(insns)
+
+
+def library_instructions(binary: str | Path) -> list[tuple[str, int, int, str]]:
+    """[(symbol, address, next_address, normalized_insn)] for ALL extension instructions of a
+    binary, attributed to the enclosing symbol (entry wrappers often call internal kernels)."""
+    rows, cur, prev = [], None, None
+    for line in _objdump(Path(binary)).splitlines():
+        h = re.match(r"^([0-9a-f]+) <([^>]+)>:$", line)
+        if h:
+            cur, prev = h.group(2), None
+            continue
+        m = re.match(r"\s+([0-9a-f]+):\t(.*)$", line)
+        if not m:
+            continue
+        a = int(m.group(1), 16)
+        if prev is not None:
+            rows.append((prev[0], prev[1], a, prev[2]))
+            prev = None
+        ins = normalize_insn(m.group(2))
+        if ins:
+            prev = (cur, a, ins)
+    return rows
+
+
+def symbol_instructions(binary: str | Path, symbol: str) -> list[tuple[int, int, str]]:
+    """[(address, next_address, normalized_insn)] for the extension instructions of ONE symbol.
+    next_address is the address of the following instruction (for single-step confirmation)."""
+    rows, addrs = [], []
+    for line in _objdump(Path(binary), symbol).splitlines():
+        m = re.match(r"\s+([0-9a-f]+):\t(.*)$", line)
+        if m:
+            addrs.append((int(m.group(1), 16), m.group(2)))
+    for k, (a, raw) in enumerate(addrs):
+        ins = normalize_insn(raw)
+        if ins and k + 1 < len(addrs):
+            rows.append((a, addrs[k + 1][0], ins))
+    return rows
 
 
 def _rejected(lines: list[str], march: str, workdir: Path) -> set[int]:
@@ -123,9 +169,14 @@ def inventory(binary: str | Path) -> Inventory:
     requires X iff it is rejected under FULL+noX (gas also disables everything that depends
     on X). This needs no hand-written dependency table, which proved unsafe: gas lets e.g.
     `+vaes` imply AVX2, so a single-extension intersection under-reported AVX2."""
+    return analyze(_disassemble(Path(binary)))
+
+
+def analyze(lines: list[str]) -> Inventory:
+    """Knock-out + sufficiency analysis of normalized instruction lines (see inventory())."""
     if shutil.which("as") is None:
         raise RuntimeError("ISA_INVENTORY_NO_ASSEMBLER")
-    lines = _disassemble(Path(binary))
+    lines = sorted(set(lines))
     with tempfile.TemporaryDirectory() as tmp:
         w = Path(tmp)
         exts, knockable, unsupported = _supported_extensions(w)

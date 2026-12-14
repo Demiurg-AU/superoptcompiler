@@ -14,6 +14,9 @@ from scripts.portability.owner_gate import INFORMATIONAL, REQUIRED, JunitError, 
 
 ROOT = Path(__file__).resolve().parents[1]
 IDS = ["tests.test_a::t1", "tests.test_a::t2"]
+CLS = [{"id": "tests.k::exec", "categories": ["T4", "T5", "T6"], "numeric": {"level": "N2"}},
+       {"id": "tests.k::dispatch", "categories": ["T7"], "numeric": None}]
+ALL_W = {k: "PASS" for k in ("B", "L", "C", "I", "K", "M", "N", "TEST_PASS")}
 
 
 def good():
@@ -21,7 +24,7 @@ def good():
         "committed_checksums": {"PORT-00": True, "PORT-01": True},
         "legacy_vs_new": {"legacy_require_cpu": "PASS", "new_evaluator": {"eligible": True}},
         "execution_witness": {"zmm_refs": 8, "rc": 0, "result_ok": True, "binary_sha256": "ab" * 32},
-        "production_kernels": {"registered": 71, "pass": 71, "still_held": 0, "missing": 0, "other": {}},
+        "witness": {"status": "RUN", "rows": {"tests.k::exec": {"witness": dict(ALL_W)}}},
         "engine_build": {"shared_target": False, "base_rc": 0, "base_binary_sha256": "cd" * 32},
         "pytest_branch": {"rc": 1, "junit_ok": True, "n_tests": 500},
         "pytest_base": {"rc": 1, "junit_ok": True, "n_tests": 498},
@@ -29,8 +32,12 @@ def good():
     }
 
 
+def ev(rep, f2p=None, cc=None):
+    return evaluate(rep, IDS, f2p, cc, CLS)
+
+
 def acc(rep):
-    return evaluate(rep, IDS)["OWNER_ACCEPTANCE"]["status"]
+    return ev(rep)["OWNER_ACCEPTANCE"]["status"]
 
 
 def test_valid_report_passes():
@@ -67,23 +74,28 @@ def _mut(path, value):
     ("extra_new_test", ("delta", "new_tests"), {**{i: "PASS" for i in IDS}, "tests.test_z::t": "PASS"}, "PREREGISTRATION"),
     ("new_test_skipped", ("delta", "new_tests"), {IDS[0]: "PASS", IDS[1]: "SKIP"}, "PREREGISTRATION"),
     ("no_delta", ("delta",), "NOT_TESTED", "REGRESSION"),
-    ("kernels_still_held", ("production_kernels", "still_held"), 71, "KERNEL_EXECUTION"),
-    ("kernels_none_pass", ("production_kernels", "pass"), 0, "KERNEL_EXECUTION"),
-    ("kernel_numeric_fail", ("production_kernels", "pass"), 70, "NUMERICAL_CORRECTNESS"),
-    ("no_kernel_witness", ("production_kernels",), KeyError, "KERNEL_EXECUTION"),
+    ("w_loaded_not_called", ("witness", "rows", "tests.k::exec", "witness", "C"), "FAIL", "KERNEL_EXECUTION"),
+    ("w_result_ignored_K", ("witness", "rows", "tests.k::exec", "witness", "K"), "FAIL", "KERNEL_EXECUTION"),
+    ("w_isa_not_executed", ("witness", "rows", "tests.k::exec", "witness", "I"), "FAIL", "KERNEL_EXECUTION"),
+    ("w_gdb_missing_scoped", ("witness", "rows", "tests.k::exec", "witness", "I"), "NOT_TESTED", "KERNEL_EXECUTION"),
+    ("w_side_effect_only_M", ("witness", "rows", "tests.k::exec", "witness", "M"), "FAIL", "NUMERICAL_EMPIRICAL"),
+    ("w_no_written_buffer", ("witness", "rows", "tests.k::exec", "witness", "M"), "NOT_TESTED", "NUMERICAL_EMPIRICAL"),
+    ("w_missing_row", ("witness", "rows", "tests.k::exec"), KeyError, "KERNEL_EXECUTION"),
+    ("w_not_run", ("witness",), {"status": "NOT_RUN", "why": "cpu"}, "KERNEL_EXECUTION"),
+    ("w_level_upgrade", ("numeric_claims",), {"tests.k::exec": "N3"}, "NUMERICAL_EMPIRICAL"),
     ("shared_rust_target_AUD005", ("engine_build", "shared_target"), True, "BUILD_INDEPENDENCE"),
     ("base_build_failed", ("engine_build", "base_rc"), 101, "BUILD_INDEPENDENCE"),
     ("no_build_record", ("engine_build",), KeyError, "BUILD_INDEPENDENCE"),
 ])
 def test_negative_control_never_passes(name, path, value, gate):
     r = _mut(path, value)
-    g = evaluate(r, IDS)
+    g = ev(r)
     assert g[gate]["status"] != "PASS", name
     assert g["OWNER_ACCEPTANCE"]["status"] != "PASS", name
 
 
 def test_empty_frozen_list_never_passes():
-    assert evaluate(good(), [])["OWNER_ACCEPTANCE"]["status"] != "PASS"
+    assert evaluate(good(), [], None, None, CLS)["OWNER_ACCEPTANCE"]["status"] != "PASS"
 
 
 def test_duplicate_junit_ids_rejected_AUD008(tmp_path):
@@ -103,7 +115,7 @@ def test_out_name_confined_AUD011():
 def test_frozen_id_list_matches_registered_files():
     frozen = json.loads((ROOT / "evidence/portability/OWNER-CHECK/expected-new-test-ids.json").read_text())
     files = set()
-    for st in ("PORT-00", "PORT-02", "PORT-02a", "PORT-02b", "PORT-02c"):
+    for st in ("PORT-00", "PORT-02", "PORT-02a", "PORT-02b", "PORT-02c", "PORT-02d"):
         files |= set(json.loads((ROOT / f"evidence/portability/{st}/expected-transitions.json").read_text())
                      ["expected_new_tests"]["files"])
     mods = {"tests/" + i.split("::")[0].split(".")[-1] + ".py" for i in frozen["ids"]}
@@ -112,11 +124,12 @@ def test_frozen_id_list_matches_registered_files():
 
 def test_required_set_is_explicit_and_complete():
     """One source of truth for the number of acceptance conditions (review of the 6-vs-7 slip)."""
-    g = evaluate(good(), IDS)
+    g = ev(good())
     assert len(REQUIRED) == 10 and len(set(REQUIRED)) == 10
     assert set(g) == set(REQUIRED) | set(INFORMATIONAL) | {"OWNER_ACCEPTANCE"}
     assert g["OWNER_ACCEPTANCE"]["required"] == list(REQUIRED)
-    assert all(g[k]["status"] == "NOT_APPLICABLE" and g[k]["required"] is False for k in INFORMATIONAL)
+    assert all(g[k]["status"] == "DEFERRED" and g[k]["required"] is False and g[k]["target_stage"]
+               for k in INFORMATIONAL)
 
 
 def test_production_kernel_list_is_the_frozen_baseline():
@@ -148,5 +161,60 @@ ALLOWED = ["tests.test_v02::t_z3"]
 def test_regression_allows_only_registered_fail_to_pass(trans, ok):
     r = good()
     r["delta"]["existing_transitions"] = trans
-    st = evaluate(r, IDS, ALLOWED)["REGRESSION"]["status"]
+    st = ev(r, ALLOWED)["REGRESSION"]["status"]
     assert (st == "PASS") == ok
+
+
+
+# ---- PORT-02d: cause-aware regressions ---------------------------------------------------
+from scripts.portability.owner_gate import cause_code, classify_transition  # noqa: E402
+
+RULES = json.loads((ROOT / "evidence/portability/PORT-02d/expected-transitions.json").read_text())["cause_rules"]["rules"]
+
+
+@pytest.mark.parametrize("text,code", [
+    ("RuntimeError: CPU_COMPATIBILITY_HOLD:UNSUPPORTED_CPU_MODEL:0", "CPU_CONTRACT_TIGERLAKE_ONLY"),
+    ("superoptc: ENV_CHECK_FAILED:ALIVE_TV_MISSING: x", "ENV_CHECK_FAILED:ALIVE_TV_MISSING"),
+    ("FileNotFoundError: [Errno 2] No such file or directory: 'clang-22'", "LLVM22_TOOL_MISSING"),
+    ("RuntimeError: Baseline verification failed", "BASELINE_VERIFICATION_FAILED"),
+    ("AssertionError: assert 'ABSTAIN' == 'PASS'", "VERIFIER_ABSTAIN"),
+    ("Command '[...]' returned non-zero exit status 3.", "CLI_EXIT_3_UNSPECIFIED"),
+    ("something\nE       KeyError: 'x'", "EXCEPTION:KeyError"),
+    ("", "UNCLASSIFIED"),
+])
+def test_cause_codes_are_stable(text, code):
+    assert cause_code(text, RULES) == code
+
+
+CC_ALLOWED = ["tests.m::masked"]
+
+
+@pytest.mark.parametrize("t,ok", [
+    ({"test": "tests.x::p", "from": "FAIL", "to": "FAIL", "from_cause": "A", "to_cause": "A"}, True),     # persistent
+    ({"test": "tests.x::p", "from": "FAIL", "to": "FAIL", "from_cause": "A", "to_cause": "B"}, False),    # unregistered cause change
+    ({"test": "tests.m::masked", "from": "FAIL", "to": "FAIL", "from_cause": "A", "to_cause": "B"}, True),
+    ({"test": "tests.x::p", "from": "FAIL", "to": "SKIP", "from_cause": "A", "to_cause": None}, False),   # masking
+    ({"test": "tests.m::masked", "from": "PASS", "to": "SKIP", "from_cause": None, "to_cause": None}, False),
+    ({"test": "tests.x::p", "from": "ERROR", "to": "ERROR", "from_cause": "A", "to_cause": "C"}, False),
+])
+def test_cause_aware_regression(t, ok):
+    r = good()
+    r["delta"]["existing_transitions"] = [t]
+    st = ev(r, [], CC_ALLOWED)["REGRESSION"]
+    assert (st["status"] == "PASS") == ok, st
+
+
+def test_transition_classes():
+    assert classify_transition("FAIL", "PASS", "A", None) == "FIX"
+    assert classify_transition("ERROR", "PASS", "A", None) == "ERROR_FIX"
+    assert classify_transition("PASS", "FAIL", None, "A") == "REGRESSION"
+    assert classify_transition("FAIL", "FAIL", "A", "A") == "PERSISTENT"
+    assert classify_transition("FAIL", "FAIL", "A", "B") == "CAUSE_CHANGE"
+    assert classify_transition("FAIL", "SKIP", "A", None) == "MASKING"
+    assert classify_transition("PASS", "MISSING", None, None) == "LOST"
+
+
+def test_t7_only_test_needs_no_execution_witness():
+    """A dispatch-only test (T7) must not be required to execute a kernel (auditor item 3)."""
+    g = ev(good())
+    assert "tests.k::dispatch" not in g["KERNEL_EXECUTION"]["detail"]["per_test"]
