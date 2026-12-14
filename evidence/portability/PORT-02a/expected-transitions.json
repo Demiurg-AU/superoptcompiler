@@ -1,0 +1,14 @@
+{
+ "task": "PORT-02a: owner-check gate hardening (response to external audit AUD-001..012 of d3ee0d0)",
+ "base": "port/02-next @ 4ab878a",
+ "preregistered_before": "any change to scripts/portability/owner_native_check.py or tests/test_portx_isa_inventory.py in PORT-02a",
+ "planned_changes": [
+  "scripts/portability/owner_gate.py: pure gate evaluator, separate statuses (DISPATCH_AGREEMENT, NATIVE_ELIGIBILITY, NATIVE_EXECUTION, REGRESSION, PREREGISTRATION, EVIDENCE_INTEGRITY)",
+  "scripts/portability/owner_native_check.py: immutable RUN-* dirs, fail-fast checksums, pytest rc/junit completeness, raw junit+logs kept, try/finally worktree cleanup, out-name confined, auto-detected environment, engine-artifact sharing only if engine/ sources identical, native AVX-512 execution witness",
+  "evidence/portability/OWNER-CHECK/expected-new-test-ids.json: exact frozen test-id list for the owner run",
+  "tests/test_portx_isa_inventory.py: replace the old-binutils SKIP by an assertion path (PORT-02 required PASS for every new test)"
+ ],
+ "expected_existing_tests": {"rule": "every test present at 4ab878a keeps its status", "fail_to_pass": [], "pass_to_fail": []},
+ "expected_new_tests": {"files": ["tests/test_port_owner_gate.py"], "expected_status": "PASS for every test; SKIP counts as failure"},
+ "note": "test_portx_isa_inventory::test_unknown_extension_fails_closed keeps its id; on binutils >= 2.40 it stays PASS, on 2.38 it changes SKIP -> PASS (that is the intended correction)"
+}
