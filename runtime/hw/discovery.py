@@ -44,7 +44,8 @@ _B = {
                      14: "avx512_vpopcntdq", 22: "rdpid", 27: "movdiri", 28: "movdir64b"},
              "edx": {8: "avx512_vp2intersect", 22: "amx_bf16", 23: "avx512_fp16",
                      24: "amx_tile", 25: "amx_int8"}},
-    "l7s1": {"eax": {4: "avx_vnni", 5: "avx512_bf16"}},
+    # 7.1:EDX[19] AVX10 (Intel AVX10 spec, Table 2-1); 7.1:EDX[21] APX_F
+    "l7s1": {"eax": {4: "avx_vnni", 5: "avx512_bf16"}, "edx": {19: "avx10", 21: "apx_f"}},
     "lds1": {"eax": {0: "xsaveopt", 1: "xsavec", 3: "xsaves"}},
     "le1": {"ecx": {0: "lahf_lm", 5: "abm", 8: "3dnowprefetch"}},
 }
@@ -54,11 +55,13 @@ _REG = {"eax": 0, "ebx": 1, "ecx": 2, "edx": 3}
 XCR0_SSE, XCR0_AVX = 1 << 1, 1 << 2
 XCR0_AVX512 = (1 << 5) | (1 << 6) | (1 << 7)      # opmask, ZMM_Hi256, Hi16_ZMM
 XCR0_AMX = (1 << 17) | (1 << 18)                    # XTILECFG, XTILEDATA
+XCR0_APX = 1 << 19                                  # APX extended GPRs (state component 19)
 
 # Features whose instructions need OS-enabled register state; cleared if XCR0 lacks it.
 _NEEDS_AVX_STATE = {"avx", "avx2", "fma", "f16c", "vaes", "vpclmulqdq", "avx_vnni"}
-_NEEDS_AVX512_STATE_PREFIX = "avx512"
+_NEEDS_AVX512_STATE_PREFIX = "avx512"  # kept for readers; see _NEEDS_AVX512_STATE_PREFIXES
 _NEEDS_AMX_STATE_PREFIX = "amx_"
+_NEEDS_AVX512_STATE_PREFIXES = ("avx512", "avx10")   # AVX10 needs XCR0 bits 1,2,5,6,7
 
 
 @dataclass(frozen=True)
@@ -89,6 +92,10 @@ def decode_x86(raw: dict, *, source: str, amx_permission: str = "UNAVAILABLE") -
         for reg, bits in regs.items():
             word = vals[_REG[reg]]
             feats.update(name for bit, name in bits.items() if (word >> bit) & 1)
+    if "avx10" in feats:
+        version = ((raw.get("l24") or [0, 0, 0, 0])[1]) & 0xFF
+        # AVX10.N includes every earlier version; version 0 would be a malformed leaf -> no level
+        feats.update(f"avx10.{v}" for v in range(1, version + 1))
     xcr0 = None
     if raw.get("osxsave"):
         lo, hi = raw.get("xcr0", [0, 0])
@@ -96,9 +103,11 @@ def decode_x86(raw: dict, *, source: str, amx_permission: str = "UNAVAILABLE") -
     enabled = set(feats)
     if xcr0 is None or (xcr0 & (XCR0_SSE | XCR0_AVX)) != (XCR0_SSE | XCR0_AVX):
         enabled -= _NEEDS_AVX_STATE
-        enabled = {f for f in enabled if not f.startswith(_NEEDS_AVX512_STATE_PREFIX)}
+        enabled = {f for f in enabled if not f.startswith(_NEEDS_AVX512_STATE_PREFIXES)}
     if xcr0 is None or (xcr0 & XCR0_AVX512) != XCR0_AVX512:
-        enabled = {f for f in enabled if not f.startswith(_NEEDS_AVX512_STATE_PREFIX)}
+        enabled = {f for f in enabled if not f.startswith(_NEEDS_AVX512_STATE_PREFIXES)}
+    if xcr0 is None or not (xcr0 & XCR0_APX):
+        enabled.discard("apx_f")
     if xcr0 is None or (xcr0 & XCR0_AMX) != XCR0_AMX:
         enabled = {f for f in enabled if not f.startswith(_NEEDS_AMX_STATE_PREFIX)}
     elif amx_permission != "GRANTED":

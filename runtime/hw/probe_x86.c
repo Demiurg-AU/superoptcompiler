@@ -31,6 +31,7 @@ int main(void) {
     leaf(7, 0, max_std, "l7s0", &first);
     leaf(7, 1, max_std, "l7s1", &first);
     leaf(0xD, 1, max_std, "lds1", &first);
+    leaf(0x24, 0, max_std, "l24", &first);   /* AVX10 version (EBX[7:0]) */
     leaf(0x80000001u, 0, max_ext, "le1", &first);
     unsigned osxsave = 0;
     if (max_std >= 1) { __cpuid(1, a, b, c, d); osxsave = (c >> 27) & 1u; }
