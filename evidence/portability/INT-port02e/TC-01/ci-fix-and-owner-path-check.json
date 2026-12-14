@@ -1,0 +1,18 @@
+{
+ "what": "follow-up to the TC-01 gate (gate-result.json unchanged)",
+ "ci_failure": {
+  "runs": [
+   "49407714516 (TC-01 commit)",
+   "49408241308 (S07-F03/F04 prereg commit)"
+  ],
+  "symptom": "tests/test_int_tc01_toolchain.py: 2 FAIL on ubuntu-22.04/24.04",
+  "cause": "the TEST took shutil.which('clang') as its known-good clang; CI prepends Lean's bin to PATH, so it got Lean's header-less clang - the defect TC-01 is about, now seen on GitHub runners too",
+  "fix": "test locates a fit clang independently (compiles <stddef.h>); production code unchanged; assertions unchanged"
+ },
+ "owner_like_path_check": {
+  "setup": "PATH=/opt/lean/bin:$PATH (Lean bundled clang first), tests/test_stage04..07",
+  "at 1f560f6 (B)": "46 failed, 4 passed in 20.10s",
+  "at integration/port02e after S07-F03/F04": "15 failed, 35 passed in 24.71s",
+  "reading": "31 stage tests that failed only because Lean's clang was chosen now run; the 15 remaining failures = 13 preregistered unproven-claim tests (S07-F03/F04) + 2 pre-existing (alive2/llvm-22 missing)"
+ }
+}

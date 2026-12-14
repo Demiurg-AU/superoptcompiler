@@ -25,7 +25,27 @@ from runtime.toolchain_contract import (
 )
 from runtime.universal_kernel import ComputeKernelSpec, compile_and_certify_kernel
 
-REAL_CLANG = shutil.which("clang") or shutil.which("clang-18")
+def _fit_clang() -> str | None:
+    """A clang that really compiles against system headers, found independently of the code under test.
+    (On CI, Lean's bundled header-less clang is first in PATH - the very case TC-01 is about.)"""
+    import glob
+    import subprocess
+    import tempfile
+    cands = [os.path.join(d, n) for d in os.environ.get("PATH", "").split(os.pathsep) if d
+             for n in ("clang", "clang-18", "clang-17", "clang-16", "clang-15", "clang-14")]
+    cands += sorted(glob.glob("/usr/lib/llvm-*/bin/clang"), reverse=True)
+    with tempfile.TemporaryDirectory() as td:
+        src = Path(td) / "p.c"
+        src.write_text("#include <stddef.h>\nint main(void){ return (int)sizeof(size_t) - 8; }\n")
+        for c in cands:
+            if os.path.isfile(c) and os.access(c, os.X_OK):
+                r = subprocess.run([c, str(src), "-o", str(Path(td) / "p")], capture_output=True)
+                if r.returncode == 0:
+                    return c
+    return None
+
+
+REAL_CLANG = _fit_clang()
 
 
 def _tool(d: Path, name: str, body: str) -> Path:
