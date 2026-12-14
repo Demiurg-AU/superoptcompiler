@@ -27,7 +27,7 @@ jobs:
         run: |
           PYTHONPATH=. python3 -m pytest -v -rs \
             tests/test_port01_hw_contract.py tests/test_port02_paths.py \
-            tests/test_portx_avx10_apx.py tests/test_portx_dispatch_lean_bridge.py tests/test_port_owner_gate.py \
+            tests/test_portx_avx10_apx.py tests/test_portx_dispatch_lean_bridge.py \
             tests/test_portx_isa_inventory.py tests/test_port_owner_gate.py
       - name: Evidence (native runner; QEMU not installed -> NOT_TESTED entries)
         run: |
