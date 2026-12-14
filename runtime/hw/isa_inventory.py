@@ -5,7 +5,8 @@ whether it still assembles when one extension X is knocked out of the full set
 (`-march=generic64+<all>+noX`). Rejected -> the instruction requires X. Batched: one
 assembler run per X for all instructions (error lines -> rejected).
 
-Fail-closed: an instruction no single X accepts is UNKNOWN and the inventory is marked
+Fail-closed: an instruction no single X accepts, or one that does not assemble under
+exactly its attributed extensions (sufficiency witness), is UNKNOWN and the inventory is marked
 incomplete; callers must then keep the artifact's previous restriction (PORT-R13).
 Output uses Linux /proc/cpuinfo flag names, like runtime.hw.discovery.
 """
@@ -153,6 +154,22 @@ def inventory(binary: str | Path) -> Inventory:
                 if len(c) == 1:
                     needs[i].add(GAS2LINUX[c[0]])
                     method[i] = "single_extension_fallback"
+        # Sufficiency witness (closes an under-reporting hole found by a negative control):
+        # knock-out only proves NECESSITY of each found extension. If the table lacks an
+        # extension E that some other table entry implies in gas, an E-instruction would be
+        # reported as needing only E's prerequisites. So every attributed instruction must
+        # assemble under generic64 + exactly its attributed extensions; otherwise UNKNOWN.
+        lin2gas = {v: k for k, v in GAS2LINUX.items()}
+        groups: dict[frozenset, list[int]] = {}
+        for i, names in needs.items():
+            if names:
+                groups.setdefault(frozenset(names), []).append(i)
+        for names, idx in groups.items():
+            march = "generic64+" + "+".join(sorted(lin2gas[n] for n in names))
+            rej = _rejected([lines[i] for i in idx], march, w)
+            for k in rej:
+                needs[idx[k]] = set()
+                method[idx[k]] = "insufficient"
     per, req = {}, set()
     for i, names in sorted(needs.items()):
         if not names:   # rejected by baseline, accepted by FULL, but no single knock-out rejects it

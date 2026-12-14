@@ -73,11 +73,11 @@ def main() -> None:
                          "evidence and its SHA256SUMS are not overwritten")
     ap.add_argument("--env-label", required=True,
                     help='e.g. "NATIVE (owner Tiger Lake, WSL2)"')
-    ap.add_argument("--overwrite-committed", action="store_true")
     args = ap.parse_args()
     out = args.out
-    if out.resolve() == OUT.resolve() and (OUT / "SHA256SUMS").exists() and not args.overwrite_committed:
-        sys.exit("refusing to overwrite committed PORT-01 evidence; pass --out <new dir>")
+    # evidence directories are write-once (external audit AUD-002): no override flag
+    if out.exists() and any(out.iterdir()):
+        sys.exit(f"refusing to write into non-empty evidence directory {out}; use a new --out")
     out.mkdir(parents=True, exist_ok=True)
     tmp = Path(tempfile.mkdtemp(prefix="port01-"))
     qemu = shutil.which("qemu-x86_64")

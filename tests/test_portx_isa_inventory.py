@@ -49,12 +49,21 @@ def test_march_tigerlake_object_needs_less_than_march(tmp_path):
     assert "avx512_vp2intersect" not in inv.required
 
 
-def test_unknown_extension_fails_closed(tmp_path):
+def test_unknown_extension_fails_closed(tmp_path, monkeypatch):
+    """An instruction whose extension is not in the known table must be UNKNOWN.
+    No SKIP (PORT-02 requires PASS for every new test): on binutils that cannot assemble
+    AVX-VNNI-INT8 the same property is checked with AVX2 removed from the table."""
     s, o = tmp_path / "u.s", tmp_path / "u.o"
     s.write_text("vpdpbssd %ymm1,%ymm2,%ymm3\n")        # AVX-VNNI-INT8: not in the known table
     if subprocess.run(["as", "--64", str(s), "-o", str(o)], capture_output=True).returncode != 0:
-        pytest.skip("assembler too old for AVX-VNNI-INT8")
-    inv = inventory(o)
+        import runtime.hw.isa_inventory as m
+        table = {k: v for k, v in m.GAS2LINUX.items() if k != "avx2"}
+        monkeypatch.setattr(m, "GAS2LINUX", table)
+        s.write_text("vpaddd %ymm1,%ymm2,%ymm3\n")      # needs AVX2, now unknown to the table
+        subprocess.run(["as", "--64", str(s), "-o", str(o)], check=True)
+        inv = m.inventory(o)
+    else:
+        inv = inventory(o)
     assert not inv.complete and inv.unknown
 
 
@@ -98,3 +107,27 @@ def test_binutils_238_like_no_knockout_is_exact_or_fail_closed(monkeypatch, tmp_
     # popcnt is also accepted by +sse4.2 alone in gas -> ambiguous -> must be UNKNOWN
     # (inventory incomplete, caller keeps old restriction), never silently dropped.
     assert "popcnt" in r.required or ("popcntq %rdi,%rax" in r.unknown and not r.complete)
+
+
+MIXED = (".text\n popcnt %rdi,%rax\n gf2p8mulb %xmm1,%xmm0\n vpaddd %ymm1,%ymm2,%ymm3\n"
+         " vpaddd %zmm1,%zmm2,%zmm3\n vp2intersectd %zmm1,%zmm2,%k2\n ret\n")
+
+
+def test_missing_table_entry_cannot_under_report(monkeypatch, tmp_path):
+    """Regression for the hole found by a negative control: with avx2 absent from the table,
+    gas still lets vaes/avx512* imply AVX2, and knock-out alone attributed vpaddd ymm to
+    'avx' only. The sufficiency witness must turn that into UNKNOWN."""
+    import runtime.hw.isa_inventory as m
+    s, o = tmp_path / "m.s", tmp_path / "m.o"
+    s.write_text(MIXED)
+    subprocess.run(["as", "--64", "-o", str(o), str(s)], check=True)
+    full = dict(m.GAS2LINUX)
+    ref = m.inventory(o)
+    assert ref.complete
+    for x in ("avx2", "avx512f", "avx512_vp2intersect", "gfni", "popcnt", "avx512vl"):
+        monkeypatch.setattr(m, "GAS2LINUX", {k: v for k, v in full.items() if k != x})
+        r = m.inventory(o)
+        if r.complete:   # only allowed loss: x itself, and only where gas implies it from what remains
+            assert ref.required - r.required <= {full[x]}, (x, sorted(r.required))
+        else:
+            assert r.unknown

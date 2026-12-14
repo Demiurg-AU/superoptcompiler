@@ -1,83 +1,174 @@
-"""Owner-side native check of PORT-00/PORT-01 (e.g. on the original Tiger Lake).
+"""Owner-side native check of the portability branch (e.g. on the original Tiger Lake).
 
-Read-only towards committed evidence; installs nothing. Writes only into
-evidence/portability/<--out-name>/ (default PORT-01-native-owner).
+Read-only towards committed evidence; installs nothing. Every run writes a NEW directory
+evidence/portability/<out-name>/RUN-<utc>-<pid>/ and refuses to reuse one (AUD-002).
 
-    python3 scripts/portability/owner_native_check.py --env-label "NATIVE (owner Tiger Lake, WSL2)"
+    python3 scripts/portability/owner_native_check.py --env-label "NATIVE owner Tiger Lake, WSL2"
 
 Steps
- 1. verify committed SHA256SUMS of PORT-00 and PORT-01
- 2. run port01_evidence.py into the new directory (native + whatever QEMU exists)
- 3. legacy contract vs new evaluator must agree on this machine
- 4. full pytest on this branch AND on the pre-PORT base commit (git worktree) ->
-    per-test delta; expected: 0 transitions on existing tests, 22 new tests PASS
- 5. list the AVX-512 kernel tests that PASS on both (they execute native code and
-    assert results) -> witness of actual execution, not only of eligibility
+ 1. verify committed SHA256SUMS of all earlier stages; stop at once on mismatch (AUD-007)
+ 2. auto-detect the environment (CPU model, hypervisor flag, WSL, kernel, OS); --env-label
+    is only a description (AUD-012)
+ 3. port01_evidence.py into the run directory
+ 4. legacy require_cpu() vs new evaluator; on the owner machine BOTH must allow (AUD-001)
+ 5. native AVX-512 execution witness: build a kernel with -march=tigerlake, check zmm in the
+    binary, run it, compare with the scalar result, record the binary hash (AUD-004)
+ 6. full pytest on this branch AND on the pre-PORT base commit; raw junit + logs kept
+    (AUD-009); rc/junit completeness checked (AUD-006); worktree removed in finally (AUD-010);
+    the Rust build dir is shared only if engine/ sources are identical (AUD-005)
+ 7. gate: scripts/portability/owner_gate.py against the FROZEN list of new test ids
+    evidence/portability/OWNER-CHECK/expected-new-test-ids.json (AUD-003)
 """
 from __future__ import annotations
 
 import argparse
+import datetime as dt
 import hashlib
 import json
 import os
+import platform
+import re
+import shutil
 import subprocess
 import sys
 import tempfile
-import xml.etree.ElementTree as ET
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 EV = ROOT / "evidence" / "portability"
 BASE_COMMIT = "8e463b9"
+STAGES = ("PORT-00", "PORT-01", "PORT-02", "PORT-02a", "OWNER-CHECK")
+FROZEN = EV / "OWNER-CHECK" / "expected-new-test-ids.json"
+_NAME = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$")
+
+sys.path.insert(0, str(ROOT))
+from scripts.portability.owner_gate import JunitError, evaluate, statuses  # noqa: E402
 
 
 def sh(cmd, cwd=ROOT, **kw):
     return subprocess.run(cmd, cwd=cwd, capture_output=True, text=True, **kw)
 
 
-def statuses(junit: Path) -> dict[str, str]:
-    out = {}
-    for tc in ET.parse(junit).iter("testcase"):
-        st = "PASS"
-        for tag, s in (("failure", "FAIL"), ("error", "ERROR"), ("skipped", "SKIP")):
-            if tc.find(tag) is not None:
-                st = s
-                break
-        out[f"{tc.get('classname')}::{tc.get('name')}"] = st
-    return out
+def sha256(p: Path) -> str:
+    return hashlib.sha256(p.read_bytes()).hexdigest()
 
 
-def pytest(cwd: Path, junit: Path) -> dict:
+def environment() -> dict:
+    info: dict = {"machine": platform.machine(), "kernel": platform.release(), "python": platform.python_version()}
+    try:
+        cpu = Path("/proc/cpuinfo").read_text()
+        for key in ("vendor_id", "cpu family", "model", "model name", "microcode"):
+            m = re.search(rf"^{key}\s*:\s*(.*)$", cpu, re.M)
+            info[key.replace(" ", "_")] = m.group(1).strip() if m else None
+        flags = re.search(r"^flags\s*:\s*(.*)$", cpu, re.M)
+        info["hypervisor_flag"] = bool(flags and " hypervisor" in f" {flags.group(1)}")
+    except OSError:
+        info["cpuinfo"] = "unreadable"
+    info["wsl"] = "microsoft" in platform.release().lower()
+    try:
+        osr = Path("/etc/os-release").read_text()
+        m = re.search(r'^PRETTY_NAME="?(.*?)"?$', osr, re.M)
+        info["os"] = m.group(1) if m else None
+    except OSError:
+        info["os"] = None
+    return info
+
+
+KERNEL_C = r"""
+#include <stdio.h>
+#include <immintrin.h>
+int main(void){
+  int a[64], b[64], c[64]; long s = 0, ref = 0;
+  for (int i = 0; i < 64; i++){ a[i] = i * 7 - 100; b[i] = 3 * i + 1; }
+  for (int i = 0; i < 64; i += 16){
+    __m512i x = _mm512_loadu_si512(a + i), y = _mm512_loadu_si512(b + i);
+    _mm512_storeu_si512(c + i, _mm512_add_epi32(x, y));
+  }
+  for (int i = 0; i < 64; i++){ s += c[i]; ref += (long)a[i] + b[i]; }
+  printf("%ld %ld\n", s, ref);
+  return s == ref ? 0 : 3;
+}
+"""
+
+
+def execution_witness(work: Path) -> dict:
+    """Witness that the CPU really executed AVX-512: zmm in the binary + correct result."""
+    cc = shutil.which("gcc") or shutil.which("cc")
+    if not cc or platform.machine() not in ("x86_64", "AMD64"):
+        return {}
+    src, exe = work / "zmm_kernel.c", work / "zmm_kernel"
+    src.write_text(KERNEL_C)
+    b = sh([cc, "-O2", "-march=tigerlake", str(src), "-o", str(exe)])
+    if b.returncode != 0:
+        return {"build_rc": b.returncode, "error": b.stderr[-300:], "zmm_refs": 0, "rc": None, "result_ok": False}
+    od = sh(["objdump", "-d", str(exe)]).stdout if shutil.which("objdump") else ""
+    r = sh([str(exe)], timeout=30)
+    parts = r.stdout.split()
+    return {"compiler": cc, "flags": "-O2 -march=tigerlake", "binary_sha256": sha256(exe),
+            "zmm_refs": od.count("%zmm"), "rc": r.returncode, "stdout": r.stdout.strip(),
+            "result_ok": len(parts) == 2 and parts[0] == parts[1] and r.returncode == 0,
+            "note": "rc -4 / SIGILL means the CPU or OS cannot execute AVX-512"}
+
+
+def run_pytest(cwd: Path, run_dir: Path, tag: str) -> tuple[dict, dict]:
+    junit = run_dir / f"{tag}.junit.xml"
     env = dict(os.environ, PYTHONPATH=str(cwd))
-    p = subprocess.run([sys.executable, "-m", "pytest", "-q", "tests", "-p", "no:cacheprovider",
-                        f"--junitxml={junit}"], cwd=cwd, env=env, capture_output=True, text=True,
-                       timeout=3600)
-    return {"rc": p.returncode, "tail": p.stdout.strip().splitlines()[-1:] if p.stdout else []}
+    try:
+        p = subprocess.run([sys.executable, "-m", "pytest", "-q", "tests", "-p", "no:cacheprovider",
+                            f"--junitxml={junit}"], cwd=cwd, env=env, capture_output=True, text=True,
+                           timeout=3600)
+        rc, out, err = p.returncode, p.stdout, p.stderr
+    except subprocess.TimeoutExpired as e:
+        rc, out, err = "TIMEOUT", str(e.stdout or ""), str(e.stderr or "")
+    (run_dir / f"{tag}.stdout.log").write_text(out)
+    (run_dir / f"{tag}.stderr.log").write_text(err)
+    meta: dict = {"rc": rc, "tail": out.strip().splitlines()[-1:] if out else []}
+    st: dict = {}
+    try:
+        st = statuses(junit)
+        meta.update(junit_ok=True, n_tests=len(st))
+    except (OSError, JunitError, Exception) as e:  # noqa: BLE001 - any parse failure invalidates the run
+        meta.update(junit_ok=False, junit_error=str(e)[:200], n_tests=0)
+    return meta, st
 
 
-def main() -> None:
+def verify_committed() -> dict:
+    res = {}
+    for stage in STAGES:
+        d = EV / stage
+        if (d / "SHA256SUMS").exists():
+            res[stage] = sh(["sha256sum", "-c", "--quiet", "SHA256SUMS"], cwd=d).returncode == 0
+    return res
+
+
+def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--env-label", required=True)
+    ap.add_argument("--env-label", required=True, help="free-text description; not evidence by itself")
     ap.add_argument("--out-name", default="PORT-01-native-owner")
     ap.add_argument("--skip-base-run", action="store_true",
-                    help="only if the base commit cannot be checked out; the delta is then NOT_TESTED")
+                    help="only if the base commit cannot be checked out; REGRESSION is then NOT_TESTED")
     a = ap.parse_args()
-    out = EV / a.out_name
-    out.mkdir(parents=True, exist_ok=True)
-    rep: dict = {"env_label": a.env_label, "head": sh(["git", "rev-parse", "HEAD"]).stdout.strip()}
+    if not _NAME.match(a.out_name):                                    # AUD-011
+        ap.error("--out-name must be a plain directory name ([A-Za-z0-9._-], no '/', no '..')")
+    stamp = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+    run_dir = EV / a.out_name / f"RUN-{stamp}-{os.getpid()}"
+    run_dir.mkdir(parents=True, exist_ok=False)                       # AUD-002
 
-    # 1
-    rep["committed_checksums"] = {
-        st: sh(["sha256sum", "-c", "--quiet", "SHA256SUMS"], cwd=EV / st).returncode == 0
-        for st in ("PORT-00", "PORT-01")}
+    rep: dict = {"env_label": a.env_label, "env_detected": environment(),
+                 "head": sh(["git", "rev-parse", "HEAD"]).stdout.strip(),
+                 "worktree_dirty": bool(sh(["git", "status", "--porcelain", "--untracked-files=no"]).stdout.strip()),
+                 "frozen_new_ids_sha256": sha256(FROZEN) if FROZEN.exists() else None}
 
-    # 2
-    ev = sh([sys.executable, "scripts/portability/port01_evidence.py", "--out", str(out),
+    rep["committed_checksums"] = verify_committed()                    # AUD-007: fail fast
+    frozen = json.loads(FROZEN.read_text())["ids"] if FROZEN.exists() else []
+    if not rep["committed_checksums"] or not all(rep["committed_checksums"].values()) or not frozen:
+        rep["aborted"] = "EVIDENCE_INTEGRITY: committed checksums mismatch or frozen id list missing"
+        return finish(run_dir, rep, frozen)
+
+    ev = sh([sys.executable, "scripts/portability/port01_evidence.py", "--out", str(run_dir / "port01"),
              "--env-label", a.env_label], timeout=1800)
     rep["evidence_run"] = {"rc": ev.returncode, "stderr_tail": ev.stderr.strip().splitlines()[-3:]}
 
-    # 3
-    sys.path.insert(0, str(ROOT))
     from runtime.cpu_contract import require_cpu  # noqa: PLC0415
     from runtime.hw.discovery import discover  # noqa: PLC0415
     from runtime.hw.dispatch import eligible  # noqa: PLC0415
@@ -90,60 +181,57 @@ def main() -> None:
     h = discover()
     d = eligible(REGISTRY["legacy_tigerlake_native"], h, None)
     rep["legacy_vs_new"] = {"legacy_require_cpu": legacy, "new_evaluator": d.to_json(),
-                            "family_model": [h.family, h.model],
-                            "agree": (legacy == "PASS") == d.eligible}
+                            "family_model": [h.family, h.model]}
 
-    # 4
-    with tempfile.TemporaryDirectory(prefix="superopt-base-") as tmp:
-        after_x = Path(tmp) / "after.xml"
-        rep["pytest_branch"] = pytest(ROOT, after_x)
-        after = statuses(after_x)
-        if a.skip_base_run:
-            rep["delta"] = "NOT_TESTED"
-        else:
-            wt = Path(tmp) / "base"
+    with tempfile.TemporaryDirectory(prefix="superopt-exec-") as tmp:
+        rep["execution_witness"] = execution_witness(Path(tmp))
+
+    rep["pytest_branch"], after = run_pytest(ROOT, run_dir, "branch")
+    if a.skip_base_run:
+        rep["delta"] = "NOT_TESTED"
+    else:
+        tmp = Path(tempfile.mkdtemp(prefix="superopt-base-"))
+        wt = tmp / "base"
+        try:
             r = sh(["git", "worktree", "add", "--detach", str(wt), BASE_COMMIT])
             if r.returncode != 0:
                 rep["delta"] = {"status": "NOT_TESTED", "why": r.stderr.strip()[-300:]}
             else:
+                same_engine = sh(["git", "diff", "--quiet", BASE_COMMIT, "HEAD", "--", "engine/"]).returncode == 0
                 tgt = ROOT / "engine/egraph/target"
-                if tgt.exists() and not (wt / "engine/egraph/target").exists():
+                rep["engine_build_shared"] = bool(same_engine and tgt.exists())   # AUD-005
+                if rep["engine_build_shared"]:
                     os.symlink(tgt, wt / "engine/egraph/target")
-                base_x = Path(tmp) / "base.xml"
-                rep["pytest_base"] = pytest(wt, base_x)
-                base = statuses(base_x)
-                sh(["git", "worktree", "remove", "--force", str(wt)])
+                elif shutil.which("cargo") and (wt / "engine/egraph/Cargo.toml").exists():
+                    sh(["cargo", "build", "--release", "-q"], cwd=wt / "engine/egraph", timeout=1800)
+                rep["pytest_base"], base = run_pytest(wt, run_dir, "baseline")
                 trans = [{"test": t, "from": s, "to": after.get(t, "MISSING")}
                          for t, s in base.items() if after.get(t) != s]
-                new = {t: s for t, s in after.items() if t not in base}
-                # 5
-                native_kernel_tests = sorted(t for t, s in base.items()
-                                             if "avx512" in t.lower() and s == "PASS" and after.get(t) == "PASS")
                 rep["delta"] = {
-                    "base_counts": {s: list(base.values()).count(s) for s in set(base.values())},
-                    "branch_counts": {s: list(after.values()).count(s) for s in set(after.values())},
+                    "base_counts": {s: list(base.values()).count(s) for s in sorted(set(base.values()))},
+                    "branch_counts": {s: list(after.values()).count(s) for s in sorted(set(after.values()))},
                     "existing_transitions": trans,
-                    "new_tests": new,
-                    "matches_preregistration": not trans and bool(new)
-                                               and all(v == "PASS" for v in new.values()),
-                    "avx512_kernel_tests_pass_on_both": native_kernel_tests,
+                    "new_tests": {t: s for t, s in after.items() if t not in base},
                 }
+        finally:                                                       # AUD-010
+            rm = sh(["git", "worktree", "remove", "--force", str(wt)]) if wt.exists() else None
+            sh(["git", "worktree", "prune"])
+            rep["worktree_cleanup"] = "ok" if rm is None or rm.returncode == 0 else rm.stderr.strip()[-200:]
+            shutil.rmtree(tmp, ignore_errors=True)
+    return finish(run_dir, rep, frozen)
 
-    ok = (all(rep["committed_checksums"].values()) and rep["evidence_run"]["rc"] == 0
-          and rep["legacy_vs_new"]["agree"]
-          and isinstance(rep.get("delta"), dict) and rep["delta"].get("matches_preregistration", False))
-    rep["verdict"] = "PASS" if ok else "CHECK_REQUIRED"
-    (out / "owner-check.json").write_text(json.dumps(rep, indent=2) + "\n")
-    lines = [f"{hashlib.sha256(p.read_bytes()).hexdigest()}  {p.name}" for p in sorted(out.glob("*.json"))]
-    (out / "SHA256SUMS").write_text("\n".join(lines) + "\n")
-    summary = {k: rep[k] for k in ("verdict", "committed_checksums", "legacy_vs_new")}
-    if isinstance(rep.get("delta"), dict):
-        summary["delta"] = {k: rep["delta"].get(k) for k in ("base_counts", "branch_counts", "matches_preregistration")}
-        summary["delta"]["transitions"] = len(rep["delta"].get("existing_transitions", []))
-        summary["delta"]["avx512_kernel_tests_pass_on_both"] = len(rep["delta"].get("avx512_kernel_tests_pass_on_both", []))
-    print(json.dumps(summary, indent=1))
-    print(f"\nevidence: {out.relative_to(ROOT)}")
+
+def finish(run_dir: Path, rep: dict, frozen: list[str]) -> int:
+    rep["gate"] = evaluate(rep, frozen)
+    rep["verdict"] = rep["gate"]["OWNER_ACCEPTANCE"]["status"]
+    (run_dir / "owner-check.json").write_text(json.dumps(rep, indent=2) + "\n")
+    files = sorted(p for p in run_dir.rglob("*") if p.is_file() and p.name != "SHA256SUMS")
+    (run_dir / "SHA256SUMS").write_text(
+        "".join(f"{sha256(p)}  {p.relative_to(run_dir)}\n" for p in files))
+    print(json.dumps({k: v["status"] for k, v in rep["gate"].items()}, indent=1))
+    print(f"\nevidence: {run_dir.relative_to(ROOT)}")
+    return 0 if rep["verdict"] == "PASS" else 1
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())
