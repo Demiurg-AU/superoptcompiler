@@ -38,6 +38,9 @@ def main():
 
     commands.add_parser("status")
 
+    tc_cmd = commands.add_parser("toolchain-status")
+    tc_cmd.add_argument("--strict-manifest", action="store_true")
+
     commands.add_parser("test")
 
     compile_cmd = commands.add_parser(
@@ -283,7 +286,10 @@ def main():
 
     try:
 
-        if args.command == "status":
+        if args.command == "toolchain-status":
+            from runtime.toolchain_contract import evaluate_toolchain_contract
+            result = evaluate_toolchain_contract(enforce_manifest_hashes=bool(getattr(args, "strict_manifest", False)))
+        elif args.command == "status":
 
             head = provenance()["source_commit"]
 

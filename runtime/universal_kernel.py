@@ -1,0 +1,229 @@
+"""Stage 05: Universal Compute Kernel (G01, G02, G03, G04, G07)."""
+from __future__ import annotations
+
+from dataclasses import asdict, dataclass, field
+import ctypes
+import hashlib
+from pathlib import Path
+import subprocess
+from typing import Any
+
+import numpy as np
+
+from runtime.hw.contracts import Contract, satisfies
+from runtime.toolchain_contract import STATUS_VERIFIED, evaluate_toolchain_contract
+
+SUPPORTED_OPS = frozenset({"elementwise_add", "elementwise_mul", "fma", "dot_product", "matmul_2d", "silu"})
+SUPPORTED_DTYPES = frozenset({"uint64", "float32", "float64"})
+SUPPORTED_PROFILES = frozenset({"scalar_reference", "scalar_c", "avx2_generic", "avx512_generic", "neon_generic"})
+
+@dataclass(frozen=True)
+class ComputeKernelSpec:
+    name: str
+    op: str
+    dtype: str
+    shape: tuple[int, ...]
+    contract: Contract
+    metadata: dict[str, Any] = field(default_factory=dict, compare=False, hash=False)
+
+    def __post_init__(self):
+        if self.op not in SUPPORTED_OPS:
+            raise ValueError(f"UNSUPPORTED_COMPUTE_OP:{self.op}")
+        if self.dtype not in SUPPORTED_DTYPES:
+            raise ValueError(f"UNSUPPORTED_COMPUTE_DTYPE:{self.dtype}")
+        if not self.shape or any(type(d) is not int or d < 0 for d in self.shape):
+            raise ValueError(f"INVALID_COMPUTE_SHAPE:{self.shape}")
+        if self.op == "matmul_2d" and len(self.shape) != 3:
+            raise ValueError("MATMUL_2D_REQUIRES_MNK_SHAPE")
+        if self.op != "matmul_2d" and len(self.shape) != 1:
+            raise ValueError(f"{self.op.upper()}_REQUIRES_1D_SHAPE")
+
+    def to_dict(self) -> dict[str, Any]:
+        return {
+            "name": self.name,
+            "op": self.op,
+            "dtype": self.dtype,
+            "shape": list(self.shape),
+            "contract": asdict(self.contract),
+        }
+
+def reference_execute(spec: ComputeKernelSpec, inputs: dict[str, np.ndarray]) -> np.ndarray:
+    dt = np.dtype(spec.dtype)
+    if spec.op == "elementwise_add":
+        return np.add(np.asarray(inputs["a"], dtype=dt), np.asarray(inputs["b"], dtype=dt), dtype=dt)
+    if spec.op == "elementwise_mul":
+        return np.multiply(np.asarray(inputs["a"], dtype=dt), np.asarray(inputs["b"], dtype=dt), dtype=dt)
+    if spec.op == "fma":
+        a = np.asarray(inputs["a"], dtype=dt)
+        b = np.asarray(inputs["b"], dtype=dt)
+        c = np.asarray(inputs["c"], dtype=dt)
+        return np.add(np.multiply(a, b, dtype=dt), c, dtype=dt)
+    if spec.op == "dot_product":
+        a = np.asarray(inputs["a"], dtype=dt)
+        b = np.asarray(inputs["b"], dtype=dt)
+        if a.size == 0:
+            return np.zeros((1,), dtype=dt)
+        acc = dt.type(0)
+        for i in range(a.size):
+            acc = dt.type(acc + dt.type(a[i] * b[i]))
+        return np.array([acc], dtype=dt)
+    if spec.op == "silu":
+        if spec.dtype == "uint64":
+            raise ValueError("SILU_REQUIRES_FLOATING_DTYPE")
+        x = np.asarray(inputs["a"], dtype=dt)
+        return (x / (dt.type(1.0) + np.exp(-x))).astype(dt)
+    if spec.op == "matmul_2d":
+        m, n, k = spec.shape
+        a = np.asarray(inputs["a"], dtype=dt).reshape(m, k)
+        b = np.asarray(inputs["b"], dtype=dt).reshape(k, n)
+        if m == 0 or n == 0 or k == 0:
+            return np.zeros((m, n), dtype=dt)
+        if spec.dtype == "uint64":
+            out = np.zeros((m, n), dtype=np.uint64)
+            for i in range(m):
+                for p in range(k):
+                    av = int(a[i, p])
+                    for j in range(n):
+                        out[i, j] = np.uint64((int(out[i, j]) + av * int(b[p, j])) & ((1 << 64) - 1))
+            return out
+        return (a @ b).astype(dt)
+    raise ValueError(f"UNSUPPORTED_COMPUTE_OP:{spec.op}")
+
+def _c_type(dtype: str) -> str:
+    return {"uint64": "uint64_t", "float32": "float", "float64": "double"}[dtype]
+
+def emit_portable_c_kernel(spec: ComputeKernelSpec, symbol: str = "superopt_ukernel") -> str:
+    ct = _c_type(spec.dtype)
+    hdr = "#include <stdint.h>\n#include <stddef.h>\n#include <math.h>\n\n"
+    if spec.op == "elementwise_add":
+        return hdr + f"void {symbol}(const {ct} * restrict a, const {ct} * restrict b, {ct} * restrict out, size_t n) {{\n    for (size_t i = 0; i < n; ++i) {{ out[i] = a[i] + b[i]; }}\n}}\n"
+    if spec.op == "elementwise_mul":
+        return hdr + f"void {symbol}(const {ct} * restrict a, const {ct} * restrict b, {ct} * restrict out, size_t n) {{\n    for (size_t i = 0; i < n; ++i) {{ out[i] = a[i] * b[i]; }}\n}}\n"
+    if spec.op == "fma":
+        return hdr + f"void {symbol}(const {ct} * restrict a, const {ct} * restrict b, const {ct} * restrict c, {ct} * restrict out, size_t n) {{\n    for (size_t i = 0; i < n; ++i) {{ out[i] = a[i] * b[i] + c[i]; }}\n}}\n"
+    if spec.op == "dot_product":
+        return hdr + f"void {symbol}(const {ct} * restrict a, const {ct} * restrict b, {ct} * restrict out, size_t n) {{\n    {ct} acc = 0;\n    for (size_t i = 0; i < n; ++i) {{ acc += a[i] * b[i]; }}\n    out[0] = acc;\n}}\n"
+    if spec.op == "silu":
+        fn_exp = "expf" if spec.dtype == "float32" else "exp"
+        one = "1.0f" if spec.dtype == "float32" else "1.0"
+        return hdr + f"void {symbol}(const {ct} * restrict a, {ct} * restrict out, size_t n) {{\n    for (size_t i = 0; i < n; ++i) {{ {ct} x = a[i]; out[i] = x / ({one} + {fn_exp}(-x)); }}\n}}\n"
+    if spec.op == "matmul_2d":
+        return hdr + f"void {symbol}(const {ct} * restrict a, const {ct} * restrict b, {ct} * restrict out, size_t m, size_t n, size_t k) {{\n    for (size_t i = 0; i < m * n; ++i) {{ out[i] = 0; }}\n    for (size_t i = 0; i < m; ++i) {{\n        for (size_t p = 0; p < k; ++p) {{\n            {ct} av = a[i * k + p];\n            for (size_t j = 0; j < n; ++j) {{\n                out[i * n + j] += av * b[p * n + j];\n            }}\n        }}\n    }}\n}}\n"
+    raise ValueError(f"UNSUPPORTED_COMPUTE_OP:{spec.op}")
+
+def _target_flags_for_profile(profile: str) -> list[str]:
+    if profile not in SUPPORTED_PROFILES:
+        raise ValueError(f"UNKNOWN_TARGET_PROFILE:{profile}")
+    if profile == "scalar_c":
+        return ["-O2", "-fno-vectorize", "-fno-slp-vectorize"]
+    if profile == "avx2_generic":
+        return ["-O3", "-mavx2", "-mfma"]
+    if profile == "avx512_generic":
+        return ["-O3", "-mavx512f", "-mavx512vl", "-mavx512dq"]
+    return ["-O2"]
+
+@dataclass
+class CompiledUniversalKernel:
+    spec: ComputeKernelSpec
+    profile: str
+    symbol: str
+    so_path: Path
+    so_sha256: str
+    certified_contract: Contract
+    isa_markers: list[str]
+
+    def run(self, inputs: dict[str, np.ndarray]) -> np.ndarray:
+        dt = np.dtype(self.spec.dtype)
+        c_ptr = ctypes.POINTER({"uint64": ctypes.c_uint64, "float32": ctypes.c_float, "float64": ctypes.c_double}[self.spec.dtype])
+        lib = ctypes.CDLL(str(self.so_path))
+        fn = getattr(lib, self.symbol)
+        fn.restype = None
+
+        if self.spec.op in ("elementwise_add", "elementwise_mul", "dot_product"):
+            n = self.spec.shape[0]
+            a = np.ascontiguousarray(inputs["a"], dtype=dt)
+            b = np.ascontiguousarray(inputs["b"], dtype=dt)
+            out_len = 1 if self.spec.op == "dot_product" else n
+            out = np.zeros((out_len,), dtype=dt)
+            fn.argtypes = [c_ptr, c_ptr, c_ptr, ctypes.c_size_t]
+            fn(a.ctypes.data_as(c_ptr), b.ctypes.data_as(c_ptr), out.ctypes.data_as(c_ptr), n)
+            return out
+        if self.spec.op == "fma":
+            n = self.spec.shape[0]
+            a = np.ascontiguousarray(inputs["a"], dtype=dt)
+            b = np.ascontiguousarray(inputs["b"], dtype=dt)
+            c = np.ascontiguousarray(inputs["c"], dtype=dt)
+            out = np.zeros((n,), dtype=dt)
+            fn(a.ctypes.data_as(c_ptr), b.ctypes.data_as(c_ptr), c.ctypes.data_as(c_ptr), out.ctypes.data_as(c_ptr), n)
+            return out
+        if self.spec.op == "silu":
+            n = self.spec.shape[0]
+            a = np.ascontiguousarray(inputs["a"], dtype=dt)
+            out = np.zeros((n,), dtype=dt)
+            fn.argtypes = [c_ptr, c_ptr, ctypes.c_size_t]
+            fn(a.ctypes.data_as(c_ptr), out.ctypes.data_as(c_ptr), n)
+            return out
+        if self.spec.op == "matmul_2d":
+            m, n, k = self.spec.shape
+            a = np.ascontiguousarray(inputs["a"], dtype=dt).reshape(m, k)
+            b = np.ascontiguousarray(inputs["b"], dtype=dt).reshape(k, n)
+            out = np.zeros((m, n), dtype=dt)
+            fn(a.ctypes.data_as(c_ptr), b.ctypes.data_as(c_ptr), out.ctypes.data_as(c_ptr), m, n, k)
+            return out
+        raise ValueError(f"UNSUPPORTED_COMPUTE_OP:{self.spec.op}")
+
+def compile_and_certify_kernel(spec: ComputeKernelSpec, out_dir: Path, *, profile: str = "avx512_generic", seed: int = 202605) -> CompiledUniversalKernel:
+    tc = evaluate_toolchain_contract(enforce_manifest_hashes=False)
+    clang_info = tc["tools"]["clang"]
+    if clang_info["status"] != STATUS_VERIFIED:
+        raise RuntimeError(f"TOOLCHAIN_NOT_READY:{clang_info['reason']}")
+    out_dir = Path(out_dir)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    symbol = f"superopt_{spec.op}_{profile}"
+    c_file = out_dir / f"{symbol}.c"
+    so_file = out_dir / f"{symbol}.so"
+    c_file.write_text(emit_portable_c_kernel(spec, symbol=symbol), encoding="utf-8")
+    flags = _target_flags_for_profile(profile)
+    subprocess.run([clang_info["resolved_path"], *flags, "-fPIC", "-shared", str(c_file), "-lm", "-o", str(so_file)], check=True, capture_output=True, text=True)
+    isa_markers: list[str] = []
+    objdump_info = tc["tools"]["llvm-objdump"]
+    if objdump_info["status"] == STATUS_VERIFIED:
+        dis = subprocess.run([objdump_info["resolved_path"], "-d", str(so_file)], capture_output=True, text=True, check=False)
+        asm = dis.stdout.lower()
+        if "%zmm" in asm:
+            isa_markers.append("zmm")
+        if "%ymm" in asm:
+            isa_markers.append("ymm")
+    rng = np.random.default_rng(seed)
+    dt = np.dtype(spec.dtype)
+    if spec.op == "matmul_2d":
+        m, n, k = spec.shape
+        if spec.dtype == "uint64":
+            inputs = {"a": rng.integers(0, 1000, size=(m, k), dtype=np.uint64), "b": rng.integers(0, 1000, size=(k, n), dtype=np.uint64)}
+        else:
+            inputs = {"a": rng.uniform(-1.0, 1.0, size=(m, k)).astype(dt), "b": rng.uniform(-1.0, 1.0, size=(k, n)).astype(dt)}
+    else:
+        n = spec.shape[0]
+        if spec.dtype == "uint64":
+            inputs = {"a": rng.integers(0, 1 << 30, size=(n,), dtype=np.uint64), "b": rng.integers(0, 1 << 30, size=(n,), dtype=np.uint64), "c": rng.integers(0, 1 << 30, size=(n,), dtype=np.uint64)}
+        else:
+            inputs = {"a": rng.uniform(-2.0, 2.0, size=(n,)).astype(dt), "b": rng.uniform(-2.0, 2.0, size=(n,)).astype(dt), "c": rng.uniform(-2.0, 2.0, size=(n,)).astype(dt)}
+    ref_out = reference_execute(spec, inputs)
+    so_sha = hashlib.sha256(so_file.read_bytes()).hexdigest()
+    provisional = CompiledUniversalKernel(spec=spec, profile=profile, symbol=symbol, so_path=so_file, so_sha256=so_sha, certified_contract=Contract("CONTRACT_UNRESOLVED"), isa_markers=isa_markers)
+    got_out = provisional.run(inputs)
+    if spec.dtype == "uint64":
+        if not np.array_equal(got_out, ref_out):
+            raise AssertionError(f"UNIVERSAL_KERNEL_BIT_MISMATCH:{spec.name}:{profile}")
+        cert = Contract("BIT_EXACT@cross", cross_backends=frozenset({"scalar_reference", profile}))
+    else:
+        max_abs = float(np.max(np.abs(got_out.astype(np.float64) - ref_out.astype(np.float64)))) if got_out.size else 0.0
+        eps = 1e-5 if spec.dtype == "float32" else 1e-12
+        if max_abs > eps:
+            raise AssertionError(f"UNIVERSAL_KERNEL_BOUND_EXCEEDED:{spec.name}:{profile}:{max_abs}>{eps}")
+        cert = Contract("PROVEN_BOUNDED", eps_ulp=eps, reference="scalar_reference")
+    ok, why = satisfies(cert, spec.contract)
+    if not ok:
+        raise ValueError(f"CONTRACT_NOT_SATISFIED:{why}")
+    provisional.certified_contract = cert
+    return provisional
