@@ -32,7 +32,7 @@ jobs:
             tests/test_portx_avx10_apx.py tests/test_portx_dispatch_lean_bridge.py \
             tests/test_portx_isa_inventory.py tests/test_port_owner_gate.py \
             tests/test_port02c_z3_resolver.py tests/test_port02c_superoptc_diag.py \
-            tests/test_port02d_witness.py
+            tests/test_port02d_witness.py tests/test_port02e_witness_abi.py
       - name: Evidence (native runner; QEMU not installed -> NOT_TESTED entries)
         run: |
           python3 scripts/portability/port01_evidence.py --out "ci-evidence" \

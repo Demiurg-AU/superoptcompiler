@@ -118,6 +118,8 @@ def test_frozen_id_list_matches_registered_files():
     for st in ("PORT-00", "PORT-02", "PORT-02a", "PORT-02b", "PORT-02c", "PORT-02d"):
         files |= set(json.loads((ROOT / f"evidence/portability/{st}/expected-transitions.json").read_text())
                      ["expected_new_tests"]["files"])
+    files.add(json.loads((ROOT / "evidence/portability/PORT-02e/expected-transitions.json").read_text())
+              ["F13"]["new_controls_file"].split()[0])   # prereg wrote "<file> with fixture <file>"
     mods = {"tests/" + i.split("::")[0].split(".")[-1] + ".py" for i in frozen["ids"]}
     assert mods == files
 

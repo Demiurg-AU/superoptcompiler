@@ -39,7 +39,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 EV = ROOT / "evidence" / "portability"
 BASE_COMMIT = "8e463b9"
-STAGES = ("PORT-00", "PORT-01", "PORT-02", "PORT-02a", "PORT-02b", "PORT-02c", "PORT-02d", "OWNER-CHECK")
+STAGES = ("PORT-00", "PORT-01", "PORT-02", "PORT-02a", "PORT-02b", "PORT-02c", "PORT-02d", "PORT-02e", "OWNER-CHECK")
 FROZEN = EV / "OWNER-CHECK" / "expected-new-test-ids.json"
 _NAME = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$")
 

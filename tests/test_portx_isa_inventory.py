@@ -30,7 +30,7 @@ def _obj(tmp: Path, name: str, src: str, flags: list[str]) -> Path:
     ("a512", LOOP, ["-O3", "-mavx512f", "-mprefer-vector-width=512"], {"avx512f", "avx2"}, {"avx512_vp2intersect"}),
     ("vp2", VP2, ["-O2", "-mavx512vp2intersect"], {"avx512_vp2intersect", "avx512f"}, set()),
     ("gf", GF, ["-O2", "-mgfni", "-mpopcnt"], {"gfni", "popcnt"}, {"avx"}),
-])
+], ids=["base", "avx2", "a512", "vp2", "gf"])   # PORT-02e F14: explicit ids, independent of the pytest version
 def test_inferred_requirements(tmp_path, name, src, flags, need, absent):
     inv = inventory(_obj(tmp_path, name, src, flags))
     assert not (absent & inv.required), sorted(inv.required)

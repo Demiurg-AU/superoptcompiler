@@ -1,0 +1,40 @@
+{
+ "F14_mapping": [
+  {
+   "case": "base",
+   "pytest_9.1.1": "tests.test_portx_isa_inventory::test_inferred_requirements[base-void add(int *a, const int *b, int n){ for(int i=0;i<n;i++) a[i]+=b[i]; }\\n-flags0-need0-absent0]",
+   "pytest_9.2.0": "tests.test_portx_isa_inventory::test_inferred_requirements[base-void add(int *a, const int *b, int n){ for(int i=0;i<n;i++) a[i]+=b[i]; }\\n-flags0-need0-absent0]",
+   "new_stable_id": "tests.test_portx_isa_inventory::test_inferred_requirements[base]",
+   "parameters": "unchanged; only ids= added"
+  },
+  {
+   "case": "avx2",
+   "pytest_9.1.1": "tests.test_portx_isa_inventory::test_inferred_requirements[avx2-void add(int *a, const int *b, int n){ for(int i=0;i<n;i++) a[i]+=b[i]; }\\n-flags1-need1-absent1]",
+   "pytest_9.2.0": "tests.test_portx_isa_inventory::test_inferred_requirements[avx2-void add(int *a, const int *b, int n){ for(int i=0;i<n;i++) a[i]+=b[i]; }\\n-flags1-need1-absent1]",
+   "new_stable_id": "tests.test_portx_isa_inventory::test_inferred_requirements[avx2]",
+   "parameters": "unchanged; only ids= added"
+  },
+  {
+   "case": "a512",
+   "pytest_9.1.1": "tests.test_portx_isa_inventory::test_inferred_requirements[a512-void add(int *a, const int *b, int n){ for(int i=0;i<n;i++) a[i]+=b[i]; }\\n-flags2-need2-absent2]",
+   "pytest_9.2.0": "tests.test_portx_isa_inventory::test_inferred_requirements[a512-void add(int *a, const int *b, int n){ for(int i=0;i<n;i++) a[i]+=b[i]; }\\n-flags2-need2-absent2]",
+   "new_stable_id": "tests.test_portx_isa_inventory::test_inferred_requirements[a512]",
+   "parameters": "unchanged; only ids= added"
+  },
+  {
+   "case": "vp2",
+   "pytest_9.1.1": "tests.test_portx_isa_inventory::test_inferred_requirements[vp2-#include <immintrin.h>\\nvoid f(__m512i a, __m512i b, __mmask16 *k0, __mmask16 *k1){ _mm512_2intersect_epi32(a,b,k0,k1); }\\n-flags3-need3-absent3]",
+   "pytest_9.2.0": "tests.test_portx_isa_inventory::test_inferred_requirements[vp2-src3-flags3-need3-absent3]",
+   "new_stable_id": "tests.test_portx_isa_inventory::test_inferred_requirements[vp2]",
+   "parameters": "unchanged; only ids= added"
+  },
+  {
+   "case": "gf",
+   "pytest_9.1.1": "tests.test_portx_isa_inventory::test_inferred_requirements[gf-#include <immintrin.h>\\n__m128i g(__m128i a, __m128i b){ return _mm_gf2p8mul_epi8(a,b); }\\nint pc(unsigned long x){ return __builtin_popcountl(x); }\\n-flags4-need4-absent4]",
+   "pytest_9.2.0": "tests.test_portx_isa_inventory::test_inferred_requirements[gf-src4-flags4-need4-absent4]",
+   "new_stable_id": "tests.test_portx_isa_inventory::test_inferred_requirements[gf]",
+   "parameters": "unchanged; only ids= added"
+  }
+ ],
+ "note": "one-to-one; all 5 parameter sets of test_inferred_requirements, parameters byte-identical (git diff shows only the ids= line)"
+}
