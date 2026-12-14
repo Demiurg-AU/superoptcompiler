@@ -1,0 +1,57 @@
+{
+ "gate": "PORT-02c",
+ "verdict": "PASS_SCOPED (developer contour; independent audit pending)",
+ "full_suite": {
+  "before (92988c1)": "404/143/16/1",
+  "after (ec91052)": "457/112/16/1"
+ },
+ "existing_test_transitions": {
+  "count": 31,
+  "exactly_the_preregistered_ids": true,
+  "pass_to_fail": 0
+ },
+ "new_tests": {
+  "count": 22,
+  "all_pass": true
+ },
+ "failure_ledger": {
+  "LLVM22_VERSIONED_TOOL_MISSING": 28,
+  "CPU_CONTRACT_TIGERLAKE_ONLY": 95,
+  "SUPEROPTC_ENV_CHECK": 2,
+  "Z3_HARDCODED_PATH": 31,
+  "Z3_HARDCODED_PATH_THEN_LLVM22": 2,
+  "ALIVE2_MISSING": 1
+ },
+ "ledger_evidence_kinds": {
+  "CONFIRMED_BY_MESSAGE": 95,
+  "CONFIRMED_BY_CAPTURED_STDERR": 27,
+  "CONFIRMED_BY_DIAGNOSTIC": 2,
+  "CONFIRMED_BY_INTERVENTION": 31,
+  "CONFIRMED_BY_RERUN": 2,
+  "CONFIRMED_BY_CODE": 2
+ },
+ "owner_dry_runs": {
+  "RUN-20261214T104201Z-11945": "PREREGISTRATION=FAIL: started without lean on PATH -> 2 Lean-bridge tests SKIP -> gate rejects (real negative control)",
+  "RUN-20261214T104506Z-15921": "all PASS except NATIVE_ELIGIBILITY/KERNEL_EXECUTION/NUMERICAL_CORRECTNESS = HOLD (not Tiger Lake); REGRESSION: 31 transitions, all registered"
+ },
+ "deviations_from_preregistration": [
+  {
+   "what": "owner_gate REGRESSION now accepts exactly the preregistered FAIL->PASS ids (was: no transitions at all); frozen new-test ids 77 -> 99; STAGES += PORT-02c",
+   "why": "without it the owner run would report the 31 legitimate z3 fixes as regressions on any machine without /usr/bin/z3; not foreseen in the PORT-02c prereg"
+  },
+  {
+   "what": "ledger correction: '29 superoptc wrapper' -> 24 CPU contract via runtime.cli + 3 LLVM-22 + 2 wrapper",
+   "why": "runtime.cli returns 3 on ANY exception; per-test stderr capture"
+  }
+ ],
+ "not_in_scope_and_unchanged": [
+  "Z3 Python API backend (DEFERRED)",
+  "LLVM ToolchainContract (PORT-03)",
+  "superoptc sha256-pinned toolchain identity (TOOLCHAIN_DRIFT) - by design machine-bound; PORT-03 decision",
+  "F04 wording DEFERRED vs NOT_APPLICABLE - agreed in substance, code change waits for approval"
+ ],
+ "not_closed": [
+  "owner native Tiger Lake run - NO_WITNESS",
+  "independent audit of PORT-02c - pending"
+ ]
+}

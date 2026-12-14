@@ -1,0 +1,960 @@
+{
+  "x86_qemu": [
+    {
+      "qemu_cpu": "qemu64",
+      "expected": {
+        "avx2": false,
+        "avx512f": false
+      },
+      "detected": {
+        "avx2": false,
+        "avx512f": false
+      },
+      "test_valid": true,
+      "status": "PASS",
+      "why": null,
+      "profile": {
+        "arch": "x86_64",
+        "vendor": "AuthenticAMD",
+        "source": "EMULATED",
+        "cpu_features": [
+          "cmov",
+          "cx16",
+          "cx8",
+          "fpu",
+          "fxsr",
+          "lahf_lm",
+          "mmx",
+          "pni",
+          "sse",
+          "sse2"
+        ],
+        "os_enabled": [
+          "cmov",
+          "cx16",
+          "cx8",
+          "fpu",
+          "fxsr",
+          "lahf_lm",
+          "mmx",
+          "pni",
+          "sse",
+          "sse2"
+        ],
+        "xcr0": null,
+        "amx_permission": "UNAVAILABLE",
+        "family": 15,
+        "model": 107
+      },
+      "dispatch": [
+        {
+          "kernel": "legacy_tigerlake_native",
+          "eligible": false,
+          "reasons": [
+            "ISA_MISSING:abm,adx,aes,avx,avx2,avx512_bitalg,avx512_vbmi2,avx512_vnni,avx512_vp2intersect,avx512_vpopcntdq,avx512bw,avx512cd,avx512dq,avx512f,avx512ifma,avx512vbmi,avx512vl,bmi1,bmi2,clflushopt,clwb,f16c,fma,fsgsbase,gfni,movbe,movdir64b,movdiri,pclmulqdq,popcnt,rdpid,rdrand,rdseed,sha_ni,sse4_1,sse4_2,ssse3,vaes,vpclmulqdq,xsave,xsavec,xsaveopt,xsaves",
+            "LEGACY_MODEL_RESTRICTION:provenance_incomplete"
+          ]
+        },
+        {
+          "kernel": "scalar_reference",
+          "eligible": false,
+          "reasons": [
+            "NOT_IMPLEMENTED"
+          ]
+        },
+        {
+          "kernel": "avx2_generic",
+          "eligible": false,
+          "reasons": [
+            "ISA_MISSING:avx,avx2,bmi1,bmi2,f16c,fma,movbe,popcnt",
+            "NOT_IMPLEMENTED"
+          ]
+        },
+        {
+          "kernel": "avx512_generic",
+          "eligible": false,
+          "reasons": [
+            "ISA_MISSING:avx,avx2,avx512bw,avx512cd,avx512dq,avx512f,avx512vl,bmi1,bmi2,f16c,fma,movbe,popcnt",
+            "NOT_IMPLEMENTED"
+          ]
+        },
+        {
+          "kernel": "amx_tile",
+          "eligible": false,
+          "reasons": [
+            "ISA_MISSING:amx_bf16,amx_tile,avx,avx2,avx512bw,avx512cd,avx512dq,avx512f,avx512vl,bmi1,bmi2,f16c,fma,movbe,popcnt",
+            "OS_PERMISSION:amx=UNAVAILABLE",
+            "NOT_IMPLEMENTED"
+          ]
+        },
+        {
+          "kernel": "neon_generic",
+          "eligible": false,
+          "reasons": [
+            "ARCH:aarch64!=x86_64",
+            "ISA_MISSING:asimd,fp",
+            "ABI:aapcs64",
+            "NOT_IMPLEMENTED"
+          ]
+        }
+      ]
+    },
+    {
+      "qemu_cpu": "Westmere",
+      "expected": {
+        "avx2": false,
+        "avx512f": false
+      },
+      "detected": {
+        "avx2": false,
+        "avx512f": false
+      },
+      "test_valid": true,
+      "status": "PASS",
+      "why": null,
+      "profile": {
+        "arch": "x86_64",
+        "vendor": "GenuineIntel",
+        "source": "EMULATED",
+        "cpu_features": [
+          "aes",
+          "cmov",
+          "cx16",
+          "cx8",
+          "fpu",
+          "fxsr",
+          "lahf_lm",
+          "mmx",
+          "pclmulqdq",
+          "pni",
+          "popcnt",
+          "sse",
+          "sse2",
+          "sse4_1",
+          "sse4_2",
+          "ssse3"
+        ],
+        "os_enabled": [
+          "aes",
+          "cmov",
+          "cx16",
+          "cx8",
+          "fpu",
+          "fxsr",
+          "lahf_lm",
+          "mmx",
+          "pclmulqdq",
+          "pni",
+          "popcnt",
+          "sse",
+          "sse2",
+          "sse4_1",
+          "sse4_2",
+          "ssse3"
+        ],
+        "xcr0": null,
+        "amx_permission": "UNAVAILABLE",
+        "family": 6,
+        "model": 44
+      },
+      "dispatch": [
+        {
+          "kernel": "legacy_tigerlake_native",
+          "eligible": false,
+          "reasons": [
+            "ISA_MISSING:abm,adx,avx,avx2,avx512_bitalg,avx512_vbmi2,avx512_vnni,avx512_vp2intersect,avx512_vpopcntdq,avx512bw,avx512cd,avx512dq,avx512f,avx512ifma,avx512vbmi,avx512vl,bmi1,bmi2,clflushopt,clwb,f16c,fma,fsgsbase,gfni,movbe,movdir64b,movdiri,rdpid,rdrand,rdseed,sha_ni,vaes,vpclmulqdq,xsave,xsavec,xsaveopt,xsaves",
+            "LEGACY_MODEL_RESTRICTION:provenance_incomplete"
+          ]
+        },
+        {
+          "kernel": "scalar_reference",
+          "eligible": false,
+          "reasons": [
+            "NOT_IMPLEMENTED"
+          ]
+        },
+        {
+          "kernel": "avx2_generic",
+          "eligible": false,
+          "reasons": [
+            "ISA_MISSING:avx,avx2,bmi1,bmi2,f16c,fma,movbe",
+            "NOT_IMPLEMENTED"
+          ]
+        },
+        {
+          "kernel": "avx512_generic",
+          "eligible": false,
+          "reasons": [
+            "ISA_MISSING:avx,avx2,avx512bw,avx512cd,avx512dq,avx512f,avx512vl,bmi1,bmi2,f16c,fma,movbe",
+            "NOT_IMPLEMENTED"
+          ]
+        },
+        {
+          "kernel": "amx_tile",
+          "eligible": false,
+          "reasons": [
+            "ISA_MISSING:amx_bf16,amx_tile,avx,avx2,avx512bw,avx512cd,avx512dq,avx512f,avx512vl,bmi1,bmi2,f16c,fma,movbe",
+            "OS_PERMISSION:amx=UNAVAILABLE",
+            "NOT_IMPLEMENTED"
+          ]
+        },
+        {
+          "kernel": "neon_generic",
+          "eligible": false,
+          "reasons": [
+            "ARCH:aarch64!=x86_64",
+            "ISA_MISSING:asimd,fp",
+            "ABI:aapcs64",
+            "NOT_IMPLEMENTED"
+          ]
+        }
+      ]
+    },
+    {
+      "qemu_cpu": "Haswell",
+      "expected": {
+        "avx2": true,
+        "avx512f": false
+      },
+      "detected": {
+        "avx2": true,
+        "avx512f": false
+      },
+      "test_valid": true,
+      "status": "PASS",
+      "why": null,
+      "profile": {
+        "arch": "x86_64",
+        "vendor": "GenuineIntel",
+        "source": "EMULATED",
+        "cpu_features": [
+          "abm",
+          "aes",
+          "avx",
+          "avx2",
+          "bmi1",
+          "bmi2",
+          "cmov",
+          "cx16",
+          "cx8",
+          "f16c",
+          "fma",
+          "fpu",
+          "fsgsbase",
+          "fxsr",
+          "lahf_lm",
+          "mmx",
+          "movbe",
+          "osxsave",
+          "pclmulqdq",
+          "pni",
+          "popcnt",
+          "rdrand",
+          "sse",
+          "sse2",
+          "sse4_1",
+          "sse4_2",
+          "ssse3",
+          "xsave",
+          "xsaveopt"
+        ],
+        "os_enabled": [
+          "abm",
+          "aes",
+          "avx",
+          "avx2",
+          "bmi1",
+          "bmi2",
+          "cmov",
+          "cx16",
+          "cx8",
+          "f16c",
+          "fma",
+          "fpu",
+          "fsgsbase",
+          "fxsr",
+          "lahf_lm",
+          "mmx",
+          "movbe",
+          "osxsave",
+          "pclmulqdq",
+          "pni",
+          "popcnt",
+          "rdrand",
+          "sse",
+          "sse2",
+          "sse4_1",
+          "sse4_2",
+          "ssse3",
+          "xsave",
+          "xsaveopt"
+        ],
+        "xcr0": 7,
+        "amx_permission": "UNAVAILABLE",
+        "family": 6,
+        "model": 60
+      },
+      "dispatch": [
+        {
+          "kernel": "legacy_tigerlake_native",
+          "eligible": false,
+          "reasons": [
+            "ISA_MISSING:adx,avx512_bitalg,avx512_vbmi2,avx512_vnni,avx512_vp2intersect,avx512_vpopcntdq,avx512bw,avx512cd,avx512dq,avx512f,avx512ifma,avx512vbmi,avx512vl,clflushopt,clwb,gfni,movdir64b,movdiri,rdpid,rdseed,sha_ni,vaes,vpclmulqdq,xsavec,xsaves",
+            "LEGACY_MODEL_RESTRICTION:provenance_incomplete"
+          ]
+        },
+        {
+          "kernel": "scalar_reference",
+          "eligible": false,
+          "reasons": [
+            "NOT_IMPLEMENTED"
+          ]
+        },
+        {
+          "kernel": "avx2_generic",
+          "eligible": false,
+          "reasons": [
+            "NOT_IMPLEMENTED"
+          ]
+        },
+        {
+          "kernel": "avx512_generic",
+          "eligible": false,
+          "reasons": [
+            "ISA_MISSING:avx512bw,avx512cd,avx512dq,avx512f,avx512vl",
+            "NOT_IMPLEMENTED"
+          ]
+        },
+        {
+          "kernel": "amx_tile",
+          "eligible": false,
+          "reasons": [
+            "ISA_MISSING:amx_bf16,amx_tile,avx512bw,avx512cd,avx512dq,avx512f,avx512vl",
+            "OS_PERMISSION:amx=UNAVAILABLE",
+            "NOT_IMPLEMENTED"
+          ]
+        },
+        {
+          "kernel": "neon_generic",
+          "eligible": false,
+          "reasons": [
+            "ARCH:aarch64!=x86_64",
+            "ISA_MISSING:asimd,fp",
+            "ABI:aapcs64",
+            "NOT_IMPLEMENTED"
+          ]
+        }
+      ]
+    },
+    {
+      "qemu_cpu": "Skylake-Server",
+      "expected": {
+        "avx2": true,
+        "avx512f": true
+      },
+      "detected": {
+        "avx2": true,
+        "avx512f": false
+      },
+      "test_valid": false,
+      "status": "INVALID_ENVIRONMENT",
+      "why": "emulator does not provide the requested ISA; profile NOT_TESTED via QEMU",
+      "profile": {
+        "arch": "x86_64",
+        "vendor": "GenuineIntel",
+        "source": "EMULATED",
+        "cpu_features": [
+          "3dnowprefetch",
+          "abm",
+          "adx",
+          "aes",
+          "avx",
+          "avx2",
+          "bmi1",
+          "bmi2",
+          "clflushopt",
+          "clwb",
+          "cmov",
+          "cx16",
+          "cx8",
+          "f16c",
+          "fma",
+          "fpu",
+          "fsgsbase",
+          "fxsr",
+          "lahf_lm",
+          "mmx",
+          "movbe",
+          "osxsave",
+          "pclmulqdq",
+          "pni",
+          "popcnt",
+          "rdrand",
+          "rdseed",
+          "sse",
+          "sse2",
+          "sse4_1",
+          "sse4_2",
+          "ssse3",
+          "xsave",
+          "xsaveopt"
+        ],
+        "os_enabled": [
+          "3dnowprefetch",
+          "abm",
+          "adx",
+          "aes",
+          "avx",
+          "avx2",
+          "bmi1",
+          "bmi2",
+          "clflushopt",
+          "clwb",
+          "cmov",
+          "cx16",
+          "cx8",
+          "f16c",
+          "fma",
+          "fpu",
+          "fsgsbase",
+          "fxsr",
+          "lahf_lm",
+          "mmx",
+          "movbe",
+          "osxsave",
+          "pclmulqdq",
+          "pni",
+          "popcnt",
+          "rdrand",
+          "rdseed",
+          "sse",
+          "sse2",
+          "sse4_1",
+          "sse4_2",
+          "ssse3",
+          "xsave",
+          "xsaveopt"
+        ],
+        "xcr0": 519,
+        "amx_permission": "UNAVAILABLE",
+        "family": 6,
+        "model": 85
+      },
+      "dispatch": [
+        {
+          "kernel": "legacy_tigerlake_native",
+          "eligible": false,
+          "reasons": [
+            "ISA_MISSING:avx512_bitalg,avx512_vbmi2,avx512_vnni,avx512_vp2intersect,avx512_vpopcntdq,avx512bw,avx512cd,avx512dq,avx512f,avx512ifma,avx512vbmi,avx512vl,gfni,movdir64b,movdiri,rdpid,sha_ni,vaes,vpclmulqdq,xsavec,xsaves",
+            "LEGACY_MODEL_RESTRICTION:provenance_incomplete"
+          ]
+        },
+        {
+          "kernel": "scalar_reference",
+          "eligible": false,
+          "reasons": [
+            "NOT_IMPLEMENTED"
+          ]
+        },
+        {
+          "kernel": "avx2_generic",
+          "eligible": false,
+          "reasons": [
+            "NOT_IMPLEMENTED"
+          ]
+        },
+        {
+          "kernel": "avx512_generic",
+          "eligible": false,
+          "reasons": [
+            "ISA_MISSING:avx512bw,avx512cd,avx512dq,avx512f,avx512vl",
+            "NOT_IMPLEMENTED"
+          ]
+        },
+        {
+          "kernel": "amx_tile",
+          "eligible": false,
+          "reasons": [
+            "ISA_MISSING:amx_bf16,amx_tile,avx512bw,avx512cd,avx512dq,avx512f,avx512vl",
+            "OS_PERMISSION:amx=UNAVAILABLE",
+            "NOT_IMPLEMENTED"
+          ]
+        },
+        {
+          "kernel": "neon_generic",
+          "eligible": false,
+          "reasons": [
+            "ARCH:aarch64!=x86_64",
+            "ISA_MISSING:asimd,fp",
+            "ABI:aapcs64",
+            "NOT_IMPLEMENTED"
+          ]
+        }
+      ]
+    },
+    {
+      "qemu_cpu": "SapphireRapids",
+      "expected": {
+        "avx2": true,
+        "avx512f": true,
+        "amx_tile": true
+      },
+      "detected": {
+        "avx2": true,
+        "avx512f": false,
+        "amx_tile": false
+      },
+      "test_valid": false,
+      "status": "INVALID_ENVIRONMENT",
+      "why": "emulator does not provide the requested ISA; profile NOT_TESTED via QEMU",
+      "profile": {
+        "arch": "x86_64",
+        "vendor": "GenuineIntel",
+        "source": "EMULATED",
+        "cpu_features": [
+          "3dnowprefetch",
+          "abm",
+          "adx",
+          "aes",
+          "avx",
+          "avx2",
+          "bmi1",
+          "bmi2",
+          "clflushopt",
+          "clwb",
+          "cmov",
+          "cx16",
+          "cx8",
+          "f16c",
+          "fma",
+          "fpu",
+          "fsgsbase",
+          "fxsr",
+          "lahf_lm",
+          "mmx",
+          "movbe",
+          "osxsave",
+          "pclmulqdq",
+          "pni",
+          "popcnt",
+          "rdpid",
+          "rdrand",
+          "rdseed",
+          "sha_ni",
+          "sse",
+          "sse2",
+          "sse4_1",
+          "sse4_2",
+          "ssse3",
+          "vaes",
+          "xsave",
+          "xsaveopt"
+        ],
+        "os_enabled": [
+          "3dnowprefetch",
+          "abm",
+          "adx",
+          "aes",
+          "avx",
+          "avx2",
+          "bmi1",
+          "bmi2",
+          "clflushopt",
+          "clwb",
+          "cmov",
+          "cx16",
+          "cx8",
+          "f16c",
+          "fma",
+          "fpu",
+          "fsgsbase",
+          "fxsr",
+          "lahf_lm",
+          "mmx",
+          "movbe",
+          "osxsave",
+          "pclmulqdq",
+          "pni",
+          "popcnt",
+          "rdpid",
+          "rdrand",
+          "rdseed",
+          "sha_ni",
+          "sse",
+          "sse2",
+          "sse4_1",
+          "sse4_2",
+          "ssse3",
+          "vaes",
+          "xsave",
+          "xsaveopt"
+        ],
+        "xcr0": 519,
+        "amx_permission": "UNAVAILABLE",
+        "family": 6,
+        "model": 143
+      },
+      "dispatch": [
+        {
+          "kernel": "legacy_tigerlake_native",
+          "eligible": false,
+          "reasons": [
+            "ISA_MISSING:avx512_bitalg,avx512_vbmi2,avx512_vnni,avx512_vp2intersect,avx512_vpopcntdq,avx512bw,avx512cd,avx512dq,avx512f,avx512ifma,avx512vbmi,avx512vl,gfni,movdir64b,movdiri,vpclmulqdq,xsavec,xsaves",
+            "LEGACY_MODEL_RESTRICTION:provenance_incomplete"
+          ]
+        },
+        {
+          "kernel": "scalar_reference",
+          "eligible": false,
+          "reasons": [
+            "NOT_IMPLEMENTED"
+          ]
+        },
+        {
+          "kernel": "avx2_generic",
+          "eligible": false,
+          "reasons": [
+            "NOT_IMPLEMENTED"
+          ]
+        },
+        {
+          "kernel": "avx512_generic",
+          "eligible": false,
+          "reasons": [
+            "ISA_MISSING:avx512bw,avx512cd,avx512dq,avx512f,avx512vl",
+            "NOT_IMPLEMENTED"
+          ]
+        },
+        {
+          "kernel": "amx_tile",
+          "eligible": false,
+          "reasons": [
+            "ISA_MISSING:amx_bf16,amx_tile,avx512bw,avx512cd,avx512dq,avx512f,avx512vl",
+            "OS_PERMISSION:amx=UNAVAILABLE",
+            "NOT_IMPLEMENTED"
+          ]
+        },
+        {
+          "kernel": "neon_generic",
+          "eligible": false,
+          "reasons": [
+            "ARCH:aarch64!=x86_64",
+            "ISA_MISSING:asimd,fp",
+            "ABI:aapcs64",
+            "NOT_IMPLEMENTED"
+          ]
+        }
+      ]
+    }
+  ],
+  "probe_below_avx2": {
+    "status": "PASS",
+    "profiles": [
+      "qemu64",
+      "Westmere"
+    ]
+  },
+  "arm64_qemu": [
+    {
+      "qemu_cpu": "cortex-a53",
+      "status": "PASS",
+      "profile": {
+        "arch": "aarch64",
+        "vendor": "arm",
+        "source": "EMULATED",
+        "cpu_features": [
+          "aes",
+          "asimdhp",
+          "evtstrm",
+          "fp",
+          "pmull",
+          "sha1",
+          "sha2"
+        ],
+        "os_enabled": [
+          "aes",
+          "asimdhp",
+          "evtstrm",
+          "fp",
+          "pmull",
+          "sha1",
+          "sha2"
+        ],
+        "xcr0": null,
+        "amx_permission": "NOT_APPLICABLE",
+        "family": null,
+        "model": null
+      },
+      "neon_generic_isa_ok": false,
+      "dispatch": [
+        {
+          "kernel": "legacy_tigerlake_native",
+          "eligible": false,
+          "reasons": [
+            "ARCH:x86_64!=aarch64",
+            "ISA_MISSING:abm,adx,avx,avx2,avx512_bitalg,avx512_vbmi2,avx512_vnni,avx512_vp2intersect,avx512_vpopcntdq,avx512bw,avx512cd,avx512dq,avx512f,avx512ifma,avx512vbmi,avx512vl,bmi1,bmi2,clflushopt,clwb,cmov,cx16,cx8,f16c,fma,fpu,fsgsbase,fxsr,gfni,mmx,movbe,movdir64b,movdiri,pclmulqdq,pni,popcnt,rdpid,rdrand,rdseed,sha_ni,sse,sse2,sse4_1,sse4_2,ssse3,vaes,vpclmulqdq,xsave,xsavec,xsaveopt,xsaves",
+            "ABI:sysv-x86_64",
+            "LEGACY_MODEL_RESTRICTION:provenance_incomplete"
+          ]
+        },
+        {
+          "kernel": "scalar_reference",
+          "eligible": false,
+          "reasons": [
+            "ARCH:x86_64!=aarch64",
+            "ISA_MISSING:cmov,cx8,fpu,fxsr,mmx,sse,sse2",
+            "ABI:sysv-x86_64",
+            "NOT_IMPLEMENTED"
+          ]
+        },
+        {
+          "kernel": "avx2_generic",
+          "eligible": false,
+          "reasons": [
+            "ARCH:x86_64!=aarch64",
+            "ISA_MISSING:avx,avx2,bmi1,bmi2,cmov,cx8,f16c,fma,fpu,fxsr,mmx,movbe,popcnt,sse,sse2",
+            "ABI:sysv-x86_64",
+            "NOT_IMPLEMENTED"
+          ]
+        },
+        {
+          "kernel": "avx512_generic",
+          "eligible": false,
+          "reasons": [
+            "ARCH:x86_64!=aarch64",
+            "ISA_MISSING:avx,avx2,avx512bw,avx512cd,avx512dq,avx512f,avx512vl,bmi1,bmi2,cmov,cx8,f16c,fma,fpu,fxsr,mmx,movbe,popcnt,sse,sse2",
+            "ABI:sysv-x86_64",
+            "NOT_IMPLEMENTED"
+          ]
+        },
+        {
+          "kernel": "amx_tile",
+          "eligible": false,
+          "reasons": [
+            "ARCH:x86_64!=aarch64",
+            "ISA_MISSING:amx_bf16,amx_tile,avx,avx2,avx512bw,avx512cd,avx512dq,avx512f,avx512vl,bmi1,bmi2,cmov,cx8,f16c,fma,fpu,fxsr,mmx,movbe,popcnt,sse,sse2",
+            "OS_PERMISSION:amx=NOT_APPLICABLE",
+            "ABI:sysv-x86_64",
+            "NOT_IMPLEMENTED"
+          ]
+        },
+        {
+          "kernel": "neon_generic",
+          "eligible": false,
+          "reasons": [
+            "ISA_MISSING:asimd",
+            "NOT_IMPLEMENTED"
+          ]
+        }
+      ]
+    },
+    {
+      "qemu_cpu": "neoverse-n1",
+      "status": "PASS",
+      "profile": {
+        "arch": "aarch64",
+        "vendor": "arm",
+        "source": "EMULATED",
+        "cpu_features": [
+          "aes",
+          "asimddp",
+          "asimdhp",
+          "atomics",
+          "crc32",
+          "evtstrm",
+          "fp",
+          "fphp",
+          "pmull",
+          "sha1",
+          "sha2"
+        ],
+        "os_enabled": [
+          "aes",
+          "asimddp",
+          "asimdhp",
+          "atomics",
+          "crc32",
+          "evtstrm",
+          "fp",
+          "fphp",
+          "pmull",
+          "sha1",
+          "sha2"
+        ],
+        "xcr0": null,
+        "amx_permission": "NOT_APPLICABLE",
+        "family": null,
+        "model": null
+      },
+      "neon_generic_isa_ok": false,
+      "dispatch": [
+        {
+          "kernel": "legacy_tigerlake_native",
+          "eligible": false,
+          "reasons": [
+            "ARCH:x86_64!=aarch64",
+            "ISA_MISSING:abm,adx,avx,avx2,avx512_bitalg,avx512_vbmi2,avx512_vnni,avx512_vp2intersect,avx512_vpopcntdq,avx512bw,avx512cd,avx512dq,avx512f,avx512ifma,avx512vbmi,avx512vl,bmi1,bmi2,clflushopt,clwb,cmov,cx16,cx8,f16c,fma,fpu,fsgsbase,fxsr,gfni,mmx,movbe,movdir64b,movdiri,pclmulqdq,pni,popcnt,rdpid,rdrand,rdseed,sha_ni,sse,sse2,sse4_1,sse4_2,ssse3,vaes,vpclmulqdq,xsave,xsavec,xsaveopt,xsaves",
+            "ABI:sysv-x86_64",
+            "LEGACY_MODEL_RESTRICTION:provenance_incomplete"
+          ]
+        },
+        {
+          "kernel": "scalar_reference",
+          "eligible": false,
+          "reasons": [
+            "ARCH:x86_64!=aarch64",
+            "ISA_MISSING:cmov,cx8,fpu,fxsr,mmx,sse,sse2",
+            "ABI:sysv-x86_64",
+            "NOT_IMPLEMENTED"
+          ]
+        },
+        {
+          "kernel": "avx2_generic",
+          "eligible": false,
+          "reasons": [
+            "ARCH:x86_64!=aarch64",
+            "ISA_MISSING:avx,avx2,bmi1,bmi2,cmov,cx8,f16c,fma,fpu,fxsr,mmx,movbe,popcnt,sse,sse2",
+            "ABI:sysv-x86_64",
+            "NOT_IMPLEMENTED"
+          ]
+        },
+        {
+          "kernel": "avx512_generic",
+          "eligible": false,
+          "reasons": [
+            "ARCH:x86_64!=aarch64",
+            "ISA_MISSING:avx,avx2,avx512bw,avx512cd,avx512dq,avx512f,avx512vl,bmi1,bmi2,cmov,cx8,f16c,fma,fpu,fxsr,mmx,movbe,popcnt,sse,sse2",
+            "ABI:sysv-x86_64",
+            "NOT_IMPLEMENTED"
+          ]
+        },
+        {
+          "kernel": "amx_tile",
+          "eligible": false,
+          "reasons": [
+            "ARCH:x86_64!=aarch64",
+            "ISA_MISSING:amx_bf16,amx_tile,avx,avx2,avx512bw,avx512cd,avx512dq,avx512f,avx512vl,bmi1,bmi2,cmov,cx8,f16c,fma,fpu,fxsr,mmx,movbe,popcnt,sse,sse2",
+            "OS_PERMISSION:amx=NOT_APPLICABLE",
+            "ABI:sysv-x86_64",
+            "NOT_IMPLEMENTED"
+          ]
+        },
+        {
+          "kernel": "neon_generic",
+          "eligible": false,
+          "reasons": [
+            "ISA_MISSING:asimd",
+            "NOT_IMPLEMENTED"
+          ]
+        }
+      ]
+    },
+    {
+      "qemu_cpu": "max",
+      "status": "PASS",
+      "profile": {
+        "arch": "aarch64",
+        "vendor": "arm",
+        "source": "EMULATED",
+        "cpu_features": [
+          "aes",
+          "asimddp",
+          "asimdhp",
+          "atomics",
+          "crc32",
+          "evtstrm",
+          "fp",
+          "fphp",
+          "i8mm",
+          "pmull",
+          "sha1",
+          "sha2",
+          "sve",
+          "sve2"
+        ],
+        "os_enabled": [
+          "aes",
+          "asimddp",
+          "asimdhp",
+          "atomics",
+          "crc32",
+          "evtstrm",
+          "fp",
+          "fphp",
+          "i8mm",
+          "pmull",
+          "sha1",
+          "sha2",
+          "sve",
+          "sve2"
+        ],
+        "xcr0": null,
+        "amx_permission": "NOT_APPLICABLE",
+        "family": null,
+        "model": null
+      },
+      "neon_generic_isa_ok": false,
+      "dispatch": [
+        {
+          "kernel": "legacy_tigerlake_native",
+          "eligible": false,
+          "reasons": [
+            "ARCH:x86_64!=aarch64",
+            "ISA_MISSING:abm,adx,avx,avx2,avx512_bitalg,avx512_vbmi2,avx512_vnni,avx512_vp2intersect,avx512_vpopcntdq,avx512bw,avx512cd,avx512dq,avx512f,avx512ifma,avx512vbmi,avx512vl,bmi1,bmi2,clflushopt,clwb,cmov,cx16,cx8,f16c,fma,fpu,fsgsbase,fxsr,gfni,mmx,movbe,movdir64b,movdiri,pclmulqdq,pni,popcnt,rdpid,rdrand,rdseed,sha_ni,sse,sse2,sse4_1,sse4_2,ssse3,vaes,vpclmulqdq,xsave,xsavec,xsaveopt,xsaves",
+            "ABI:sysv-x86_64",
+            "LEGACY_MODEL_RESTRICTION:provenance_incomplete"
+          ]
+        },
+        {
+          "kernel": "scalar_reference",
+          "eligible": false,
+          "reasons": [
+            "ARCH:x86_64!=aarch64",
+            "ISA_MISSING:cmov,cx8,fpu,fxsr,mmx,sse,sse2",
+            "ABI:sysv-x86_64",
+            "NOT_IMPLEMENTED"
+          ]
+        },
+        {
+          "kernel": "avx2_generic",
+          "eligible": false,
+          "reasons": [
+            "ARCH:x86_64!=aarch64",
+            "ISA_MISSING:avx,avx2,bmi1,bmi2,cmov,cx8,f16c,fma,fpu,fxsr,mmx,movbe,popcnt,sse,sse2",
+            "ABI:sysv-x86_64",
+            "NOT_IMPLEMENTED"
+          ]
+        },
+        {
+          "kernel": "avx512_generic",
+          "eligible": false,
+          "reasons": [
+            "ARCH:x86_64!=aarch64",
+            "ISA_MISSING:avx,avx2,avx512bw,avx512cd,avx512dq,avx512f,avx512vl,bmi1,bmi2,cmov,cx8,f16c,fma,fpu,fxsr,mmx,movbe,popcnt,sse,sse2",
+            "ABI:sysv-x86_64",
+            "NOT_IMPLEMENTED"
+          ]
+        },
+        {
+          "kernel": "amx_tile",
+          "eligible": false,
+          "reasons": [
+            "ARCH:x86_64!=aarch64",
+            "ISA_MISSING:amx_bf16,amx_tile,avx,avx2,avx512bw,avx512cd,avx512dq,avx512f,avx512vl,bmi1,bmi2,cmov,cx8,f16c,fma,fpu,fxsr,mmx,movbe,popcnt,sse,sse2",
+            "OS_PERMISSION:amx=NOT_APPLICABLE",
+            "ABI:sysv-x86_64",
+            "NOT_IMPLEMENTED"
+          ]
+        },
+        {
+          "kernel": "neon_generic",
+          "eligible": false,
+          "reasons": [
+            "ISA_MISSING:asimd",
+            "NOT_IMPLEMENTED"
+          ]
+        }
+      ]
+    }
+  ]
+}

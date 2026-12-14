@@ -1,0 +1,9 @@
+z3: Z3 version 5.5.0 - 64 bit
+python: Python 3.13.18
+pytest: pytest 9.1.1
+lean: Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+rustc: rustc 1.97.0 (2d8144b78 2026-07-07)
+gcc: gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+as: GNU assembler (GNU Binutils for Ubuntu) 2.42
+os: Ubuntu 24.04.5 LTS
+kernel: 6.18.44-fc-v1607

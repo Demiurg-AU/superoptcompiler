@@ -1,0 +1,155 @@
+{
+ "base_run": "code = 92988c1",
+ "after_run": "code = HEAD (PORT-02c)",
+ "transitions": {
+  "tests.test_defined_contract::test_defined_input_equivalence": [
+   "FAIL",
+   "PASS"
+  ],
+  "tests.test_defined_contract::test_defined_input_negative": [
+   "FAIL",
+   "PASS"
+  ],
+  "tests.test_v02::test_affine[x*3+x*5-x*8]": [
+   "FAIL",
+   "PASS"
+  ],
+  "tests.test_v02::test_affine[x*7-x*6-x]": [
+   "FAIL",
+   "PASS"
+  ],
+  "tests.test_v02::test_affine[x+x+x+x-x*4]": [
+   "FAIL",
+   "PASS"
+  ],
+  "tests.test_v02::test_affine[(x+5)*3-x*3+15]": [
+   "FAIL",
+   "PASS"
+  ],
+  "tests.test_v02::test_affine[(x+10)-(x+3)-7]": [
+   "FAIL",
+   "PASS"
+  ],
+  "tests.test_v02::test_affine[x*18446744073709551615+x-0]": [
+   "FAIL",
+   "PASS"
+  ],
+  "tests.test_v02::test_affine[((x*3)+(x*5))^0-x*8]": [
+   "FAIL",
+   "PASS"
+  ],
+  "tests.test_v02::test_negative_canaries[x*8-x*7]": [
+   "FAIL",
+   "PASS"
+  ],
+  "tests.test_v02::test_negative_canaries[x+1-x]": [
+   "FAIL",
+   "PASS"
+  ],
+  "tests.test_v02::test_negative_canaries[x^x-x]": [
+   "FAIL",
+   "PASS"
+  ],
+  "tests.test_v02::test_negative_canaries[x&255-x]": [
+   "FAIL",
+   "PASS"
+  ],
+  "tests.test_v02::test_negative_canaries[x*0-1]": [
+   "FAIL",
+   "PASS"
+  ],
+  "tests.test_v03::test_factorization": [
+   "FAIL",
+   "PASS"
+  ],
+  "tests.test_v04::test_synthesis_correctness[(x^255)^(x^127)]": [
+   "FAIL",
+   "PASS"
+  ],
+  "tests.test_v04::test_synthesis_correctness[(x&15)+(x&240)]": [
+   "FAIL",
+   "PASS"
+  ],
+  "tests.test_v04::test_synthesis_correctness[(x|255)-(x&255)]": [
+   "FAIL",
+   "PASS"
+  ],
+  "tests.test_v04::test_synthesis_correctness[(x^255)+2*(x&255)]": [
+   "FAIL",
+   "PASS"
+  ],
+  "tests.test_v04::test_synthesis_correctness[(x+255)-(x^255)]": [
+   "FAIL",
+   "PASS"
+  ],
+  "tests.test_v04::test_synthesis_correctness[(x|7)^(x&7)]": [
+   "FAIL",
+   "PASS"
+  ],
+  "tests.test_v04::test_synthesis_correctness[(x*x)+(x*3)]": [
+   "FAIL",
+   "PASS"
+  ],
+  "tests.test_v04::test_synthesis_correctness[(x&255)|(x&65280)]": [
+   "FAIL",
+   "PASS"
+  ],
+  "tests.test_v04::test_discovery": [
+   "FAIL",
+   "PASS"
+  ],
+  "tests.test_v04::test_budget": [
+   "FAIL",
+   "PASS"
+  ],
+  "tests.test_v07::test_discovery_large_constant": [
+   "FAIL",
+   "PASS"
+  ],
+  "tests.test_v08::test_normalization[(x*3999196469104984066)&511-(x*2)&511]": [
+   "FAIL",
+   "PASS"
+  ],
+  "tests.test_v08::test_normalization[(x*4107592926735892482)&131071-(x*2)&131071]": [
+   "FAIL",
+   "PASS"
+  ],
+  "tests.test_v08::test_normalization[(x+65537)&255-(x+1)&255]": [
+   "FAIL",
+   "PASS"
+  ],
+  "tests.test_v08::test_normalization[(x^65537)&255-(x^1)&255]": [
+   "FAIL",
+   "PASS"
+  ],
+  "tests.test_v08::test_normalization[(x*65539)&255-(x*3)&255]": [
+   "FAIL",
+   "PASS"
+  ]
+ },
+ "matches_preregistration": true,
+ "new_tests": {
+  "tests.test_port02c_superoptc_diag::test_missing_alive_names_cause": "PASS",
+  "tests.test_port02c_superoptc_diag::test_missing_venv_names_cause": "PASS",
+  "tests.test_port02c_superoptc_diag::test_provenance_failure_names_cause_and_keeps_inner_error": "PASS",
+  "tests.test_port02c_superoptc_diag::test_checks_not_weakened_order_and_exit_code": "PASS",
+  "tests.test_port02c_superoptc_diag::test_real_repo_states_cause": "PASS",
+  "tests.test_port02c_z3_resolver::test_real_solver_resolves_and_verifies": "PASS",
+  "tests.test_port02c_z3_resolver::test_explicit_path_wins": "PASS",
+  "tests.test_port02c_z3_resolver::test_wrong_path_abstains": "PASS",
+  "tests.test_port02c_z3_resolver::test_invalid_explicit_is_not_overridden_by_valid_path": "PASS",
+  "tests.test_port02c_z3_resolver::test_lying_solver_abstains_never_passes[unsat-Z3_SELFTEST_FAILED:expected_sat]": "PASS",
+  "tests.test_port02c_z3_resolver::test_lying_solver_abstains_never_passes[sat-Z3_SELFTEST_FAILED:expected_unsat]": "PASS",
+  "tests.test_port02c_z3_resolver::test_lying_solver_abstains_never_passes[unknown-Z3_SELFTEST_FAILED:expected_unsat]": "PASS",
+  "tests.test_port02c_z3_resolver::test_non_z3_executable_abstains": "PASS",
+  "tests.test_port02c_z3_resolver::test_not_executable_abstains": "PASS",
+  "tests.test_port02c_z3_resolver::test_no_solver_anywhere_abstains": "PASS",
+  "tests.test_port02c_z3_resolver::test_result_records_solver_identity": "PASS",
+  "tests.test_port_owner_gate::test_regression_allows_only_registered_fail_to_pass[trans0-True]": "PASS",
+  "tests.test_port_owner_gate::test_regression_allows_only_registered_fail_to_pass[trans1-True]": "PASS",
+  "tests.test_port_owner_gate::test_regression_allows_only_registered_fail_to_pass[trans2-False]": "PASS",
+  "tests.test_port_owner_gate::test_regression_allows_only_registered_fail_to_pass[trans3-False]": "PASS",
+  "tests.test_port_owner_gate::test_regression_allows_only_registered_fail_to_pass[trans4-False]": "PASS",
+  "tests.test_port_owner_gate::test_regression_allows_only_registered_fail_to_pass[trans5-False]": "PASS"
+ }
+}

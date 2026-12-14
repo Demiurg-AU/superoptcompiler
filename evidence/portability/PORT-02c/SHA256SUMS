@@ -1,1 +1,12 @@
-0fa33e87162f579d2e03b780d813ae3dae2c1a21d7de991e97d24d1624e772ee  expected-transitions.json
+0fa33e87162f579d2e03b780d813ae3dae2c1a21d7de991e97d24d1624e772ee  ./expected-transitions.json
+ade7ad8ef8c75ddccc449f96c46a4cef9caef1762c9d3dd5b9da6eec9136fbfb  ./failure-ledger.json
+a5cc1054f11103fa67745d90bd0af8d55689a8756d6cffc6b0a0c13a75c33f2b  ./gate-result.json
+c1b7257ac2b7273360f2c2033046ffba50e5499afcd67b6e78da47a42cc266ff  ./raw/after-8d80391.junit.xml
+4b864c9ca3999e8e62766426899ba28b6aba360e8d894fd066543b584aebb36d  ./raw/after-ec91052.junit.xml
+ac626e32760d5225111853e235c6862dfd60a84e2db7eac0981b547854080520  ./raw/before-92988c1.junit.xml
+18b0f2c09c7ef17ff9bf39ce304e66e9e8b6108e4ff970b82b6b978715edab3a  ./raw/cpe_capture.py
+e665dccf2eb90b3243d984818d84bcd81c62473be0811cf87888271697a6ff7b  ./raw/intervention-symlink-z3.junit.xml
+00dafb9ef0bfaece2628d762e09339fee67b5ec6e9bb7e8157dbd370fcfecaaa  ./raw/ledger.py
+13fa3c98d09379552c86f2cda673d0ea38a4aa09341f2bb3566531935bad98cc  ./raw/rc3-captured-stderr.jsonl
+6d3414bc50f3603b3d71bb34833a5df4ff0d3109ba28ce02d472d62446ef824b  ./raw/tool-versions.txt
+42b2104a2cc4d7937cac9d1c56e43f0fd0266c0a343ff374d2dde88faebed54e  ./regression-delta.json
