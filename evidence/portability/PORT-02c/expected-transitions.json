@@ -1,0 +1,69 @@
+{
+ "task": "PORT-02c: Z3 CLI resolver (no hard-coded /usr/bin/z3), superoptc diagnostics for exit 3, failure ledger",
+ "approved_by": "owner-relayed auditor decision 2026-12-14 (Z3_CLI_RESOLVER APPROVED, Z3_PYTHON_BACKEND DEFERRED, SUPEROPTC_DIAGNOSTICS APPROVED, LLVM resolver -> PORT-03)",
+ "base": "port/02-next @ 92988c1",
+ "preregistered_before": "any change to verifier/ir_verify.py or scripts/environment.sh",
+ "reference_environment": {
+  "description": "Anthropic sandbox, z3 only at /usr/local/bin/z3 (pip z3-solver), no /usr/bin/z3, no clang-22/LLVM-22, no alive2, Xeon model 173",
+  "source_of_expectation": "intervention experiment: symlink /usr/bin/z3 -> /usr/local/bin/z3, full suite, 31 FAIL->PASS, 0 other transitions"
+ },
+ "planned_changes": [
+  "verifier/ir_verify.py: resolve z3 via SUPEROPT_Z3 (explicit; if set and invalid -> ABSTAIN, never silently replaced) -> shutil.which('z3') -> legacy /usr/bin/z3; validate: executable, `-version` parsable, capability self-test (known-unsat and known-sat SMT-LIB2 queries must answer unsat/sat) cached per (path, mtime); result carries solver path/version/source; invalid solver -> ABSTAIN with reason (existing semantics); CLI execution and result interpretation unchanged; no Python-API fallback",
+  "scripts/environment.sh: every `|| return 3` prints which check failed to stderr; exit code 3 and the checks themselves unchanged",
+  "evidence/portability/PORT-02c/failure-ledger.json: all 159 baseline FAIL/ERROR ids with cause, evidence kind (CONFIRMED_BY_INTERVENTION / CONFIRMED_BY_MESSAGE / CLASSIFIED), target stage"
+ ],
+ "expected_existing_tests": {
+  "rule": "in the reference environment exactly these 31 ids go FAIL->PASS; every other existing test keeps its status",
+  "fail_to_pass": [
+   "tests.test_defined_contract::test_defined_input_equivalence",
+   "tests.test_defined_contract::test_defined_input_negative",
+   "tests.test_v02::test_affine[((x*3)+(x*5))^0-x*8]",
+   "tests.test_v02::test_affine[(x+10)-(x+3)-7]",
+   "tests.test_v02::test_affine[(x+5)*3-x*3+15]",
+   "tests.test_v02::test_affine[x*18446744073709551615+x-0]",
+   "tests.test_v02::test_affine[x*3+x*5-x*8]",
+   "tests.test_v02::test_affine[x*7-x*6-x]",
+   "tests.test_v02::test_affine[x+x+x+x-x*4]",
+   "tests.test_v02::test_negative_canaries[x&255-x]",
+   "tests.test_v02::test_negative_canaries[x*0-1]",
+   "tests.test_v02::test_negative_canaries[x*8-x*7]",
+   "tests.test_v02::test_negative_canaries[x+1-x]",
+   "tests.test_v02::test_negative_canaries[x^x-x]",
+   "tests.test_v03::test_factorization",
+   "tests.test_v04::test_budget",
+   "tests.test_v04::test_discovery",
+   "tests.test_v04::test_synthesis_correctness[(x&15)+(x&240)]",
+   "tests.test_v04::test_synthesis_correctness[(x&255)|(x&65280)]",
+   "tests.test_v04::test_synthesis_correctness[(x*x)+(x*3)]",
+   "tests.test_v04::test_synthesis_correctness[(x+255)-(x^255)]",
+   "tests.test_v04::test_synthesis_correctness[(x^255)+2*(x&255)]",
+   "tests.test_v04::test_synthesis_correctness[(x^255)^(x^127)]",
+   "tests.test_v04::test_synthesis_correctness[(x|255)-(x&255)]",
+   "tests.test_v04::test_synthesis_correctness[(x|7)^(x&7)]",
+   "tests.test_v07::test_discovery_large_constant",
+   "tests.test_v08::test_normalization[(x*3999196469104984066)&511-(x*2)&511]",
+   "tests.test_v08::test_normalization[(x*4107592926735892482)&131071-(x*2)&131071]",
+   "tests.test_v08::test_normalization[(x*65539)&255-(x*3)&255]",
+   "tests.test_v08::test_normalization[(x+65537)&255-(x+1)&255]",
+   "tests.test_v08::test_normalization[(x^65537)&255-(x^1)&255]"
+  ],
+  "pass_to_fail": [],
+  "other_environments": "not predicted here; with z3 at /usr/bin/z3 (Ubuntu apt) these 31 already pass and 0 transitions are expected"
+ },
+ "expected_new_tests": {
+  "files": [
+   "tests/test_port02c_z3_resolver.py",
+   "tests/test_port02c_superoptc_diag.py"
+  ],
+  "expected_status": "PASS for every test; SKIP counts as failure",
+  "negative_controls": [
+   "SUPEROPT_Z3 points to missing file -> ABSTAIN",
+   "SUPEROPT_Z3 points to a solver that always answers unsat -> ABSTAIN (would otherwise turn every check into a false PASS)",
+   "always-sat solver -> ABSTAIN",
+   "non-z3 executable (bad -version) -> ABSTAIN",
+   "explicit invalid SUPEROPT_Z3 is not overridden by a valid z3 on PATH",
+   "missing .venv -> rc 3 + message",
+   "missing toolchain/alive-tv -> rc 3 + message"
+  ]
+ }
+}
