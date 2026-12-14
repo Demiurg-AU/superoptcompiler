@@ -1,0 +1,17 @@
+[
+  {
+    "item": "Intel SDE profiles (AVX-512 without AMX, AVX-512+AMX emulated)",
+    "status": "NOT_TESTED",
+    "why": "PORT-R11: SDE only in a disposable CI VM or isolated environment, never on a workstation"
+  },
+  {
+    "item": "native ARM64",
+    "status": "NOT_TESTED",
+    "why": "PORT-08 (ubuntu-24.04-arm runner)"
+  },
+  {
+    "item": "QEMU profiles Skylake-Server, SapphireRapids",
+    "status": "NOT_TESTED",
+    "why": "emulator did not expose the requested ISA (test marked INVALID_ENVIRONMENT)"
+  }
+]

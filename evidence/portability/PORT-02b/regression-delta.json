@@ -1,0 +1,21 @@
+{
+ "base": "85c2b8b (x3 run at 797546d-equivalent tests)",
+ "head": "15b373a",
+ "transitions": [],
+ "new_tests": {
+  "tests.test_port_owner_gate::test_negative_control_never_passes[sigill_AUD004-path4--4-ISA_EXECUTION]": "PASS",
+  "tests.test_port_owner_gate::test_negative_control_never_passes[scalar_fallback_no_zmm-path5-0-ISA_EXECUTION]": "PASS",
+  "tests.test_port_owner_gate::test_negative_control_never_passes[wrong_result-path6-False-ISA_EXECUTION]": "PASS",
+  "tests.test_port_owner_gate::test_negative_control_never_passes[no_execution-path7-KeyError-ISA_EXECUTION]": "PASS",
+  "tests.test_port_owner_gate::test_negative_control_never_passes[kernels_still_held-path17-71-KERNEL_EXECUTION]": "PASS",
+  "tests.test_port_owner_gate::test_negative_control_never_passes[kernels_none_pass-path18-0-KERNEL_EXECUTION]": "PASS",
+  "tests.test_port_owner_gate::test_negative_control_never_passes[kernel_numeric_fail-path19-70-NUMERICAL_CORRECTNESS]": "PASS",
+  "tests.test_port_owner_gate::test_negative_control_never_passes[no_kernel_witness-path20-KeyError-KERNEL_EXECUTION]": "PASS",
+  "tests.test_port_owner_gate::test_negative_control_never_passes[shared_rust_target_AUD005-path21-True-BUILD_INDEPENDENCE]": "PASS",
+  "tests.test_port_owner_gate::test_negative_control_never_passes[base_build_failed-path22-101-BUILD_INDEPENDENCE]": "PASS",
+  "tests.test_port_owner_gate::test_negative_control_never_passes[no_build_record-path23-KeyError-BUILD_INDEPENDENCE]": "PASS",
+  "tests.test_port_owner_gate::test_required_set_is_explicit_and_complete": "PASS",
+  "tests.test_port_owner_gate::test_production_kernel_list_is_the_frozen_baseline": "PASS",
+  "tests.test_port_owner_gate::test_junit_messages_expose_cpu_hold": "PASS"
+ }
+}

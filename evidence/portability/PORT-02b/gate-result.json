@@ -1,0 +1,32 @@
+{
+ "gate": "PORT-02b",
+ "verdict": "PASS_SCOPED",
+ "full_suite_head": "404/143/16/1",
+ "transitions_existing_tests": 0,
+ "new_tests_pass": 14,
+ "sandbox_owner_dryrun": {
+  "EVIDENCE_INTEGRITY": "PASS",
+  "DISPATCH_AGREEMENT": "PASS",
+  "NATIVE_ELIGIBILITY": "HOLD",
+  "ISA_EXECUTION": "PASS",
+  "KERNEL_EXECUTION": "HOLD",
+  "NUMERICAL_CORRECTNESS": "HOLD",
+  "BUILD_INDEPENDENCE": "PASS",
+  "PYTEST_RUNS": "PASS",
+  "REGRESSION": "PASS",
+  "PREREGISTRATION": "PASS",
+  "DISPATCH_EXECUTION": "NOT_APPLICABLE",
+  "END_TO_END": "NOT_APPLICABLE",
+  "OWNER_ACCEPTANCE": "HOLD"
+ },
+ "expected_off_tiger_lake": "NATIVE_ELIGIBILITY, KERNEL_EXECUTION, NUMERICAL_CORRECTNESS = HOLD (71/71 production tests still held by CPU contract)",
+ "build_independence": {
+  "shared_target": false,
+  "base_rc": 0,
+  "base_binary_sha256": "a736da4cbb3944e472692e1373b0ec58b6db05c0c0e967b2df3937d3d89d42d9",
+  "branch_binary_sha256": "a736da4cbb3944e472692e1373b0ec58b6db05c0c0e967b2df3937d3d89d42d9"
+ },
+ "not_closed": [
+  "owner native Tiger Lake run \u2014 NO_WITNESS"
+ ]
+}
