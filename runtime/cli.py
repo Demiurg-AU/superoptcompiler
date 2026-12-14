@@ -41,6 +41,11 @@ def main():
     tc_cmd = commands.add_parser("toolchain-status")
     tc_cmd.add_argument("--strict-manifest", action="store_true")
 
+    sb_cmd = commands.add_parser("select-backend")
+    sb_cmd.add_argument("--op", default="rmsnorm")
+    sb_cmd.add_argument("--dtype", default="float32")
+    sb_cmd.add_argument("--dim", type=int, default=128)
+
     commands.add_parser("test")
 
     compile_cmd = commands.add_parser(
@@ -286,7 +291,15 @@ def main():
 
     try:
 
-        if args.command == "toolchain-status":
+        if args.command == "select-backend":
+            from runtime.hw.contracts import Contract
+            from runtime.universal_dispatch import select_and_build_universal_kernel
+            from runtime.universal_kernel import ComputeKernelSpec
+            eps = 1e-5 if args.dtype == "float32" else 1e-12
+            req = Contract("BIT_EXACT@backend") if args.dtype == "uint64" else Contract("PROVEN_BOUNDED", eps_ulp=eps, reference="scalar_reference")
+            spec = ComputeKernelSpec(name=f"cli_{args.op}", op=args.op, dtype=args.dtype, shape=(args.dim,), contract=req)
+            result = select_and_build_universal_kernel(spec, compile_binary=False).to_dict()
+        elif args.command == "toolchain-status":
             from runtime.toolchain_contract import evaluate_toolchain_contract
             result = evaluate_toolchain_contract(enforce_manifest_hashes=bool(getattr(args, "strict_manifest", False)))
         elif args.command == "status":

@@ -1,4 +1,4 @@
-"""Stage 05: Universal Compute Kernel (G01, G02, G03, G04, G07)."""
+"""Stage 05 + Stage 06: Universal Compute Kernel with Transformer/LLM Ops (G01, G02, G03, G04, G07)."""
 from __future__ import annotations
 
 from dataclasses import asdict, dataclass, field
@@ -13,9 +13,13 @@ import numpy as np
 from runtime.hw.contracts import Contract, satisfies
 from runtime.toolchain_contract import STATUS_VERIFIED, evaluate_toolchain_contract
 
-SUPPORTED_OPS = frozenset({"elementwise_add", "elementwise_mul", "fma", "dot_product", "matmul_2d", "silu"})
+SUPPORTED_OPS = frozenset({
+    "elementwise_add", "elementwise_mul", "fma", "dot_product", "matmul_2d",
+    "silu", "rmsnorm", "rope", "softmax", "fused_swiglu",
+})
 SUPPORTED_DTYPES = frozenset({"uint64", "float32", "float64"})
 SUPPORTED_PROFILES = frozenset({"scalar_reference", "scalar_c", "avx2_generic", "avx512_generic", "neon_generic"})
+_FLOAT_ONLY_OPS = frozenset({"silu", "rmsnorm", "rope", "softmax", "fused_swiglu"})
 
 @dataclass(frozen=True)
 class ComputeKernelSpec:
@@ -31,19 +35,23 @@ class ComputeKernelSpec:
             raise ValueError(f"UNSUPPORTED_COMPUTE_OP:{self.op}")
         if self.dtype not in SUPPORTED_DTYPES:
             raise ValueError(f"UNSUPPORTED_COMPUTE_DTYPE:{self.dtype}")
+        if self.op in _FLOAT_ONLY_OPS and self.dtype == "uint64":
+            raise ValueError(f"{self.op.upper()}_REQUIRES_FLOATING_DTYPE")
         if not self.shape or any(type(d) is not int or d < 0 for d in self.shape):
             raise ValueError(f"INVALID_COMPUTE_SHAPE:{self.shape}")
         if self.op == "matmul_2d" and len(self.shape) != 3:
             raise ValueError("MATMUL_2D_REQUIRES_MNK_SHAPE")
         if self.op != "matmul_2d" and len(self.shape) != 1:
             raise ValueError(f"{self.op.upper()}_REQUIRES_1D_SHAPE")
+        if self.op == "rope" and (self.shape[0] % 2 != 0):
+            raise ValueError("ROPE_REQUIRES_EVEN_DIMENSION")
 
     def to_dict(self) -> dict[str, Any]:
         return {
             "name": self.name,
             "op": self.op,
             "dtype": self.dtype,
-            "shape": list(self.shape),
+           "shape": list(self.shape),
             "contract": asdict(self.contract),
         }
 
@@ -68,10 +76,41 @@ def reference_execute(spec: ComputeKernelSpec, inputs: dict[str, np.ndarray]) ->
             acc = dt.type(acc + dt.type(a[i] * b[i]))
         return np.array([acc], dtype=dt)
     if spec.op == "silu":
-        if spec.dtype == "uint64":
-            raise ValueError("SILU_REQUIRES_FLOATING_DTYPE")
         x = np.asarray(inputs["a"], dtype=dt)
         return (x / (dt.type(1.0) + np.exp(-x))).astype(dt)
+    if spec.op == "fused_swiglu":
+        gate = np.asarray(inputs["a"], dtype=dt)
+        up = np.asarray(inputs["b"], dtype=dt)
+        silu_g = gate / (dt.type(1.0) + np.exp(-gate))
+        return (silu_g * up).astype(dt)
+    if spec.op == "rmsnorm":
+        x = np.asarray(inputs["a"], dtype=dt)
+        w = np.asarray(inputs["b"], dtype=dt)
+        if x.size == 0:
+            return np.zeros((0,), dtype=dt)
+        eps = float(spec.metadata.get("eps", 1e-6))
+        ms = float(np.mean(x.astype(np.float64) ** 2))
+        scale = 1.0 / np.sqrt(ms + eps)
+        return (x.astype(np.float64) * scale * w.astype(np.float64)).astype(dt)
+    if spec.op == "rope":
+        x = np.asarray(inputs["a"], dtype=dt)
+        cos = np.asarray(inputs["b"], dtype=dt)
+        sin = np.asarray(inputs["c"], dtype=dt)
+        out = np.zeros_like(x, dtype=dt)
+        half = x.size // 2
+        for i in range(half):
+            x0, x1 = float(x[2 * i]), float(x[2 * i + 1])
+            c_v, s_v = float(cos[i]), float(sin[i])
+            out[2 * i] = dt.type(x0 * c_v - x1 * s_v)
+            out[2 * i + 1] = dt.type(x0 * s_v + x1 * c_v)
+        return out
+    if spec.op == "softmax":
+        x = np.asarray(inputs["a"], dtype=dt)
+        if x.size == 0:
+            return np.zeros((0,), dtype=dt)
+        x64 = x.astype(np.float64)
+        ex = np.exp(x64 - np.max(x64))
+        return (ex / np.sum(ex)).astype(dt)
     if spec.op == "matmul_2d":
         m, n, k = spec.shape
         a = np.asarray(inputs["a"], dtype=dt).reshape(m, k)
@@ -82,9 +121,9 @@ def reference_execute(spec: ComputeKernelSpec, inputs: dict[str, np.ndarray]) ->
             out = np.zeros((m, n), dtype=np.uint64)
             for i in range(m):
                 for p in range(k):
-                    av = int(a[i, p])
+                    av6 = int(a[i, p])
                     for j in range(n):
-                        out[i, j] = np.uint64((int(out[i, j]) + av * int(b[p, j])) & ((1 << 64) - 1))
+                        out[i, j] = np.uint64((int(out[i, j]) + av6 * int(b[p, j])) & ((1 << 64) - 1))
             return out
         return (a @ b).astype(dt)
     raise ValueError(f"UNSUPPORTED_COMPUTE_OP:{spec.op}")
@@ -95,6 +134,11 @@ def _c_type(dtype: str) -> str:
 def emit_portable_c_kernel(spec: ComputeKernelSpec, symbol: str = "superopt_ukernel") -> str:
     ct = _c_type(spec.dtype)
     hdr = "#include <stdint.h>\n#include <stddef.h>\n#include <math.h>\n\n"
+    fn_exp = "expf" if spec.dtype == "float32" else "exp"
+    fn_sqrt = "sqrtf" if spec.dtype == "float32" else "sqrt"
+    one = "1.0f" if spec.dtype == "float32" else "1.0"
+    zero = "0.0f" if spec.dtype == "float32" else "0.0"
+
     if spec.op == "elementwise_add":
         return hdr + f"void {symbol}(const {ct} * restrict a, const {ct} * restrict b, {ct} * restrict out, size_t n) {{\n    for (size_t i = 0; i < n; ++i) {{ out[i] = a[i] + b[i]; }}\n}}\n"
     if spec.op == "elementwise_mul":
@@ -104,16 +148,24 @@ def emit_portable_c_kernel(spec: ComputeKernelSpec, symbol: str = "superopt_uker
     if spec.op == "dot_product":
         return hdr + f"void {symbol}(const {ct} * restrict a, const {ct} * restrict b, {ct} * restrict out, size_t n) {{\n    {ct} acc = 0;\n    for (size_t i = 0; i < n; ++i) {{ acc += a[i] * b[i]; }}\n    out[0] = acc;\n}}\n"
     if spec.op == "silu":
-        fn_exp = "expf" if spec.dtype == "float32" else "exp"
-        one = "1.0f" if spec.dtype == "float32" else "1.0"
         return hdr + f"void {symbol}(const {ct} * restrict a, {ct} * restrict out, size_t n) {{\n    for (size_t i = 0; i < n; ++i) {{ {ct} x = a[i]; out[i] = x / ({one} + {fn_exp}(-x)); }}\n}}\n"
+    if spec.op == "fused_swiglu":
+        return hdr + f"void {symbol}(const {ct} * restrict a, const {ct} * restrict b, {ct} * restrict out, size_t n) {{\n    for (size_t i = 0; i < n; ++i) {{ {ct} x = a[i]; out[i] = (x / ({one} + {fn_exp}(-x))) * b[i]; }}\n}}\n"
+    if spec.op == "rmsnorm":
+        eps = float(spec.metadata.get("eps", 1e-6))
+        eps_lit = f"{eps}f" if spec.dtype == "float32" else f"{eps}"
+        return hdr + f"void {symbol}(const {ct} * restrict a, const {ct} * restrict w, {ct} * restrict out, size_t n) {{\n    if (n == 0) return;\n    {ct} ss = {zero};\n    for (size_t i = 0; i < n; ++i) {{ ss += a[i] * a[i]; }}\n    {ct} scale = {one} / {fn_sqrt}(ss / ({ct})n + {eps_lit});\n    for (size_t i = 0; i < n; ++i) {{ out[i] = a[i] * scale * w[i]; }}\n}}\n"
+    if spec.op == "rope":
+        return hdr + f"void {symbol}(const {ct} * restrict a, const {ct} * restrict cos_t, const {ct} * restrict sin_t, {ct} * restrict out, size_t n) {{\n    size_t half = n / 2;\n    for (size_t i = 0; i < half; ++i) {{\n        {ct} x0 = a[2 * i], x1 = a[2 * i + 1], c = cos_t[i], s = sin_t[i];\n        out[2 * i] = x0 * c - x1 * s;\n        out[2 * i + 1] = x0 * s + x1 * c;\n    }}\n}}\n"
+    if spec.op == "softmax":
+        return hdr + f"void {symbol}(const {ct} * restrict a, {ct} * restrict out, size_t n) {{\n    if (n == 0) return;\n    {ct} mx = a[0];\n    for (size_t i = 1; i < n; ++i) {{ if (a[i] > mx) mx = a[i]; }}\n    {ct} sum = {zero};\n    for (size_t i = 0; i < n; ++i) {{ {ct} e = {fn_exp}(a[i] - mx); out[i] = e; sum += e; }}\n    for (size_t i = 0; i < n; ++i) {{ out[i] /= sum; }}\n}}\n"
     if spec.op == "matmul_2d":
         return hdr + f"void {symbol}(const {ct} * restrict a, const {ct} * restrict b, {ct} * restrict out, size_t m, size_t n, size_t k) {{\n    for (size_t i = 0; i < m * n; ++i) {{ out[i] = 0; }}\n    for (size_t i = 0; i < m; ++i) {{\n        for (size_t p = 0; p < k; ++p) {{\n            {ct} av = a[i * k + p];\n            for (size_t j = 0; j < n; ++j) {{\n                out[i * n + j] += av * b[p * n + j];\n            }}\n        }}\n    }}\n}}\n"
     raise ValueError(f"UNSUPPORTED_COMPUTE_OP:{spec.op}")
 
 def _target_flags_for_profile(profile: str) -> list[str]:
     if profile not in SUPPORTED_PROFILES:
-        raise ValueError(f"UNKNOWN_TARGET_PROFILE:{profile}")
+        raise ValueError(f"UNKNOWN_TARGET_PROFILE: {profile}")
     if profile == "scalar_c":
         return ["-O2", "-fno-vectorize", "-fno-slp-vectorize"]
     if profile == "avx2_generic":
@@ -139,7 +191,7 @@ class CompiledUniversalKernel:
         fn = getattr(lib, self.symbol)
         fn.restype = None
 
-        if self.spec.op in ("elementwise_add", "elementwise_mul", "dot_product"):
+        if self.spec.op in ("elementwise_add", "elementwise_mul", "dot_product", "fused_swiglu", "rmsnorm"):
             n = self.spec.shape[0]
             a = np.ascontiguousarray(inputs["a"], dtype=dt)
             b = np.ascontiguousarray(inputs["b"], dtype=dt)
@@ -148,19 +200,19 @@ class CompiledUniversalKernel:
             fn.argtypes = [c_ptr, c_ptr, c_ptr, ctypes.c_size_t]
             fn(a.ctypes.data_as(c_ptr), b.ctypes.data_as(c_ptr), out.ctypes.data_as(c_ptr), n)
             return out
-        if self.spec.op == "fma":
+        if self.spec.op in ("fma", "rope"):
             n = self.spec.shape[0]
             a = np.ascontiguousarray(inputs["a"], dtype=dt)
             b = np.ascontiguousarray(inputs["b"], dtype=dt)
             c = np.ascontiguousarray(inputs["c"], dtype=dt)
             out = np.zeros((n,), dtype=dt)
+            fn.argtypes = [c_ptr, c_ptr, c_ptr, c_ptr, ctypes.c_size_t]
             fn(a.ctypes.data_as(c_ptr), b.ctypes.data_as(c_ptr), c.ctypes.data_as(c_ptr), out.ctypes.data_as(c_ptr), n)
             return out
-        if self.spec.op == "silu":
+        if self.spec.op in ("silu", "softmax"):
             n = self.spec.shape[0]
             a = np.ascontiguousarray(inputs["a"], dtype=dt)
             out = np.zeros((n,), dtype=dt)
-            fn.argtypes = [c_ptr, c_ptr, ctypes.c_size_t]
             fn(a.ctypes.data_as(c_ptr), out.ctypes.data_as(c_ptr), n)
             return out
         if self.spec.op == "matmul_2d":
@@ -168,6 +220,7 @@ class CompiledUniversalKernel:
             a = np.ascontiguousarray(inputs["a"], dtype=dt).reshape(m, k)
             b = np.ascontiguousarray(inputs["b"], dtype=dt).reshape(k, n)
             out = np.zeros((m, n), dtype=dt)
+            fn.argtypes = [c_ptr, c_ptr, c_ptr, ctypes.c_size_t, ctypes.c_size_t, ctypes.c_size_t]
             fn(a.ctypes.data_as(c_ptr), b.ctypes.data_as(c_ptr), out.ctypes.data_as(c_ptr), m, n, k)
             return out
         raise ValueError(f"UNSUPPORTED_COMPUTE_OP:{self.spec.op}")
@@ -202,12 +255,17 @@ def compile_and_certify_kernel(spec: ComputeKernelSpec, out_dir: Path, *, profil
             inputs = {"a": rng.integers(0, 1000, size=(m, k), dtype=np.uint64), "b": rng.integers(0, 1000, size=(k, n), dtype=np.uint64)}
         else:
             inputs = {"a": rng.uniform(-1.0, 1.0, size=(m, k)).astype(dt), "b": rng.uniform(-1.0, 1.0, size=(k, n)).astype(dt)}
+    elif spec.op == "rope":
+        n = spec.shape[0]
+        half = n // 2
+        angles = rng.uniform(-3.14, 3.14, size=(half,))
+        inputs = {"a": rng.uniform(-2.0, 2.0, size=(n,)).astype(dt), "b": np.cos(angles).astype(dt), "c": np.sin(angles).astype(dt)}
     else:
         n = spec.shape[0]
         if spec.dtype == "uint64":
             inputs = {"a": rng.integers(0, 1 << 30, size=(n,), dtype=np.uint64), "b": rng.integers(0, 1 << 30, size=(n,), dtype=np.uint64), "c": rng.integers(0, 1 << 30, size=(n,), dtype=np.uint64)}
         else:
-            inputs = {"a": rng.uniform(-2.0, 2.0, size=(n,)).astype(dt), "b": rng.uniform(-2.0, 2.0, size=(n,)).astype(dt), "c": rng.uniform(-2.0, 2.0, size=(n,)).astype(dt)}
+            inputs = {"a": rng.uniform(-2.0, 2.0, size=(n,)).astype(dt), "b": rng.uniform(0.2, 2.0, size=(n,)).astype(dt), "c": rng.uniform(-2.0, 2.0, size=(n,)).astype(dt)}
     ref_out = reference_execute(spec, inputs)
     so_sha = hashlib.sha256(so_file.read_bytes()).hexdigest()
     provisional = CompiledUniversalKernel(spec=spec, profile=profile, symbol=symbol, so_path=so_file, so_sha256=so_sha, certified_contract=Contract("CONTRACT_UNRESOLVED"), isa_markers=isa_markers)
