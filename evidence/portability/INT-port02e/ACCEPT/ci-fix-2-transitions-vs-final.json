@@ -1,0 +1,17 @@
+{
+ "before_counts": {
+  "ERROR": 16,
+  "FAIL": 127,
+  "PASS": 646,
+  "SKIP": 4
+ },
+ "after_counts": {
+  "ERROR": 16,
+  "FAIL": 127,
+  "PASS": 646,
+  "SKIP": 4
+ },
+ "transitions": [],
+ "unregistered": [],
+ "verdict": "PASS"
+}

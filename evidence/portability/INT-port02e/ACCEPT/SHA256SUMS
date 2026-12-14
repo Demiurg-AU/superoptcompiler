@@ -1,5 +1,7 @@
 b6b4ac9d81f9714cc6e8627869a1c06e2e09615b086b39b724461b853c671d8b  ./OWNER-NATIVE-02.md
 e679bc271d5bd7c12bcf18f2fac2153ab06406ede1e7e31e5fc5a2a468b84c6e  ./allowed-cumulative.json
+c8aa35d280d863e8127cb3f2dc24c501c1149c0d66cdae4b8dd588070f085273  ./ci-fix-2-transitions-vs-final.json
+d8d0111600bbfc8801e7367a7ba20e573011ce94306f376a121b4665cc7f0212  ./ci-fix-2.json
 f46853cf8e204d0d4f2e6792f3ac83fa6ff3ce89ec58be735cf2cd4e582f70dd  ./expected-new-test-ids.json
 7c75da02ee1dc0007e1fc3b5aeb4d91c0d8f6500d384506812cf19e285e9011f  ./expected-new-test-ids.v2.json
 464a6c69735c42231a753651affebc683d8da496a895f5f00ac82ed1bebc90e4  ./expected-transitions.json
@@ -10,5 +12,6 @@ f46853cf8e204d0d4f2e6792f3ac83fa6ff3ce89ec58be735cf2cd4e582f70dd  ./expected-new
 c16f2d4509cb388d427783aedcec500b17d8b524ec0578168f1c0435baab0ae6  ./raw/lean-bridge-with-lean.txt
 cb2a79dfb6224c27af285a4ebad626ede9ae13fc8b14b0c2a145b8d55bf478dd  ./raw/lean-first-path-check.txt
 fa4d13b0b87f574d81691b585b5ad35cb328295dc3b419655ac9f6263e1518c4  ./test-ids-at-base-8e463b9.txt
+b0ecbce1714d21215ee31a33bffcfb97ae91c81d1a0beeba5d605a6a54257252  ./test-ids-at-head-pytest-9.2.0.txt
 74f735a5f8b7b7968889b08a6973026798c4154457ecda76f8c3819d3fb8f5df  ./transitions-cumulative-vs-INT-01-baseline.json
 426edf810731d2893ea13d185e9c7592bde4bbb59a2fd2bc4b73d5fcb071a268  ./transitions-vs-REST.json

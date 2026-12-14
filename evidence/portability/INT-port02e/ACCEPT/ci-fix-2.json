@@ -1,0 +1,10 @@
+{
+ "what": "follow-up to the ACCEPT gate (gate-result.json unchanged)",
+ "ci_runs": ["49414960292 (ACCEPT commit), portability workflow, x86_64 ubuntu-22.04/24.04"],
+ "failures_and_causes": {
+  "tests/test_int_rest.py (13)": "GitHub runners have llvm-objdump only under /usr/lib/llvm-<N>/bin; the contract searched llvm-21/22 dirs only -> TOOLCHAIN_NOT_READY:ENV_MISSING:LLVM_OBJDUMP_MISSING. Fix: the contract also searches /usr/lib/llvm-*/bin (newest first); each candidate still has to pass its fitness probe.",
+  "tests/test_int_accept.py::test_frozen_list_is_consistent_with_this_checkout": "two BASE test ids (tests/test_installer_cpu_v0182, multi-line string parameters) render differently under pytest 9.2.0 (runners) and 9.1.1 (container) - the F14 class of defect in a base test (F14-b, open). The 306 frozen NEW ids are identical under both versions (checked: test-ids-at-head-pytest-9.2.0.txt). Fix: new ids checked exactly, the rest by count."
+ },
+ "full_suite_after_fix": "PASS 646 / FAIL 127 / ERROR 16 / SKIP 4; 0 transitions vs the ACCEPT run (ci-fix-2-transitions-vs-final.json)",
+ "owner_gate_note": "F14-b does not affect OWNER-NATIVE-02: branch and base runs use the same pytest on the owner machine"
+}

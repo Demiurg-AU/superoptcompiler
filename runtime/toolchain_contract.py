@@ -70,6 +70,10 @@ def _candidate_search_dirs(root: Path) -> list[Path]:
         home / ".elan" / "bin",
         home / ".cargo" / "bin",
     ]
+    # INT ACCEPT follow-up: versioned LLVM installs (Ubuntu puts llvm-objdump/llc only there, without a suffix)
+    import glob as _glob
+    for d in sorted(_glob.glob("/usr/lib/llvm-*/bin"), key=lambda x: int(re.sub(r"\D", "", x) or 0), reverse=True):
+        extra.append(Path(d))
     opt_root = home / "opt"
     if opt_root.is_dir():
         for d in sorted(opt_root.glob("superoptcompiler-*"), reverse=True):
