@@ -1,0 +1,140 @@
+{
+ "task": "PORT-02d: acceptance mechanism completion (execution witness chain, numerical empirical, cause-aware regressions, DEFERRED obligations)",
+ "approved_by": "owner-relayed auditor decision 2026-12-14 (items 1-6 + amendments 1-9; item 7 -> SOLVER-VALIDATION-01 DEFERRED)",
+ "base": "port/02-next @ cf41890",
+ "preregistered_before": "any code change of PORT-02d",
+ "classification_file": "test-classification.json (71 rows, frozen)",
+ "cause_rules": {
+  "apply_to": "junit failure message + text + captured stderr of CalledProcessError (passive pytest plugin)",
+  "order": "first match wins",
+  "rules": [
+   [
+    "CPU_COMPATIBILITY_HOLD",
+    "CPU_CONTRACT_TIGERLAKE_ONLY"
+   ],
+   [
+    "ENV_CHECK_FAILED:([A-Z_]+)",
+    "ENV_CHECK_FAILED:{1}"
+   ],
+   [
+    "TOOLCHAIN_DRIFT:([A-Z_]+)",
+    "TOOLCHAIN_DRIFT:{1}"
+   ],
+   [
+    "No such file or directory: '[A-Za-z0-9+._-]+-22'",
+    "LLVM22_TOOL_MISSING"
+   ],
+   [
+    "'[a-z+-]+-22'",
+    "LLVM22_TOOL_MISSING"
+   ],
+   [
+    "Baseline verification failed",
+    "BASELINE_VERIFICATION_FAILED"
+   ],
+   [
+    "'ABSTAIN' ==",
+    "VERIFIER_ABSTAIN"
+   ],
+   [
+    "alive",
+    "ALIVE2_MISSING"
+   ],
+   [
+    "exit status 3",
+    "CLI_EXIT_3_UNSPECIFIED"
+   ],
+   [
+    "\\nE\\s+([A-Za-z_]+(?:Error|Exception))\\b",
+    "EXCEPTION:{1}"
+   ],
+   [
+    "AssertionError|\\bassert\\b",
+    "ASSERTION_FAILED"
+   ]
+  ],
+  "fallback": "UNCLASSIFIED"
+ },
+ "transition_classes": {
+  "FAIL->PASS": "FIX",
+  "ERROR->PASS": "ERROR_FIX",
+  "PASS->FAIL|ERROR": "REGRESSION",
+  "FAIL(A)->FAIL(A)": "PERSISTENT",
+  "FAIL(A)->FAIL(B)": "CAUSE_CHANGE",
+  "*->SKIP": "MASKING",
+  "*->MISSING": "LOST"
+ },
+ "allowed_in_owner_gate": {
+  "FIX": "only the 31 PORT-02c ids",
+  "CAUSE_CHANGE": {
+   "ids": [
+    "tests.test_v030_full_audit_integrations::test_known_bits_integrated_in_optimize_combined",
+    "tests.test_v08::test_machine_selection",
+    "tests.test_cli_optimize_c_v029::test_cli_optimize_c_end_to_end_with_c_client",
+    "tests.test_cli_v014::test_cli_version"
+   ],
+   "why": "2 masked Z3->next tool; 2 superoptc wrapper silent exit 3 -> ENV_CHECK_FAILED:* (PORT-02c diagnostics)"
+  },
+  "everything_else": "REGRESSION/CAUSE_CHANGE/MASKING/LOST -> FAIL"
+ },
+ "expected_in_reference_environment": {
+  "FIX": 31,
+  "CAUSE_CHANGE": [
+   {
+    "id": "tests.test_v030_full_audit_integrations::test_known_bits_integrated_in_optimize_combined",
+    "from": "BASELINE_VERIFICATION_FAILED",
+    "to": "LLVM22_TOOL_MISSING"
+   },
+   {
+    "id": "tests.test_v08::test_machine_selection",
+    "from": "BASELINE_VERIFICATION_FAILED",
+    "to": "LLVM22_TOOL_MISSING"
+   },
+   {
+    "id": "tests.test_cli_optimize_c_v029::test_cli_optimize_c_end_to_end_with_c_client",
+    "from": "CLI_EXIT_3_UNSPECIFIED",
+    "to": "ENV_CHECK_FAILED:ALIVE_TV_MISSING"
+   }
+  ],
+  "note": "test_cli_version does not capture stderr -> expected to stay CLI_EXIT_3_UNSPECIFIED here"
+ },
+ "gate_changes": {
+  "KERNEL_EXECUTION": "PASS iff every T5 row has B,L,C,I,K = PASS",
+  "NUMERICAL_EMPIRICAL (replaces NUMERICAL_CORRECTNESS)": "PASS iff every T6 row has M,N = PASS; reports reference/tolerance/data/level per row; level never above the frozen classification",
+  "DISPATCH_EXECUTION": "DEFERRED, target PORT-03 (routing) / PORT-05 (legacy restriction lifted)",
+  "END_TO_END": "DEFERRED, target PORT-05",
+  "required_count": 10
+ },
+ "expected_existing_tests": {
+  "rule": "every existing test keeps its status (status AND cause code) in the reference environment",
+  "fail_to_pass": [],
+  "pass_to_fail": []
+ },
+ "expected_new_tests": {
+  "files": [
+   "tests/test_port02d_witness.py"
+  ],
+  "expected_status": "PASS for every test; SKIP counts as failure",
+  "negative_controls": [
+   "loaded, not called -> C FAIL",
+   "called, result ignored -> K FAIL",
+   "side effect only, numeric from scalar path (F07) -> M FAIL",
+   "called symbol has no required-ISA instruction -> I FAIL",
+   "only scalar tail executed -> I FAIL",
+   "genuine kernel -> all PASS",
+   "gdb missing -> I NOT_TESTED -> PASS_SCOPED, never PASS",
+   "cause change without status change -> REGRESSION FAIL",
+   "FAIL->SKIP -> MASKING FAIL",
+   "numeric level above frozen classification -> FAIL"
+  ],
+  "note": "synthetic controls use AVX2 kernels with required prefix 'avx2' so they run on every x86-64 CI runner; production uses 'avx512'. Synthetic results are NOT evidence of production-kernel execution on Tiger Lake."
+ },
+ "deferred": {
+  "SOLVER-VALIDATION-01": [
+   "SAT_MODEL_VALIDATION",
+   "UNSAT_CERTIFICATE_VALIDATION",
+   "SOLVER_BINARY_PROVENANCE",
+   "INDEPENDENT_SOLVER_COMPARISON"
+  ]
+ }
+}

@@ -1,0 +1,1839 @@
+{
+ "purpose": "PORT-02d preregistered classification of the 71 production-kernel tests (PORT-00 baseline, CPU_COMPATIBILITY_HOLD). Frozen BEFORE any witness observation; later changes only with written justification, never an upgrade-free downgrade.",
+ "derivation": "static reading of each test function + same-module helpers (tools: python ast); conservative rule: declared execution intent (name) or a numeric reference (array_equal/allclose/==) => T5 (+T6) even if the static scan sees no ctypes call, because execution through library helpers is statically invisible",
+ "categories": {
+  "T1": "source generation",
+  "T2": "compilation",
+  "T3": "binary analysis",
+  "T4": "library load",
+  "T5": "kernel execution",
+  "T6": "numerical correctness",
+  "T7": "dispatch",
+  "T8": "end-to-end"
+ },
+ "witnesses": {
+  "TEST_PASS": "test passes",
+  "B": "sha256 of every called library",
+  "L": "library load observed",
+  "C": "call of a symbol in a non-system library observed (hook on the ctypes function call, symbol via dladdr)",
+  "I": "gdb: at least one instruction whose gas-oracle requirement contains an avx512* extension, inside a called symbol, reached AND single-stepped to the next instruction without a signal",
+  "K": "knock-out: every called kernel symbol replaced by a no-op -> the test must FAIL/ERROR",
+  "M": "perturbation: for EACH multi-element ndarray written by a kernel call, one element is changed after the call (float: x+max(1,|x|), int: x+1) -> the test must FAIL; no such buffer -> NOT_TESTED",
+  "N": "test passes with the unmodified kernel (comparison against its own reference)"
+ },
+ "verdict_rule": "all required W PASS -> WITNESSED; any FAIL -> FAILED; otherwise (some NOT_TESTED) -> PASS_SCOPED. Static analysis never substitutes a dynamic witness.",
+ "rows": [
+  {
+   "id": "tests.test_cache_blocked_gemm_v031::test_cache_blocked_gemm_execution_with_tails",
+   "function": "tests/test_cache_blocked_gemm_v031.py::test_cache_blocked_gemm_execution_with_tails",
+   "categories": [
+    "T4",
+    "T5",
+    "T6"
+   ],
+   "required_witnesses": [
+    "B",
+    "C",
+    "I",
+    "K",
+    "L",
+    "M",
+    "N"
+   ],
+   "numeric": {
+    "reference": "exact (array_equal/==)",
+    "tolerance": null,
+    "data": "random, tails/boundaries",
+    "level": "N2",
+    "level_basis": "static reading of the test source (STATIC_FROM_TEST_SOURCE), not a dynamic witness"
+   },
+   "executes_via_subprocess": false,
+   "note": ""
+  },
+  {
+   "id": "tests.test_cli_v014::test_array_compile",
+   "function": "tests/test_cli_v014.py::test_array_compile",
+   "categories": [
+    "T1",
+    "T2",
+    "T4",
+    "T5",
+    "T6"
+   ],
+   "required_witnesses": [
+    "B",
+    "C",
+    "I",
+    "K",
+    "L",
+    "M",
+    "N",
+    "TEST_PASS"
+   ],
+   "numeric": {
+    "reference": "exact (array_equal/==)",
+    "tolerance": null,
+    "data": "fixed",
+    "level": "N0",
+    "level_basis": "static reading of the test source (STATIC_FROM_TEST_SOURCE), not a dynamic witness"
+   },
+   "executes_via_subprocess": false,
+   "note": ""
+  },
+  {
+   "id": "tests.test_cli_v014::test_dispatch[0]",
+   "function": "tests/test_cli_v014.py::test_dispatch",
+   "categories": [
+    "T7"
+   ],
+   "required_witnesses": [
+    "TEST_PASS"
+   ],
+   "numeric": null,
+   "executes_via_subprocess": false,
+   "note": ""
+  },
+  {
+   "id": "tests.test_cli_v014::test_dispatch[1024]",
+   "function": "tests/test_cli_v014.py::test_dispatch",
+   "categories": [
+    "T7"
+   ],
+   "required_witnesses": [
+    "TEST_PASS"
+   ],
+   "numeric": null,
+   "executes_via_subprocess": false,
+   "note": ""
+  },
+  {
+   "id": "tests.test_cli_v014::test_dispatch[1048576]",
+   "function": "tests/test_cli_v014.py::test_dispatch",
+   "categories": [
+    "T7"
+   ],
+   "required_witnesses": [
+    "TEST_PASS"
+   ],
+   "numeric": null,
+   "executes_via_subprocess": false,
+   "note": ""
+  },
+  {
+   "id": "tests.test_cli_v014::test_dispatch[12345]",
+   "function": "tests/test_cli_v014.py::test_dispatch",
+   "categories": [
+    "T7"
+   ],
+   "required_witnesses": [
+    "TEST_PASS"
+   ],
+   "numeric": null,
+   "executes_via_subprocess": false,
+   "note": ""
+  },
+  {
+   "id": "tests.test_cli_v014::test_dispatch[16384]",
+   "function": "tests/test_cli_v014.py::test_dispatch",
+   "categories": [
+    "T7"
+   ],
+   "required_witnesses": [
+    "TEST_PASS"
+   ],
+   "numeric": null,
+   "executes_via_subprocess": false,
+   "note": ""
+  },
+  {
+   "id": "tests.test_cli_v014::test_dispatch[17]",
+   "function": "tests/test_cli_v014.py::test_dispatch",
+   "categories": [
+    "T7"
+   ],
+   "required_witnesses": [
+    "TEST_PASS"
+   ],
+   "numeric": null,
+   "executes_via_subprocess": false,
+   "note": ""
+  },
+  {
+   "id": "tests.test_cli_v014::test_dispatch[262144]",
+   "function": "tests/test_cli_v014.py::test_dispatch",
+   "categories": [
+    "T7"
+   ],
+   "required_witnesses": [
+    "TEST_PASS"
+   ],
+   "numeric": null,
+   "executes_via_subprocess": false,
+   "note": ""
+  },
+  {
+   "id": "tests.test_cli_v014::test_dispatch[4194304]",
+   "function": "tests/test_cli_v014.py::test_dispatch",
+   "categories": [
+    "T7"
+   ],
+   "required_witnesses": [
+    "TEST_PASS"
+   ],
+   "numeric": null,
+   "executes_via_subprocess": false,
+   "note": ""
+  },
+  {
+   "id": "tests.test_cli_v014::test_multivar_compile",
+   "function": "tests/test_cli_v014.py::test_multivar_compile",
+   "categories": [
+    "T1",
+    "T2",
+    "T4",
+    "T5",
+    "T6"
+   ],
+   "required_witnesses": [
+    "B",
+    "C",
+    "I",
+    "K",
+    "L",
+    "M",
+    "N",
+    "TEST_PASS"
+   ],
+   "numeric": {
+    "reference": "exact (array_equal/==)",
+    "tolerance": null,
+    "data": "fixed",
+    "level": "N0",
+    "level_basis": "static reading of the test source (STATIC_FROM_TEST_SOURCE), not a dynamic witness"
+   },
+   "executes_via_subprocess": false,
+   "note": ""
+  },
+  {
+   "id": "tests.test_cli_v014::test_runtime_execution",
+   "function": "tests/test_cli_v014.py::test_runtime_execution",
+   "categories": [
+    "T4",
+    "T5",
+    "T6"
+   ],
+   "required_witnesses": [
+    "B",
+    "C",
+    "I",
+    "K",
+    "L",
+    "M",
+    "N"
+   ],
+   "numeric": {
+    "reference": "exact (array_equal/==)",
+    "tolerance": null,
+    "data": "fixed",
+    "level": "N0",
+    "level_basis": "static reading of the test source (STATIC_FROM_TEST_SOURCE), not a dynamic witness"
+   },
+   "executes_via_subprocess": false,
+   "note": ""
+  },
+  {
+   "id": "tests.test_cli_v014::test_scalar_compile",
+   "function": "tests/test_cli_v014.py::test_scalar_compile",
+   "categories": [
+    "T1",
+    "T2",
+    "T4",
+    "T5",
+    "T6"
+   ],
+   "required_witnesses": [
+    "B",
+    "C",
+    "I",
+    "K",
+    "L",
+    "M",
+    "N",
+    "TEST_PASS"
+   ],
+   "numeric": {
+    "reference": "exact (array_equal/==)",
+    "tolerance": null,
+    "data": "fixed",
+    "level": "N0",
+    "level_basis": "static reading of the test source (STATIC_FROM_TEST_SOURCE), not a dynamic witness"
+   },
+   "executes_via_subprocess": false,
+   "note": ""
+  },
+  {
+   "id": "tests.test_gemm_and_c_extractor_v028::test_gemm_avx512_register_tiled[shape0]",
+   "function": "tests/test_gemm_and_c_extractor_v028.py::test_gemm_avx512_register_tiled",
+   "categories": [
+    "T4",
+    "T5",
+    "T6"
+   ],
+   "required_witnesses": [
+    "B",
+    "C",
+    "I",
+    "K",
+    "L",
+    "M",
+    "N"
+   ],
+   "numeric": {
+    "reference": "exact (array_equal/==)",
+    "tolerance": null,
+    "data": "random, tails/boundaries",
+    "level": "N2",
+    "level_basis": "static reading of the test source (STATIC_FROM_TEST_SOURCE), not a dynamic witness"
+   },
+   "executes_via_subprocess": false,
+   "note": ""
+  },
+  {
+   "id": "tests.test_gemm_and_c_extractor_v028::test_gemm_avx512_register_tiled[shape1]",
+   "function": "tests/test_gemm_and_c_extractor_v028.py::test_gemm_avx512_register_tiled",
+   "categories": [
+    "T4",
+    "T5",
+    "T6"
+   ],
+   "required_witnesses": [
+    "B",
+    "C",
+    "I",
+    "K",
+    "L",
+    "M",
+    "N"
+   ],
+   "numeric": {
+    "reference": "exact (array_equal/==)",
+    "tolerance": null,
+    "data": "random, tails/boundaries",
+    "level": "N2",
+    "level_basis": "static reading of the test source (STATIC_FROM_TEST_SOURCE), not a dynamic witness"
+   },
+   "executes_via_subprocess": false,
+   "note": ""
+  },
+  {
+   "id": "tests.test_gemm_and_c_extractor_v028::test_gemm_avx512_register_tiled[shape2]",
+   "function": "tests/test_gemm_and_c_extractor_v028.py::test_gemm_avx512_register_tiled",
+   "categories": [
+    "T4",
+    "T5",
+    "T6"
+   ],
+   "required_witnesses": [
+    "B",
+    "C",
+    "I",
+    "K",
+    "L",
+    "M",
+    "N"
+   ],
+   "numeric": {
+    "reference": "exact (array_equal/==)",
+    "tolerance": null,
+    "data": "random, tails/boundaries",
+    "level": "N2",
+    "level_basis": "static reading of the test source (STATIC_FROM_TEST_SOURCE), not a dynamic witness"
+   },
+   "executes_via_subprocess": false,
+   "note": ""
+  },
+  {
+   "id": "tests.test_gemm_and_c_extractor_v028::test_gemm_avx512_register_tiled[shape3]",
+   "function": "tests/test_gemm_and_c_extractor_v028.py::test_gemm_avx512_register_tiled",
+   "categories": [
+    "T4",
+    "T5",
+    "T6"
+   ],
+   "required_witnesses": [
+    "B",
+    "C",
+    "I",
+    "K",
+    "L",
+    "M",
+    "N"
+   ],
+   "numeric": {
+    "reference": "exact (array_equal/==)",
+    "tolerance": null,
+    "data": "random, tails/boundaries",
+    "level": "N2",
+    "level_basis": "static reading of the test source (STATIC_FROM_TEST_SOURCE), not a dynamic witness"
+   },
+   "executes_via_subprocess": false,
+   "note": ""
+  },
+  {
+   "id": "tests.test_gemm_and_c_extractor_v028::test_gemm_avx512_register_tiled[shape4]",
+   "function": "tests/test_gemm_and_c_extractor_v028.py::test_gemm_avx512_register_tiled",
+   "categories": [
+    "T4",
+    "T5",
+    "T6"
+   ],
+   "required_witnesses": [
+    "B",
+    "C",
+    "I",
+    "K",
+    "L",
+    "M",
+    "N"
+   ],
+   "numeric": {
+    "reference": "exact (array_equal/==)",
+    "tolerance": null,
+    "data": "random, tails/boundaries",
+    "level": "N2",
+    "level_basis": "static reading of the test source (STATIC_FROM_TEST_SOURCE), not a dynamic witness"
+   },
+   "executes_via_subprocess": false,
+   "note": ""
+  },
+  {
+   "id": "tests.test_option_a_elf_contract_v0291::test_option_a_standalone_elf_contract",
+   "function": "tests/test_option_a_elf_contract_v0291.py::test_option_a_standalone_elf_contract",
+   "categories": [
+    "T4",
+    "T5",
+    "T6"
+   ],
+   "required_witnesses": [
+    "B",
+    "C",
+    "I",
+    "K",
+    "L",
+    "M",
+    "N"
+   ],
+   "numeric": {
+    "reference": "exact (array_equal/==)",
+    "tolerance": null,
+    "data": "fixed",
+    "level": "N0",
+    "level_basis": "static reading of the test source (STATIC_FROM_TEST_SOURCE), not a dynamic witness"
+   },
+   "executes_via_subprocess": false,
+   "note": ""
+  },
+  {
+   "id": "tests.test_p7::test_adapter_failures_and_boundary",
+   "function": "tests/test_p7.py::test_adapter_failures_and_boundary",
+   "categories": [
+    "T4",
+    "T5",
+    "T6"
+   ],
+   "required_witnesses": [
+    "B",
+    "C",
+    "I",
+    "K",
+    "L",
+    "M",
+    "N"
+   ],
+   "numeric": {
+    "reference": "exact (array_equal/==)",
+    "tolerance": null,
+    "data": "fixed, tails/boundaries",
+    "level": "N0",
+    "level_basis": "static reading of the test source (STATIC_FROM_TEST_SOURCE), not a dynamic witness"
+   },
+   "executes_via_subprocess": false,
+   "note": ""
+  },
+  {
+   "id": "tests.test_p7::test_contract_export_and_cpp",
+   "function": "tests/test_p7.py::test_contract_export_and_cpp",
+   "categories": [
+    "T1",
+    "T2"
+   ],
+   "required_witnesses": [
+    "TEST_PASS"
+   ],
+   "numeric": null,
+   "executes_via_subprocess": true,
+   "note": "executes via subprocess/CLI: in-process call witnesses (C,I,K,M) not observable -> declared T5/T6 would be NOT_TESTED; categorised by declared purpose"
+  },
+  {
+   "id": "tests.test_p7::test_generator_refuses_unproven_or_changed_ir",
+   "function": "tests/test_p7.py::test_generator_refuses_unproven_or_changed_ir",
+   "categories": [
+    "T1",
+    "T2"
+   ],
+   "required_witnesses": [
+    "TEST_PASS"
+   ],
+   "numeric": null,
+   "executes_via_subprocess": false,
+   "note": ""
+  },
+  {
+   "id": "tests.test_p7::test_python_checked_scalar",
+   "function": "tests/test_p7.py::test_python_checked_scalar",
+   "categories": [
+    "T4",
+    "T5",
+    "T6"
+   ],
+   "required_witnesses": [
+    "B",
+    "C",
+    "I",
+    "K",
+    "L",
+    "M",
+    "N"
+   ],
+   "numeric": {
+    "reference": "exact (array_equal/==)",
+    "tolerance": null,
+    "data": "fixed",
+    "level": "N0",
+    "level_basis": "static reading of the test source (STATIC_FROM_TEST_SOURCE), not a dynamic witness"
+   },
+   "executes_via_subprocess": false,
+   "note": ""
+  },
+  {
+   "id": "tests.test_phase5_distributed_compute::test_distributed_search_with_live_http_worker",
+   "function": "tests/test_phase5_distributed_compute.py::test_distributed_search_with_live_http_worker",
+   "categories": [
+    "T8"
+   ],
+   "required_witnesses": [
+    "TEST_PASS"
+   ],
+   "numeric": null,
+   "executes_via_subprocess": false,
+   "note": ""
+  },
+  {
+   "id": "tests.test_phase5_distributed_compute::test_zero_trust_rejects_malicious_node_and_recovers_locally",
+   "function": "tests/test_phase5_distributed_compute.py::test_zero_trust_rejects_malicious_node_and_recovers_locally",
+   "categories": [
+    "T2"
+   ],
+   "required_witnesses": [
+    "TEST_PASS"
+   ],
+   "numeric": null,
+   "executes_via_subprocess": false,
+   "note": ""
+  },
+  {
+   "id": "tests.test_predication_v027::test_predicated_avx512_native_execution[0]",
+   "function": "tests/test_predication_v027.py::test_predicated_avx512_native_execution",
+   "categories": [
+    "T4",
+    "T5",
+    "T6"
+   ],
+   "required_witnesses": [
+    "B",
+    "C",
+    "I",
+    "K",
+    "L",
+    "M",
+    "N"
+   ],
+   "numeric": {
+    "reference": "exact (array_equal/==)",
+    "tolerance": null,
+    "data": "random, tails/boundaries",
+    "level": "N2",
+    "level_basis": "static reading of the test source (STATIC_FROM_TEST_SOURCE), not a dynamic witness"
+   },
+   "executes_via_subprocess": false,
+   "note": ""
+  },
+  {
+   "id": "tests.test_predication_v027::test_predicated_avx512_native_execution[17]",
+   "function": "tests/test_predication_v027.py::test_predicated_avx512_native_execution",
+   "categories": [
+    "T4",
+    "T5",
+    "T6"
+   ],
+   "required_witnesses": [
+    "B",
+    "C",
+    "I",
+    "K",
+    "L",
+    "M",
+    "N"
+   ],
+   "numeric": {
+    "reference": "exact (array_equal/==)",
+    "tolerance": null,
+    "data": "random, tails/boundaries",
+    "level": "N2",
+    "level_basis": "static reading of the test source (STATIC_FROM_TEST_SOURCE), not a dynamic witness"
+   },
+   "executes_via_subprocess": false,
+   "note": ""
+  },
+  {
+   "id": "tests.test_predication_v027::test_predicated_avx512_native_execution[1]",
+   "function": "tests/test_predication_v027.py::test_predicated_avx512_native_execution",
+   "categories": [
+    "T4",
+    "T5",
+    "T6"
+   ],
+   "required_witnesses": [
+    "B",
+    "C",
+    "I",
+    "K",
+    "L",
+    "M",
+    "N"
+   ],
+   "numeric": {
+    "reference": "exact (array_equal/==)",
+    "tolerance": null,
+    "data": "random, tails/boundaries",
+    "level": "N2",
+    "level_basis": "static reading of the test source (STATIC_FROM_TEST_SOURCE), not a dynamic witness"
+   },
+   "executes_via_subprocess": false,
+   "note": ""
+  },
+  {
+   "id": "tests.test_predication_v027::test_predicated_avx512_native_execution[257]",
+   "function": "tests/test_predication_v027.py::test_predicated_avx512_native_execution",
+   "categories": [
+    "T4",
+    "T5",
+    "T6"
+   ],
+   "required_witnesses": [
+    "B",
+    "C",
+    "I",
+    "K",
+    "L",
+    "M",
+    "N"
+   ],
+   "numeric": {
+    "reference": "exact (array_equal/==)",
+    "tolerance": null,
+    "data": "random, tails/boundaries",
+    "level": "N2",
+    "level_basis": "static reading of the test source (STATIC_FROM_TEST_SOURCE), not a dynamic witness"
+   },
+   "executes_via_subprocess": false,
+   "note": ""
+  },
+  {
+   "id": "tests.test_predication_v027::test_predicated_avx512_native_execution[7]",
+   "function": "tests/test_predication_v027.py::test_predicated_avx512_native_execution",
+   "categories": [
+    "T4",
+    "T5",
+    "T6"
+   ],
+   "required_witnesses": [
+    "B",
+    "C",
+    "I",
+    "K",
+    "L",
+    "M",
+    "N"
+   ],
+   "numeric": {
+    "reference": "exact (array_equal/==)",
+    "tolerance": null,
+    "data": "random, tails/boundaries",
+    "level": "N2",
+    "level_basis": "static reading of the test source (STATIC_FROM_TEST_SOURCE), not a dynamic witness"
+   },
+   "executes_via_subprocess": false,
+   "note": ""
+  },
+  {
+   "id": "tests.test_predication_v027::test_predicated_avx512_native_execution[8]",
+   "function": "tests/test_predication_v027.py::test_predicated_avx512_native_execution",
+   "categories": [
+    "T4",
+    "T5",
+    "T6"
+   ],
+   "required_witnesses": [
+    "B",
+    "C",
+    "I",
+    "K",
+    "L",
+    "M",
+    "N"
+   ],
+   "numeric": {
+    "reference": "exact (array_equal/==)",
+    "tolerance": null,
+    "data": "random, tails/boundaries",
+    "level": "N2",
+    "level_basis": "static reading of the test source (STATIC_FROM_TEST_SOURCE), not a dynamic witness"
+   },
+   "executes_via_subprocess": false,
+   "note": ""
+  },
+  {
+   "id": "tests.test_reductions_v024::test_verified_reductions_and_tails",
+   "function": "tests/test_reductions_v024.py::test_verified_reductions_and_tails",
+   "categories": [
+    "T4",
+    "T5",
+    "T6"
+   ],
+   "required_witnesses": [
+    "B",
+    "C",
+    "I",
+    "K",
+    "L",
+    "M",
+    "N"
+   ],
+   "numeric": {
+    "reference": "exact (array_equal/==)",
+    "tolerance": null,
+    "data": "random, tails/boundaries",
+    "level": "N2",
+    "level_basis": "static reading of the test source (STATIC_FROM_TEST_SOURCE), not a dynamic witness"
+   },
+   "executes_via_subprocess": false,
+   "note": ""
+  },
+  {
+   "id": "tests.test_remediation_v0181::test_mandatory_proof_failure[baseline]",
+   "function": "tests/test_remediation_v0181.py::test_mandatory_proof_failure",
+   "categories": [
+    "T1",
+    "T2"
+   ],
+   "required_witnesses": [
+    "TEST_PASS"
+   ],
+   "numeric": null,
+   "executes_via_subprocess": false,
+   "note": ""
+  },
+  {
+   "id": "tests.test_remediation_v0181::test_mandatory_proof_failure[verified]",
+   "function": "tests/test_remediation_v0181.py::test_mandatory_proof_failure",
+   "categories": [
+    "T1",
+    "T2"
+   ],
+   "required_witnesses": [
+    "TEST_PASS"
+   ],
+   "numeric": null,
+   "executes_via_subprocess": false,
+   "note": ""
+  },
+  {
+   "id": "tests.test_remediation_v0181::test_optimizer_failure[baseline-array]",
+   "function": "tests/test_remediation_v0181.py::test_optimizer_failure",
+   "categories": [
+    "T1",
+    "T2",
+    "T4",
+    "T5",
+    "T6"
+   ],
+   "required_witnesses": [
+    "B",
+    "C",
+    "I",
+    "K",
+    "L",
+    "M",
+    "N",
+    "TEST_PASS"
+   ],
+   "numeric": {
+    "reference": "exact (array_equal/==)",
+    "tolerance": null,
+    "data": "fixed, tails/boundaries",
+    "level": "N1",
+    "level_basis": "static reading of the test source (STATIC_FROM_TEST_SOURCE), not a dynamic witness"
+   },
+   "executes_via_subprocess": false,
+   "note": ""
+  },
+  {
+   "id": "tests.test_remediation_v0181::test_optimizer_failure[baseline-scalar]",
+   "function": "tests/test_remediation_v0181.py::test_optimizer_failure",
+   "categories": [
+    "T1",
+    "T2",
+    "T4",
+    "T5",
+    "T6"
+   ],
+   "required_witnesses": [
+    "B",
+    "C",
+    "I",
+    "K",
+    "L",
+    "M",
+    "N",
+    "TEST_PASS"
+   ],
+   "numeric": {
+    "reference": "exact (array_equal/==)",
+    "tolerance": null,
+    "data": "fixed, tails/boundaries",
+    "level": "N1",
+    "level_basis": "static reading of the test source (STATIC_FROM_TEST_SOURCE), not a dynamic witness"
+   },
+   "executes_via_subprocess": false,
+   "note": ""
+  },
+  {
+   "id": "tests.test_remediation_v0181::test_optimizer_failure[baseline-vector]",
+   "function": "tests/test_remediation_v0181.py::test_optimizer_failure",
+   "categories": [
+    "T1",
+    "T2",
+    "T4",
+    "T5",
+    "T6"
+   ],
+   "required_witnesses": [
+    "B",
+    "C",
+    "I",
+    "K",
+    "L",
+    "M",
+    "N",
+    "TEST_PASS"
+   ],
+   "numeric": {
+    "reference": "exact (array_equal/==)",
+    "tolerance": null,
+    "data": "fixed, tails/boundaries",
+    "level": "N1",
+    "level_basis": "static reading of the test source (STATIC_FROM_TEST_SOURCE), not a dynamic witness"
+   },
+   "executes_via_subprocess": false,
+   "note": ""
+  },
+  {
+   "id": "tests.test_remediation_v0181::test_optimizer_failure[verified-array]",
+   "function": "tests/test_remediation_v0181.py::test_optimizer_failure",
+   "categories": [
+    "T1",
+    "T2",
+    "T4",
+    "T5",
+    "T6"
+   ],
+   "required_witnesses": [
+    "B",
+    "C",
+    "I",
+    "K",
+    "L",
+    "M",
+    "N",
+    "TEST_PASS"
+   ],
+   "numeric": {
+    "reference": "exact (array_equal/==)",
+    "tolerance": null,
+    "data": "fixed, tails/boundaries",
+    "level": "N1",
+    "level_basis": "static reading of the test source (STATIC_FROM_TEST_SOURCE), not a dynamic witness"
+   },
+   "executes_via_subprocess": false,
+   "note": ""
+  },
+  {
+   "id": "tests.test_remediation_v0181::test_optimizer_failure[verified-scalar]",
+   "function": "tests/test_remediation_v0181.py::test_optimizer_failure",
+   "categories": [
+    "T1",
+    "T2",
+    "T4",
+    "T5",
+    "T6"
+   ],
+   "required_witnesses": [
+    "B",
+    "C",
+    "I",
+    "K",
+    "L",
+    "M",
+    "N",
+    "TEST_PASS"
+   ],
+   "numeric": {
+    "reference": "exact (array_equal/==)",
+    "tolerance": null,
+    "data": "fixed, tails/boundaries",
+    "level": "N1",
+    "level_basis": "static reading of the test source (STATIC_FROM_TEST_SOURCE), not a dynamic witness"
+   },
+   "executes_via_subprocess": false,
+   "note": ""
+  },
+  {
+   "id": "tests.test_remediation_v0181::test_optimizer_failure[verified-vector]",
+   "function": "tests/test_remediation_v0181.py::test_optimizer_failure",
+   "categories": [
+    "T1",
+    "T2",
+    "T4",
+    "T5",
+    "T6"
+   ],
+   "required_witnesses": [
+    "B",
+    "C",
+    "I",
+    "K",
+    "L",
+    "M",
+    "N",
+    "TEST_PASS"
+   ],
+   "numeric": {
+    "reference": "exact (array_equal/==)",
+    "tolerance": null,
+    "data": "fixed, tails/boundaries",
+    "level": "N1",
+    "level_basis": "static reading of the test source (STATIC_FROM_TEST_SOURCE), not a dynamic witness"
+   },
+   "executes_via_subprocess": false,
+   "note": ""
+  },
+  {
+   "id": "tests.test_remediation_v0181::test_public_wrappers[array]",
+   "function": "tests/test_remediation_v0181.py::test_public_wrappers",
+   "categories": [
+    "T4",
+    "T5",
+    "T6"
+   ],
+   "required_witnesses": [
+    "B",
+    "C",
+    "I",
+    "K",
+    "L",
+    "M",
+    "N"
+   ],
+   "numeric": {
+    "reference": "exact (array_equal/==)",
+    "tolerance": null,
+    "data": "fixed, tails/boundaries",
+    "level": "N1",
+    "level_basis": "static reading of the test source (STATIC_FROM_TEST_SOURCE), not a dynamic witness"
+   },
+   "executes_via_subprocess": false,
+   "note": ""
+  },
+  {
+   "id": "tests.test_remediation_v0181::test_public_wrappers[vector]",
+   "function": "tests/test_remediation_v0181.py::test_public_wrappers",
+   "categories": [
+    "T4",
+    "T5",
+    "T6"
+   ],
+   "required_witnesses": [
+    "B",
+    "C",
+    "I",
+    "K",
+    "L",
+    "M",
+    "N"
+   ],
+   "numeric": {
+    "reference": "exact (array_equal/==)",
+    "tolerance": null,
+    "data": "fixed, tails/boundaries",
+    "level": "N1",
+    "level_basis": "static reading of the test source (STATIC_FROM_TEST_SOURCE), not a dynamic witness"
+   },
+   "executes_via_subprocess": false,
+   "note": ""
+  },
+  {
+   "id": "tests.test_remediation_v0181::test_real_egraph_unavailable[baseline]",
+   "function": "tests/test_remediation_v0181.py::test_real_egraph_unavailable",
+   "categories": [
+    "T4",
+    "T5",
+    "T6"
+   ],
+   "required_witnesses": [
+    "B",
+    "C",
+    "I",
+    "K",
+    "L",
+    "M",
+    "N"
+   ],
+   "numeric": {
+    "reference": "exact (array_equal/==)",
+    "tolerance": null,
+    "data": "fixed, tails/boundaries",
+    "level": "N1",
+    "level_basis": "static reading of the test source (STATIC_FROM_TEST_SOURCE), not a dynamic witness"
+   },
+   "executes_via_subprocess": false,
+   "note": ""
+  },
+  {
+   "id": "tests.test_remediation_v0181::test_real_egraph_unavailable[verified]",
+   "function": "tests/test_remediation_v0181.py::test_real_egraph_unavailable",
+   "categories": [
+    "T4",
+    "T5",
+    "T6"
+   ],
+   "required_witnesses": [
+    "B",
+    "C",
+    "I",
+    "K",
+    "L",
+    "M",
+    "N"
+   ],
+   "numeric": {
+    "reference": "exact (array_equal/==)",
+    "tolerance": null,
+    "data": "fixed, tails/boundaries",
+    "level": "N1",
+    "level_basis": "static reading of the test source (STATIC_FROM_TEST_SOURCE), not a dynamic witness"
+   },
+   "executes_via_subprocess": false,
+   "note": ""
+  },
+  {
+   "id": "tests.test_remediation_v0181::test_rejected_candidate[ABSTAIN]",
+   "function": "tests/test_remediation_v0181.py::test_rejected_candidate",
+   "categories": [
+    "T4",
+    "T5",
+    "T6"
+   ],
+   "required_witnesses": [
+    "B",
+    "C",
+    "I",
+    "K",
+    "L",
+    "M",
+    "N"
+   ],
+   "numeric": {
+    "reference": "exact (array_equal/==)",
+    "tolerance": null,
+    "data": "fixed, tails/boundaries",
+    "level": "N1",
+    "level_basis": "static reading of the test source (STATIC_FROM_TEST_SOURCE), not a dynamic witness"
+   },
+   "executes_via_subprocess": false,
+   "note": ""
+  },
+  {
+   "id": "tests.test_remediation_v0181::test_rejected_candidate[FAIL]",
+   "function": "tests/test_remediation_v0181.py::test_rejected_candidate",
+   "categories": [
+    "T4",
+    "T5",
+    "T6"
+   ],
+   "required_witnesses": [
+    "B",
+    "C",
+    "I",
+    "K",
+    "L",
+    "M",
+    "N"
+   ],
+   "numeric": {
+    "reference": "exact (array_equal/==)",
+    "tolerance": null,
+    "data": "fixed, tails/boundaries",
+    "level": "N1",
+    "level_basis": "static reading of the test source (STATIC_FROM_TEST_SOURCE), not a dynamic witness"
+   },
+   "executes_via_subprocess": false,
+   "note": ""
+  },
+  {
+   "id": "tests.test_v033_gemm_selflearn::test_generalized_gemm_avx512_execution_with_tails",
+   "function": "tests/test_v033_gemm_selflearn.py::test_generalized_gemm_avx512_execution_with_tails",
+   "categories": [
+    "T4",
+    "T5",
+    "T6"
+   ],
+   "required_witnesses": [
+    "B",
+    "C",
+    "I",
+    "K",
+    "L",
+    "M",
+    "N"
+   ],
+   "numeric": {
+    "reference": "exact (array_equal/==)",
+    "tolerance": null,
+    "data": "random, tails/boundaries",
+    "level": "N2",
+    "level_basis": "static reading of the test source (STATIC_FROM_TEST_SOURCE), not a dynamic witness"
+   },
+   "executes_via_subprocess": false,
+   "note": ""
+  },
+  {
+   "id": "tests.test_v033_gemm_selflearn::test_k3_self_learning_store_and_cli",
+   "function": "tests/test_v033_gemm_selflearn.py::test_k3_self_learning_store_and_cli",
+   "categories": [
+    "T2"
+   ],
+   "required_witnesses": [
+    "TEST_PASS"
+   ],
+   "numeric": null,
+   "executes_via_subprocess": true,
+   "note": "executes via subprocess/CLI: in-process call witnesses (C,I,K,M) not observable -> declared T5/T6 would be NOT_TESTED; categorised by declared purpose"
+  },
+  {
+   "id": "tests.test_v035_cmake_and_fp_gemm::test_float32_and_float64_gemm_avx512_execution_with_tails",
+   "function": "tests/test_v035_cmake_and_fp_gemm.py::test_float32_and_float64_gemm_avx512_execution_with_tails",
+   "categories": [
+    "T4",
+    "T5",
+    "T6"
+   ],
+   "required_witnesses": [
+    "B",
+    "C",
+    "I",
+    "K",
+    "L",
+    "M",
+    "N"
+   ],
+   "numeric": {
+    "reference": "tolerance",
+    "tolerance": [
+     {
+      "rtol": "1e-05",
+      "atol": "1e-05"
+     },
+     {
+      "rtol": "1e-12",
+      "atol": "1e-12"
+     }
+    ],
+    "data": "random, tails/boundaries",
+    "level": "N2",
+    "level_basis": "static reading of the test source (STATIC_FROM_TEST_SOURCE), not a dynamic witness"
+   },
+   "executes_via_subprocess": false,
+   "note": ""
+  },
+  {
+   "id": "tests.test_v036_tensor_kernels::test_conv2d_avx512_execution_with_tails",
+   "function": "tests/test_v036_tensor_kernels.py::test_conv2d_avx512_execution_with_tails",
+   "categories": [
+    "T4",
+    "T5",
+    "T6"
+   ],
+   "required_witnesses": [
+    "B",
+    "C",
+    "I",
+    "K",
+    "L",
+    "M",
+    "N"
+   ],
+   "numeric": {
+    "reference": "tolerance",
+    "tolerance": [
+     {
+      "rtol": "1e-12",
+      "atol": "1e-12"
+     }
+    ],
+    "data": "random, tails/boundaries",
+    "level": "N2",
+    "level_basis": "static reading of the test source (STATIC_FROM_TEST_SOURCE), not a dynamic witness"
+   },
+   "executes_via_subprocess": false,
+   "note": ""
+  },
+  {
+   "id": "tests.test_v036_tensor_kernels::test_transpose_2d_execution_with_tails",
+   "function": "tests/test_v036_tensor_kernels.py::test_transpose_2d_execution_with_tails",
+   "categories": [
+    "T4",
+    "T5",
+    "T6"
+   ],
+   "required_witnesses": [
+    "B",
+    "C",
+    "I",
+    "K",
+    "L",
+    "M",
+    "N"
+   ],
+   "numeric": {
+    "reference": "exact (array_equal/==)",
+    "tolerance": null,
+    "data": "random, tails/boundaries",
+    "level": "N2",
+    "level_basis": "static reading of the test source (STATIC_FROM_TEST_SOURCE), not a dynamic witness"
+   },
+   "executes_via_subprocess": false,
+   "note": ""
+  },
+  {
+   "id": "tests.test_v037_pooling_and_k3_tensors::test_8x8_avx512_transpose_with_tails",
+   "function": "tests/test_v037_pooling_and_k3_tensors.py::test_8x8_avx512_transpose_with_tails",
+   "categories": [
+    "T4",
+    "T5",
+    "T6"
+   ],
+   "required_witnesses": [
+    "B",
+    "C",
+    "I",
+    "K",
+    "L",
+    "M",
+    "N"
+   ],
+   "numeric": {
+    "reference": "exact (array_equal/==)",
+    "tolerance": null,
+    "data": "random, tails/boundaries",
+    "level": "N2",
+    "level_basis": "static reading of the test source (STATIC_FROM_TEST_SOURCE), not a dynamic witness"
+   },
+   "executes_via_subprocess": false,
+   "note": ""
+  },
+  {
+   "id": "tests.test_v037_pooling_and_k3_tensors::test_maxpool2d_and_avgpool2d_stride1_and_stride2",
+   "function": "tests/test_v037_pooling_and_k3_tensors.py::test_maxpool2d_and_avgpool2d_stride1_and_stride2",
+   "categories": [
+    "T4",
+    "T5",
+    "T6"
+   ],
+   "required_witnesses": [
+    "B",
+    "C",
+    "I",
+    "K",
+    "L",
+    "M",
+    "N"
+   ],
+   "numeric": {
+    "reference": "tolerance",
+    "tolerance": [
+     {
+      "rtol": "1e-12",
+      "atol": "1e-12"
+     }
+    ],
+    "data": "random",
+    "level": "N1",
+    "level_basis": "static reading of the test source (STATIC_FROM_TEST_SOURCE), not a dynamic witness"
+   },
+   "executes_via_subprocess": false,
+   "note": ""
+  },
+  {
+   "id": "tests.test_v038_fusion_parallel_rust::test_fused_conv2d_bias_relu_proof_and_execution",
+   "function": "tests/test_v038_fusion_parallel_rust.py::test_fused_conv2d_bias_relu_proof_and_execution",
+   "categories": [
+    "T1",
+    "T2",
+    "T4",
+    "T5",
+    "T6"
+   ],
+   "required_witnesses": [
+    "B",
+    "C",
+    "I",
+    "K",
+    "L",
+    "M",
+    "N",
+    "TEST_PASS"
+   ],
+   "numeric": {
+    "reference": "tolerance",
+    "tolerance": [
+     {
+      "rtol": "1e-12",
+      "atol": "1e-12"
+     }
+    ],
+    "data": "random",
+    "level": "N1",
+    "level_basis": "static reading of the test source (STATIC_FROM_TEST_SOURCE), not a dynamic witness"
+   },
+   "executes_via_subprocess": false,
+   "note": ""
+  },
+  {
+   "id": "tests.test_v038_fusion_parallel_rust::test_parallel_multithreaded_gemm_race_free",
+   "function": "tests/test_v038_fusion_parallel_rust.py::test_parallel_multithreaded_gemm_race_free",
+   "categories": [
+    "T4",
+    "T5",
+    "T6"
+   ],
+   "required_witnesses": [
+    "B",
+    "C",
+    "I",
+    "K",
+    "L",
+    "M",
+    "N"
+   ],
+   "numeric": {
+    "reference": "tolerance",
+    "tolerance": [
+     {
+      "rtol": "1e-11",
+      "atol": "1e-11"
+     }
+    ],
+    "data": "random",
+    "level": "N1",
+    "level_basis": "static reading of the test source (STATIC_FROM_TEST_SOURCE), not a dynamic witness"
+   },
+   "executes_via_subprocess": false,
+   "note": ""
+  },
+  {
+   "id": "tests.test_v039_audit_remediation::test_task01_ieee754_zero_ulp_bit_exact_single_k_block",
+   "function": "tests/test_v039_audit_remediation.py::test_task01_ieee754_zero_ulp_bit_exact_single_k_block",
+   "categories": [
+    "T4",
+    "T5",
+    "T6"
+   ],
+   "required_witnesses": [
+    "B",
+    "C",
+    "I",
+    "K",
+    "L",
+    "M",
+    "N"
+   ],
+   "numeric": {
+    "reference": "exact (array_equal/==)",
+    "tolerance": null,
+    "data": "random",
+    "level": "N1",
+    "level_basis": "static reading of the test source (STATIC_FROM_TEST_SOURCE), not a dynamic witness"
+   },
+   "executes_via_subprocess": false,
+   "note": ""
+  },
+  {
+   "id": "tests.test_v039_audit_remediation::test_task05_packed_b_gemm_bijection_and_tails",
+   "function": "tests/test_v039_audit_remediation.py::test_task05_packed_b_gemm_bijection_and_tails",
+   "categories": [
+    "T4",
+    "T5",
+    "T6"
+   ],
+   "required_witnesses": [
+    "B",
+    "C",
+    "I",
+    "K",
+    "L",
+    "M",
+    "N"
+   ],
+   "numeric": {
+    "reference": "tolerance",
+    "tolerance": [
+     {
+      "rtol": "1e-11",
+      "atol": "1e-11"
+     }
+    ],
+    "data": "random, tails/boundaries",
+    "level": "N2",
+    "level_basis": "static reading of the test source (STATIC_FROM_TEST_SOURCE), not a dynamic witness"
+   },
+   "executes_via_subprocess": false,
+   "note": ""
+  },
+  {
+   "id": "tests.test_v040_round2_audit::test_r2_task04_8x16_packed_ab_parallel_with_tails",
+   "function": "tests/test_v040_round2_audit.py::test_r2_task04_8x16_packed_ab_parallel_with_tails",
+   "categories": [
+    "T4",
+    "T5",
+    "T6"
+   ],
+   "required_witnesses": [
+    "B",
+    "C",
+    "I",
+    "K",
+    "L",
+    "M",
+    "N"
+   ],
+   "numeric": {
+    "reference": "tolerance",
+    "tolerance": [
+     {
+      "rtol": "1e-11",
+      "atol": "1e-11"
+     }
+    ],
+    "data": "random, tails/boundaries",
+    "level": "N2",
+    "level_basis": "static reading of the test source (STATIC_FROM_TEST_SOURCE), not a dynamic witness"
+   },
+   "executes_via_subprocess": false,
+   "note": ""
+  },
+  {
+   "id": "tests.test_v041_section_c_parametric_batched::test_c1_parametric_3d_batched_gemm_f64_and_f32",
+   "function": "tests/test_v041_section_c_parametric_batched.py::test_c1_parametric_3d_batched_gemm_f64_and_f32",
+   "categories": [
+    "T4",
+    "T5",
+    "T6"
+   ],
+   "required_witnesses": [
+    "B",
+    "C",
+    "I",
+    "K",
+    "L",
+    "M",
+    "N"
+   ],
+   "numeric": {
+    "reference": "tolerance",
+    "tolerance": [
+     {
+      "rtol": "1e-11",
+      "atol": "1e-11"
+     }
+    ],
+    "data": "random",
+    "level": "N1",
+    "level_basis": "static reading of the test source (STATIC_FROM_TEST_SOURCE), not a dynamic witness"
+   },
+   "executes_via_subprocess": false,
+   "note": ""
+  },
+  {
+   "id": "tests.test_v041_section_c_parametric_batched::test_c2_zmm_8x8_vectorized_pack_a_parallel_gemm",
+   "function": "tests/test_v041_section_c_parametric_batched.py::test_c2_zmm_8x8_vectorized_pack_a_parallel_gemm",
+   "categories": [
+    "T4",
+    "T5",
+    "T6"
+   ],
+   "required_witnesses": [
+    "B",
+    "C",
+    "I",
+    "K",
+    "L",
+    "M",
+    "N"
+   ],
+   "numeric": {
+    "reference": "tolerance",
+    "tolerance": [
+     {
+      "rtol": "1e-11",
+      "atol": "1e-11"
+     }
+    ],
+    "data": "random",
+    "level": "N1",
+    "level_basis": "static reading of the test source (STATIC_FROM_TEST_SOURCE), not a dynamic witness"
+   },
+   "executes_via_subprocess": false,
+   "note": ""
+  },
+  {
+   "id": "tests.test_v043_fused_attention::test_fused_self_attention_avx512_execution_and_tails",
+   "function": "tests/test_v043_fused_attention.py::test_fused_self_attention_avx512_execution_and_tails",
+   "categories": [
+    "T4",
+    "T5",
+    "T6"
+   ],
+   "required_witnesses": [
+    "B",
+    "C",
+    "I",
+    "K",
+    "L",
+    "M",
+    "N"
+   ],
+   "numeric": {
+    "reference": "tolerance",
+    "tolerance": [
+     {
+      "rtol": "1e-11",
+      "atol": "1e-11"
+     }
+    ],
+    "data": "random, tails/boundaries",
+    "level": "N2",
+    "level_basis": "static reading of the test source (STATIC_FROM_TEST_SOURCE), not a dynamic witness"
+   },
+   "executes_via_subprocess": false,
+   "note": ""
+  },
+  {
+   "id": "tests.test_v045_bf16_and_batched_mha::test_bf16_gemm_f32_avx512_proof_and_execution",
+   "function": "tests/test_v045_bf16_and_batched_mha.py::test_bf16_gemm_f32_avx512_proof_and_execution",
+   "categories": [
+    "T1",
+    "T2",
+    "T4",
+    "T5",
+    "T6"
+   ],
+   "required_witnesses": [
+    "B",
+    "C",
+    "I",
+    "K",
+    "L",
+    "M",
+    "N",
+    "TEST_PASS"
+   ],
+   "numeric": {
+    "reference": "tolerance",
+    "tolerance": [
+     {
+      "rtol": "1e-05",
+      "atol": "1e-05"
+     }
+    ],
+    "data": "random",
+    "level": "N1",
+    "level_basis": "static reading of the test source (STATIC_FROM_TEST_SOURCE), not a dynamic witness"
+   },
+   "executes_via_subprocess": false,
+   "note": ""
+  },
+  {
+   "id": "tests.test_v200_pytorch_backend::test_v200_verified_llama_decoder_runtime_and_decorator",
+   "function": "tests/test_v200_pytorch_backend.py::test_v200_verified_llama_decoder_runtime_and_decorator",
+   "categories": [
+    "T4",
+    "T5",
+    "T6",
+    "T8"
+   ],
+   "required_witnesses": [
+    "B",
+    "C",
+    "I",
+    "K",
+    "L",
+    "M",
+    "N",
+    "TEST_PASS"
+   ],
+   "numeric": {
+    "reference": "tolerance",
+    "tolerance": [
+     {
+      "rtol": "1e-13",
+      "atol": "1e-13"
+     }
+    ],
+    "data": "random",
+    "level": "N1",
+    "level_basis": "static reading of the test source (STATIC_FROM_TEST_SOURCE), not a dynamic witness"
+   },
+   "executes_via_subprocess": false,
+   "note": ""
+  },
+  {
+   "id": "tests.test_v210_safetensors_llm_inference::test_v210_safetensors_llm_end_to_end_generation",
+   "function": "tests/test_v210_safetensors_llm_inference.py::test_v210_safetensors_llm_end_to_end_generation",
+   "categories": [
+    "T4",
+    "T5",
+    "T6",
+    "T8"
+   ],
+   "required_witnesses": [
+    "B",
+    "C",
+    "I",
+    "K",
+    "L",
+    "M",
+    "N",
+    "TEST_PASS"
+   ],
+   "numeric": {
+    "reference": "exact (array_equal/==)",
+    "tolerance": null,
+    "data": "random",
+    "level": "N1",
+    "level_basis": "static reading of the test source (STATIC_FROM_TEST_SOURCE), not a dynamic witness"
+   },
+   "executes_via_subprocess": false,
+   "note": ""
+  },
+  {
+   "id": "tests.test_vector_p6_v024::test_verified_vector_mba_and_tail_sizes",
+   "function": "tests/test_vector_p6_v024.py::test_verified_vector_mba_and_tail_sizes",
+   "categories": [
+    "T4",
+    "T5",
+    "T6"
+   ],
+   "required_witnesses": [
+    "B",
+    "C",
+    "I",
+    "K",
+    "L",
+    "M",
+    "N"
+   ],
+   "numeric": {
+    "reference": "exact (array_equal/==)",
+    "tolerance": null,
+    "data": "random, tails/boundaries",
+    "level": "N2",
+    "level_basis": "static reading of the test source (STATIC_FROM_TEST_SOURCE), not a dynamic witness"
+   },
+   "executes_via_subprocess": false,
+   "note": ""
+  },
+  {
+   "id": "tests.test_vpternlog_v026::test_vpternlog_avx512_native_execution[0]",
+   "function": "tests/test_vpternlog_v026.py::test_vpternlog_avx512_native_execution",
+   "categories": [
+    "T4",
+    "T5",
+    "T6"
+   ],
+   "required_witnesses": [
+    "B",
+    "C",
+    "I",
+    "K",
+    "L",
+    "M",
+    "N"
+   ],
+   "numeric": {
+    "reference": "exact (array_equal/==)",
+    "tolerance": null,
+    "data": "random, tails/boundaries",
+    "level": "N2",
+    "level_basis": "static reading of the test source (STATIC_FROM_TEST_SOURCE), not a dynamic witness"
+   },
+   "executes_via_subprocess": false,
+   "note": ""
+  },
+  {
+   "id": "tests.test_vpternlog_v026::test_vpternlog_avx512_native_execution[17]",
+   "function": "tests/test_vpternlog_v026.py::test_vpternlog_avx512_native_execution",
+   "categories": [
+    "T4",
+    "T5",
+    "T6"
+   ],
+   "required_witnesses": [
+    "B",
+    "C",
+    "I",
+    "K",
+    "L",
+    "M",
+    "N"
+   ],
+   "numeric": {
+    "reference": "exact (array_equal/==)",
+    "tolerance": null,
+    "data": "random, tails/boundaries",
+    "level": "N2",
+    "level_basis": "static reading of the test source (STATIC_FROM_TEST_SOURCE), not a dynamic witness"
+   },
+   "executes_via_subprocess": false,
+   "note": ""
+  },
+  {
+   "id": "tests.test_vpternlog_v026::test_vpternlog_avx512_native_execution[1]",
+   "function": "tests/test_vpternlog_v026.py::test_vpternlog_avx512_native_execution",
+   "categories": [
+    "T4",
+    "T5",
+    "T6"
+   ],
+   "required_witnesses": [
+    "B",
+    "C",
+    "I",
+    "K",
+    "L",
+    "M",
+    "N"
+   ],
+   "numeric": {
+    "reference": "exact (array_equal/==)",
+    "tolerance": null,
+    "data": "random, tails/boundaries",
+    "level": "N2",
+    "level_basis": "static reading of the test source (STATIC_FROM_TEST_SOURCE), not a dynamic witness"
+   },
+   "executes_via_subprocess": false,
+   "note": ""
+  },
+  {
+   "id": "tests.test_vpternlog_v026::test_vpternlog_avx512_native_execution[257]",
+   "function": "tests/test_vpternlog_v026.py::test_vpternlog_avx512_native_execution",
+   "categories": [
+    "T4",
+    "T5",
+    "T6"
+   ],
+   "required_witnesses": [
+    "B",
+    "C",
+    "I",
+    "K",
+    "L",
+    "M",
+    "N"
+   ],
+   "numeric": {
+    "reference": "exact (array_equal/==)",
+    "tolerance": null,
+    "data": "random, tails/boundaries",
+    "level": "N2",
+    "level_basis": "static reading of the test source (STATIC_FROM_TEST_SOURCE), not a dynamic witness"
+   },
+   "executes_via_subprocess": false,
+   "note": ""
+  },
+  {
+   "id": "tests.test_vpternlog_v026::test_vpternlog_avx512_native_execution[7]",
+   "function": "tests/test_vpternlog_v026.py::test_vpternlog_avx512_native_execution",
+   "categories": [
+    "T4",
+    "T5",
+    "T6"
+   ],
+   "required_witnesses": [
+    "B",
+    "C",
+    "I",
+    "K",
+    "L",
+    "M",
+    "N"
+   ],
+   "numeric": {
+    "reference": "exact (array_equal/==)",
+    "tolerance": null,
+    "data": "random, tails/boundaries",
+    "level": "N2",
+    "level_basis": "static reading of the test source (STATIC_FROM_TEST_SOURCE), not a dynamic witness"
+   },
+   "executes_via_subprocess": false,
+   "note": ""
+  },
+  {
+   "id": "tests.test_vpternlog_v026::test_vpternlog_avx512_native_execution[8]",
+   "function": "tests/test_vpternlog_v026.py::test_vpternlog_avx512_native_execution",
+   "categories": [
+    "T4",
+    "T5",
+    "T6"
+   ],
+   "required_witnesses": [
+    "B",
+    "C",
+    "I",
+    "K",
+    "L",
+    "M",
+    "N"
+   ],
+   "numeric": {
+    "reference": "exact (array_equal/==)",
+    "tolerance": null,
+    "data": "random, tails/boundaries",
+    "level": "N2",
+    "level_basis": "static reading of the test source (STATIC_FROM_TEST_SOURCE), not a dynamic witness"
+   },
+   "executes_via_subprocess": false,
+   "note": ""
+  }
+ ]
+}
