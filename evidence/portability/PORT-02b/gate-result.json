@@ -3,7 +3,7 @@
  "verdict": "PASS_SCOPED",
  "full_suite_head": "404/143/16/1",
  "transitions_existing_tests": 0,
- "new_tests_pass": 14,
+ "new_tests_pass": "14 ids new, of which 4 are the renamed ones -> 10 genuinely new",
  "sandbox_owner_dryrun": {
   "EVIDENCE_INTEGRITY": "PASS",
   "DISPATCH_AGREEMENT": "PASS",
@@ -28,5 +28,18 @@
  },
  "not_closed": [
   "owner native Tiger Lake run \u2014 NO_WITNESS"
- ]
+ ],
+ "deviations_from_preregistration": [
+  {
+   "what": "4 existing test ids renamed (\u2026NATIVE_EXECUTION] -> \u2026ISA_EXECUTION]); same tests, still PASS",
+   "why": "pytest id contains the renamed status; prereg planned the rename but did not foresee the id change"
+  }
+ ],
+ "ci_witness": {
+  "run": 49258386524,
+  "ubuntu-22.04": "77 passed",
+  "ubuntu-24.04": "77 passed",
+  "arm64": "64 passed, 3 deselected (77 - 10 x86-only ISA-inventory tests not invoked - 3 x86 probe tests)"
+ },
+ "build_reproducibility_note": "base and branch egraph binaries are byte-identical (same sha256) on this machine"
 }

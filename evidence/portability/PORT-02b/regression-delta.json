@@ -17,5 +17,11 @@
   "tests.test_port_owner_gate::test_required_set_is_explicit_and_complete": "PASS",
   "tests.test_port_owner_gate::test_production_kernel_list_is_the_frozen_baseline": "PASS",
   "tests.test_port_owner_gate::test_junit_messages_expose_cpu_hold": "PASS"
+ },
+ "renamed": {
+  "count": 4,
+  "cause": "parametrize ids embed the gate name; NATIVE_EXECUTION renamed ISA_EXECUTION (planned in prereg)",
+  "from_suffix": "NATIVE_EXECUTION]",
+  "to_suffix": "ISA_EXECUTION]"
  }
 }
