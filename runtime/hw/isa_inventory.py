@@ -91,21 +91,30 @@ def _rejected(lines: list[str], march: str, workdir: Path) -> set[int]:
     return bad
 
 
-def _supported_extensions(workdir: Path) -> tuple[list[str], list[str]]:
-    """Older binutils (e.g. 2.38 on Ubuntu 22.04) abort on any unknown `-march=+ext`.
-    Probe each extension alone; unknown ones are left out of FULL and reported. An
-    instruction that needs one of them is then rejected under FULL -> UNKNOWN -> the
-    inventory is incomplete (fail closed), never silently under-reported."""
+def _supported_extensions(workdir: Path) -> tuple[list[str], list[str], list[str]]:
+    """Returns (known, knockable, unsupported).
+
+    Older binutils (2.38, Ubuntu 22.04) abort on an unknown `-march=+ext` and know no
+    `+noX` form for many extensions (popcnt, gfni, ...). Unknown extensions are left out
+    of FULL and reported; an instruction needing one becomes UNKNOWN (fail closed).
+    Extensions known but not knockable are handled by the single-extension fallback in
+    inventory()."""
     src = workdir / "empty.s"
     src.write_text("")
-    ok, bad = [], []
+
+    def ok(m: str) -> bool:
+        return subprocess.run(["as", "--64", f"-march={m}", "-o", str(workdir / "e.o"), str(src)],
+                              capture_output=True, text=True).returncode == 0
+
+    known, knock, bad = [], [], []
     for x in GAS2LINUX:
-        # both the extension and its knock-out form must be known to this gas
-        good = all(subprocess.run(["as", "--64", f"-march={m}", "-o", str(workdir / "e.o"), str(src)],
-                                  capture_output=True, text=True).returncode == 0
-                   for m in (f"generic64+{x}", f"generic64+{x}+no{x}"))
-        (ok if good else bad).append(x)
-    return ok, bad
+        if not ok(f"generic64+{x}"):
+            bad.append(x)
+            continue
+        known.append(x)
+        if ok(f"generic64+{x}+no{x}"):
+            knock.append(x)
+    return known, knock, bad
 
 
 def inventory(binary: str | Path) -> Inventory:
@@ -118,20 +127,38 @@ def inventory(binary: str | Path) -> Inventory:
     lines = _disassemble(Path(binary))
     with tempfile.TemporaryDirectory() as tmp:
         w = Path(tmp)
-        exts, unsupported = _supported_extensions(w)
+        exts, knockable, unsupported = _supported_extensions(w)
         full = "generic64+" + "+".join(exts)
         base_bad = _rejected(lines, "generic64", w) if lines else set()
         full_bad = _rejected(lines, full, w) if lines else set()
         needs: dict[int, set[str]] = {i: set() for i in base_bad - full_bad}
-        for x in exts:
+        for x in knockable:
             for i in _rejected(lines, f"{full}+no{x}", w) & needs.keys():
                 needs[i].add(GAS2LINUX[x])
+        # Fallback for extensions this gas cannot knock out: an instruction with no
+        # knock-out witness that exactly ONE such extension accepts on its own needs it.
+        # Several candidates -> ambiguous -> stays empty -> UNKNOWN (fail closed).
+        method = {i: "knockout" for i in needs if needs[i]}
+        alone_only = [x for x in exts if x not in knockable]
+        empty = sorted(i for i in needs if not needs[i])
+        if empty and alone_only:
+            sub = [lines[i] for i in empty]
+            cands: dict[int, list[str]] = {i: [] for i in empty}
+            for x in alone_only:
+                rej = _rejected(sub, f"generic64+{x}", w)
+                for k, i in enumerate(empty):
+                    if k not in rej:
+                        cands[i].append(x)
+            for i, c in cands.items():
+                if len(c) == 1:
+                    needs[i].add(GAS2LINUX[c[0]])
+                    method[i] = "single_extension_fallback"
     per, req = {}, set()
     for i, names in sorted(needs.items()):
         if not names:   # rejected by baseline, accepted by FULL, but no single knock-out rejects it
             full_bad.add(i)  # -> ambiguous (alternative encodings); treat as unknown, fail closed
             continue
-        per[lines[i]] = sorted(names)
+        per[lines[i]] = {"needs": sorted(names), "method": method[i]}
         req.update(names)
     unknown = tuple(lines[i] for i in sorted(full_bad & base_bad))
     return Inventory(frozenset(req), not unknown, unknown, per, len(lines), tuple(unsupported))

@@ -33,8 +33,13 @@ def _obj(tmp: Path, name: str, src: str, flags: list[str]) -> Path:
 ])
 def test_inferred_requirements(tmp_path, name, src, flags, need, absent):
     inv = inventory(_obj(tmp_path, name, src, flags))
-    assert inv.complete
-    assert need <= inv.required and not (absent & inv.required), sorted(inv.required)
+    assert not (absent & inv.required), sorted(inv.required)
+    if inv.complete:
+        assert need <= inv.required, sorted(inv.required)
+    else:
+        # only acceptable when this binutils cannot knock out a needed extension (e.g. 2.38):
+        # then every needed flag is either attributed or its instructions are UNKNOWN.
+        assert inv.unknown and need - inv.required, (inv.unknown, sorted(inv.required))
 
 
 def test_march_tigerlake_object_needs_less_than_march(tmp_path):
@@ -59,9 +64,9 @@ def test_old_assembler_fails_closed(monkeypatch, tmp_path):
     import runtime.hw.isa_inventory as inv
     real = inv._supported_extensions
     def old(w):
-        ok, bad = real(w)
-        drop = [x for x in ok if x.startswith("avx512") or x.startswith("amx")]
-        return [x for x in ok if x not in drop], bad + drop
+        known, knock, bad = real(w)
+        drop = [x for x in known if x.startswith("avx512") or x.startswith("amx")]
+        return ([x for x in known if x not in drop], [x for x in knock if x not in drop], bad + drop)
     monkeypatch.setattr(inv, "_supported_extensions", old)
     src = tmp_path / "k.s"
     src.write_text(".text\n.globl f\nf:\n vpaddd %zmm1,%zmm2,%zmm3\n vpaddd %ymm1,%ymm2,%ymm3\n ret\n")
@@ -70,3 +75,26 @@ def test_old_assembler_fails_closed(monkeypatch, tmp_path):
     r = inv.inventory(obj)
     assert not r.complete and any("zmm" in u for u in r.unknown)
     assert "avx512f" in r.assembler_unsupported
+
+
+def test_binutils_238_like_no_knockout_is_exact_or_fail_closed(monkeypatch, tmp_path):
+    """Simulate gas 2.38: popcnt/gfni are known but have no +noX form. Their instructions
+    must still be attributed (single-extension fallback), and AVX2 still via knock-out."""
+    import runtime.hw.isa_inventory as inv
+    real = inv._supported_extensions
+    no_knock = {"popcnt", "lzcnt", "bmi", "bmi2", "movbe", "adx", "aes", "pclmul", "sha", "gfni",
+                "rdrnd", "rdseed", "rdpid", "clflushopt", "clwb", "fma", "f16c", "vaes", "vpclmulqdq"}
+    def old(w):
+        known, knock, bad = real(w)
+        return known, [x for x in knock if x not in no_knock], bad
+    monkeypatch.setattr(inv, "_supported_extensions", old)
+    src = tmp_path / "k.s"
+    src.write_text(".text\nf:\n popcnt %rdi,%rax\n gf2p8mulb %xmm1,%xmm0\n vpaddd %ymm1,%ymm2,%ymm3\n ret\n")
+    obj = tmp_path / "k.o"
+    subprocess.run(["as", "--64", "-o", str(obj), str(src)], check=True)
+    r = inv.inventory(obj)
+    assert {"gfni", "avx2"} <= r.required
+    assert r.per_instruction["gf2p8mulb %xmm1,%xmm0"]["method"] == "single_extension_fallback"
+    # popcnt is also accepted by +sse4.2 alone in gas -> ambiguous -> must be UNKNOWN
+    # (inventory incomplete, caller keeps old restriction), never silently dropped.
+    assert "popcnt" in r.required or ("popcntq %rdi,%rax" in r.unknown and not r.complete)
