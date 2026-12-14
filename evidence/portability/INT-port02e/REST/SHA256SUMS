@@ -1,1 +1,6 @@
-28bb23ec57b5fcc22f5c6697a89219358d07ba9306c70051e651f0ef6039026e  expected-transitions.json
+28bb23ec57b5fcc22f5c6697a89219358d07ba9306c70051e651f0ef6039026e  ./expected-transitions.json
+3780a3b0d76c42bea61722e66cf737a54926bba01de72dfc6def93411218d462  ./gate-result.json
+b481b8c75902b162397904a2166d9602a04844f83f71db0b94ce4cf0b2358ebc  ./qemu-execution-dev-container.json
+3f0d5c5942cb39d319e1b2c8afb467c526845492655d3a71e7bf0b23edc9f83a  ./raw/after-junit.xml
+ded14f646d0d0959ea299a78c68ea6a74b71fc240f91578e9dfe86fa0d99cffd  ./raw/after-snapshot.json
+516ea22f6ff02451c753cc3258037a5dcb61a6173f42110e25505000211ac42e  ./transitions-vs-CAUSAL.json

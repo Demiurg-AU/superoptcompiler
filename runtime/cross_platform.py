@@ -14,8 +14,10 @@ from __future__ import annotations
 from dataclasses import asdict, dataclass
 import hashlib
 from pathlib import Path
+import re
 import shutil
 import subprocess
+import tempfile
 from typing import Any
 
 import numpy as np
@@ -44,6 +46,103 @@ CROSS_TARGETS: dict[str, dict[str, Any]] = {
     },
 }
 
+# INT S07-F02: vector ISA by operands, arithmetic only (loads/stores/moves/dups alone do not count)
+_NEON_ARITH = re.compile(r"^\s*[0-9a-f]+:\s+(?:[0-9a-f]{2} ?){4}\s+(f?(add|sub|mul|div|mla|mls|max|min|maxnm|minnm|addp|neg|abs|sqrt|recpe|rsqrte|cvt\w*)|"
+                         r"(add|sub|mul|mla|mls|and|orr|eor|smax|smin|umax|umin|addp|neg|abs))\s+v\d+\.(16b|8b|8h|4h|4s|2s|2d)\b", re.M)
+_RVV_ARITH = re.compile(r"\b(vf(add|sub|mul|div|macc|nmacc|msac|nmsac|madd|nmadd|msub|nmsub|max|min|sqrt|rsub|red\w*|wred\w*|ncvt\S*|cvt\S*)|"
+                        r"v(add|sub|mul|macc|madd|and|or|xor|max|min|red\w*))\.(vv|vf|vx|vs|vi|v)\s+v\d+", re.M)
+_EXEC_TRIPLE_ARCH = {"aarch64-linux-gnu": "aarch64", "riscv64-linux-gnu": "riscv64"}
+_LIBM_OPS = {"silu", "fused_swiglu", "softmax", "rmsnorm"}
+
+
+def vector_arith_markers(target: str, asm: str) -> list[str]:
+    rx = _NEON_ARITH if target.startswith("aarch64") else _RVV_ARITH
+    out = []
+    for line in asm.splitlines():
+        if rx.search(line):
+            parts = line.split("\t")
+            out.append(" ".join(x.strip() for x in parts[2:]) if len(parts) > 2 else line.strip())
+    return out
+
+
+_START = r"""
+typedef unsigned long size_t;
+void *memset(void *d, int c, size_t n){ unsigned char *p = d; while (n--) *p++ = (unsigned char)c; return d; }
+void *memcpy(void *d, const void *s, size_t n){ unsigned char *p = d; const unsigned char *q = s; while (n--) *p++ = *q++; return d; }
+static long sc3(long nr, long a, long b, long c){
+#if defined(__aarch64__)
+  register long x8 __asm__("x8") = nr; register long x0 __asm__("x0") = a; register long x1 __asm__("x1") = b; register long x2 __asm__("x2") = c;
+  __asm__ volatile("svc #0" : "+r"(x0) : "r"(x8), "r"(x1), "r"(x2) : "memory"); return x0;
+#elif defined(__riscv)
+  register long a7 __asm__("a7") = nr; register long a0 __asm__("a0") = a; register long a1 __asm__("a1") = b; register long a2 __asm__("a2") = c;
+  __asm__ volatile("ecall" : "+r"(a0) : "r"(a7), "r"(a1), "r"(a2) : "memory"); return a0;
+#endif
+}
+"""
+
+
+def _c_array(name: str, arr: np.ndarray, ct: str) -> str:
+    vals = ", ".join(repr(float(v)) + ("f" if ct == "float" else "") for v in arr.ravel()) or "0"
+    return f"static {ct} {name}[{max(arr.size, 1)}] = {{{vals}}};\n"
+
+
+def qemu_execute_and_compare(spec: ComputeKernelSpec, target: str, cfg: dict, clang: str, qemu_path: str,
+                             work: Path, seed: int = 707) -> tuple[str, str, dict]:
+    """INT S07-F01: really run the kernel on the target ISA under qemu-user and compare with the host reference."""
+    from runtime.universal_kernel import derive_abs_bound
+    lld = shutil.which("ld.lld")
+    if not lld:
+        return "ABSTAIN", f"{STATUS_MISSING}:LD_LLD_MISSING", {}
+    if spec.op in _LIBM_OPS:
+        return "ABSTAIN", f"{STATUS_MISSING}:LIBM_UNAVAILABLE_FREESTANDING:{spec.op}", {}
+    if spec.dtype not in ("float32", "float64"):
+        return "ABSTAIN", f"NOT_TESTED:DTYPE:{spec.dtype}", {}
+    ct = "float" if spec.dtype == "float32" else "double"
+    dt = np.dtype(spec.dtype)
+    rng = np.random.default_rng(seed)
+    if spec.op == "matmul_2d":
+        m, n, k = spec.shape
+        inputs = {"a": rng.uniform(-1, 1, (m, k)).astype(dt), "b": rng.uniform(-1, 1, (k, n)).astype(dt)}
+        n_out, call = m * n, f"k(a, b, out, {m}, {n}, {k});"
+    elif spec.op == "rope":
+        n = spec.shape[0]
+        ang = rng.uniform(-3.14, 3.14, n // 2)
+        inputs = {"a": rng.uniform(-2, 2, n).astype(dt), "b": np.cos(ang).astype(dt), "c": np.sin(ang).astype(dt)}
+        n_out, call = n, f"k(a, b, c, out, {n});"
+    else:
+        n = spec.shape[0]
+        inputs = {"a": rng.uniform(-2, 2, n).astype(dt), "b": rng.uniform(0.2, 2, n).astype(dt), "c": rng.uniform(-2, 2, n).astype(dt)}
+        args = {"fma": "a, b, c, out", "dot_product": "a, b, out"}.get(spec.op, "a, b, out")
+        n_out, call = (1 if spec.op == "dot_product" else n), f"k({args}, {n});"
+    kern = emit_portable_c_kernel(spec, symbol="k").replace("#include <stdint.h>\n#include <stddef.h>\n", "")
+    src = _START + "typedef unsigned long uint64_t;\n" + kern.replace("size_t", "unsigned long")
+    for nm in ("a", "b", "c"):
+        src += _c_array(nm, inputs.get(nm, np.zeros(1, dt)), ct)
+    src += f"static {ct} out[{max(n_out, 1)}];\n"
+    src += "void _start(void){ " + call + f" sc3(64, 1, (long)out, (long)sizeof(out)); sc3(93, 0, 0, 0); for(;;); }}\n"
+    work.mkdir(parents=True, exist_ok=True)
+    (work / "run.c").write_text(src)
+    exe = work / "run.elf"
+    cc = subprocess.run([clang, f"--target={cfg['triple']}", *cfg["cflags"], "-ffreestanding", "-fno-builtin", "-nostdlib",
+                         "-static", "-fuse-ld=lld", "-fno-stack-protector", str(work / "run.c"), "-o", str(exe)],
+                        capture_output=True, text=True)
+    if cc.returncode != 0:
+        return "ABSTAIN", "NOT_TESTED:LINK_FAILED:" + (cc.stderr.splitlines() or ["?"])[0][:160], {}
+    r = subprocess.run([qemu_path, str(exe)], capture_output=True, timeout=120)
+    if r.returncode != 0:
+        return "QEMU_EXECUTED_MISMATCH", f"QEMU_RC:{r.returncode}", {}
+    got = np.frombuffer(r.stdout, dtype=dt)[:n_out]
+    ref = np.asarray(reference_execute(spec, inputs), dtype=dt).ravel()[:n_out]
+    err = float(np.max(np.abs(got.astype(np.float64) - ref.astype(np.float64)))) if n_out else 0.0
+    der = derive_abs_bound(spec)
+    bound, basis = (der["bound"], "PROVEN_DERIVATION") if der is not None else ((1e-5 if ct == "float" else 1e-12), "EMPIRICAL_TOLERANCE")
+    detail = {"max_abs_error": err, "bound": bound, "bound_basis": basis, "elements": int(n_out),
+              "exe_sha256": hashlib.sha256(exe.read_bytes()).hexdigest(), "qemu": qemu_path}
+    if got.size != n_out or not err <= bound:
+        return "QEMU_EXECUTED_MISMATCH", f"MAX_ABS_ERROR:{err}>{bound}", detail
+    return "QEMU_EXECUTED_MATCH", f"{basis}:{err}<={bound}", detail
+
+
 @dataclass(frozen=True)
 class CrossCompileReport:
     target: str
@@ -55,6 +154,7 @@ class CrossCompileReport:
     execution_status: str
     execution_reason: str
     toolchain_mode: str = "VERIFIED_COMPATIBILITY"     # S07-F06
+    execution_detail: dict | None = None               # S07-F01: error, bound, executable sha256
 
     def to_dict(self) -> dict[str, Any]:
         return asdict(self)
@@ -106,18 +206,21 @@ def cross_compile_and_verify_isa(
         text=True,
     )
     asm = dis.stdout.lower()
-    markers = [tok for tok in cfg["expected_isa_tokens"] if tok in asm]
+    markers = vector_arith_markers(target, asm)[:8]       # S07-F02: vector arithmetic by operands, not substrings
     if not markers:
         raise AssertionError(f"CROSS_TARGET_ISA_NOT_EMITTED:{target}:{spec.op}")
 
     qemu_name = qemu_bin_override if qemu_bin_override is not None else cfg["qemu_bin"]
     qemu_path = shutil.which(qemu_name) if qemu_name else None
+    exec_detail = None
     if not qemu_path:
         exec_status = "ABSTAIN"
         exec_reason = f"{STATUS_MISSING}:{cfg['qemu_bin'].upper().replace('-', '_')}_MISSING"
-    else:
-        exec_status = "QEMU_AVAILABLE"
-        exec_reason = f"QEMU_FOUND:{qemu_path}"
+    else:                                               # S07-F01: execute, never just 'available'
+        exec_status, exec_reason, exec_detail = qemu_execute_and_compare(
+            spec, target, cfg, clang_info["resolved_path"], qemu_path, out_dir / "qemu")
+        if exec_status == "QEMU_EXECUTED_MISMATCH":
+            raise AssertionError(f"CROSS_TARGET_EXECUTION_MISMATCH:{target}:{spec.op}:{exec_reason}")
 
     return CrossCompileReport(
         target=target,
@@ -129,6 +232,7 @@ def cross_compile_and_verify_isa(
         execution_status=exec_status,
         execution_reason=exec_reason,
         toolchain_mode=tc["mode"],
+        execution_detail=exec_detail,
     )
 
 @dataclass

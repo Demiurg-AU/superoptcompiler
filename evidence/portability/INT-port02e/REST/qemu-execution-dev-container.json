@@ -1,0 +1,269 @@
+[
+ {
+  "target": "aarch64_neon",
+  "op": "fma",
+  "dtype": "float32",
+  "shape": [
+   128
+  ],
+  "execution_status": "QEMU_EXECUTED_MATCH",
+  "execution_reason": "PROVEN_DERIVATION:2.384185791015625e-07<=9.536743306171047e-07",
+  "execution_detail": {
+   "max_abs_error": 2.384185791015625e-07,
+   "bound": 9.536743306171047e-07,
+   "bound_basis": "PROVEN_DERIVATION",
+   "elements": 128,
+   "exe_sha256": "3b91c86546ab751059c761879a3e46e65dfe74c792ab8736435bbfa516f20f49",
+   "qemu": "/usr/bin/qemu-aarch64"
+  },
+  "vector_arith_markers": [
+   "v1.4s, v0.4s, v2.4s",
+   "v5.4s, v4.4s, v3.4s"
+  ],
+  "obj_sha256": "afa9667e852abf085f46ac77bebfe78bd2158164333954ea8610c432ca2b8b86"
+ },
+ {
+  "target": "aarch64_neon",
+  "op": "dot_product",
+  "dtype": "float64",
+  "shape": [
+   77
+  ],
+  "execution_status": "QEMU_EXECUTED_MATCH",
+  "execution_reason": "PROVEN_DERIVATION:0.0<=5.266009850402087e-12",
+  "execution_detail": {
+   "max_abs_error": 0.0,
+   "bound": 5.266009850402087e-12,
+   "bound_basis": "PROVEN_DERIVATION",
+   "elements": 1,
+   "exe_sha256": "6245c93a4c92e7771e517cd4f70d38362b954f177e57a7a104b8894b907a7421",
+   "qemu": "/usr/bin/qemu-aarch64"
+  },
+  "vector_arith_markers": [
+   "v1.2d, v2.2d, v1.2d",
+   "v1.2d, v3.2d, v4.2d"
+  ],
+  "obj_sha256": "44a5bf0b1e215860565d5d3e527b8ceadb6d5a137b8cf41cf948839962ecc5c5"
+ },
+ {
+  "target": "aarch64_neon",
+  "op": "matmul_2d",
+  "dtype": "float64",
+  "shape": [
+   5,
+   7,
+   9
+  ],
+  "execution_status": "QEMU_EXECUTED_MATCH",
+  "execution_reason": "PROVEN_DERIVATION:2.7755575615628914e-16<=1.7985612998927555e-14",
+  "execution_detail": {
+   "max_abs_error": 2.7755575615628914e-16,
+   "bound": 1.7985612998927555e-14,
+   "bound_basis": "PROVEN_DERIVATION",
+   "elements": 35,
+   "exe_sha256": "26a88a4aa24fe04a2cedc133360c0d9a1f10787078861989b9842f439f4d814c",
+   "qemu": "/usr/bin/qemu-aarch64"
+  },
+  "vector_arith_markers": [
+   "v2.2d, v3.2d, v1.2d",
+   "v5.2d, v4.2d, v1.2d"
+  ],
+  "obj_sha256": "3ee192d3422f479f56498b812639918a0e8b8dc74cd533736b9b91eba42f5d03"
+ },
+ {
+  "target": "aarch64_neon",
+  "op": "rope",
+  "dtype": "float32",
+  "shape": [
+   64
+  ],
+  "execution_status": "QEMU_EXECUTED_MATCH",
+  "execution_reason": "PROVEN_DERIVATION:1.1920928955078125e-07<=7.152557950362916e-07",
+  "execution_detail": {
+   "max_abs_error": 1.1920928955078125e-07,
+   "bound": 7.152557950362916e-07,
+   "bound_basis": "PROVEN_DERIVATION",
+   "elements": 64,
+   "exe_sha256": "2156d0da0ffa7be41fa9b781d8a98771bc51835f6a8b70c986d0127a8d5ff0be",
+   "qemu": "/usr/bin/qemu-aarch64"
+  },
+  "vector_arith_markers": [
+   "v2.4s, v1.4s",
+   "v4.4s, v3.4s, v2.4s",
+   "v4.4s, v2.4s, v0.4s"
+  ],
+  "obj_sha256": "67d98dc6839e5615b1130f3e5d80387d457e82cf7b46f0d9874969fce1a84163"
+ },
+ {
+  "target": "aarch64_neon",
+  "op": "elementwise_add",
+  "dtype": "float64",
+  "shape": [
+   33
+  ],
+  "execution_status": "QEMU_EXECUTED_MATCH",
+  "execution_reason": "PROVEN_DERIVATION:0.0<=0.0",
+  "execution_detail": {
+   "max_abs_error": 0.0,
+   "bound": 0.0,
+   "bound_basis": "PROVEN_DERIVATION",
+   "elements": 33,
+   "exe_sha256": "282cd2461f039295d36b6efb6a163664e61314efc77dd5758e48cecff58ec263",
+   "qemu": "/usr/bin/qemu-aarch64"
+  },
+  "vector_arith_markers": [
+   "v0.2d, v1.2d, v0.2d",
+   "v1.2d, v2.2d, v3.2d"
+  ],
+  "obj_sha256": "199db22554e7921d53dfeba935890bac04178df2f9604cdf73903b8ca2a74a9e"
+ },
+ {
+  "target": "aarch64_neon",
+  "op": "rmsnorm",
+  "dtype": "float32",
+  "shape": [
+   128
+  ],
+  "execution_status": "ABSTAIN",
+  "execution_reason": "ENV_MISSING:LIBM_UNAVAILABLE_FREESTANDING:rmsnorm",
+  "execution_detail": {},
+  "vector_arith_markers": [
+   "v1.4s, v1.4s, v1.4s",
+   "v2.4s, v2.4s, v2.4s",
+   "v1.4s, v1.4s, v0.s[0]"
+  ],
+  "obj_sha256": "1016f6b3e7861856257b9b7bb39e493723d68ba70f0dcab5e364dda8058689c9"
+ },
+ {
+  "target": "riscv64_rvv",
+  "op": "fma",
+  "dtype": "float32",
+  "shape": [
+   128
+  ],
+  "execution_status": "QEMU_EXECUTED_MATCH",
+  "execution_reason": "PROVEN_DERIVATION:2.384185791015625e-07<=9.536743306171047e-07",
+  "execution_detail": {
+   "max_abs_error": 2.384185791015625e-07,
+   "bound": 9.536743306171047e-07,
+   "bound_basis": "PROVEN_DERIVATION",
+   "elements": 128,
+   "exe_sha256": "7b3c30fe5a4f28d27aec3de92a7cc5d812d79b0971952ea08399a068896dd6f2",
+   "qemu": "/usr/bin/qemu-riscv64"
+  },
+  "vector_arith_markers": [
+   "v12, v8, v10"
+  ],
+  "obj_sha256": "548820ffe7318af32ee702061a8711b82d76ba65b49d55bba441a3585dbcabe6"
+ },
+ {
+  "target": "riscv64_rvv",
+  "op": "dot_product",
+  "dtype": "float64",
+  "shape": [
+   77
+  ],
+  "execution_status": "QEMU_EXECUTED_MATCH",
+  "execution_reason": "PROVEN_DERIVATION:0.0<=5.266009850402087e-12",
+  "execution_detail": {
+   "max_abs_error": 0.0,
+   "bound": 5.266009850402087e-12,
+   "bound_basis": "PROVEN_DERIVATION",
+   "elements": 1,
+   "exe_sha256": "d9f338969d4397042d2e7a63574788da15bfcf83bc15d27498f7ad37abc43ff7",
+   "qemu": "/usr/bin/qemu-riscv64"
+  },
+  "vector_arith_markers": [
+   "v10, v10, v12",
+   "v8, v10, v8"
+  ],
+  "obj_sha256": "1af32e731847aab9ad0523a05452c6e2ee8555764803a9fb845b48892849e540"
+ },
+ {
+  "target": "riscv64_rvv",
+  "op": "matmul_2d",
+  "dtype": "float64",
+  "shape": [
+   5,
+   7,
+   9
+  ],
+  "execution_status": "QEMU_EXECUTED_MATCH",
+  "execution_reason": "PROVEN_DERIVATION:1.1102230246251565e-16<=1.7985612998927555e-14",
+  "execution_detail": {
+   "max_abs_error": 1.1102230246251565e-16,
+   "bound": 1.7985612998927555e-14,
+   "bound_basis": "PROVEN_DERIVATION",
+   "elements": 35,
+   "exe_sha256": "4f54b063623e3dbd42d955e9b45e4fd0877fc887a8c923a74a7e4a61ed953a98",
+   "qemu": "/usr/bin/qemu-riscv64"
+  },
+  "vector_arith_markers": [
+   "v12, v8, v10"
+  ],
+  "obj_sha256": "efc353c84175182fb1ded9dcdc47dfcd066631503c8a83684829c808c392e642"
+ },
+ {
+  "target": "riscv64_rvv",
+  "op": "rope",
+  "dtype": "float32",
+  "shape": [
+   64
+  ],
+  "execution_status": "QEMU_EXECUTED_MATCH",
+  "execution_reason": "PROVEN_DERIVATION:1.1920928955078125e-07<=7.152557950362916e-07",
+  "execution_detail": {
+   "max_abs_error": 1.1920928955078125e-07,
+   "bound": 7.152557950362916e-07,
+   "bound_basis": "PROVEN_DERIVATION",
+   "elements": 64,
+   "exe_sha256": "e0730e3a88a398d7144a8d60b9b70e8e10be66361fdb7a0412bde8f0af94f7f0",
+   "qemu": "/usr/bin/qemu-riscv64"
+  },
+  "vector_arith_markers": [
+   "v16, v12, v16",
+   "v16, v8, v14",
+   "v18, v10, v14"
+  ],
+  "obj_sha256": "7ec2e7ae7afd09fd42666e3f3ae6e8faa65acf64cd227080c0d7623e1a82b52d"
+ },
+ {
+  "target": "riscv64_rvv",
+  "op": "elementwise_add",
+  "dtype": "float64",
+  "shape": [
+   33
+  ],
+  "execution_status": "QEMU_EXECUTED_MATCH",
+  "execution_reason": "PROVEN_DERIVATION:0.0<=0.0",
+  "execution_detail": {
+   "max_abs_error": 0.0,
+   "bound": 0.0,
+   "bound_basis": "PROVEN_DERIVATION",
+   "elements": 33,
+   "exe_sha256": "bc1464fc40cdef94efa66d194f6eaa299ef6ee3b81749ed228fb6a775fb2a148",
+   "qemu": "/usr/bin/qemu-riscv64"
+  },
+  "vector_arith_markers": [
+   "v8, v8, v10"
+  ],
+  "obj_sha256": "6adc5628d9c56be9b895c337b49d6c8a570180a2cb0db88ed5a43a2f1d742bb3"
+ },
+ {
+  "target": "riscv64_rvv",
+  "op": "rmsnorm",
+  "dtype": "float32",
+  "shape": [
+   128
+  ],
+  "execution_status": "ABSTAIN",
+  "execution_reason": "ENV_MISSING:LIBM_UNAVAILABLE_FREESTANDING:rmsnorm",
+  "execution_detail": {},
+  "vector_arith_markers": [
+   "v10, v10, v10",
+   "v8, v10, v8",
+   "v8, v8, fa5"
+  ],
+  "obj_sha256": "4ea4a75ab13e374b7ddb17413afbee17523ff294263c2cf28b5091fc652cb722"
+ }
+]

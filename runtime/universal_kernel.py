@@ -302,7 +302,8 @@ class CompiledUniversalKernel:
             return out
         raise ValueError(f"UNSUPPORTED_COMPUTE_OP:{self.spec.op}")
 
-def compile_and_certify_kernel(spec: ComputeKernelSpec, out_dir: Path, *, profile: str = "avx512_generic", seed: int = 202605) -> CompiledUniversalKernel:
+def compile_and_certify_kernel(spec: ComputeKernelSpec, out_dir: Path, *, profile: str = "avx512_generic", seed: int = 202605,
+                               hw=None) -> CompiledUniversalKernel:
     mode = toolchain_mode()
     tc = evaluate_toolchain_contract(mode=mode)
     clang_info = tc["tools"]["clang"]
@@ -346,6 +347,12 @@ def compile_and_certify_kernel(spec: ComputeKernelSpec, out_dir: Path, *, profil
             inputs = {"a": rng.uniform(-2.0, 2.0, size=(n,)).astype(dt), "b": rng.uniform(0.2, 2.0, size=(n,)).astype(dt), "c": rng.uniform(-2.0, 2.0, size=(n,)).astype(dt)}
     ref_out = reference_execute(spec, inputs)
     so_sha = hashlib.sha256(so_file.read_bytes()).hexdigest()
+    # INT S07-F05: never execute code the host cannot run (SIGILL); refuse safely instead
+    from runtime.hw.dispatch import BackendRefused
+    from runtime.universal_dispatch import host_can_execute
+    ok_host, why_host = host_can_execute(profile, hw)
+    if not ok_host:
+        raise BackendRefused(f"HOST_CANNOT_EXECUTE_PROFILE:{profile}:" + ";".join(why_host))
     provisional = CompiledUniversalKernel(spec=spec, profile=profile, symbol=symbol, so_path=so_file, so_sha256=so_sha, certified_contract=Contract("CONTRACT_UNRESOLVED"), isa_markers=isa_markers)
     got_out = provisional.run(inputs)
     if spec.dtype == "uint64":

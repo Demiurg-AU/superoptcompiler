@@ -27,7 +27,8 @@ def test_stage07_cross_compile_emits_real_neon_and_rvv_instructions(tmp_path, ta
 def test_stage07_composed_transformer_block_end_to_end_certified(tmp_path, dim):
     block = build_certified_transformer_block(dim=dim, out_dir=tmp_path, dtype="float32")
     cert = block.to_certificate()
-    assert set(cert["selected_profiles"].values()) == {"avx512_generic"}
+    from runtime.universal_dispatch import best_host_profile
+    assert set(cert["selected_profiles"].values()) == {best_host_profile()}      # INT S07-F05
     assert len(cert["layer_sha256"]) == 4
 
     rng = np.random.default_rng(707 + dim)

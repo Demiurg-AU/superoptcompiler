@@ -11,7 +11,7 @@ import pytest
 from runtime.hw.contracts import Contract
 from runtime.hw.discovery import decode_arm64, discover
 from runtime.hw.dispatch import BackendRefused
-from runtime.universal_dispatch import select_and_build_universal_kernel
+from runtime.universal_dispatch import best_host_profile, select_and_build_universal_kernel
 from runtime.universal_kernel import ComputeKernelSpec
 
 @pytest.mark.parametrize("op", ["rmsnorm", "rope", "softmax", "fused_swiglu"])
@@ -20,7 +20,7 @@ def test_stage06_transformer_layers_certified_on_avx512(tmp_path, op, dim):
     req = Contract("PROVEN_BOUNDED", eps_ulp=1e-5, reference="scalar_reference", error_kind="abs")
     spec = ComputeKernelSpec(name=f"{op}_{dim}", op=op, dtype="float32", shape=(dim,), contract=req)
     res = select_and_build_universal_kernel(spec, tmp_path, compile_binary=True)
-    assert res.selected_profile == "avx512_generic"
+    assert res.selected_profile == best_host_profile()          # INT S07-F05: by detected hardware
     assert res.compiled is not None
     assert res.compiled.certified_contract == req
 
@@ -51,5 +51,5 @@ def test_cli_select_backend_command():
         check=True,
     )
     data = json.loads(proc.stdout)
-    assert data["selected_profile"] == "avx512_generic"
-    assert data["hardware_arch"] == "x86_64"
+    assert data["selected_profile"] == best_host_profile()      # INT S07-F05
+    assert data["hardware_arch"] == discover().arch

@@ -449,17 +449,19 @@ def classify_execution_error(
     contract: dict[str, Any] | None = None,
     required_capability: str | None = None,
 ) -> dict[str, str]:
-    """Classify a failure strictly into TOOLCHAIN_DRIFT, ENV_MISSING, VERIFIER_ABSTAIN, or COMPILER_DEFECT."""
+    """Classify a failure into TOOLCHAIN_DRIFT, ENV_MISSING, VERIFIER_ABSTAIN, CPU_CONTRACT or COMPILER_DEFECT
+    (INT F15/F17: the single table in runtime/failure_domains.py; a capability that is not READY decides first
+    for otherwise unexplained failures)."""
+    from runtime.failure_domains import COMPILER_DEFECT, domain_of, pre_cause
     msg = error_text or ""
-    if "DISTRIBUTION_VERSION_MISMATCH" in msg or "TOOLCHAIN_DRIFT" in msg:
-        first = msg.splitlines()[0][:120] if msg.splitlines() else "DRIFT"
-        return {"domain": STATUS_DRIFT, "code": f"{STATUS_DRIFT}:{first}"}
-    if "ALIVE_TV_MISSING" in msg or "alive-tv" in msg.lower():
-        return {"domain": STATUS_MISSING, "code": "ENV_MISSING:ALIVE2_MISSING"}
-    if re.search(r"No such file or directory: '[A-Za-z0-9+._-]+(?:-22|-21)?'", msg):
-        return {"domain": STATUS_MISSING, "code": "ENV_MISSING:LLVM_TOOL_MISSING"}
-    if "'ABSTAIN' ==" in msg or "VERIFIER_ABSTAIN" in msg:
-        return {"domain": "VERIFIER_ABSTAIN", "code": "VERIFIER_ABSTAIN"}
+    cause = pre_cause(msg) or ("VERIFIER_ABSTAIN" if ("'ABSTAIN' ==" in msg or "VERIFIER_ABSTAIN" in msg) else None)
+    if cause is not None:
+        domain, code = domain_of(cause)
+        if domain != COMPILER_DEFECT:
+            if domain == STATUS_DRIFT:
+                first = msg.splitlines()[0][:120] if msg.splitlines() else "DRIFT"
+                return {"domain": STATUS_DRIFT, "code": f"{STATUS_DRIFT}:{first}"}
+            return {"domain": domain, "code": code}
     if contract and required_capability:
         cap = (contract.get("capabilities") or {}).get(required_capability)
         if isinstance(cap, dict) and cap.get("status") != "READY":

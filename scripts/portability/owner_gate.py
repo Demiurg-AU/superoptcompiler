@@ -230,16 +230,18 @@ def evaluate(rep: dict, frozen_new_ids: list[str], allowed_fail_to_pass: list[st
 
 
 def classify_failure_domain(text: str) -> dict[str, str]:
-    import re
+    """INT F15/F17 (COMBINE A+B): stable cause code (pre-rules, then the PORT-02d preregistered rules),
+    then the single domain table in runtime/failure_domains.py."""
+    import json
+    from runtime.failure_domains import domain_of, pre_cause
     msg = text or ""
-    if "DISTRIBUTION_VERSION_MISMATCH" in msg:
-        return {"domain": "TOOLCHAIN_DRIFT", "code": "TOOLCHAIN_DRIFT:DISTRIBUTION_VERSION_MISMATCH"}
     if "CPU_COMPATIBILITY_HOLD" in msg:
-        return {"domain": "CPU_CONTRACT", "code": "CPU_CONTRACT_TIGERLAKE_ONLY"}
-    if "ALIVE_TV_MISSING" in msg or "alive-tv" in msg.lower() or "alive2" in msg.lower():
-        return {"domain": "ENV_MISSING", "code": "ENV_MISSING:ALIVE2_MISSING"}
-    if re.search(r"No such file or directory: '[A-Za-z0-9+._-]+-22'", msg):
-        return {"domain": "ENV_MISSING", "code": "ENV_MISSING:LLVM22_TOOL_MISSING"}
-    if "'ABSTAIN' ==" in msg or "VERIFIER_ABSTAIN" in msg:
-        return {"domain": "VERIFIER_ABSTAIN", "code": "VERIFIER_ABSTAIN"}
-    return {"domain": "COMPILER_OR_TEST_FAILURE", "code": "COMPILER_DEFECT_CANDIDATE"}
+        cause = "CPU_CONTRACT_TIGERLAKE_ONLY"
+    else:
+        cause = pre_cause(msg)
+        if cause is None:
+            rules = json.loads((Path(__file__).resolve().parents[2] / "evidence/portability/PORT-02d/expected-transitions.json")
+                               .read_text())["cause_rules"]["rules"]
+            cause = cause_code(msg, rules)
+    domain, code = domain_of(cause)
+    return {"domain": domain, "code": code, "cause": cause}

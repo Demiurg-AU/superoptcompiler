@@ -1,0 +1,34 @@
+{
+ "gate": "INT S07-F01, S07-F02, S07-F05, F15/F17",
+ "verdict": "PASS_SCOPED (developer container; EVID-01 BLOCKED)",
+ "full_suite": {
+  "after F11/F10/F16": "PASS 618 / FAIL 127 / ERROR 16 / SKIP 4",
+  "after": "PASS 643 / FAIL 127 / ERROR 16 / SKIP 4",
+  "transitions": "25 NEW (tests/test_int_rest.py), 0 status, 0 cause",
+  "failure_domains_of_failing_tests": {"CPU_CONTRACT": 95, "ENV_MISSING": 31, "COMPILER_DEFECT (candidate)": 16, "VERIFIER_ABSTAIN": 1},
+  "file": "transitions-vs-CAUSAL.json"
+ },
+ "S07-F01": {
+  "implemented": "qemu_execute_and_compare: freestanding static target executable (clang --target, -nostdlib, lld, raw write/exit syscalls, own memset/memcpy, embedded inputs), run under qemu-user, raw output compared with the host reference; QEMU_EXECUTED_MATCH / QEMU_EXECUTED_MISMATCH (raises) / ABSTAIN with reason. 'QEMU_AVAILABLE' removed.",
+  "result": "10 of 12 cross kernels executed under qemu-aarch64 / qemu-riscv64 and matched within their PROVEN derivation bound; rmsnorm ABSTAIN (libm not available freestanding). File: qemu-execution-dev-container.json",
+  "ci": "GitHub runners have no qemu: the test asserts the ABSTAIN branch there; real execution evidence is from the developer container"
+ },
+ "S07-F02": "vector_arith_markers: NEON arithmetic with v<n>.<arrangement> operands, RVV arithmetic .vv/.vf/.vx/.vs on v-registers; loads/stores/dups do not count. Control: scalar 'fadd s0, s0, s1' object rejected",
+ "S07-F05": "compile_and_certify_kernel refuses HOST_CANNOT_EXECUTE_PROFILE (BackendRefused) before running; host_can_execute/best_host_profile; stage05/06/07 tests derive the expected profile from discovery (identical values on this AVX-512 host)",
+ "F15/F17": "runtime/failure_domains.py: one table (stable PORT-02d cause code -> domain), pre-rules for messages the PORT-02d rules leave unclassified; used by owner_gate.classify_failure_domain, toolchain_contract.classify_execution_error and integration_snapshot (new field 'domain'); cause codes unchanged",
+ "EVID-01": "BLOCKED: no OWNER-NATIVE-01 archive in this contour; K=FAIL x11 / M=FAIL x2 identity and overlap not checked",
+ "mutation_checks": {
+  "M1 'QEMU_AVAILABLE' instead of execution": "12 of 25 FAIL",
+  "M2 substring markers": "first version: 0 FAIL (control used fma, whose scalar code has no marker substring); control changed to elementwise_add (scalar 'fadd s0,s0,s1') -> 1 FAIL",
+  "M3 host check removed": "1 of 25 FAIL",
+  "M4 unknown cause mapped to ENV_MISSING": "1 of 25 FAIL"
+ },
+ "deviations_from_preregistration": [
+  {"what": "S07-F02 control switched from fma to elementwise_add", "why": "mutation M2 survived with fma"},
+  {"what": "CI runs tests/test_int_rest.py", "why": "coverage (ABSTAIN branch on runners without qemu)"}
+ ],
+ "open": [
+  "libm-based ops cannot run freestanding under qemu; a sysroot (aarch64-linux-gnu libc/libm) would allow it - aarch64 sysroot exists in the container, riscv64 does not",
+  "CI does not install qemu-user/lld; adding them would make CI execute the cross kernels too"
+ ]
+}

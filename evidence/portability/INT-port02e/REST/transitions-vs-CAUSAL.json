@@ -1,0 +1,168 @@
+{
+ "before_counts": {
+  "ERROR": 16,
+  "FAIL": 127,
+  "PASS": 618,
+  "SKIP": 4
+ },
+ "after_counts": {
+  "ERROR": 16,
+  "FAIL": 127,
+  "PASS": 643,
+  "SKIP": 4
+ },
+ "transitions": [
+  {
+   "id": "tests.test_int_rest::test_best_profile_follows_hardware",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_int_rest::test_cross_kernel_really_executes_under_qemu_or_abstains[dot_product-float64-shape1-aarch64_neon]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_int_rest::test_cross_kernel_really_executes_under_qemu_or_abstains[dot_product-float64-shape1-riscv64_rvv]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_int_rest::test_cross_kernel_really_executes_under_qemu_or_abstains[elementwise_add-float64-shape4-aarch64_neon]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_int_rest::test_cross_kernel_really_executes_under_qemu_or_abstains[elementwise_add-float64-shape4-riscv64_rvv]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_int_rest::test_cross_kernel_really_executes_under_qemu_or_abstains[fma-float32-shape0-aarch64_neon]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_int_rest::test_cross_kernel_really_executes_under_qemu_or_abstains[fma-float32-shape0-riscv64_rvv]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_int_rest::test_cross_kernel_really_executes_under_qemu_or_abstains[matmul_2d-float64-shape2-aarch64_neon]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_int_rest::test_cross_kernel_really_executes_under_qemu_or_abstains[matmul_2d-float64-shape2-riscv64_rvv]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_int_rest::test_cross_kernel_really_executes_under_qemu_or_abstains[rope-float32-shape3-aarch64_neon]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_int_rest::test_cross_kernel_really_executes_under_qemu_or_abstains[rope-float32-shape3-riscv64_rvv]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_int_rest::test_host_cannot_execute_profile_is_refused_not_run",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_int_rest::test_libm_op_abstains_instead_of_claiming_execution",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_int_rest::test_one_domain_table[AssertionError: assert 'ABSTAIN' == 'PASS'-VERIFIER_ABSTAIN]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_int_rest::test_one_domain_table[AssertionError: assert 3 == 4-COMPILER_DEFECT]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_int_rest::test_one_domain_table[BackendRefused: HOST_CANNOT_EXECUTE_PROFILE:avx512_generic-CPU_CONTRACT]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_int_rest::test_one_domain_table[FileNotFoundError: [Errno 2] No such file or directory: 'clang-22'-ENV_MISSING]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_int_rest::test_one_domain_table[RuntimeError: Baseline verification failed-BASELINE_DRIFT]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_int_rest::test_one_domain_table[RuntimeError: CPU_COMPATIBILITY_HOLD:UNSUPPORTED_CPU_MODEL:0-CPU_CONTRACT]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_int_rest::test_one_domain_table[RuntimeError: DISTRIBUTION_VERSION_MISMATCH-TOOLCHAIN_DRIFT]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_int_rest::test_one_domain_table[TOOLCHAIN_NOT_READY:TOOLCHAIN_DRIFT:TOOL_UNFIT-TOOLCHAIN_DRIFT]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_int_rest::test_one_domain_table[superoptc: ENV_CHECK_FAILED:ALIVE_TV_MISSING: x-ENV_MISSING]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_int_rest::test_scalar_instructions_are_not_vector_isa",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_int_rest::test_unvectorized_object_is_rejected",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_int_rest::test_wrong_result_on_target_is_rejected",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  }
+ ],
+ "unregistered": [],
+ "verdict": "PASS"
+}

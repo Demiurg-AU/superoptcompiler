@@ -59,6 +59,9 @@ def snapshot(out: Path, extra: list[str]) -> dict:
     for k, s in sorted(st.items()):
         c = None if s in ("PASS", "SKIP") else cause_code(msgs.get(k, "") + " " + extra_txt.get(k, ""), RULES)
         table[k] = {"status": s, "cause": c}
+        if c is not None:                                   # INT F15/F17: domain beside the stable cause
+            from runtime.failure_domains import domain_of
+            table[k]["domain"] = domain_of(c)[0]
     counts = {s: sum(1 for v in table.values() if v["status"] == s) for s in ("PASS", "FAIL", "ERROR", "SKIP")}
     snap = {"rc": rc, "seconds": round(time.time() - t0, 1), "env": _env(), "counts": counts, "tests": table}
     (out / "snapshot.json").write_text(json.dumps(snap, indent=1, sort_keys=True))

@@ -42,6 +42,29 @@ def _potential_contract(spec: ComputeKernelSpec, profile: str) -> Contract:
     return Contract("PROVEN_BOUNDED", eps_ulp=stated, reference="scalar_reference", error_kind="abs")
 
 
+def host_can_execute(profile: str, hw: HardwareProfile | None = None) -> tuple[bool, tuple[str, ...]]:
+    """INT S07-F05: can THIS host (or the given profile) run code built for `profile`? ISA/arch only."""
+    hw = hw if hw is not None else discover()
+    if profile not in _PROFILE_REQUIREMENTS:
+        return False, (f"UNKNOWN_PROFILE:{profile}",)
+    req_arch, req_isa = _PROFILE_REQUIREMENTS[profile]
+    reasons: list[str] = []
+    if req_arch != "any" and hw.arch != req_arch:
+        reasons.append(f"ARCH_MISMATCH:{req_arch}!={hw.arch}")
+    if req_arch == "any" and hw.arch == "x86_64":
+        req_isa = BASELINE_X86
+    missing = req_isa - hw.os_enabled
+    if missing:
+        reasons.append("ISA_MISSING:" + ",".join(sorted(missing)))
+    return not reasons, tuple(reasons)
+
+
+def best_host_profile(hw: HardwareProfile | None = None) -> str:
+    """INT S07-F05: the profile tests should expect on this machine (UNIVERSAL_PREFERENCE order)."""
+    hw = hw if hw is not None else discover()
+    return next(p for p in UNIVERSAL_PREFERENCE if host_can_execute(p, hw)[0])
+
+
 def evaluate_profile_eligibility(
     profile: str,
     hw: HardwareProfile,
@@ -134,7 +157,7 @@ def select_and_build_universal_kernel(
     if compile_binary:
         if out_dir is None:
             raise ValueError("OUT_DIR_REQUIRED_WHEN_COMPILE_BINARY_TRUE")
-        compiled = compile_and_certify_kernel(spec, out_dir, profile=winner)
+        compiled = compile_and_certify_kernel(spec, out_dir, profile=winner, hw=profile_hw)
 
     return AutoDispatchResult(
         selected_profile=winner,
