@@ -1,0 +1,16 @@
+{
+ "task": "PORT-02b: owner gate - production-kernel witnesses and build independence (response to external review of 85c2b8b report)",
+ "base": "port/02-next @ 85c2b8b (the commit under independent audit stays unchanged; this is on top)",
+ "preregistered_before": "any change to owner_gate.py / owner_native_check.py in PORT-02b",
+ "planned_changes": [
+  "owner_gate.REQUIRED: explicit tuple of required statuses (single source of truth for the count)",
+  "NATIVE_EXECUTION renamed ISA_EXECUTION (it only proves the CPU executes AVX-512)",
+  "KERNEL_EXECUTION: the 71 production AVX-512 tests frozen in PORT-00 baseline (message CPU_COMPATIBILITY_HOLD) must no longer be held on the owner machine and at least one must PASS",
+  "NUMERICAL_CORRECTNESS: all 71 must PASS (they compile a real compiler kernel, run it via ctypes and assert array equality)",
+  "BUILD_INDEPENDENCE: base commit gets its own cargo build; rustc -V, Cargo.lock sha256, RUSTFLAGS and both binary sha256 recorded; no shared target dir",
+  "DISPATCH_EXECUTION, END_TO_END: reported NOT_APPLICABLE and excluded from acceptance (PORT-01 preregistered that no production call site is rerouted, PORT-R13; due in PORT-03/05)"
+ ],
+ "expected_existing_tests": {"rule": "every test present at 85c2b8b keeps its status", "fail_to_pass": [], "pass_to_fail": []},
+ "expected_new_tests": {"files": ["tests/test_port_owner_gate.py"], "expected_status": "PASS for every test; SKIP counts as failure",
+  "note": "new test ids are added to an already registered file; the frozen owner id list is regenerated and its sha256 recorded"}
+}
