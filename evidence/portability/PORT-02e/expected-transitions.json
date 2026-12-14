@@ -1,0 +1,52 @@
+{
+ "task": "PORT-02e (part 1 of the approved order): F13 output-buffer recognition on production ABIs, F14 stable test ids",
+ "approved_by": "owner, 2026-12-14 (forwarded auditor decision; F13/F14 may be implemented right after this preregistration; items 4-8 only with OWNER-NATIVE-01 raw evidence)",
+ "base": "port/02-next @ 804f83d3c6cf9bc8c7de1802cb16e24b7b9d3a67",
+ "preregistered_before": "any code change of PORT-02e",
+ "owner_native_01_evidence": "kept unchanged; not in this repository yet (archive pending)",
+ "F13": {
+  "observation": "OWNER-NATIVE-01: M_PASS=0, M_FAIL=2, M_NOT_TESTED=54; written_roles=[] on GEMM/Conv2D/Transpose",
+  "reproduction": "synthetic kernel with the descriptor2d pattern (frontend/*_avx512.py: MemRef2D(arr.ctypes.data, ...)) -> written_roles=[] at 804f83d (whole array and row-slice view)",
+  "root_cause": "addresses reachable only as raw ints were mapped to arrays via gc.get_objects(); numeric ndarrays are not gc-tracked (gc.is_tracked(np.zeros(8)) == False, numpy 2.5.3) -> never found. Synthetic controls used data_as (has _arr) and missed this ABI.",
+  "fix": [
+   "registry fed when code reads arr.ctypes.data: for each address store weakref(base) + byte offset + shape + strides + dtype of the view (the view itself may die immediately, e.g. C[r0:r1])",
+   "reconstruct the exact view (offset, shape, strides, dtype) at call time; compare/perturb only that region (F13-A)",
+   "perturb an element that the call actually changed, not an arbitrary index",
+   "witness modes serialize kernel calls with one lock (ctypes releases the GIL; concurrent row-slice calls on one base would make before/after comparison racy) - recorded as serialized=true (F13-B); witness runs are not race detectors",
+   "aliasing: overlapping regions of different arguments in one call are reported (aliased_with) (F13-A)"
+  ],
+  "new_controls_file": "tests/test_port02e_witness_abi.py with fixture tests/witness_fixtures/wf_abi.py",
+  "expected": {
+   "descriptor_whole": "written_roles contains the C argument; perturbation -> test FAIL; M=PASS",
+   "descriptor_rowslice_views": "same, for every row slice call",
+   "threaded_rowslices (parallel_gemm pattern)": "same, serialized=true, deterministic",
+   "strided_column_block_view": "only the view region compared/perturbed; perturbed index lies inside the view",
+   "inplace_aliasing": "aliased_with reported; M not falsely PASS",
+   "descriptor_result_ignored": "M=FAIL (negative control on the production ABI)",
+   "existing 11 synthetic controls": "unchanged verdicts"
+  }
+ },
+ "F14": {
+  "observation": "OWNER-NATIVE-01 PREREGISTRATION FAIL: 131 expected / 131 actual, ids differ",
+  "reproduction": "pytest 9.2.0 vs 9.1.1: exactly 2 ids differ (multi-line string parameter rendered as text vs src3/src4)",
+  "old_ids": {
+   "pytest<=9.1.1": [
+    "tests.test_portx_isa_inventory::test_inferred_requirements[gf-#include <immintrin.h>\\n__m128i g(__m128i a, __m128i b){ return _mm_gf2p8mul_epi8(a,b); }\\nint pc(unsigned long x){ return __builtin_popcountl(x); }\\n-flags4-need4-absent4]",
+    "tests.test_portx_isa_inventory::test_inferred_requirements[vp2-#include <immintrin.h>\\nvoid f(__m512i a, __m512i b, __mmask16 *k0, __mmask16 *k1){ _mm512_2intersect_epi32(a,b,k0,k1); }\\n-flags3-need3-absent3]"
+   ],
+   "pytest==9.2.0": [
+    "tests.test_portx_isa_inventory::test_inferred_requirements[gf-src4-flags4-need4-absent4]",
+    "tests.test_portx_isa_inventory::test_inferred_requirements[vp2-src3-flags3-need3-absent3]"
+   ]
+  },
+  "fix": "explicit ids= for test_inferred_requirements -> version-independent ids; mapping old->new recorded; frozen owner list regenerated in this stage (the PORT-02d frozen list is not edited retroactively: a new file version with its own sha256)",
+  "expected": "same ids under pytest 9.1.1 and 9.2.0 for every new test"
+ },
+ "expected_existing_tests": {
+  "rule": "every existing test keeps status and cause code",
+  "renamed_ids": "only the 2 F14 ids (and their parameter siblings of the same function, listed after the change)"
+ },
+ "not_in_this_part": [
+  "items 4-8 (K=FAIL x11, M=FAIL x2, F16, F11, F10, F15/F17): need OWNER-NATIVE-01 raw evidence"
+ ]
+}
