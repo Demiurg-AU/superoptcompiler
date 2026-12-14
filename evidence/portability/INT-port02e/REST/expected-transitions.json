@@ -1,0 +1,29 @@
+{
+ "task": "INT steps S07-F01, S07-F02, S07-F05, F15/F17 (EVID-01 blocked: no OWNER-NATIVE archive)",
+ "preregistered_before": "the code commit of these steps on integration/port02e",
+ "base": "integration/port02e @ 319c0df",
+ "S07-F01": {
+  "finding": "cross_platform never executes on the target: 'QEMU_AVAILABLE' (qemu found on PATH) was reported as an execution status",
+  "fix": "when qemu-<arch> is present, link the kernel into a freestanding static target executable (clang --target, -nostdlib, lld; embedded inputs; raw write/exit syscalls; own memset/memcpy), run it under qemu-<arch>, compare the raw output with reference_execute on the host. Status: QEMU_EXECUTED_MATCH (bound = derived abs bound where one exists, else the empirical tolerance, recorded) | QEMU_EXECUTED_MISMATCH (raises) | ABSTAIN with reason (qemu missing, lld missing, libm needed by the op and unavailable freestanding, link failure). 'QEMU_AVAILABLE' is never reported again.",
+  "expected": "developer container (qemu-aarch64, qemu-riscv64, ld.lld present): fma, elementwise ops, dot, matmul, rope execute and match on aarch64 NEON and riscv64 RVV; rmsnorm/softmax/silu/swiglu -> ABSTAIN LIBM_UNAVAILABLE_FREESTANDING if their objects need expf/sqrtf; existing stage07 cross tests (qemu override '__nonexistent_qemu__') keep ABSTAIN ENV_MISSING"
+ },
+ "S07-F02": {
+  "finding": "substring markers ('fadd', 'v0', '.4s') accept scalar code (fadd s0, s0, s1)",
+  "fix": "ISA check by operands: aarch64 NEON = an ARITHMETIC instruction (fadd/fsub/fmul/fdiv/fmla/fmls/fmax/fmin/faddp/fneg/fabs/add/sub/mul/mla/...) with a vector arrangement operand v<n>.<4s|2d|8h|16b|2s|4h|8b>; RVV = an arithmetic vector instruction (vf*/v* arithmetic with .vv/.vf/.vx/.vs or vfred*/vfmacc) on v-registers. Loads/stores/moves/dups alone do not count (F10 lesson). Markers = the matching instruction lines.",
+  "expected": "all current cross ops (fma, rmsnorm, dot_product x aarch64/riscv64) still contain vector arithmetic (checked by objdump before this preregistration); a scalar-only object is rejected (new control)"
+ },
+ "S07-F05": {
+  "finding": "stage tests hard-code avx512_generic; on an AVX2-only host the certifier would execute AVX-512 code (SIGILL)",
+  "fix": "compile_and_certify_kernel refuses to EXECUTE a profile the host cannot run (HOST_CANNOT_EXECUTE_PROFILE, BackendRefused) before running it; stage05/06/07 tests derive the expected profile from runtime.hw.discovery (best eligible of avx512_generic > avx2_generic > neon_generic > scalar_c) and, for profiles the host cannot run, assert the safe refusal instead of a result",
+  "expected": "on this host (AVX-512 present) every stage test keeps its status; the new refusal path is covered by a control that hides AVX-512 from the profile"
+ },
+ "F15/F17": {
+  "finding": "three classifiers: owner_gate.cause_code (A, preregistered rules), owner_gate.classify_failure_domain (B), toolchain_contract.classify_execution_error (B)",
+  "fix": "one table: stable cause code (A's preregistered rules, unchanged) -> failure domain (CPU_CONTRACT, ENV_MISSING, TOOLCHAIN_DRIFT, VERIFIER_ABSTAIN, BASELINE_DRIFT, COMPILER_OR_TEST_FAILURE). classify_failure_domain keeps its outputs for its test; integration_snapshot records domain per failing test",
+  "expected": "tests.test_port02e_remediation::test_f15_f17_failure_domain_separation stays PASS; cause codes unchanged"
+ },
+ "EVID-01": "BLOCKED: OWNER-NATIVE-01 raw archive not available; K=FAIL x11, M=FAIL x2 and their overlap cannot be checked here",
+ "new_tests": ["tests.test_int_rest::"],
+ "expected_existing_tests": {"rule": "zero status and cause transitions vs the F11/F10/F16 snapshot", "test_edits": "stage05/06/07: expected profile derived from hardware instead of the literal 'avx512_generic' (S07-F05); on this AVX-512 host the asserted values are identical"},
+ "allowed_transitions": []
+}
