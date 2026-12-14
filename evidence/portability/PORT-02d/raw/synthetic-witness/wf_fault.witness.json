@@ -1,0 +1,50 @@
+{
+ "tests/witness_fixtures/wf_fault.py::test_reached_but_faults": {
+  "witness": {
+   "N": "FAIL",
+   "TEST_PASS": "FAIL",
+   "L": "PASS",
+   "C": "PASS",
+   "B": "PASS",
+   "K": "FAIL",
+   "M": "NOT_TESTED",
+   "I": "FAIL"
+  },
+  "symbols": [
+   "k_fault"
+  ],
+  "libraries": [
+   "/tmp/superopt-wf/libwf_fault.so"
+  ],
+  "lib_sha256": [
+   "5c7e0b2525becec6a01f4fcba2e21ed572a6196f3d47d59bb50ffd70ef760a47"
+  ],
+  "written_roles": [],
+  "perturbation": {},
+  "knockout_outcome": "passed",
+  "gdb": {
+   "symbols": {
+    "libwf_fault.so": {
+     "lib": "/tmp/superopt-wf/libwf_fault.so",
+     "entry_symbols_called": [
+      "k_fault"
+     ],
+     "required_isa_instructions": 1,
+     "status": "REACHED_ONLY",
+     "evidence": {
+      "insn": "vmovntdqa 0x4(%rdi),%ymm0",
+      "addr": "0x7ffff6af60fd",
+      "after_step": "0x7ffff6af60fd",
+      "out": ""
+     },
+     "inventory_complete": true
+    }
+   },
+   "libraries_seen": [
+    "/tmp/superopt-wf/libwf_fault.so"
+   ],
+   "errors": [],
+   "exit": "ok"
+  }
+ }
+}

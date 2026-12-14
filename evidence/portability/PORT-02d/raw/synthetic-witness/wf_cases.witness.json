@@ -1,0 +1,312 @@
+{
+ "tests/witness_fixtures/wf_cases.py::test_genuine": {
+  "witness": {
+   "N": "PASS",
+   "TEST_PASS": "PASS",
+   "L": "PASS",
+   "C": "PASS",
+   "B": "PASS",
+   "K": "PASS",
+   "M": "PASS",
+   "I": "PASS"
+  },
+  "symbols": [
+   "k_add"
+  ],
+  "libraries": [
+   "/tmp/superopt-wf/libwf_avx2.so"
+  ],
+  "lib_sha256": [
+   "1f9719d85fc4f81767a60189954d5e525b97d1f3aa9bde9daa1bcffc41c03c93"
+  ],
+  "written_roles": [
+   "k_add#arg2"
+  ],
+  "perturbation": {
+   "k_add#arg2": "failed"
+  },
+  "knockout_outcome": "failed",
+  "gdb": {
+   "symbols": {
+    "libwf_avx2.so": {
+     "lib": "/tmp/superopt-wf/libwf_avx2.so",
+     "entry_symbols_called": [
+      "k_add"
+     ],
+     "required_isa_instructions": 1,
+     "status": "EXECUTED",
+     "evidence": {
+      "insn": "vpaddd (%rdi,%rax,1),%ymm1,%ymm0",
+      "symbol": "k_add",
+      "addr": "0x7ffff6af6141",
+      "next_pc": "0x7ffff6af6146"
+     },
+     "inventory_complete": true
+    }
+   },
+   "libraries_seen": [
+    "/tmp/superopt-wf/libwf_avx2.so"
+   ],
+   "errors": [],
+   "exit": "ok"
+  }
+ },
+ "tests/witness_fixtures/wf_cases.py::test_genuine_via_cfunctype_address": {
+  "witness": {
+   "N": "PASS",
+   "TEST_PASS": "PASS",
+   "L": "PASS",
+   "C": "PASS",
+   "B": "PASS",
+   "K": "PASS",
+   "M": "PASS",
+   "I": "PASS"
+  },
+  "symbols": [
+   "k_add"
+  ],
+  "libraries": [
+   "/tmp/superopt-wf/libwf_avx2.so"
+  ],
+  "lib_sha256": [
+   "1f9719d85fc4f81767a60189954d5e525b97d1f3aa9bde9daa1bcffc41c03c93"
+  ],
+  "written_roles": [
+   "k_add#arg2"
+  ],
+  "perturbation": {
+   "k_add#arg2": "failed"
+  },
+  "knockout_outcome": "failed",
+  "gdb": {
+   "symbols": {
+    "libwf_avx2.so": {
+     "lib": "/tmp/superopt-wf/libwf_avx2.so",
+     "entry_symbols_called": [
+      "k_add"
+     ],
+     "required_isa_instructions": 1,
+     "status": "EXECUTED",
+     "evidence": {
+      "insn": "vpaddd (%rdi,%rax,1),%ymm1,%ymm0",
+      "symbol": "k_add",
+      "addr": "0x7ffff6af6141",
+      "next_pc": "0x7ffff6af6146"
+     },
+     "inventory_complete": true
+    }
+   },
+   "libraries_seen": [
+    "/tmp/superopt-wf/libwf_avx2.so"
+   ],
+   "errors": [],
+   "exit": "ok"
+  }
+ },
+ "tests/witness_fixtures/wf_cases.py::test_loaded_not_called": {
+  "witness": {
+   "N": "PASS",
+   "TEST_PASS": "PASS",
+   "L": "PASS",
+   "C": "FAIL",
+   "B": "FAIL",
+   "K": "NOT_TESTED",
+   "M": "NOT_TESTED",
+   "I": "FAIL"
+  },
+  "symbols": [],
+  "libraries": [],
+  "lib_sha256": [],
+  "written_roles": [],
+  "perturbation": {},
+  "knockout_outcome": "passed",
+  "gdb": null
+ },
+ "tests/witness_fixtures/wf_cases.py::test_called_result_ignored": {
+  "witness": {
+   "N": "PASS",
+   "TEST_PASS": "PASS",
+   "L": "PASS",
+   "C": "PASS",
+   "B": "PASS",
+   "K": "FAIL",
+   "M": "FAIL",
+   "I": "PASS"
+  },
+  "symbols": [
+   "k_add"
+  ],
+  "libraries": [
+   "/tmp/superopt-wf/libwf_avx2.so"
+  ],
+  "lib_sha256": [
+   "1f9719d85fc4f81767a60189954d5e525b97d1f3aa9bde9daa1bcffc41c03c93"
+  ],
+  "written_roles": [
+   "k_add#arg2"
+  ],
+  "perturbation": {
+   "k_add#arg2": "passed"
+  },
+  "knockout_outcome": "passed",
+  "gdb": {
+   "symbols": {
+    "libwf_avx2.so": {
+     "lib": "/tmp/superopt-wf/libwf_avx2.so",
+     "entry_symbols_called": [
+      "k_add"
+     ],
+     "required_isa_instructions": 1,
+     "status": "EXECUTED",
+     "evidence": {
+      "insn": "vpaddd (%rdi,%rax,1),%ymm1,%ymm0",
+      "symbol": "k_add",
+      "addr": "0x7ffff6af6141",
+      "next_pc": "0x7ffff6af6146"
+     },
+     "inventory_complete": true
+    }
+   },
+   "libraries_seen": [
+    "/tmp/superopt-wf/libwf_avx2.so"
+   ],
+   "errors": [],
+   "exit": "ok"
+  }
+ },
+ "tests/witness_fixtures/wf_cases.py::test_side_effect_only": {
+  "witness": {
+   "N": "PASS",
+   "TEST_PASS": "PASS",
+   "L": "PASS",
+   "C": "PASS",
+   "B": "PASS",
+   "K": "PASS",
+   "M": "FAIL",
+   "I": "PASS"
+  },
+  "symbols": [
+   "k_add_flag"
+  ],
+  "libraries": [
+   "/tmp/superopt-wf/libwf_avx2.so"
+  ],
+  "lib_sha256": [
+   "1f9719d85fc4f81767a60189954d5e525b97d1f3aa9bde9daa1bcffc41c03c93"
+  ],
+  "written_roles": [
+   "k_add_flag#arg2"
+  ],
+  "perturbation": {
+   "k_add_flag#arg2": "passed"
+  },
+  "knockout_outcome": "failed",
+  "gdb": {
+   "symbols": {
+    "libwf_avx2.so": {
+     "lib": "/tmp/superopt-wf/libwf_avx2.so",
+     "entry_symbols_called": [
+      "k_add_flag"
+     ],
+     "required_isa_instructions": 1,
+     "status": "EXECUTED",
+     "evidence": {
+      "insn": "vpaddd (%rdi,%rax,1),%ymm1,%ymm0",
+      "symbol": "k_add",
+      "addr": "0x7ffff6af6141",
+      "next_pc": "0x7ffff6af6146"
+     },
+     "inventory_complete": true
+    }
+   },
+   "libraries_seen": [
+    "/tmp/superopt-wf/libwf_avx2.so"
+   ],
+   "errors": [],
+   "exit": "ok"
+  }
+ },
+ "tests/witness_fixtures/wf_cases.py::test_symbol_without_required_isa": {
+  "witness": {
+   "N": "PASS",
+   "TEST_PASS": "PASS",
+   "L": "PASS",
+   "C": "PASS",
+   "B": "PASS",
+   "K": "PASS",
+   "M": "PASS",
+   "I": "FAIL"
+  },
+  "symbols": [
+   "k_scalar"
+  ],
+  "libraries": [
+   "/tmp/superopt-wf/libwf_scalar.so"
+  ],
+  "lib_sha256": [
+   "0b271e8625f25a5b498ae615ff36fd2f9c53f81b165d90b5bce2434b61f0c75c"
+  ],
+  "written_roles": [
+   "k_scalar#arg2"
+  ],
+  "perturbation": {
+   "k_scalar#arg2": "failed"
+  },
+  "knockout_outcome": "failed",
+  "gdb": {
+   "symbols": {},
+   "libraries_seen": [
+    "/tmp/superopt-wf/libwf_scalar.so"
+   ],
+   "errors": [],
+   "exit": "ok"
+  }
+ },
+ "tests/witness_fixtures/wf_cases.py::test_scalar_tail_only": {
+  "witness": {
+   "N": "PASS",
+   "TEST_PASS": "PASS",
+   "L": "PASS",
+   "C": "PASS",
+   "B": "PASS",
+   "K": "PASS",
+   "M": "PASS",
+   "I": "FAIL"
+  },
+  "symbols": [
+   "k_add"
+  ],
+  "libraries": [
+   "/tmp/superopt-wf/libwf_avx2.so"
+  ],
+  "lib_sha256": [
+   "1f9719d85fc4f81767a60189954d5e525b97d1f3aa9bde9daa1bcffc41c03c93"
+  ],
+  "written_roles": [
+   "k_add#arg2"
+  ],
+  "perturbation": {
+   "k_add#arg2": "failed"
+  },
+  "knockout_outcome": "failed",
+  "gdb": {
+   "symbols": {
+    "libwf_avx2.so": {
+     "lib": "/tmp/superopt-wf/libwf_avx2.so",
+     "entry_symbols_called": [
+      "k_add"
+     ],
+     "required_isa_instructions": 1,
+     "status": "NOT_REACHED",
+     "evidence": null,
+     "inventory_complete": true
+    }
+   },
+   "libraries_seen": [
+    "/tmp/superopt-wf/libwf_avx2.so"
+   ],
+   "errors": [],
+   "exit": "ok"
+  }
+ }
+}

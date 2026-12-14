@@ -1,0 +1,20 @@
+{"event": "load", "lib": "/tmp/superopt-wf/libwf_avx2.so", "sha256": "1f9719d85fc4f81767a60189954d5e525b97d1f3aa9bde9daa1bcffc41c03c93", "nodeid": "tests/witness_fixtures/wf_cases.py::test_genuine"}
+{"event": "call", "lib": "/tmp/superopt-wf/libwf_avx2.so", "symbol": "k_add", "sha256": "1f9719d85fc4f81767a60189954d5e525b97d1f3aa9bde9daa1bcffc41c03c93", "knocked_out": true, "nodeid": "tests/witness_fixtures/wf_cases.py::test_genuine"}
+{"event": "outcome", "when": "call", "outcome": "failed", "nodeid": "tests/witness_fixtures/wf_cases.py::test_genuine"}
+{"event": "load", "lib": "/tmp/superopt-wf/libwf_avx2.so", "sha256": "1f9719d85fc4f81767a60189954d5e525b97d1f3aa9bde9daa1bcffc41c03c93", "nodeid": "tests/witness_fixtures/wf_cases.py::test_genuine_via_cfunctype_address"}
+{"event": "call", "lib": "/tmp/superopt-wf/libwf_avx2.so", "symbol": "k_add", "sha256": "1f9719d85fc4f81767a60189954d5e525b97d1f3aa9bde9daa1bcffc41c03c93", "knocked_out": true, "nodeid": "tests/witness_fixtures/wf_cases.py::test_genuine_via_cfunctype_address"}
+{"event": "outcome", "when": "call", "outcome": "failed", "nodeid": "tests/witness_fixtures/wf_cases.py::test_genuine_via_cfunctype_address"}
+{"event": "load", "lib": "/tmp/superopt-wf/libwf_avx2.so", "sha256": "1f9719d85fc4f81767a60189954d5e525b97d1f3aa9bde9daa1bcffc41c03c93", "nodeid": "tests/witness_fixtures/wf_cases.py::test_loaded_not_called"}
+{"event": "outcome", "when": "call", "outcome": "passed", "nodeid": "tests/witness_fixtures/wf_cases.py::test_loaded_not_called"}
+{"event": "load", "lib": "/tmp/superopt-wf/libwf_avx2.so", "sha256": "1f9719d85fc4f81767a60189954d5e525b97d1f3aa9bde9daa1bcffc41c03c93", "nodeid": "tests/witness_fixtures/wf_cases.py::test_called_result_ignored"}
+{"event": "call", "lib": "/tmp/superopt-wf/libwf_avx2.so", "symbol": "k_add", "sha256": "1f9719d85fc4f81767a60189954d5e525b97d1f3aa9bde9daa1bcffc41c03c93", "knocked_out": true, "nodeid": "tests/witness_fixtures/wf_cases.py::test_called_result_ignored"}
+{"event": "outcome", "when": "call", "outcome": "passed", "nodeid": "tests/witness_fixtures/wf_cases.py::test_called_result_ignored"}
+{"event": "load", "lib": "/tmp/superopt-wf/libwf_avx2.so", "sha256": "1f9719d85fc4f81767a60189954d5e525b97d1f3aa9bde9daa1bcffc41c03c93", "nodeid": "tests/witness_fixtures/wf_cases.py::test_side_effect_only"}
+{"event": "call", "lib": "/tmp/superopt-wf/libwf_avx2.so", "symbol": "k_add_flag", "sha256": "1f9719d85fc4f81767a60189954d5e525b97d1f3aa9bde9daa1bcffc41c03c93", "knocked_out": true, "nodeid": "tests/witness_fixtures/wf_cases.py::test_side_effect_only"}
+{"event": "outcome", "when": "call", "outcome": "failed", "nodeid": "tests/witness_fixtures/wf_cases.py::test_side_effect_only"}
+{"event": "load", "lib": "/tmp/superopt-wf/libwf_scalar.so", "sha256": "0b271e8625f25a5b498ae615ff36fd2f9c53f81b165d90b5bce2434b61f0c75c", "nodeid": "tests/witness_fixtures/wf_cases.py::test_symbol_without_required_isa"}
+{"event": "call", "lib": "/tmp/superopt-wf/libwf_scalar.so", "symbol": "k_scalar", "sha256": "0b271e8625f25a5b498ae615ff36fd2f9c53f81b165d90b5bce2434b61f0c75c", "knocked_out": true, "nodeid": "tests/witness_fixtures/wf_cases.py::test_symbol_without_required_isa"}
+{"event": "outcome", "when": "call", "outcome": "failed", "nodeid": "tests/witness_fixtures/wf_cases.py::test_symbol_without_required_isa"}
+{"event": "load", "lib": "/tmp/superopt-wf/libwf_avx2.so", "sha256": "1f9719d85fc4f81767a60189954d5e525b97d1f3aa9bde9daa1bcffc41c03c93", "nodeid": "tests/witness_fixtures/wf_cases.py::test_scalar_tail_only"}
+{"event": "call", "lib": "/tmp/superopt-wf/libwf_avx2.so", "symbol": "k_add", "sha256": "1f9719d85fc4f81767a60189954d5e525b97d1f3aa9bde9daa1bcffc41c03c93", "knocked_out": true, "nodeid": "tests/witness_fixtures/wf_cases.py::test_scalar_tail_only"}
+{"event": "outcome", "when": "call", "outcome": "failed", "nodeid": "tests/witness_fixtures/wf_cases.py::test_scalar_tail_only"}

@@ -1,0 +1,97 @@
+{
+ "gate": "PORT-02d",
+ "verdict": "PASS_SCOPED (developer contour; independent audit pending)",
+ "full_suite": {
+  "before (cf41890)": "457/112/16/1",
+  "after (67f1472)": "489/112/16/1"
+ },
+ "existing_tests": {
+  "status_transitions": 0,
+  "cause_transitions": 0,
+  "ids_removed": 7,
+  "of_which": "4 planned replacements + 3 pytest index renames (byte-identical)"
+ },
+ "new_tests": {
+  "count": 39,
+  "all_pass": true
+ },
+ "classification": {
+  "tests": 71,
+  "T5_required": 56,
+  "T6_required": 56,
+  "no_execution_required": 15
+ },
+ "synthetic_negative_controls (NOT production evidence)": {
+  "genuine": "WITNESSED",
+  "genuine via CFUNCTYPE(address)": "WITNESSED",
+  "loaded not called": "FAILED (C)",
+  "called, result ignored": "FAILED (K, M)",
+  "side effect only (F07)": "FAILED (K=PASS fooled, M=FAIL)",
+  "symbol without required ISA": "FAILED (I)",
+  "scalar tail only": "FAILED (I)",
+  "reached but faulted (F08)": "FAILED (I, REACHED_ONLY)",
+  "AVX2 kernel vs required avx512 (encoding, F08)": "FAILED (I)",
+  "gdb missing": "PASS_SCOPED (I NOT_TESTED)"
+ },
+ "owner_dry_run": {
+  "dir": "evidence/portability/PORT-02d-sandbox-dryrun",
+  "statuses": {
+   "EVIDENCE_INTEGRITY": "PASS",
+   "DISPATCH_AGREEMENT": "PASS",
+   "NATIVE_ELIGIBILITY": "HOLD",
+   "ISA_EXECUTION": "PASS",
+   "KERNEL_EXECUTION": "NOT_TESTED",
+   "NUMERICAL_EMPIRICAL": "NOT_TESTED",
+   "BUILD_INDEPENDENCE": "PASS",
+   "PYTEST_RUNS": "PASS",
+   "REGRESSION": "PASS",
+   "PREREGISTRATION": "PASS",
+   "DISPATCH_EXECUTION": "DEFERRED",
+   "END_TO_END": "DEFERRED",
+   "OWNER_ACCEPTANCE": "HOLD"
+  },
+  "regression": {
+   "transitions": 34,
+   "classes": {
+    "CAUSE_CHANGE": 3,
+    "FIX": 31
+   },
+   "unregistered": []
+  },
+  "matches_preregistered_reference_prediction": true
+ },
+ "deviations_from_preregistration": [
+  {
+   "what": "I witness arms ALL required-ISA instructions of a called kernel library, not only the entry symbol",
+   "why": "entry wrappers (_mlir_ciface_kernel, k_add_flag) call internal kernels; entry-only would reject genuine production kernels; found by own synthetic control"
+  },
+  {
+   "what": "witness plugin logs call_begin before the call",
+   "why": "a call that faults must still count as called so gdb can show REACHED_ONLY (F08)"
+  },
+  {
+   "what": "perturbation role = symbol#argument-position (prereg: 'each written ndarray')",
+   "why": "address order is unstable between runs; every written multi-element array is still perturbed, all occurrences of a role at once"
+  },
+  {
+   "what": "runtime/hw/isa_inventory.py refactor: analyze(), normalize_insn(), symbol_instructions(), library_instructions()",
+   "why": "needed to apply the PORT-X3 gas-oracle per instruction in gdb; behaviour of inventory() unchanged (10/10 tests)"
+  },
+  {
+   "what": "7 ids of tests/test_port_owner_gate.py removed/renamed",
+   "why": "see regression-delta.json"
+  },
+  {
+   "what": "cause code granularity: the 2 clang-AST tests get ASSERTION_FAILED (message 'assert None is not None'); the ledger (code-reading) attributes them to LLVM-22",
+   "why": "message-based coding cannot see inside a returned None; stable either way (no false transition)"
+  }
+ ],
+ "remaining_obligations": [
+  "TIGER_LAKE native owner run (NO_WITNESS): the only place where KERNEL_EXECUTION / NUMERICAL_EMPIRICAL can become PASS; needs gdb, lean, lake, clang-22/LLVM-22 tools on PATH",
+  "SOLVER-VALIDATION-01 (DEFERRED)",
+  "DISPATCH_EXECUTION -> PORT-03/05 (DEFERRED)",
+  "END_TO_END -> PORT-05 (DEFERRED)",
+  "LLVM ToolchainContract / TOOLCHAIN_DRIFT modes -> PORT-03",
+  "kernels executed via subprocess/CLI (e.g. tests marked executes_via_subprocess) cannot get in-process witnesses C,I,K,M -> PASS_SCOPED at best"
+ ]
+}
