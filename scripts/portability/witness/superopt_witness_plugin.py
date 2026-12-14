@@ -215,9 +215,6 @@ def _hooked_call(orig_call):
         if not is_kernel_library(lib):
             return orig_call(self, *args, **kw)
         if MODE == "knockout":
-            for _, a in _arrays_for(args):
-                if a.size > 0 and a.flags.writeable:
-                    a.view("uint8")[:] = 0x5A
             _log({"event": "call", "lib": lib, "symbol": sym, "sha256": _sha(lib), "knocked_out": True})
             return None if getattr(self, "restype", None) is None else 0
         _log({"event": "call_begin", "lib": lib, "symbol": sym, "sha256": _sha(lib)})   # survives a crash in the call

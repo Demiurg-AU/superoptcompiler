@@ -19,6 +19,7 @@ from runtime.hw.isa_inventory import analyze, library_instructions  # noqa: E402
 
 sys.path.insert(0, os.path.join(os.environ["WITNESS_REPO"], "scripts", "portability", "witness"))
 from superopt_witness_plugin import is_kernel_library  # noqa: E402
+from isa_roles import classify_isa_role as _classify_isa_role  # noqa: E402
 
 SYMS = set(json.loads(os.environ.get("WITNESS_GDB_SYMBOLS", "[]")))
 PREFIXES = tuple(json.loads(os.environ.get("WITNESS_ISA_PREFIXES", '["avx512"]')))
