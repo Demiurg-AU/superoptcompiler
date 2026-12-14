@@ -1,0 +1,67 @@
+{
+ "task": "INT-01: integration of PORT-02e candidates A and B on integration/port02e",
+ "approved_by": "owner, 2026-12-14 22:58 CET ('INT-01 - НАЧАЛО ИНЖЕНЕРНОЙ РЕАЛИЗАЦИИ', approving SUPEROPT_MASTER_AUDIT_AND_CONSENSUS V1.1 with auditor amendments)",
+ "consensus_document": "https://claude.ai/artifact/1D2hWgPBZEqfucd1QTnSB3 (sections 6-10)",
+ "preregistered_before": "any code change on integration/port02e",
+ "commits": {
+  "base_B": "1f560f691060dd1eaa915a3086fdeb7c2a46c1fa (stage-07-universal-runtime, kept unchanged)",
+  "source_A": "a01529dec4a6bb3aaef1dfcc2aede53e13e7e25f (port/02-next, kept unchanged)",
+  "merge_base": "804f83d3c6cf9bc8c7de1802cb16e24b7b9d3a67"
+ },
+ "locks": ["main unchanged", "Stage 08 not started", "production: HOLD", "historical evidence directories not edited", "no frozen formal proofs modified", "no GNN/MCTS, no ALISA/Hermes"],
+ "baseline": {
+  "file": "evidence/portability/INT-port02e/INT-01/baseline/snapshot.json",
+  "taken_at": "1f560f6, clean tracked tree, developer container (x86_64, no AVX-512 hardware claims, no mlir-opt, no llc-22, no alive-tv)",
+  "counts": "PASS 536 / FAIL 114 / ERROR 16 / SKIP 4 (670)",
+  "note": "environment-dependent; every later step is compared against this snapshot in the SAME environment with scripts/portability/integration_snapshot.py diff"
+ },
+ "transition_rule": {
+  "allowed": "only transitions listed in the step's own expected-transitions.json, written and committed BEFORE that step's code commit",
+  "forbidden": "any unregistered REGRESSION, CAUSE_CHANGE, MASKING or LOST; weakening an existing assertion; deleting a working feature",
+  "abstain": "ABSTAIN is never PASS; it is reported as NOT_TESTED in gates",
+  "deviation": "a deviation found during a step is recorded in that step's gate-result.json 'deviations', never by editing the preregistration"
+ },
+ "steps": [
+  {"id": "F13", "goal": "safe MemRef output-buffer recognition",
+   "acceptance": [
+    "A's view registry (weakref base + offset + shape + strides + dtype) replaces size guessing; no read or write of memory by an assumed element size",
+    "data_as(c_void_p) pointers are registered like .ctypes.data (closes A's struct-field gap)",
+    "B's struct reader kept only as a diagnostic (log field), never used to perturb",
+    "registry self-test on a known fixture before a witness run; failure -> ABSTAIN for the whole run",
+    "explicit ABSTAIN record with reason for: unknown pointer, dead owner, reconstruction rejected by bounds check",
+    "negative controls: unknown pointer, out-of-bounds descriptor, overlapping buffers, data_as inside a struct, int8/uint16/int32/float32/float64",
+    "A's 11 ABI tests pass on the integration branch"]},
+  {"id": "TC-01", "goal": "functional toolchain check by purpose",
+   "acceptance": [
+    "native C compiler: compile a program that includes <stddef.h>, <stdint.h>, <math.h>, link and run it, check its output",
+    "cross compiler: compile for the target triple and check the object's machine field",
+    "z3: sat AND unsat self-test; other tools: purpose-specific probe or explicit NOT_TESTED",
+    "negative control: a header-less clang (Lean's bundled clang pattern) first in PATH is rejected as not fit for native compilation, and the next fit candidate is chosen"]},
+  {"id": "S07-F06", "goal": "identity, hashes and certification modes",
+   "acceptance": [
+    "identity (sha256), functional fitness and compatibility reported as separate fields",
+    "modes EXACT_REPRODUCTION (hash mismatch -> HOLD), VERIFIED_COMPATIBILITY (hash recorded, fitness required), RESEARCH (non-certifying, taints results)",
+    "no production call site passes enforce_manifest_hashes=False implicitly; mode is explicit and recorded"]},
+  {"id": "S07-F03/F04", "goal": "honest numerical certificates",
+   "acceptance": [
+    "new level EMPIRICALLY_BOUNDED below ESTIMATED_BOUNDED; an empirical bound never satisfies a PROVEN or ESTIMATED request",
+    "error kind explicit: abs, rel or ulp; comparisons use the declared kind",
+    "no PROVEN_BOUNDED is issued without a recorded derivation; composite x10 bound -> UNVERIFIED",
+    "where a theorem applies (dot product / GEMM, Higham gamma_n bound) a PROVEN_BOUNDED may be issued with its assumptions recorded"]},
+  {"id": "F11", "goal": "causal numeric assertion check",
+   "acceptance": ["M=PASS only when the unmutated test passes and the mutated run fails with AssertionError raised at a registered numeric assertion; any other exception -> M=INCONCLUSIVE"]},
+  {"id": "F10", "goal": "three ISA evidence levels",
+   "acceptance": ["ISA_EXECUTION, ISA_OUTPUT_STORE and ISA_COMPUTATION reported separately; zeroing idioms (vpxor x,x,x and similar) are not computation; ISA_COMPUTATION requires a causal witness (result-register perturbation changes the output) or stays NOT_TESTED"]},
+  {"id": "F16", "goal": "two-axis expectation",
+   "acceptance": ["computation_expected (YES/NO) and isa_expectation (REQUIRED/OPTIONAL/FORBIDDEN/UNKNOWN) derived before the run from a generator contract; with NO, only a FORBIDDEN violation fails; missing contract -> UNKNOWN, reported"]},
+  {"id": "REST", "goal": "S07-F01, S07-F02, S07-F05, F15/F17, EVID-01",
+   "acceptance": ["S07-F01: real qemu execution where qemu is present, otherwise explicit NOT_TESTED (never 'available' as evidence)", "S07-F02: ISA check by vector register operands, scalar fadd s0 is not NEON", "S07-F05: tests choose the profile by the detected hardware", "F15/F17: failure domains combined (A and B)", "EVID-01: blocked until the native runs archive arrives"]},
+  {"id": "ACCEPT", "goal": "integration acceptance and OWNER-NATIVE-02 command",
+   "acceptance": ["full suite diff vs baseline: zero unregistered transitions", "CI green on x86_64 and ARM64 for the portability workflow", "SHA256SUMS for every evidence directory"]}
+ ],
+ "known_blockers": {
+  "EVID-01, K-FAIL-11, M-FAIL-2, K/M overlap": "OWNER-NATIVE-01 raw archive not available to this contour",
+  "D-04 Symbolic Guard necessity": "failing SMT script not available",
+  "AVX-512 execution": "developer container has no AVX-512 hardware evidence; native confirmation only in OWNER-NATIVE-02"
+ }
+}

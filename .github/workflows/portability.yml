@@ -1,7 +1,7 @@
 name: Portability evidence (PORT-01/02/X)
 on:
   push:
-    branches: ["port/**"]
+    branches: ["port/**", "integration/**"]
   workflow_dispatch:
 
 jobs:
