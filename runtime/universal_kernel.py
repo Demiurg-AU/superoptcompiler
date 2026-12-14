@@ -133,7 +133,11 @@ def _c_type(dtype: str) -> str:
 
 def emit_portable_c_kernel(spec: ComputeKernelSpec, symbol: str = "superopt_ukernel") -> str:
     ct = _c_type(spec.dtype)
-    hdr = "#include <stdint.h>\n#include <stddef.h>\n#include <math.h>\n\n"
+    hdr = (
+        "#include <stdint.h>\n#include <stddef.h>\n"
+        "extern float expf(float);\nextern double exp(double);\n"
+        "extern float sqrtf(float);\nextern double sqrt(double);\n\n"
+    )
     fn_exp = "expf" if spec.dtype == "float32" else "exp"
     fn_sqrt = "sqrtf" if spec.dtype == "float32" else "sqrt"
     one = "1.0f" if spec.dtype == "float32" else "1.0"
