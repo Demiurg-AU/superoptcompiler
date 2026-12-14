@@ -301,7 +301,7 @@ def main():
             result = select_and_build_universal_kernel(spec, compile_binary=False).to_dict()
         elif args.command == "toolchain-status":
             from runtime.toolchain_contract import evaluate_toolchain_contract
-            result = evaluate_toolchain_contract(enforce_manifest_hashes=bool(getattr(args, "strict_manifest", False)))
+            result = evaluate_toolchain_contract(enforce_manifest_hashes=True if getattr(args, "strict_manifest", False) else None)
         elif args.command == "status":
 
             head = provenance()["source_commit"]

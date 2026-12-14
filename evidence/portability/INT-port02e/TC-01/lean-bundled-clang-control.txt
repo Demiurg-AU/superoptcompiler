@@ -1,0 +1,4 @@
+clang VERIFIED /usr/bin/clang {'native_compile_link_run': 'PASS', 'cross_object:aarch64-linux-gnu': 'PASS', 'cross_object:riscv64-linux-gnu': 'PASS'} [{"path": "/opt/lean/bin/clang", "sha256": "df2e7d9b9e23822587cf04ac28f206a1ddaac5053312a4c875acf5608701b9d2", "reason": "TOOLCHAIN_DRIFT:TOOL_UNFIT:native_compilation:native_compile_link_run:FAIL:compile:/tmp/superopt-tc01-p48amts5/p.c:2:10: fatal error: 'stddef.h' file not found", "fitness": {"status": "UNFIT", "purpose": "native_compilation", "checks": {"native_compile_link_run": "FAIL:compile:
+lean VERIFIED /opt/lean/bin/lean {'accepts_valid_proof': 'PASS', 'rejects_invalid_proof': 'PASS'} null
+lake VERIFIED /opt/lean/bin/lake {} null
+z3 ENV_MISSING None None null

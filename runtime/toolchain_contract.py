@@ -18,6 +18,21 @@ STATUS_DRIFT = "TOOLCHAIN_DRIFT"
 STATUS_MISSING = "ENV_MISSING"
 STATUS_DEFECT = "COMPILER_DEFECT"
 
+# S07-F06: certification modes (INT, integration/port02e)
+MODE_EXACT = "EXACT_REPRODUCTION"
+MODE_COMPAT = "VERIFIED_COMPATIBILITY"
+MODE_RESEARCH = "RESEARCH"
+MODES = (MODE_EXACT, MODE_COMPAT, MODE_RESEARCH)
+FIT, UNFIT, FIT_NOT_TESTED = "FIT", "UNFIT", "NOT_TESTED"
+
+
+def toolchain_mode() -> str:
+    """The certification mode in force: SUPEROPT_TOOLCHAIN_MODE, default VERIFIED_COMPATIBILITY."""
+    m = os.environ.get("SUPEROPT_TOOLCHAIN_MODE", MODE_COMPAT)
+    if m not in MODES:
+        raise ValueError(f"UNKNOWN_TOOLCHAIN_MODE:{m}")
+    return m
+
 
 @dataclass(frozen=True)
 class ToolProbeResult:
@@ -30,6 +45,9 @@ class ToolProbeResult:
     sha256: str | None = None
     manifest_expected_sha256: str | None = None
     self_test_passed: bool = False
+    identity: str | None = None            # MATCH | MISMATCH | NO_MANIFEST_ENTRY (S07-F06)
+    fitness: dict | None = None            # {"status": FIT|UNFIT|NOT_TESTED, "checks": {...}} (TC-01)
+    rejected: list | None = None           # unfit candidates tried before this one (TC-01)
 
     def to_dict(self) -> dict[str, Any]:
         return asdict(self)
@@ -88,6 +106,33 @@ def resolve_executable(
     return None
 
 
+def candidate_executables(
+    candidates: tuple[str, ...],
+    *,
+    env_var: str | None = None,
+    root: Path = ROOT,
+    search_dirs: list[Path] | None = None,
+) -> list[Path]:
+    """Every existing candidate in resolution order (TC-01: an unfit first hit must not hide a fit later one).
+    An explicit env_var override is the only candidate."""
+    if env_var and os.environ.get(env_var):
+        explicit = Path(os.environ[env_var]).expanduser()
+        return [explicit] if explicit.is_file() and os.access(explicit, os.X_OK) else []
+    dirs = search_dirs if search_dirs is not None else _candidate_search_dirs(root)
+    out: list[Path] = []
+    seen: set = set()
+    for cand in candidates:
+        cpath = Path(cand)
+        hits = [cpath] if cpath.is_absolute() else [d / cand for d in dirs]
+        for full in hits:
+            if full.is_file() and os.access(full, os.X_OK):
+                key = str(full.resolve())
+                if key not in seen:
+                    seen.add(key)
+                    out.append(full)
+    return out
+
+
 def _run_probe_cmd(cmd: list[str], *, stdin_text: str | None = None, timeout: float = 10.0) -> tuple[int, str, str]:
     try:
         proc = subprocess.run(cmd, input=stdin_text, capture_output=True, text=True, timeout=timeout, check=False)
@@ -120,6 +165,98 @@ def _self_test_tool(family: str, name: str, exe: Path) -> tuple[bool, str | None
     if family == "lean4" and "lean" not in combined.lower() and "lake" not in combined.lower():
         return False, banner, "LEAN4_IDENTITY_MISMATCH"
     return True, banner, "OK"
+
+
+_FITNESS_CACHE: dict = {}
+
+_C_PROBE = r"""
+#include <stddef.h>
+#include <stdint.h>
+#include <math.h>
+#include <stdio.h>
+int main(void){ size_t n = sizeof(int32_t) * 10 + 2; printf("%zu %.6f\n", n, sqrt(2.0)); return 0; }
+"""
+_C_OBJ = "int superopt_probe_fn(int x){ return x * 3 + 1; }\n"
+_ELF_MACHINE = {"aarch64-linux-gnu": 183, "riscv64-linux-gnu": 243}
+
+
+def _elf_machine(path: Path) -> int | None:
+    try:
+        b = path.read_bytes()[:20]
+    except OSError:
+        return None
+    if b[:4] != b"\x7fELF":
+        return None
+    return int.from_bytes(b[18:20], "little" if b[5] == 1 else "big")
+
+
+def _fitness(family: str, name: str, exe: Path, helpers: dict) -> dict:
+    """TC-01: does the tool do the job it is resolved for? Purpose-specific, never --version alone."""
+    import tempfile
+    checks: dict[str, str] = {}
+    with tempfile.TemporaryDirectory(prefix="superopt-tc01-") as td:
+        t = Path(td)
+        if name == "clang":
+            (t / "p.c").write_text(_C_PROBE)
+            rc, _, err = _run_probe_cmd([str(exe), "-O1", str(t / "p.c"), "-lm", "-o", str(t / "p")], timeout=60)
+            if rc != 0:
+                checks["native_compile_link_run"] = f"FAIL:compile:{(err.splitlines() or ['?'])[0][:160]}"
+            else:
+                rc2, out2, _ = _run_probe_cmd([str(t / "p")])
+                checks["native_compile_link_run"] = "PASS" if rc2 == 0 and out2.strip() == "42 1.414214" else f"FAIL:run:{rc2}:{out2[:40]}"
+            (t / "o.c").write_text(_C_OBJ)
+            for triple, mach in _ELF_MACHINE.items():
+                o = t / f"o-{triple}.o"
+                rc, _, err = _run_probe_cmd([str(exe), f"--target={triple}", "-ffreestanding", "-c", str(t / "o.c"), "-o", str(o)], timeout=60)
+                got = _elf_machine(o) if rc == 0 else None
+                checks[f"cross_object:{triple}"] = "PASS" if got == mach else f"FAIL:{rc}:{got}:{(err.splitlines() or [''])[0][:120]}"
+            status = FIT if checks["native_compile_link_run"] == "PASS" else UNFIT
+            return {"status": status, "purpose": "native_compilation", "checks": checks}
+        if name == "llc":
+            (t / "m.ll").write_text("define i32 @f(i32 %x) {\n  ret i32 %x\n}\n")
+            rc, _, err = _run_probe_cmd([str(exe), "-filetype=obj", str(t / "m.ll"), "-o", str(t / "m.o")], timeout=60)
+            checks["ir_to_object"] = "PASS" if rc == 0 and _elf_machine(t / "m.o") else f"FAIL:{rc}:{err[:120]}"
+            return {"status": FIT if checks["ir_to_object"] == "PASS" else UNFIT, "purpose": "llvm_codegen", "checks": checks}
+        if name == "llvm-objdump":
+            cc = helpers.get("clang")
+            if not cc:
+                return {"status": FIT_NOT_TESTED, "purpose": "disassembly", "checks": {"disassemble_known_object": "NOT_TESTED:no fit clang"}}
+            (t / "o.c").write_text(_C_OBJ)
+            _run_probe_cmd([cc, "-c", str(t / "o.c"), "-o", str(t / "o.o")], timeout=60)
+            rc, out, _ = _run_probe_cmd([str(exe), "-d", str(t / "o.o")])
+            checks["disassemble_known_object"] = "PASS" if rc == 0 and "superopt_probe_fn" in out else f"FAIL:{rc}"
+            return {"status": FIT if checks["disassemble_known_object"] == "PASS" else UNFIT, "purpose": "disassembly", "checks": checks}
+        if name == "mlir-opt":
+            rc, out, _ = _run_probe_cmd([str(exe)], stdin_text="module {}\n")
+            checks["parse_print_module"] = "PASS" if rc == 0 and "module" in out else f"FAIL:{rc}"
+            return {"status": FIT if checks["parse_print_module"] == "PASS" else UNFIT, "purpose": "mlir_lowering", "checks": checks}
+        if name == "mlir-translate":
+            rc, out, _ = _run_probe_cmd([str(exe), "--mlir-to-llvmir"], stdin_text="module {}\n")
+            checks["mlir_to_llvmir"] = "PASS" if rc == 0 and "ModuleID" in out else f"FAIL:{rc}"
+            return {"status": FIT if checks["mlir_to_llvmir"] == "PASS" else UNFIT, "purpose": "mlir_translation", "checks": checks}
+        if family == "z3":
+            sat = "(declare-const x Int)\n(assert (> x 2))\n(check-sat)\n"
+            unsat = "(set-logic QF_BV)\n(declare-const x (_ BitVec 8))\n(assert (not (= (bvadd x #x00) x)))\n(check-sat)\n"
+            _, o1, _ = _run_probe_cmd([str(exe), "-in"], stdin_text=sat)
+            _, o2, _ = _run_probe_cmd([str(exe), "-in"], stdin_text=unsat)
+            checks["sat_problem"] = "PASS" if o1.strip() == "sat" else f"FAIL:{o1.strip()[:20]}"
+            checks["unsat_problem"] = "PASS" if o2.strip() == "unsat" else f"FAIL:{o2.strip()[:20]}"
+            return {"status": FIT if all(v == "PASS" for v in checks.values()) else UNFIT, "purpose": "smt_solving", "checks": checks}
+        if name == "lean":
+            (t / "Good.lean").write_text("example : 1 + 1 = 2 := rfl\n")
+            (t / "Bad.lean").write_text("example : 1 + 1 = 3 := rfl\n")
+            rg, _, _ = _run_probe_cmd([str(exe), str(t / "Good.lean")], timeout=120)
+            rb, _, _ = _run_probe_cmd([str(exe), str(t / "Bad.lean")], timeout=120)
+            checks["accepts_valid_proof"] = "PASS" if rg == 0 else f"FAIL:{rg}"
+            checks["rejects_invalid_proof"] = "PASS" if rb not in (0, -1) else f"FAIL:{rb}"
+            return {"status": FIT if all(v == "PASS" for v in checks.values()) else UNFIT, "purpose": "proof_checking", "checks": checks}
+        if name == "rustc":
+            (t / "m.rs").write_text('fn main(){ println!("{}", 6 * 7); }\n')
+            rc, _, err = _run_probe_cmd([str(exe), str(t / "m.rs"), "-o", str(t / "m")], timeout=120)
+            rc2, out2, _ = _run_probe_cmd([str(t / "m")]) if rc == 0 else (rc, "", err)
+            checks["compile_run"] = "PASS" if rc2 == 0 and out2.strip() == "42" else f"FAIL:{rc}:{rc2}"
+            return {"status": FIT if checks["compile_run"] == "PASS" else UNFIT, "purpose": "rust_build", "checks": checks}
+    return {"status": FIT_NOT_TESTED, "purpose": "identity_and_version_only", "checks": {}}
 
 
 def audit_distribution_manifest(root: Path = ROOT) -> dict[str, Any]:
@@ -166,8 +303,16 @@ def evaluate_toolchain_contract(
     root: Path = ROOT,
     *,
     search_dirs: list[Path] | None = None,
-    enforce_manifest_hashes: bool = True,
+    enforce_manifest_hashes: bool | None = None,
+    mode: str | None = None,
 ) -> dict[str, Any]:
+    """TC-01 + S07-F06: identity (sha256 vs manifest), fitness (purpose probe) and compatibility (banner)
+    per tool; the mode decides what blocks. enforce_manifest_hashes=True means EXACT_REPRODUCTION,
+    False means VERIFIED_COMPATIBILITY (kept for existing callers); otherwise SUPEROPT_TOOLCHAIN_MODE."""
+    if mode is None:
+        mode = MODE_EXACT if enforce_manifest_hashes is True else MODE_COMPAT if enforce_manifest_hashes is False else toolchain_mode()
+    if mode not in MODES:
+        raise ValueError(f"UNKNOWN_TOOLCHAIN_MODE:{mode}")
     manifest = audit_distribution_manifest(root)
     manifest_tools = manifest.get("system_tools") if isinstance(manifest.get("system_tools"), dict) else {}
 
@@ -187,68 +332,68 @@ def evaluate_toolchain_contract(
     ]
 
     probes: dict[str, ToolProbeResult] = {}
+    helpers: dict[str, str] = {}
     for logical_name, family, candidates, env_var in specs:
-        exe = resolve_executable(candidates, env_var=env_var, root=root, search_dirs=search_dirs)
-        if exe is None:
+        cands = candidate_executables(candidates, env_var=env_var, root=root, search_dirs=search_dirs)
+        if not cands:
             probes[logical_name] = ToolProbeResult(
-                name=logical_name,
-                family=family,
-                status=STATUS_MISSING,
-                reason=f"ENV_MISSING:{logical_name.upper().replace('-', '_')}_MISSING",
-            )
+                name=logical_name, family=family, status=STATUS_MISSING,
+                reason=f"ENV_MISSING:{logical_name.upper().replace('-', '_')}_MISSING")
             continue
-
-        resolved = exe.resolve()
-        actual_sha = digest(resolved)
-        ok, banner, probe_reason = _self_test_tool(family, logical_name, resolved)
-        if not ok:
-            probes[logical_name] = ToolProbeResult(
-                name=logical_name,
-                family=family,
-                status=STATUS_DRIFT,
-                reason=f"TOOLCHAIN_DRIFT:{probe_reason}",
-                resolved_path=str(resolved),
-                version_banner=banner,
-                sha256=actual_sha,
-                self_test_passed=False,
-            )
-            continue
-
-        expected_sha: str | None = None
-        if logical_name == "alive-tv":
-            expected_sha = manifest.get("alive2_sha256")
-        else:
-            for cand in candidates:
-                if cand in manifest_tools and isinstance(manifest_tools[cand], dict):
-                    expected_sha = manifest_tools[cand].get("sha256")
-                    break
-
-        if enforce_manifest_hashes and expected_sha and re.fullmatch(r"[0-9a-f]{64}", expected_sha):
-            if actual_sha != expected_sha:
-                probes[logical_name] = ToolProbeResult(
-                    name=logical_name,
-                    family=family,
-                    status=STATUS_DRIFT,
-                    reason=f"TOOLCHAIN_DRIFT:SHA256_MISMATCH:{logical_name}",
-                    resolved_path=str(resolved),
-                    version_banner=banner,
-                    sha256=actual_sha,
-                    manifest_expected_sha256=expected_sha,
-                    self_test_passed=True,
-                )
+        rejected: list[dict] = []
+        chosen: ToolProbeResult | None = None
+        for exe in cands:
+            resolved = exe.resolve()             # identity: the real file (sha256)
+            actual_sha = digest(resolved)
+            # invoke through the found path, not the symlink target: multicall binaries (rustup, clang)
+            # dispatch on argv[0]
+            resolved = Path(os.path.abspath(exe))
+            ok, banner, probe_reason = _self_test_tool(family, logical_name, resolved)
+            if not ok:
+                rejected.append({"path": str(resolved), "sha256": actual_sha, "reason": f"TOOLCHAIN_DRIFT:{probe_reason}"})
                 continue
-
-        probes[logical_name] = ToolProbeResult(
-            name=logical_name,
-            family=family,
-            status=STATUS_VERIFIED,
-            reason="OK",
-            resolved_path=str(resolved),
-            version_banner=banner,
-            sha256=actual_sha,
-            manifest_expected_sha256=expected_sha,
-            self_test_passed=True,
-        )
+            expected_sha: str | None = None
+            if logical_name == "alive-tv":
+                expected_sha = manifest.get("alive2_sha256")
+            else:
+                for cand in candidates:
+                    if cand in manifest_tools and isinstance(manifest_tools[cand], dict):
+                        expected_sha = manifest_tools[cand].get("sha256")
+                        break
+            if not (expected_sha and re.fullmatch(r"[0-9a-f]{64}", expected_sha)):
+                identity = "NO_MANIFEST_ENTRY"
+            else:
+                identity = "MATCH" if actual_sha == expected_sha else "MISMATCH"
+            if mode == MODE_EXACT and identity != "MATCH":
+                why = f"TOOLCHAIN_DRIFT:SHA256_MISMATCH:{logical_name}" if identity == "MISMATCH" else f"TOOLCHAIN_DRIFT:NO_MANIFEST_ENTRY:{logical_name}"
+                rejected.append({"path": str(resolved), "sha256": actual_sha, "reason": why,
+                                 "manifest_expected_sha256": expected_sha, "banner": banner})
+                continue
+            key = (str(resolved), actual_sha, logical_name, tuple(sorted(helpers.items())))
+            if key not in _FITNESS_CACHE:
+                _FITNESS_CACHE[key] = _fitness(family, logical_name, resolved, helpers)
+            fit = _FITNESS_CACHE[key]
+            if fit["status"] == UNFIT:
+                bad = next((f"{k}:{v}" for k, v in fit["checks"].items() if v != "PASS"), "?")
+                rejected.append({"path": str(resolved), "sha256": actual_sha, "reason": f"TOOLCHAIN_DRIFT:TOOL_UNFIT:{fit['purpose']}:{bad}",
+                                 "fitness": fit, "banner": banner})
+                continue
+            chosen = ToolProbeResult(
+                name=logical_name, family=family, status=STATUS_VERIFIED, reason="OK",
+                resolved_path=str(resolved), version_banner=banner, sha256=actual_sha,
+                manifest_expected_sha256=expected_sha, self_test_passed=True,
+                identity=identity, fitness=fit, rejected=rejected or None)
+            break
+        if chosen is None:
+            first = rejected[0]
+            chosen = ToolProbeResult(
+                name=logical_name, family=family, status=STATUS_DRIFT, reason=first["reason"],
+                resolved_path=first["path"], version_banner=first.get("banner"), sha256=first["sha256"],
+                manifest_expected_sha256=first.get("manifest_expected_sha256"), self_test_passed=False,
+                fitness=first.get("fitness"), rejected=rejected)
+        probes[logical_name] = chosen
+        if logical_name == "clang" and chosen.status == STATUS_VERIFIED:
+            helpers["clang"] = chosen.resolved_path
 
     def _cap(required_tools: tuple[str, ...]) -> dict[str, Any]:
         missing = [t for t in required_tools if probes[t].status == STATUS_MISSING]
@@ -257,9 +402,22 @@ def evaluate_toolchain_contract(
             return {"status": "HOLD", "domain": STATUS_DRIFT, "reason": probes[drifted[0]].reason, "tools": list(required_tools)}
         if missing:
             return {"status": "ABSTAIN", "domain": STATUS_MISSING, "reason": probes[missing[0]].reason, "tools": list(required_tools)}
-        return {"status": "READY", "domain": STATUS_VERIFIED, "reason": "OK", "tools": list(required_tools)}
+        nt = [t for t in required_tools if (probes[t].fitness or {}).get("status") == FIT_NOT_TESTED]
+        return {"status": "READY", "domain": STATUS_VERIFIED, "reason": "OK", "tools": list(required_tools),
+                "fitness_not_tested": nt}
+
+    def _cross(triple: str) -> dict[str, Any]:
+        c = probes["clang"]
+        if c.status != STATUS_VERIFIED:
+            return _cap(("clang",)) | {"purpose": f"cross_object:{triple}"}
+        chk = ((c.fitness or {}).get("checks") or {}).get(f"cross_object:{triple}", "NOT_TESTED")
+        if chk == "PASS":
+            return {"status": "READY", "domain": STATUS_VERIFIED, "reason": "OK", "tools": ["clang"], "fitness_not_tested": []}
+        return {"status": "ABSTAIN", "domain": STATUS_MISSING, "reason": f"ENV_MISSING:CROSS_TARGET_UNSUPPORTED:{triple}:{chk}", "tools": ["clang"]}
 
     capabilities = {
+        "cross_compile_aarch64": _cross("aarch64-linux-gnu"),
+        "cross_compile_riscv64": _cross("riscv64-linux-gnu"),
         "smt_z3_verification": _cap(("z3",)),
         "native_codegen_avx512": _cap(("clang", "llc", "mlir-opt", "mlir-translate")),
         "hardware_mca_and_isa_audit": _cap(("llvm-mca", "llvm-objdump")),
@@ -269,8 +427,11 @@ def evaluate_toolchain_contract(
     }
 
     return {
-        "contract_version": "04.1",
+        "contract_version": "04.1",              # schema-compatible: fields only added
+        "contract_revision": "04.1+INT-TC-01+S07-F06",
         "compiler_version": VERSION,
+        "mode": mode,
+        "certifying": mode != MODE_RESEARCH,
         "manifest": {
             "status": manifest["status"],
             "code": manifest["code"],

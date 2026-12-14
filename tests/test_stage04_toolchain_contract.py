@@ -25,7 +25,8 @@ def _make_fake_tool(directory: Path, name: str, script_body: str) -> Path:
 def test_stage04_missing_alive2_degrades_to_abstain_without_blocking_z3(tmp_path):
     bin_dir = tmp_path / "bin"
     bin_dir.mkdir()
-    _make_fake_tool(bin_dir, "z3", 'if [ "$1" = "--version" ]; then echo "Z3 version 4.13.0"; exit 0; fi; echo "unsat"')
+    # INT TC-01: an honest fake (sat for the satisfiable probe); an always-unsat fake is now rejected (own control)
+    _make_fake_tool(bin_dir, "z3", 'if [ "$1" = "--version" ]; then echo "Z3 version 4.13.0"; exit 0; fi; if grep -q "(> x 2)"; then echo "sat"; else echo "unsat"; fi')
     report = evaluate_toolchain_contract(tmp_path, search_dirs=[bin_dir], enforce_manifest_hashes=False)
     assert report["tools"]["z3"]["status"] == STATUS_VERIFIED
     assert report["capabilities"]["smt_z3_verification"]["status"] == "READY"

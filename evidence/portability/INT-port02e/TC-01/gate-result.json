@@ -1,0 +1,45 @@
+{
+ "gate": "INT TC-01 (functional toolchain check) + S07-F06 (identity, hashes, modes)",
+ "verdict": "PASS_SCOPED (developer container; CI and OWNER-NATIVE-02 pending)",
+ "full_suite": {
+  "after F13": "PASS 575 / FAIL 114 / ERROR 16 / SKIP 4",
+  "after TC-01, run 2": "PASS 586 / FAIL 114 / ERROR 16 / SKIP 4",
+  "transitions_vs_F13 (run 2)": "11 NEW (tests/test_int_tc01_toolchain.py), 0 status, 0 cause",
+  "run 1": "one REGRESSION tests.test_v160_ieee754_ulp_verifier::test_ieee754_qf_fp_and_higham_ulp_bounds_hold_empirically (bf16 proof verdict FAIL); not reproduced in run 2, alone (3x), next to the new tests, or under 2 busy CPU loops (4x). Code path untouched by this step. Recorded as FLAKE-01, see open.",
+  "files": ["transitions-vs-F13.json", "raw/run1-*.json|xml", "raw/run2-*.json|xml"]
+ },
+ "implemented": {
+  "candidates": "every existing candidate tried in order; unfit ones recorded in 'rejected'",
+  "fitness": "clang: compile+link+run with <stddef.h>/<stdint.h>/<math.h>, cross objects aarch64/riscv64 by ELF e_machine; llc: IR->object; llvm-objdump: disassemble a known object; mlir-opt/mlir-translate: empty module; z3: sat AND unsat; lean: accept valid, reject invalid; rustc: compile+run; llvm-mca/lake/cargo/alive-tv: NOT_TESTED (explicit, listed in capabilities.fitness_not_tested)",
+  "identity": "sha256 always computed and compared: MATCH | MISMATCH | NO_MANIFEST_ENTRY",
+  "modes": "EXACT_REPRODUCTION (identity must MATCH), VERIFIED_COMPATIBILITY (default), RESEARCH (kernel certificate UNVERIFIED, research=true, dispatch reports certified=false)",
+  "call sites": "universal_kernel, universal_dispatch, cross_platform pass mode=toolchain_mode(); kernel records toolchain_mode + identity/fitness of clang and llvm-objdump; cross report and transformer certificate carry toolchain_mode",
+  "new capabilities": "cross_compile_aarch64, cross_compile_riscv64"
+ },
+ "real_negative_control": {
+  "file": "lean-bundled-clang-control.txt",
+  "setup": "search order [/opt/lean/bin, /usr/bin] in the developer container",
+  "result": "/opt/lean/bin/clang rejected: TOOL_UNFIT:native_compilation ... 'stddef.h' file not found; /usr/bin/clang selected (FIT); lean accepted valid and rejected invalid proof"
+ },
+ "found_while_implementing": {
+  "multicall": "B's contract probed the symlink TARGET: rustc and cargo resolved to rustup (banner 'rustup ...'; compile through it failed). Tools are now invoked through the found path; sha256 still taken from the real file. Control: test_multicall_binary_invoked_through_found_path"
+ },
+ "mutation_checks": {
+  "M1 only the first candidate tried": "1 of 11 FAIL",
+  "M2 fitness always FIT": "5 of 11 FAIL",
+  "M3 probe the symlink target": "2 of 11 FAIL",
+  "M4 RESEARCH does not taint": "1 of 11 FAIL",
+  "M5 EXACT_REPRODUCTION not enforced": "2 of 11 FAIL"
+ },
+ "deviations_from_preregistration": [
+  {"what": "contract_version kept '04.1', new field contract_revision '04.1+INT-TC-01+S07-F06'",
+   "why": "schema only extended; an existing test pins '04.1' (it FAILS before and after for an unrelated reason, cause unchanged)"},
+  {"what": "AutoDispatchResult.to_dict: certified = compiled and not research", "why": "RESEARCH output must not be reported as certified"},
+  {"what": "CI runs tests/test_int_tc01_toolchain.py; stage 04-07 test files not yet added", "why": "they depend on S07-F05 (AVX-512 assumptions) and on alive2/llvm-22; added after those steps"}
+ ],
+ "decision_on_default_mode": "identity is checked by default (computed, compared, recorded with every certificate); blocking on a hash mismatch is the EXACT_REPRODUCTION mode (SUPEROPT_TOOLCHAIN_MODE or CLI --strict-manifest). Blocking by default would make every machine without the manifest's exact LLVM 21/22 binaries HOLD.",
+ "open": [
+  "FLAKE-01: verifier/ieee754_ulp_verifier.py uses wall-clock z3 timeouts (4000/3000 ms); a slow moment turns a proof into FAIL. Proposed fix: deterministic rlimit instead of timeout, plus 'unknown' reported as ABSTAIN, not FAIL. Not in this step's scope.",
+  "llvm-mca, lake, cargo, alive-tv have no functional probe yet (NOT_TESTED, explicit)"
+ ]
+}

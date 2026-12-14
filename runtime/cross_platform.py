@@ -21,7 +21,7 @@ from typing import Any
 import numpy as np
 
 from runtime.hw.contracts import Contract
-from runtime.toolchain_contract import STATUS_MISSING, STATUS_VERIFIED, evaluate_toolchain_contract
+from runtime.toolchain_contract import STATUS_MISSING, STATUS_VERIFIED, evaluate_toolchain_contract, toolchain_mode
 from runtime.universal_dispatch import AutoDispatchResult, select_and_build_universal_kernel
 from runtime.universal_kernel import (
     ComputeKernelSpec,
@@ -54,6 +54,7 @@ class CrossCompileReport:
     isa_markers_found: list[str]
     execution_status: str
     execution_reason: str
+    toolchain_mode: str = "VERIFIED_COMPATIBILITY"     # S07-F06
 
     def to_dict(self) -> dict[str, Any]:
         return asdict(self)
@@ -70,7 +71,7 @@ def cross_compile_and_verify_isa(
         raise ValueError(f"UNSUPPORTED_CROSS_TARGET:{target}")
 
     cfg = CROSS_TARGETS[target]
-    tc = evaluate_toolchain_contract(enforce_manifest_hashes=False)
+    tc = evaluate_toolchain_contract(mode=toolchain_mode())
     clang_info = tc["tools"]["clang"]
     objdump_info = tc["tools"]["llvm-objdump"]
     if clang_info["status"] != STATUS_VERIFIED or not clang_info["resolved_path"]:
@@ -127,6 +128,7 @@ def cross_compile_and_verify_isa(
         isa_markers_found=markers,
         execution_status=exec_status,
         execution_reason=exec_reason,
+        toolchain_mode=tc["mode"],
     )
 
 @dataclass
@@ -164,6 +166,7 @@ class ComposedTransformerBlock:
             "selected_profiles": dict(self.selected_profiles),
             "composite_contract": asdict(self.composite_contract),
             "layer_sha256": {k: v.compiled.so_sha256 for k, v in self.layer_artifacts.items() if v.compiled},
+            "toolchain_mode": sorted({v.compiled.toolchain_mode for v in self.layer_artifacts.values() if v.compiled}),
         }
 
 def build_certified_transformer_block(

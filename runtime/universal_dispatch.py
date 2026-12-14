@@ -10,7 +10,7 @@ from runtime.hw.contracts import Contract, satisfies
 from runtime.hw.discovery import HardwareProfile, discover
 from runtime.hw.dispatch import BackendRefused, Decision
 from runtime.hw.registry import AVX2_SET, AVX512_SET, BASELINE_X86
-from runtime.toolchain_contract import STATUS_VERIFIED, evaluate_toolchain_contract
+from runtime.toolchain_contract import STATUS_VERIFIED, evaluate_toolchain_contract, toolchain_mode
 from runtime.universal_kernel import (
     CompiledUniversalKernel,
     ComputeKernelSpec,
@@ -84,9 +84,11 @@ class AutoDispatchResult:
             "selected_profile": self.selected_profile,
             "hardware_arch": self.hardware_arch,
             "decisions": [d.to_json() for d in self.decisions],
-            "certified": self.compiled is not None,
+            "certified": self.compiled is not None and not self.compiled.research,   # S07-F06
             "so_sha256": self.compiled.so_sha256 if self.compiled else None,
             "isa_markers": self.compiled.isa_markers if self.compiled else [],
+            "toolchain_mode": self.compiled.toolchain_mode if self.compiled else toolchain_mode(),
+            "research": self.compiled.research if self.compiled else False,
         }
 
 
@@ -99,7 +101,7 @@ def select_and_build_universal_kernel(
     compile_binary: bool = True,
 ) -> AutoDispatchResult:
     profile_hw = hw if hw is not None else discover()
-    tc = evaluate_toolchain_contract(enforce_manifest_hashes=False)
+    tc = evaluate_toolchain_contract(mode=toolchain_mode())
 
     if forced is None:
         forced = os.environ.get("SUPEROPT_BACKEND") or None

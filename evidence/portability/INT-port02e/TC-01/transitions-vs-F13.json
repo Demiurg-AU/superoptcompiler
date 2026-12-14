@@ -1,0 +1,84 @@
+{
+ "before_counts": {
+  "ERROR": 16,
+  "FAIL": 114,
+  "PASS": 575,
+  "SKIP": 4
+ },
+ "after_counts": {
+  "ERROR": 16,
+  "FAIL": 114,
+  "PASS": 586,
+  "SKIP": 4
+ },
+ "transitions": [
+  {
+   "id": "tests.test_int_tc01_toolchain::test_always_unsat_z3_is_drift",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_int_tc01_toolchain::test_cross_object_targets_checked_by_elf_machine",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_int_tc01_toolchain::test_exact_reproduction_hash_mismatch_holds",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_int_tc01_toolchain::test_exact_reproduction_without_manifest_entry_holds",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_int_tc01_toolchain::test_headerless_clang_rejected_and_next_fit_clang_selected",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_int_tc01_toolchain::test_lean_accepting_false_proof_is_unfit",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_int_tc01_toolchain::test_mode_and_identity_recorded_on_kernel",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_int_tc01_toolchain::test_mode_selection",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_int_tc01_toolchain::test_multicall_binary_invoked_through_found_path",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_int_tc01_toolchain::test_only_headerless_clang_is_drift_not_verified",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_int_tc01_toolchain::test_research_mode_kernel_does_not_certify",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  }
+ ],
+ "unregistered": [],
+ "verdict": "PASS"
+}

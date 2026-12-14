@@ -11,7 +11,7 @@ from typing import Any
 import numpy as np
 
 from runtime.hw.contracts import Contract, satisfies
-from runtime.toolchain_contract import STATUS_VERIFIED, evaluate_toolchain_contract
+from runtime.toolchain_contract import MODE_RESEARCH, STATUS_VERIFIED, evaluate_toolchain_contract, toolchain_mode
 
 SUPPORTED_OPS = frozenset({
     "elementwise_add", "elementwise_mul", "fma", "dot_product", "matmul_2d",
@@ -187,6 +187,9 @@ class CompiledUniversalKernel:
     so_sha256: str
     certified_contract: Contract
     isa_markers: list[str]
+    toolchain_mode: str = "VERIFIED_COMPATIBILITY"     # S07-F06: recorded with every certificate
+    toolchain_identity: dict = field(default_factory=dict)
+    research: bool = False                              # RESEARCH mode: non-certifying
 
     def run(self, inputs: dict[str, np.ndarray]) -> np.ndarray:
         dt = np.dtype(self.spec.dtype)
@@ -230,7 +233,8 @@ class CompiledUniversalKernel:
         raise ValueError(f"UNSUPPORTED_COMPUTE_OP:{self.spec.op}")
 
 def compile_and_certify_kernel(spec: ComputeKernelSpec, out_dir: Path, *, profile: str = "avx512_generic", seed: int = 202605) -> CompiledUniversalKernel:
-    tc = evaluate_toolchain_contract(enforce_manifest_hashes=False)
+    mode = toolchain_mode()
+    tc = evaluate_toolchain_contract(mode=mode)
     clang_info = tc["tools"]["clang"]
     if clang_info["status"] != STATUS_VERIFIED:
         raise RuntimeError(f"TOOLCHAIN_NOT_READY:{clang_info['reason']}")
@@ -287,5 +291,13 @@ def compile_and_certify_kernel(spec: ComputeKernelSpec, out_dir: Path, *, profil
     ok, why = satisfies(cert, spec.contract)
     if not ok:
         raise ValueError(f"CONTRACT_NOT_SATISFIED:{why}")
+    provisional.toolchain_mode = mode
+    provisional.toolchain_identity = {k: {"sha256": tc["tools"][k]["sha256"], "identity": tc["tools"][k]["identity"],
+                                          "fitness": (tc["tools"][k]["fitness"] or {}).get("status")}
+                                      for k in ("clang", "llvm-objdump") if tc["tools"][k]["sha256"]}
+    if mode == MODE_RESEARCH:                    # S07-F06: research output never certifies
+        provisional.research = True
+        provisional.certified_contract = Contract("UNVERIFIED")
+        return provisional
     provisional.certified_contract = cert
     return provisional

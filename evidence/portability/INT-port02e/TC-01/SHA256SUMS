@@ -1,1 +1,10 @@
-66f2f9f1e6145e91e834029f2f7484e71224f3f7283fe4aa444da75a93305e78  expected-transitions.json
+66f2f9f1e6145e91e834029f2f7484e71224f3f7283fe4aa444da75a93305e78  ./expected-transitions.json
+97a1b55838ffa0202fd064b3bf6b4ff46a07336118f147521cda63f0027ddcc6  ./gate-result.json
+cd6d540f7af7cf6455bfc056bead69317262f5206177b60288e503d6e3308851  ./lean-bundled-clang-control.txt
+f5fcc91bc3c9dee1318afe9ce30cb71fdbcfd6f20157bd55029a0ed11a225dab  ./raw/run1-diff-vs-baseline-TC01-allowlist-only.json
+6b2cf51817e0e200bd0a765af50b041a715276ed7347e6eaf9fc738163983bde  ./raw/run1-junit.xml
+ab3af6acb95a0d6e48f31e2cf9a0aadd8995ac73f4c144a3ef377f80136fb73c  ./raw/run1-snapshot.json
+ff11e88b88103af7b63c13ec43bbb41dd707059894239cdeb434b42d764faf0f  ./raw/run2-junit.xml
+c220962bbf00f856f4975965d52c3d75fa2ad6a6dd881d3582271e145f7200c5  ./raw/run2-snapshot.json
+237325d7f44513acdb930c0fe98c65ccde291210cef2f1a9a1c8ab48b1191f61  ./toolchain-contract-dev-container.json
+d5bdc68a8c9e64b8ebabccd217c68eac1887a940d24fc18fe401bf31fd11c138  ./transitions-vs-F13.json
