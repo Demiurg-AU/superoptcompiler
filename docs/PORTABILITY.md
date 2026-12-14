@@ -24,9 +24,20 @@ contain exists yet, so their Tiger Lake restriction stays until PORT-05 (PORT-R1
 ```bash
 python3 scripts/portability/port00_registries.py --junit BASELINE.xml   # registries + baseline
 python3 -m pytest -q tests/test_port01_hw_contract.py                   # 22 deterministic tests
-python3 scripts/portability/port01_evidence.py                          # native + QEMU + SIGILL control
+python3 scripts/portability/port01_evidence.py --out DIR --env-label LABEL   # native + QEMU + SIGILL control
 python3 scripts/portability/port01_gate.py --junit AFTER.xml             # delta vs preregistration
 ```
 
 `port01_evidence.py` uses `qemu-x86_64`, `qemu-aarch64` and `aarch64-linux-gnu-gcc` when present and
 records `NOT_TESTED` otherwise. It never changes yama/SELinux; Intel SDE is not used locally (PORT-R11).
+
+## Owner check on the original hardware
+
+```bash
+python3 scripts/portability/owner_native_check.py --env-label "NATIVE (owner Tiger Lake, WSL2)"
+```
+
+Verifies the committed checksums, writes new evidence to `evidence/portability/PORT-01-native-owner/`
+(never over the committed `PORT-01/`), checks that the legacy contract and the new evaluator agree,
+and runs the full test suite on this branch and on the base commit `8e463b9` to show 0 transitions
+and which AVX-512 kernel tests actually execute and pass on both.

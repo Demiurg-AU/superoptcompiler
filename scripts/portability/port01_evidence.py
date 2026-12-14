@@ -6,6 +6,7 @@ the profile it was supposed to show (PORT-R10). Missing tools -> NOT_TESTED.
 """
 from __future__ import annotations
 
+import argparse
 import json
 import shutil
 import subprocess
@@ -66,7 +67,18 @@ def _dispatch_table(h: D.HardwareProfile) -> list[dict]:
 
 
 def main() -> None:
-    OUT.mkdir(parents=True, exist_ok=True)
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--out", type=Path, default=OUT,
+                    help="evidence directory; use a NEW directory for re-runs so committed "
+                         "evidence and its SHA256SUMS are not overwritten")
+    ap.add_argument("--env-label", required=True,
+                    help='e.g. "NATIVE (owner Tiger Lake, WSL2)"')
+    ap.add_argument("--overwrite-committed", action="store_true")
+    args = ap.parse_args()
+    out = args.out
+    if out.resolve() == OUT.resolve() and (OUT / "SHA256SUMS").exists() and not args.overwrite_committed:
+        sys.exit("refusing to overwrite committed PORT-01 evidence; pass --out <new dir>")
+    out.mkdir(parents=True, exist_ok=True)
     tmp = Path(tempfile.mkdtemp(prefix="port01-"))
     qemu = shutil.which("qemu-x86_64")
     qemu_a64 = shutil.which("qemu-aarch64")
@@ -84,7 +96,7 @@ def main() -> None:
         capture_output=True, text=True)
     amx = json.loads(child.stdout) if child.returncode == 0 else {"error": child.stderr[-300:]}
     native_doc = {
-        "environment": "NATIVE (Anthropic cloud sandbox; not the owner's workstation)",
+        "environment": args.env_label,
         "profile": native.to_json(),
         "reconciliation_with_proc_cpuinfo": D.reconcile_with_cpuinfo(native),
         "reconciliation_note": "/proc/cpuinfo lists AMX as a CPU capability; CPUID+XCR0+per-process "
@@ -164,17 +176,20 @@ def main() -> None:
     else:
         arm.append({"status": "NOT_TESTED", "why": "qemu-aarch64 or aarch64 cross compiler missing"})
 
+    invalid_emu = [e["qemu_cpu"] for e in emu if e.get("status") == "INVALID_ENVIRONMENT"]
     not_tested = [
         {"item": "Intel SDE profiles (AVX-512 without AMX, AVX-512+AMX emulated)", "status": "NOT_TESTED",
-         "why": "downloadmirror.intel.com returned HTTP 403 from this sandbox; PORT-R11 allows SDE only "
-                "in a disposable CI VM or isolated environment"},
-        {"item": "AVX-512 profiles via QEMU", "status": "NOT_TESTED",
-         "why": "QEMU 8.2 TCG does not implement AVX-512 (detected profile lacked avx512f -> test marked "
-                "INVALID_ENVIRONMENT instead of PASS)"},
+         "why": "PORT-R11: SDE only in a disposable CI VM or isolated environment, never on a workstation"},
         {"item": "native ARM64", "status": "NOT_TESTED", "why": "PORT-08 (ubuntu-24.04-arm runner)"},
-        {"item": "native Tiger Lake (owner's i7-11800H)", "status": "NOT_TESTED",
-         "why": "only the owner's machine; legacy artifact eligibility there must be re-checked"},
     ]
+    if not qemu:
+        not_tested.append({"item": "all QEMU x86 profiles", "status": "NOT_TESTED", "why": "qemu-x86_64 missing"})
+    if invalid_emu:
+        not_tested.append({"item": "QEMU profiles " + ", ".join(invalid_emu), "status": "NOT_TESTED",
+                           "why": "emulator did not expose the requested ISA (test marked INVALID_ENVIRONMENT)"})
+    if not (qemu_a64 and cross):
+        not_tested.append({"item": "ARM64 under QEMU", "status": "NOT_TESTED",
+                           "why": "qemu-aarch64 or aarch64-linux-gnu-gcc missing"})
 
     docs = {
         "native-evidence.json": native_doc,
@@ -189,7 +204,7 @@ def main() -> None:
         "not-tested.json": not_tested,
     }
     for name, doc in docs.items():
-        (OUT / name).write_text(json.dumps(doc, indent=2) + "\n")
+        (out / name).write_text(json.dumps(doc, indent=2) + "\n")
     print(json.dumps({"native_amx": amx, "emu": [(e["qemu_cpu"], e["status"]) for e in emu if "qemu_cpu" in e],
                       "probe_below_avx2": probe_safe["status"],
                       "sigill_consistent": docs["negative-tests.json"]["all_consistent"],
