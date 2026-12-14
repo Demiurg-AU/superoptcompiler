@@ -2,6 +2,8 @@
 import hashlib
 import json
 import pathlib
+
+from runtime.paths import experience_store
 import urllib.request
 from concurrent.futures import ProcessPoolExecutor, as_completed
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -83,9 +85,10 @@ class DistributedComputeCoordinator:
         N: int = 128,
         K: int = 128,
         generalized: bool = False,
-        store_path: str | pathlib.Path = "/home/adminwslconfig/SUPEROPT_SAVED_WORK/LATEST/self_learning_experience.jsonl",
+        store_path: str | pathlib.Path | None = None,
         candidates: list[tuple[int, int, int]] | None = None,
     ) -> dict:
+        store_path = experience_store(store_path)
         pool = list(candidates or DEFAULT_TILE_CANDIDATES)
         task_key = f"gemm_{'gen_' if generalized else ''}{M}x{N}x{K}"
         store = SelfLearningExperienceStore(store_path)

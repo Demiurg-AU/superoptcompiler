@@ -3,6 +3,8 @@ import ctypes
 import hashlib
 import json
 import pathlib
+
+from runtime.paths import experience_store
 import statistics
 import tempfile
 import time
@@ -58,11 +60,12 @@ def learn_best_gemm_tiling(
     N: int = 128,
     K: int = 128,
     generalized: bool = False,
-    store_path: str | pathlib.Path = "/home/adminwslconfig/SUPEROPT_SAVED_WORK/LATEST/self_learning_experience.jsonl",
+    store_path: str | pathlib.Path | None = None,
     candidates: list[tuple[int, int, int]] | None = None,
     mirror_target: str | pathlib.Path | None = None,
 ) -> dict:
     """Explore cache-tile candidates (Mc, Kc, Nc), gate every candidate with Z3, measure CLOCK_MONOTONIC_RAW + llvm-mca-22, and persist the winning policy."""
+    store_path = experience_store(store_path)
     store = SelfLearningExperienceStore(store_path)
     task_key = f"gemm_{'gen_' if generalized else ''}{M}x{N}x{K}"
     pool = candidates or DEFAULT_TILE_CANDIDATES
@@ -149,10 +152,11 @@ DEFAULT_TRANSPOSE_TILES = [(8, 8), (16, 16), (32, 32), (64, 64)]
 def learn_best_transpose_tiling(
     M: int = 256,
     N: int = 256,
-    store_path: str | pathlib.Path = "/home/adminwslconfig/SUPEROPT_SAVED_WORK/LATEST/self_learning_experience.jsonl",
+    store_path: str | pathlib.Path | None = None,
     candidates: list[tuple[int, int]] | None = None,
 ) -> dict:
     """K3 Self-Learning: evaluate Z3-verified 8x8 ZMM transpose cache tiles (Bm, Bn) on real hardware."""
+    store_path = experience_store(store_path)
     from frontend.tensor_kernels_avx512 import build_verified_transpose_2d_avx512
 
     store = SelfLearningExperienceStore(store_path)
@@ -215,9 +219,10 @@ def learn_best_conv2d_policy(
     Win: int = 128,
     Kh: int = 3,
     Kw: int = 3,
-    store_path: str | pathlib.Path = "/home/adminwslconfig/SUPEROPT_SAVED_WORK/LATEST/self_learning_experience.jsonl",
+    store_path: str | pathlib.Path | None = None,
 ) -> dict:
     """K3 Self-Learning: verify, benchmark, and record AVX-512 Conv2D policy on real hardware."""
+    store_path = experience_store(store_path)
     from frontend.tensor_kernels_avx512 import build_verified_conv2d_avx512
 
     store = SelfLearningExperienceStore(store_path)

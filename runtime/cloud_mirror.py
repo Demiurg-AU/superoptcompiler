@@ -6,8 +6,7 @@ import pathlib
 import shutil
 import subprocess
 
-DEFAULT_LOCAL_STORE = pathlib.Path("/home/adminwslconfig/SUPEROPT_SAVED_WORK/LATEST/self_learning_experience.jsonl")
-DEFAULT_MIRROR_ROOT = pathlib.Path("/home/adminwslconfig/SUPEROPT_CLOUD_MIRROR")
+from runtime.paths import experience_store, mirror_root
 
 
 def sha256_file(path: pathlib.Path) -> str:
@@ -31,7 +30,7 @@ class CloudMirrorClient:
     """Content-addressed mirror supporting local/mounted directories and optional rclone remotes."""
 
     def __init__(self, target: str | pathlib.Path | None = None):
-        raw = target or os.environ.get("SUPEROPT_MIRROR") or str(DEFAULT_MIRROR_ROOT)
+        raw = mirror_root(target)
         self.raw_target = str(raw)
         self.is_rclone = ":" in self.raw_target and not self.raw_target.startswith("/")
         self.mirror_dir = None if self.is_rclone else pathlib.Path(self.raw_target)
@@ -88,9 +87,9 @@ class CloudMirrorClient:
         except Exception as exc:
             return {"status": "LOCAL_ONLY_FALLBACK", "reason": str(exc)}
 
-    def sync_experience(self, local_store: str | pathlib.Path = DEFAULT_LOCAL_STORE) -> dict:
+    def sync_experience(self, local_store: str | pathlib.Path | None = None) -> dict:
         """Bidirectional content-addressed merge of Z3-verified self-learning JSONL records."""
-        local_path = pathlib.Path(local_store)
+        local_path = experience_store(local_store)
         local_path.parent.mkdir(parents=True, exist_ok=True)
         merged: dict[str, dict] = {}
 
