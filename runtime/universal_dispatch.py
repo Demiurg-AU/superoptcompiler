@@ -30,8 +30,16 @@ _PROFILE_REQUIREMENTS: dict[str, tuple[str, frozenset[str]]] = {
 def _potential_contract(spec: ComputeKernelSpec, profile: str) -> Contract:
     if spec.dtype == "uint64":
         return Contract("BIT_EXACT@cross", cross_backends=frozenset({"scalar_reference", profile}))
+    # INT S07-F03: static, the same derivation the certifier uses; no PROVEN claim without it
+    from runtime.universal_kernel import derive_abs_bound
     eps = 1e-5 if spec.dtype == "float32" else 1e-12
-    return Contract("PROVEN_BOUNDED", eps_ulp=eps, reference="scalar_reference")
+    der = derive_abs_bound(spec)
+    if der is None:
+        return Contract("EMPIRICALLY_BOUNDED", eps_ulp=eps, reference="scalar_reference", error_kind="abs")
+    want = spec.contract
+    stated = want.eps_ulp if (want is not None and want.error_kind == "abs" and want.eps_ulp is not None
+                              and der["bound"] <= want.eps_ulp) else der["bound"]
+    return Contract("PROVEN_BOUNDED", eps_ulp=stated, reference="scalar_reference", error_kind="abs")
 
 
 def evaluate_profile_eligibility(

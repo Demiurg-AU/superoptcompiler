@@ -135,7 +135,7 @@ def test_mode_selection(monkeypatch):
 
 def _spec():
     return ComputeKernelSpec(name="tc01_add", op="elementwise_add", dtype="float64", shape=(33,),
-                             contract=Contract("PROVEN_BOUNDED", eps_ulp=1e-12, reference="scalar_reference"))
+                             contract=Contract("PROVEN_BOUNDED", eps_ulp=1e-12, reference="scalar_reference", error_kind="abs"))
 
 
 def test_research_mode_kernel_does_not_certify(tmp_path, monkeypatch):

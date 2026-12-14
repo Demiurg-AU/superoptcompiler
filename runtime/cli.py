@@ -45,6 +45,9 @@ def main():
     sb_cmd.add_argument("--op", default="rmsnorm")
     sb_cmd.add_argument("--dtype", default="float32")
     sb_cmd.add_argument("--dim", type=int, default=128)
+    sb_cmd.add_argument("--contract", default="EMPIRICALLY_BOUNDED",
+                        choices=["PROVEN_BOUNDED", "ESTIMATED_BOUNDED", "EMPIRICALLY_BOUNDED"],
+                        help="requested numerical contract (absolute error); PROVEN only where a derivation exists")
 
     commands.add_parser("test")
 
@@ -296,7 +299,8 @@ def main():
             from runtime.universal_dispatch import select_and_build_universal_kernel
             from runtime.universal_kernel import ComputeKernelSpec
             eps = 1e-5 if args.dtype == "float32" else 1e-12
-            req = Contract("BIT_EXACT@backend") if args.dtype == "uint64" else Contract("PROVEN_BOUNDED", eps_ulp=eps, reference="scalar_reference")
+            req = Contract("BIT_EXACT@backend") if args.dtype == "uint64" else Contract(
+                getattr(args, "contract", None) or "EMPIRICALLY_BOUNDED", eps_ulp=eps, reference="scalar_reference", error_kind="abs")
             spec = ComputeKernelSpec(name=f"cli_{args.op}", op=args.op, dtype=args.dtype, shape=(args.dim,), contract=req)
             result = select_and_build_universal_kernel(spec, compile_binary=False).to_dict()
         elif args.command == "toolchain-status":

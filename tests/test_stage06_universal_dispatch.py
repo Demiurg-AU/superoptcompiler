@@ -17,7 +17,7 @@ from runtime.universal_kernel import ComputeKernelSpec
 @pytest.mark.parametrize("op", ["rmsnorm", "rope", "softmax", "fused_swiglu"])
 @pytest.mark.parametrize("dim", [0, 2, 18, 130])
 def test_stage06_transformer_layers_certified_on_avx512(tmp_path, op, dim):
-    req = Contract("PROVEN_BOUNDED", eps_ulp=1e-5, reference="scalar_reference")
+    req = Contract("PROVEN_BOUNDED", eps_ulp=1e-5, reference="scalar_reference", error_kind="abs")
     spec = ComputeKernelSpec(name=f"{op}_{dim}", op=op, dtype="float32", shape=(dim,), contract=req)
     res = select_and_build_universal_kernel(spec, tmp_path, compile_binary=True)
     assert res.selected_profile == "avx512_generic"
@@ -25,7 +25,7 @@ def test_stage06_transformer_layers_certified_on_avx512(tmp_path, op, dim):
     assert res.compiled.certified_contract == req
 
 def test_stage06_auto_dispatch_adapts_to_avx2_only_and_arm64_hardware(tmp_path):
-    req = Contract("PROVEN_BOUNDED", eps_ulp=1e-5, reference="scalar_reference")
+    req = Contract("PROVEN_BOUNDED", eps_ulp=1e-5, reference="scalar_reference", error_kind="abs")
     spec = ComputeKernelSpec(name="rmsnorm_64", op="rmsnorm", dtype="float32", shape=(64,), contract=req)
 
     real_hw = discover()

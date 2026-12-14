@@ -14,7 +14,7 @@ from runtime.universal_kernel import ComputeKernelSpec
 @pytest.mark.parametrize("target", ["aarch64_neon", "riscv64_rvv"])
 @pytest.mark.parametrize("op", ["fma", "rmsnorm", "dot_product"])
 def test_stage07_cross_compile_emits_real_neon_and_rvv_instructions(tmp_path, target, op):
-    req = Contract("PROVEN_BOUNDED", eps_ulp=1e-5, reference="scalar_reference")
+    req = Contract("PROVEN_BOUNDED", eps_ulp=1e-5, reference="scalar_reference", error_kind="abs")
     spec = ComputeKernelSpec(name=f"cross_{op}_{target}", op=op, dtype="float32", shape=(128,), contract=req)
     rep = cross_compile_and_verify_isa(spec, tmp_path / target, target=target, qemu_bin_override="__nonexistent_qemu__")
     assert rep.compile_status == "OBJECT_ISA_VERIFIED"

@@ -41,13 +41,13 @@ def test_stage05_universal_fma_uint64_bit_exact_across_profiles_and_tails(tmp_pa
 
 @pytest.mark.parametrize("shape", [(0, 0, 0), (3, 11, 5), (19, 23, 17)])
 def test_stage05_universal_matmul_2d_edge_and_tail_shapes(tmp_path, shape):
-    req = Contract("PROVEN_BOUNDED", eps_ulp=1e-12, reference="scalar_reference")
+    req = Contract("PROVEN_BOUNDED", eps_ulp=1e-12, reference="scalar_reference", error_kind="abs")
     spec = ComputeKernelSpec(name="matmul_f64", op="matmul_2d", dtype="float64", shape=shape, contract=req)
     compiled = compile_and_certify_kernel(spec, tmp_path, profile="avx512_generic")
     assert compiled.certified_contract.mode == "PROVEN_BOUNDED"
 
 def test_stage05_silu_float32_differential_against_scalar_reference(tmp_path):
-    req = Contract("PROVEN_BOUNDED", eps_ulp=1e-5, reference="scalar_reference")
+    req = Contract("PROVEN_BOUNDED", eps_ulp=1e-5, reference="scalar_reference", error_kind="abs")
     spec = ComputeKernelSpec(name="silu_f32", op="silu", dtype="float32", shape=(131,), contract=req)
     compiled = compile_and_certify_kernel(spec, tmp_path, profile="avx512_generic")
     rng = np.random.default_rng(505)

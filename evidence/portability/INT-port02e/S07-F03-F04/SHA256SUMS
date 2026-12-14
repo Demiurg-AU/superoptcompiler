@@ -1,1 +1,7 @@
-b90b5bb84b7009a8d8d3fc03c209a323c84b84ec8a798919f5657b633eb2a3ac  expected-transitions.json
+fb06e101e6a0f5ca153497ff050099aaaccb2d2def1c3f4e407bcc5adf4b6558  ./allowed-transitions.json
+edd4f0204e7ea9ac4efef022c88d12425f5b35203fb66df95940036e6ff8fa46  ./derivation-table.json
+b90b5bb84b7009a8d8d3fc03c209a323c84b84ec8a798919f5657b633eb2a3ac  ./expected-transitions.json
+7619b785702ead903a7cab07b6664a9d5386e496fde6d941f7bcf09238c45f7c  ./gate-result.json
+4127d8fe30a7aa7704eebbbf1553c394d9d0b1d8410f1e1d100e8cb5f414ce89  ./raw/after-junit.xml
+94e04f23ec30275b191c0d512c5dbc6daeef15bea2439756d14cb1660b573004  ./raw/after-snapshot.json
+1b682ecef0750bf5316f856398a04727bfedc98995d6b983f04a75ac209ed0f2  ./transitions-vs-TC-01.json

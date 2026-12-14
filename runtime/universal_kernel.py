@@ -128,6 +128,74 @@ def reference_execute(spec: ComputeKernelSpec, inputs: dict[str, np.ndarray]) ->
         return (a @ b).astype(dt)
     raise ValueError(f"UNSUPPORTED_COMPUTE_OP:{spec.op}")
 
+# INT S07-F03/F04: input domain of the certification sampler (compile_and_certify_kernel). Every derived
+# bound below is conditional on it and states it.
+CERT_DOMAIN = {
+    "elementwise": {"a": 2.0, "b": 2.0, "c": 2.0},      # a in [-2,2], b in [0.2,2], c in [-2,2]
+    "matmul_2d": {"a": 1.0, "b": 1.0},                   # uniform [-1,1]
+    "rope": {"a": 2.0, "b": 1.0, "c": 1.0},              # x in [-2,2], cos/sin of angles
+}
+_U = {"float32": 2.0 ** -24, "float64": 2.0 ** -53}
+_NO_DERIVATION = ("silu", "fused_swiglu", "softmax", "rmsnorm")
+
+
+def _gamma(n: int, u: float) -> float:
+    if n * u >= 1:
+        return float("inf")
+    return n * u / (1 - n * u)
+
+
+def derive_abs_bound(spec: "ComputeKernelSpec") -> dict | None:
+    """Proven absolute error bound of the emitted kernel vs reference_execute on CERT_DOMAIN, or None.
+    Assumptions: IEEE-754 binary32/64, round-to-nearest-even, no fast-math, FTZ/DAZ off, no overflow
+    (domains are small), libm not involved. Kernel and reference are both bounded against the exact value."""
+    if spec.dtype not in _U:
+        return None
+    u = _U[spec.dtype]
+    n_elems = 1
+    for d in spec.shape:
+        n_elems *= d
+    assumptions = ["IEEE-754 round-to-nearest-even", "no -ffast-math, FTZ/DAZ off", "no overflow/underflow-induced loss beyond u",
+                   f"inputs in the certification domain of {spec.op}"]
+    if n_elems == 0 and spec.op != "dot_product":
+        return {"bound": 0.0, "theorem": "empty: nothing computed", "assumptions": []}
+    if spec.op in _NO_DERIVATION:
+        return None
+    if spec.op in ("elementwise_add", "elementwise_mul"):
+        return {"bound": 0.0, "theorem": "kernel and reference perform the same single correctly rounded operation on identical operands",
+                "assumptions": assumptions}
+    if spec.op == "fma":
+        dm = CERT_DOMAIN["elementwise"]
+        p = dm["a"] * dm["b"]
+        sm = p + dm["c"]
+        return {"bound": u * (2 * sm + p) + u * u * p, "theorem": "|K-E| <= u|ab+c| (contracted) or two roundings; |R-E| <= u|ab| + u(|ab+c|+u|ab|)",
+                "domain": dm, "assumptions": assumptions}
+    if spec.op == "dot_product":
+        n = spec.shape[0]
+        if n == 0:
+            return {"bound": 0.0, "theorem": "empty sum is 0 in kernel and reference", "assumptions": []}
+        dm = CERT_DOMAIN["elementwise"]
+        return {"bound": 2 * _gamma(n, u) * n * dm["a"] * dm["b"], "theorem": "Higham Thm 3.1: |fl(x.y)-x.y| <= gamma_n sum|x_i y_i| for any order, with or without FMA; kernel and reference",
+                "domain": dm, "n": n, "assumptions": assumptions}
+    if spec.op == "matmul_2d":
+        m, nn, k = spec.shape
+        if m == 0 or nn == 0 or k == 0:
+            return {"bound": 0.0, "theorem": "empty or zero inner dimension: both produce zeros", "assumptions": []}
+        dm = CERT_DOMAIN["matmul_2d"]
+        return {"bound": 2 * _gamma(k, u) * k * dm["a"] * dm["b"], "theorem": "Higham Thm 3.1 per output entry (inner length k), kernel and reference (BLAS order)",
+                "domain": dm, "k": k, "assumptions": assumptions}
+    if spec.op == "rope":
+        dm = CERT_DOMAIN["rope"]
+        u64 = _U["float64"]
+        g2 = _gamma(2, u)
+        g2_64 = _gamma(2, u64)
+        lin = 2 * dm["a"] * dm["b"]                      # |x0 c| + |x1 s| <= 2 Bx
+        bound = g2 * lin + (u * (1 + g2_64) + g2_64) * lin
+        return {"bound": bound, "theorem": "kernel: gamma_2(|x0 c|+|x1 s|); reference: float64 evaluation rounded to dtype",
+                "domain": dm, "assumptions": assumptions}
+    return None
+
+
 def _c_type(dtype: str) -> str:
     return {"uint64": "uint64_t", "float32": "float", "float64": "double"}[dtype]
 
@@ -187,6 +255,8 @@ class CompiledUniversalKernel:
     so_sha256: str
     certified_contract: Contract
     isa_markers: list[str]
+    derivation: dict | None = None                      # S07-F03: the proof behind a PROVEN_BOUNDED, else None
+    empirical: dict | None = None                       # observed error on the certification sample
     toolchain_mode: str = "VERIFIED_COMPATIBILITY"     # S07-F06: recorded with every certificate
     toolchain_identity: dict = field(default_factory=dict)
     research: bool = False                              # RESEARCH mode: non-certifying
@@ -283,11 +353,23 @@ def compile_and_certify_kernel(spec: ComputeKernelSpec, out_dir: Path, *, profil
             raise AssertionError(f"UNIVERSAL_KERNEL_BIT_MISMATCH:{spec.name}:{profile}")
         cert = Contract("BIT_EXACT@cross", cross_backends=frozenset({"scalar_reference", profile}))
     else:
+        # INT S07-F03/F04: absolute error, said so; PROVEN only with a derivation
         max_abs = float(np.max(np.abs(got_out.astype(np.float64) - ref_out.astype(np.float64)))) if got_out.size else 0.0
         eps = 1e-5 if spec.dtype == "float32" else 1e-12
-        if max_abs > eps:
-            raise AssertionError(f"UNIVERSAL_KERNEL_BOUND_EXCEEDED:{spec.name}:{profile}:{max_abs}>{eps}")
-        cert = Contract("PROVEN_BOUNDED", eps_ulp=eps, reference="scalar_reference")
+        der = derive_abs_bound(spec)
+        provisional.derivation = der
+        provisional.empirical = {"max_abs_error": max_abs, "seed": seed, "samples": int(got_out.size), "tolerance": eps}
+        if der is not None:
+            if max_abs > der["bound"]:
+                raise AssertionError(f"PROVEN_BOUND_VIOLATED:{spec.name}:{profile}:{max_abs}>{der['bound']}")
+            want = spec.contract
+            stated = want.eps_ulp if (want is not None and want.mode.endswith("BOUNDED") and want.error_kind == "abs"
+                                      and want.eps_ulp is not None and der["bound"] <= want.eps_ulp) else der["bound"]
+            cert = Contract("PROVEN_BOUNDED", eps_ulp=stated, reference="scalar_reference", error_kind="abs")
+        else:
+            if max_abs > eps:
+                raise AssertionError(f"UNIVERSAL_KERNEL_BOUND_EXCEEDED:{spec.name}:{profile}:{max_abs}>{eps}")
+            cert = Contract("EMPIRICALLY_BOUNDED", eps_ulp=eps, reference="scalar_reference", error_kind="abs")
     ok, why = satisfies(cert, spec.contract)
     if not ok:
         raise ValueError(f"CONTRACT_NOT_SATISFIED:{why}")

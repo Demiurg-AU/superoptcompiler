@@ -1,0 +1,309 @@
+{
+ "before_counts": {
+  "ERROR": 16,
+  "FAIL": 114,
+  "PASS": 586,
+  "SKIP": 4
+ },
+ "after_counts": {
+  "ERROR": 16,
+  "FAIL": 127,
+  "PASS": 602,
+  "SKIP": 4
+ },
+ "transitions": [
+  {
+   "id": "tests.test_int_numeric_contracts::test_bound_values_recomputed_independently[elementwise_add-float32-shape3-0.0]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_int_numeric_contracts::test_bound_values_recomputed_independently[fma-float32-shape1-9.536743306171047e-07]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_int_numeric_contracts::test_bound_values_recomputed_independently[matmul_2d-float64-shape0-5.551115123125786e-15]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_int_numeric_contracts::test_bound_values_recomputed_independently[rope-float32-shape2-7.152557950362916e-07]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_int_numeric_contracts::test_cli_select_backend_contract_option",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_int_numeric_contracts::test_composite_block_is_unverified_but_runs",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_int_numeric_contracts::test_derivation_exists_for_arithmetic_ops[dot_product-float64-shape3]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_int_numeric_contracts::test_derivation_exists_for_arithmetic_ops[elementwise_add-float32-shape0]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_int_numeric_contracts::test_derivation_exists_for_arithmetic_ops[elementwise_mul-float64-shape1]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_int_numeric_contracts::test_derivation_exists_for_arithmetic_ops[fma-float32-shape2]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_int_numeric_contracts::test_derivation_exists_for_arithmetic_ops[matmul_2d-float64-shape4]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_int_numeric_contracts::test_derivation_exists_for_arithmetic_ops[rope-float32-shape5]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_int_numeric_contracts::test_derived_bound_holds_on_domain_edge_inputs[dot_product-float32-shape0]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_int_numeric_contracts::test_derived_bound_holds_on_domain_edge_inputs[fma-float32-shape2]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_int_numeric_contracts::test_derived_bound_holds_on_domain_edge_inputs[matmul_2d-float32-shape1]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_int_numeric_contracts::test_derived_bound_holds_on_domain_edge_inputs[rope-float32-shape3]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_int_numeric_contracts::test_dispatch_refuses_proven_rmsnorm_and_accepts_empirical",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_int_numeric_contracts::test_dot_bound_value_is_higham",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_int_numeric_contracts::test_empirical_never_satisfies_estimated_or_proven",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_int_numeric_contracts::test_error_kinds_must_match_unless_exact",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_int_numeric_contracts::test_matmul_f64_proven_with_derivation_recorded",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_int_numeric_contracts::test_no_derivation_for_libm_or_reordered_ops[fused_swiglu]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_int_numeric_contracts::test_no_derivation_for_libm_or_reordered_ops[rmsnorm]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_int_numeric_contracts::test_no_derivation_for_libm_or_reordered_ops[silu]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_int_numeric_contracts::test_no_derivation_for_libm_or_reordered_ops[softmax]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_int_numeric_contracts::test_order_is_preorder_on_extended_domain",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_int_numeric_contracts::test_proven_but_too_loose_bound_is_refused",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_int_numeric_contracts::test_silu_empirical_request_satisfied_and_labelled",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_int_numeric_contracts::test_silu_proven_request_refused",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_stage05_universal_kernel::test_stage05_silu_float32_differential_against_scalar_reference",
+   "class": "REGRESSION",
+   "from": "PASS",
+   "to": "FAIL",
+   "from_cause": null,
+   "to_cause": "EXCEPTION:ValueError",
+   "registered": true
+  },
+  {
+   "id": "tests.test_stage06_universal_dispatch::test_stage06_auto_dispatch_adapts_to_avx2_only_and_arm64_hardware",
+   "class": "REGRESSION",
+   "from": "PASS",
+   "to": "FAIL",
+   "from_cause": null,
+   "to_cause": "UNCLASSIFIED",
+   "registered": true
+  },
+  {
+   "id": "tests.test_stage06_universal_dispatch::test_stage06_transformer_layers_certified_on_avx512[130-fused_swiglu]",
+   "class": "REGRESSION",
+   "from": "PASS",
+   "to": "FAIL",
+   "from_cause": null,
+   "to_cause": "UNCLASSIFIED",
+   "registered": true
+  },
+  {
+   "id": "tests.test_stage06_universal_dispatch::test_stage06_transformer_layers_certified_on_avx512[130-rmsnorm]",
+   "class": "REGRESSION",
+   "from": "PASS",
+   "to": "FAIL",
+   "from_cause": null,
+   "to_cause": "UNCLASSIFIED",
+   "registered": true
+  },
+  {
+   "id": "tests.test_stage06_universal_dispatch::test_stage06_transformer_layers_certified_on_avx512[130-softmax]",
+   "class": "REGRESSION",
+   "from": "PASS",
+   "to": "FAIL",
+   "from_cause": null,
+   "to_cause": "UNCLASSIFIED",
+   "registered": true
+  },
+  {
+   "id": "tests.test_stage06_universal_dispatch::test_stage06_transformer_layers_certified_on_avx512[18-fused_swiglu]",
+   "class": "REGRESSION",
+   "from": "PASS",
+   "to": "FAIL",
+   "from_cause": null,
+   "to_cause": "UNCLASSIFIED",
+   "registered": true
+  },
+  {
+   "id": "tests.test_stage06_universal_dispatch::test_stage06_transformer_layers_certified_on_avx512[18-rmsnorm]",
+   "class": "REGRESSION",
+   "from": "PASS",
+   "to": "FAIL",
+   "from_cause": null,
+   "to_cause": "UNCLASSIFIED",
+   "registered": true
+  },
+  {
+   "id": "tests.test_stage06_universal_dispatch::test_stage06_transformer_layers_certified_on_avx512[18-softmax]",
+   "class": "REGRESSION",
+   "from": "PASS",
+   "to": "FAIL",
+   "from_cause": null,
+   "to_cause": "UNCLASSIFIED",
+   "registered": true
+  },
+  {
+   "id": "tests.test_stage06_universal_dispatch::test_stage06_transformer_layers_certified_on_avx512[2-fused_swiglu]",
+   "class": "REGRESSION",
+   "from": "PASS",
+   "to": "FAIL",
+   "from_cause": null,
+   "to_cause": "UNCLASSIFIED",
+   "registered": true
+  },
+  {
+   "id": "tests.test_stage06_universal_dispatch::test_stage06_transformer_layers_certified_on_avx512[2-rmsnorm]",
+   "class": "REGRESSION",
+   "from": "PASS",
+   "to": "FAIL",
+   "from_cause": null,
+   "to_cause": "UNCLASSIFIED",
+   "registered": true
+  },
+  {
+   "id": "tests.test_stage06_universal_dispatch::test_stage06_transformer_layers_certified_on_avx512[2-softmax]",
+   "class": "REGRESSION",
+   "from": "PASS",
+   "to": "FAIL",
+   "from_cause": null,
+   "to_cause": "UNCLASSIFIED",
+   "registered": true
+  },
+  {
+   "id": "tests.test_stage07_cross_platform::test_stage07_composed_transformer_block_end_to_end_certified[130]",
+   "class": "REGRESSION",
+   "from": "PASS",
+   "to": "FAIL",
+   "from_cause": null,
+   "to_cause": "EXCEPTION:TypeError",
+   "registered": true
+  },
+  {
+   "id": "tests.test_stage07_cross_platform::test_stage07_composed_transformer_block_end_to_end_certified[16]",
+   "class": "REGRESSION",
+   "from": "PASS",
+   "to": "FAIL",
+   "from_cause": null,
+   "to_cause": "EXCEPTION:TypeError",
+   "registered": true
+  }
+ ],
+ "unregistered": [],
+ "verdict": "PASS"
+}

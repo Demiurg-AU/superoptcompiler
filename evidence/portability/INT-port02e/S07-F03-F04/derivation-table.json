@@ -1,0 +1,136 @@
+[
+ {
+  "op": "elementwise_add",
+  "dtype": "float32",
+  "shape": [
+   257
+  ],
+  "derived_abs_bound": 0.0,
+  "certificate_for_request_1e-5_or_1e-12": "PROVEN_BOUNDED",
+  "theorem": "kernel and reference perform the same single correctly rounded operation on identical operands"
+ },
+ {
+  "op": "elementwise_mul",
+  "dtype": "float64",
+  "shape": [
+   257
+  ],
+  "derived_abs_bound": 0.0,
+  "certificate_for_request_1e-5_or_1e-12": "PROVEN_BOUNDED",
+  "theorem": "kernel and reference perform the same single correctly rounded operation on identical operands"
+ },
+ {
+  "op": "fma",
+  "dtype": "float32",
+  "shape": [
+   257
+  ],
+  "derived_abs_bound": 9.536743306171047e-07,
+  "certificate_for_request_1e-5_or_1e-12": "PROVEN_BOUNDED",
+  "theorem": "|K-E| <= u|ab+c| (contracted) or two roundings; |R-E| <= u|ab| + u(|ab+c|+u|ab|)"
+ },
+ {
+  "op": "fma",
+  "dtype": "float64",
+  "shape": [
+   257
+  ],
+  "derived_abs_bound": 1.7763568394002505e-15,
+  "certificate_for_request_1e-5_or_1e-12": "PROVEN_BOUNDED",
+  "theorem": "|K-E| <= u|ab+c| (contracted) or two roundings; |R-E| <= u|ab| + u(|ab+c|+u|ab|)"
+ },
+ {
+  "op": "dot_product",
+  "dtype": "float32",
+  "shape": [
+   257
+  ],
+  "derived_abs_bound": 0.03149509991649857,
+  "certificate_for_request_1e-5_or_1e-12": "PROVEN bound too loose -> request refused",
+  "theorem": "Higham Thm 3.1: |fl(x.y)-x.y| <= gamma_n sum|x_i y_i| for any order, with or without FMA; kernel and reference"
+ },
+ {
+  "op": "dot_product",
+  "dtype": "float64",
+  "shape": [
+   257
+  ],
+  "derived_abs_bound": 5.866329644277525e-11,
+  "certificate_for_request_1e-5_or_1e-12": "PROVEN bound too loose -> request refused",
+  "theorem": "Higham Thm 3.1: |fl(x.y)-x.y| <= gamma_n sum|x_i y_i| for any order, with or without FMA; kernel and reference"
+ },
+ {
+  "op": "matmul_2d",
+  "dtype": "float32",
+  "shape": [
+   19,
+   23,
+   17
+  ],
+  "derived_abs_bound": 3.445151958917576e-05,
+  "certificate_for_request_1e-5_or_1e-12": "PROVEN bound too loose -> request refused",
+  "theorem": "Higham Thm 3.1 per output entry (inner length k), kernel and reference (BLAS order)"
+ },
+ {
+  "op": "matmul_2d",
+  "dtype": "float64",
+  "shape": [
+   19,
+   23,
+   17
+  ],
+  "derived_abs_bound": 6.417089082333417e-14,
+  "certificate_for_request_1e-5_or_1e-12": "PROVEN_BOUNDED",
+  "theorem": "Higham Thm 3.1 per output entry (inner length k), kernel and reference (BLAS order)"
+ },
+ {
+  "op": "rope",
+  "dtype": "float32",
+  "shape": [
+   130
+  ],
+  "derived_abs_bound": 7.152557950362916e-07,
+  "certificate_for_request_1e-5_or_1e-12": "PROVEN_BOUNDED",
+  "theorem": "kernel: gamma_2(|x0 c|+|x1 s|); reference: float64 evaluation rounded to dtype"
+ },
+ {
+  "op": "silu",
+  "dtype": "float32",
+  "shape": [
+   131
+  ],
+  "derived_abs_bound": null,
+  "certificate_for_request_1e-5_or_1e-12": "EMPIRICALLY_BOUNDED only",
+  "theorem": null
+ },
+ {
+  "op": "softmax",
+  "dtype": "float32",
+  "shape": [
+   130
+  ],
+  "derived_abs_bound": null,
+  "certificate_for_request_1e-5_or_1e-12": "EMPIRICALLY_BOUNDED only",
+  "theorem": null
+ },
+ {
+  "op": "rmsnorm",
+  "dtype": "float32",
+  "shape": [
+   130
+  ],
+  "derived_abs_bound": null,
+  "certificate_for_request_1e-5_or_1e-12": "EMPIRICALLY_BOUNDED only",
+  "theorem": null
+ },
+ {
+  "op": "fused_swiglu",
+  "dtype": "float32",
+  "shape": [
+   130
+  ],
+  "derived_abs_bound": null,
+  "certificate_for_request_1e-5_or_1e-12": "EMPIRICALLY_BOUNDED only",
+  "theorem": null
+ }
+]

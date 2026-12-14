@@ -180,7 +180,8 @@ def build_certified_transformer_block(
         raise ValueError("TRANSFORMER_BLOCK_REQUIRES_POSITIVE_EVEN_DIM")
 
     eps_layer = 1e-5 if dtype == "float32" else 1e-12
-    req_layer = Contract("PROVEN_BOUNDED", eps_ulp=eps_layer, reference="scalar_reference")
+    # INT S07-F03: softmax/swiglu/rmsnorm have no derivation -> request what can be shown
+    req_layer = Contract("EMPIRICALLY_BOUNDED", eps_ulp=eps_layer, reference="scalar_reference", error_kind="abs")
 
     out_dir = Path(out_dir)
     layers: dict[str, AutoDispatchResult] = {}
@@ -193,9 +194,9 @@ def build_certified_transformer_block(
         layers[op] = res
         profiles[op] = res.selected_profile
 
-    # Composite error bound across 4 certified stages (bounded amplification certificate)
-    composite_eps = round(eps_layer * 10.0, 14)
-    composite_contract = Contract("PROVEN_BOUNDED", eps_ulp=composite_eps, reference="scalar_reference")
+    # INT S07-F03: no composition theorem (error amplification through softmax/rmsnorm not derived) -> UNVERIFIED.
+    # The former 'eps_layer * 10' PROVEN_BOUNDED had no derivation.
+    composite_contract = Contract("UNVERIFIED")
 
     return ComposedTransformerBlock(
         dim=dim,

@@ -1,0 +1,41 @@
+{
+ "gate": "INT S07-F03/F04 - honest numerical certificates",
+ "verdict": "PASS_SCOPED (developer container; transitions exactly as preregistered)",
+ "full_suite": {
+  "after TC-01": "PASS 586 / FAIL 114 / ERROR 16 / SKIP 4",
+  "after": "PASS 602 / FAIL 127 / ERROR 16 / SKIP 4",
+  "transitions_vs_TC-01": "29 NEW (tests/test_int_numeric_contracts.py), 13 REGRESSION - all 13 preregistered, 0 unregistered",
+  "regressions_meaning": "11 tests demand PROVEN_BOUNDED for silu/softmax/rmsnorm/fused_swiglu (no derivation exists); 2 compare against the former x10 composite bound, now UNVERIFIED. They stay red until a real derivation exists; the claim they asserted was not proven.",
+  "files": ["transitions-vs-TC-01.json", "allowed-transitions.json", "raw/after-*.json|xml"]
+ },
+ "implemented": {
+  "order": "PROVEN_BOUNDED 3 > ESTIMATED_BOUNDED 2 > EMPIRICALLY_BOUNDED 1; empirical never satisfies estimated/proven",
+  "error kind": "Contract.error_kind in {ulp, abs, rel}, default ulp (PORT-01 meaning; Lean-checked domain unchanged); kinds must match except a zero bound",
+  "derivations": "runtime/universal_kernel.derive_abs_bound: elementwise add/mul 0, fma u(2S+P)+u^2 P, dot/matmul 2 gamma_n n Ba Bb (Higham Thm 3.1), rope gamma_2 kernel + float64 reference; none for silu/softmax/rmsnorm/swiglu. Table: derivation-table.json",
+  "certificates": "PROVEN only with derivation (recorded on the kernel with the empirical sample); a sample above a proven bound raises PROVEN_BOUND_VIOLATED; otherwise EMPIRICALLY_BOUNDED abs with seed and sample size",
+  "dispatch": "_potential_contract uses the same derivation; no a-priori PROVEN",
+  "composite": "UNVERIFIED (no composition theorem); block builds and runs with EMPIRICALLY_BOUNDED layers",
+  "cli": "select-backend --contract {PROVEN_BOUNDED, ESTIMATED_BOUNDED, EMPIRICALLY_BOUNDED}, default EMPIRICALLY_BOUNDED, absolute"
+ },
+ "mutation_checks": {
+  "M1 empirical ranked as proven": "4 of 25 FAIL",
+  "M2 kind check removed": "1 of 25 FAIL",
+  "M3 silu removed from no-derivation list": "0 FAIL - equivalent mutant (no silu branch exists, still None)",
+  "M4 dot bound / 1e6": "2 of 25 FAIL",
+  "M5 dot bound / 100": "0 FAIL at first: pytest.approx default abs=1e-12 hid it. Fixed (rel=1e-12, abs=0) and value tests added for matmul, fma, rope, add -> M5 now caught (29 tests)"
+ },
+ "limits": [
+  "the domain-edge test is a smoke check: worst-case bounds are pessimistic, a bound that is too small by 100x still covers observed errors; soundness rests on the cited theorem and on the independent recomputation of each formula",
+  "derivations assume round-to-nearest, no fast-math, FTZ/DAZ off and inputs inside the sampler domain; a kernel used outside that domain has no proven bound",
+  "ESTIMATED_BOUNDED is not issued anywhere yet (no documented error model attached); libm-based ops are EMPIRICALLY_BOUNDED"
+ ],
+ "deviations_from_preregistration": [
+  {"what": "certificate eps when the derived bound is below the request", "why": "stated as the requested eps (true: error <= b <= eps) with b recorded; added to the preregistration BEFORE the code commit (same preregistration commit a83910f)"},
+  {"what": "test_dot_bound_value_is_higham tolerance tightened, 4 independent value tests added", "why": "mutation M5 survived the first version"},
+  {"what": "CI runs tests/test_int_numeric_contracts.py", "why": "coverage"}
+ ],
+ "open": [
+  "PROVEN derivations for libm ops (exp/expf accuracy) and for rmsnorm (float64 reference) - would turn the 11 red stage tests green with a real proof",
+  "composition theorem for the transformer block"
+ ]
+}
