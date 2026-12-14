@@ -1,0 +1,35 @@
+{
+ "task": "INT step F13: safe MemRef output-buffer recognition (COMBINE: core A, data_as registration, B's struct reader as diagnostic only)",
+ "preregistered_before": "the F13 code commit on integration/port02e",
+ "base": "integration/port02e @ INT-01 commit (code = 1f560f6)",
+ "changes": [
+  "scripts/portability/witness/superopt_witness_plugin.py: A's registry/view reconstruction replaces B's _extract_memref_views as the source of perturbable arrays",
+  "registry also fed by ndarray.ctypes.data_as(...) (pointer stored in a struct field loses _arr)",
+  "registry_selftest() at plugin start: data, data_as, view with offset/strides, dead owner; failure -> every perturbation ABSTAIN (REGISTRY_SELFTEST_FAILED)",
+  "explicit 'abstain' records in call events: UNKNOWN_POINTER, OWNER_DEAD, BOUNDS_REJECTED, DESCRIPTOR_EXCEEDS_OWNER",
+  "B's MemRef struct reading kept as diagnostic: descriptor fields read as integers only (no dereference); used to detect DESCRIPTOR_EXCEEDS_OWNER against the registered view, never to build a view",
+  "harness.py: abstain records copied into the witness row"
+ ],
+ "new_tests": [
+  "tests.test_port02e_witness_abi::",
+  "tests.test_int_f13_memref_safety::"
+ ],
+ "expected_new": {
+  "tests/test_port02e_witness_abi.py (from A, 11 tests)": "all PASS",
+  "tests/test_int_f13_memref_safety.py": {
+   "dtype_matrix int8/uint16/int32/float32/float64 (MemRef2D with production field names, aligned = c_void_p)": "written role found, perturbed element inside the registered view, test FAILS under perturbation (M=PASS)",
+   "data_as stored in a struct field": "found through the registry (was the gap of A)",
+   "unknown pointer (address never read through numpy)": "no array; abstain UNKNOWN_POINTER; no perturbation",
+   "dead owner (registered, then freed)": "abstain OWNER_DEAD; no perturbation",
+   "descriptor sizes larger than the registered view": "abstain DESCRIPTOR_EXCEEDS_OWNER; no perturbation",
+   "overlapping buffers (two views of one base)": "aliased_with reported",
+   "reconstruction outside the base buffer": "rejected by numpy bounds check -> BOUNDS_REJECTED",
+   "registry self-test with the registry disabled": "selftest fails -> perturbation not applied (ABSTAIN), never M=PASS"
+  }
+ },
+ "expected_existing_tests": {
+  "rule": "zero status transitions and zero cause transitions vs INT-01 baseline",
+  "named": "tests.test_port02e_remediation::test_f10_isa_breakdown_and_f13_memref2d stays PASS (uint64 MemRef via data_as in struct: now found through the registry)"
+ },
+ "allowed_transitions": []
+}
