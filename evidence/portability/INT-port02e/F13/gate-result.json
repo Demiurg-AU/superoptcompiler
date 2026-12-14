@@ -1,0 +1,42 @@
+{
+ "gate": "INT F13 - safe MemRef output-buffer recognition",
+ "verdict": "PASS_SCOPED (developer contour, x86_64 AVX2 fixtures; production confirmation only in OWNER-NATIVE-02)",
+ "full_suite": {
+  "baseline (1f560f6)": "PASS 536 / FAIL 114 / ERROR 16 / SKIP 4",
+  "after": "PASS 575 / FAIL 114 / ERROR 16 / SKIP 4",
+  "transitions_vs_baseline": "39 NEW (11 tests/test_port02e_witness_abi.py from A, 28 tests/test_int_f13_memref_safety.py), 0 status, 0 cause, 0 LOST, 0 MASKING",
+  "file": "transitions-vs-baseline.json"
+ },
+ "implemented": {
+  "core": "A's registry: weakref(base) + byte offset + shape + strides + dtype per address; exact view reconstruction",
+  "data_as": "ndarray.ctypes.data_as is registered (A's struct-field gap closed)",
+  "abstain": "explicit records: UNKNOWN_POINTER, OWNER_DEAD, BOUNDS_REJECTED (numpy refuses the reconstruction), DESCRIPTOR_EXCEEDS_OWNER, REGISTRY_SELFTEST_FAILED",
+  "selftest": "registry_selftest() logged as event 'registry_selftest' at plugin start; failure -> no perturbation",
+  "B_struct_reader": "kept as diagnostic 'descriptors' (integer fields only, no dereference); used only for the extent check, with the element size of the REGISTERED dtype",
+  "removed_from_perturbation_path": "B's _extract_memref_views (assumed 8-byte elements; memmove of CArgObject header)"
+ },
+ "dtype_matrix_end_to_end": {
+  "int8, uint16, int32, float32, float64 (production field names, aligned: c_void_p)": "written role found, written dtype exact, perturbation inside the view, M=PASS, abstain=[]",
+  "data_as in struct field": "M=PASS",
+  "row slice uint16": "M=PASS",
+  "result ignored (int8)": "M=FAIL (negative control)",
+  "registry disabled": "self-test fails, M never PASS"
+ },
+ "mutation_checks": {
+  "M1 data_as not registered": "15 of 28 FAIL (self-test detects it; all perturbations abstain)",
+  "M2 descriptor extent check removed": "1 of 28 FAIL (test_descriptor_beyond_owner_abstains)",
+  "M3 B's plugin (size guessing) restored": "15 FAIL + 11 ERROR of 28",
+  "M4 self-test forced ok": "2 of 28 FAIL"
+ },
+ "deviations_from_preregistration": [
+  {"what": "tests/test_port02e_remediation.py::test_f10_isa_breakdown_and_f13_memref2d: registry installed before the pointer is taken and removed afterwards; assertions unchanged",
+   "why": "the test relied on reading memory by an assumed element size (forbidden by the consensus); under the agreed design the view comes from the registry, which a witness run installs at start. Without the setup line it FAILS (observed), with it PASS; status vs baseline unchanged"},
+  {"what": "new helper _uninstall_numpy_registry()",
+   "why": "unit tests install the registry inside a normal pytest session; numpy must be restored afterwards"},
+  {"what": "CI portability workflow runs the three F13 test files", "why": "CI coverage of the step"}
+ ],
+ "open": [
+  "whether OWNER-NATIVE-01's 54 M=NOT_TESTED become PASS/FAIL is known only after OWNER-NATIVE-02",
+  "ABSTAIN rate on production tests unknown until OWNER-NATIVE-02; ABSTAIN counts as NOT_TESTED"
+ ]
+}

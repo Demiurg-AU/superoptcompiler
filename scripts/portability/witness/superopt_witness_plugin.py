@@ -5,18 +5,25 @@ objects, as runtime/abi.py creates them), identifies the target with dladdr(), a
 WITNESS_MODE:
   record    - log load/call events, library sha256, and which ndarrays each call WROTE
   knockout  - do not call kernel symbols (return 0/None)                         -> witness K
-  perturb   - call, then change one element of every ndarray written in role
-              WITNESS_PERTURB_ROLES[nodeid] = "symbol#argpos"                       -> witness M
+  perturb   - call, then change one element (one the call actually changed) of the array written
+              in role WITNESS_PERTURB_ROLES[nodeid] = "symbol#argN"                 -> witness M
+Arrays are found (a) through data_as() pointers (_arr) and (b) PORT-02e F13: through a registry of
+every view whose arr.ctypes.data or arr.ctypes.data_as() was read (MLIR MemRef descriptors hold raw
+ints), reconstructed with exact offset/shape/strides/dtype. Kernel calls are serialized in witness modes.
+INT F13 (integration/port02e): memory is never read or written by an assumed element size. A pointer
+that cannot be tied to a live registered view, a reconstruction refused by numpy's bounds check, or a
+MemRef descriptor reaching outside the registered owner is recorded as an explicit ABSTAIN and is not
+perturbed. A registry self-test runs at start; if it fails, every perturbation ABSTAINs.
 System libraries and Python extension modules are passed through untouched.
 Events go to $WITNESS_LOG as JSON lines.
 """
 from __future__ import annotations
 
 import ctypes
-import gc
 import hashlib
 import json
 import os
+import threading
 
 MODE = os.environ.get("WITNESS_MODE", "record")
 LOG = os.environ.get("WITNESS_LOG", "/tmp/witness.jsonl")
@@ -25,6 +32,110 @@ _ORIG_CDLL = ctypes.CDLL
 _ORIG_CFUNCTYPE = ctypes.CFUNCTYPE
 _current = {"nodeid": None}
 _sha_cache: dict[str, str] = {}
+# PORT-02e F13: address -> (weakref(base ndarray), byte offset, shape, strides, dtype) of every view whose
+# data address the code read via arr.ctypes.data. MemRef descriptors carry only raw ints and numeric
+# ndarrays are not gc-tracked, so they cannot be found afterwards; the view itself may die at once (C[r0:r1]).
+_views: dict = {}
+_CALL_LOCK = threading.Lock()     # witness modes serialize kernel calls (F13-B): exact before/after diffs
+_LOG_LOCK = threading.Lock()
+
+
+_SELFTEST: dict = {"ok": None}
+
+
+def _register(arr, v):
+    import weakref
+    import numpy as np
+    if v and isinstance(arr, np.ndarray) and arr.size:
+        base = arr
+        while isinstance(base.base, np.ndarray):
+            base = base.base
+        b0 = base.__array_interface__["data"][0]
+        _views[v] = (weakref.ref(base), v - b0, arr.shape, arr.strides, arr.dtype)
+
+
+def _install_numpy_registry():
+    import numpy as np
+    if os.environ.get("WITNESS_DISABLE_REGISTRY") == "1":      # negative control only
+        return
+    cls = type(np.zeros(1).ctypes)
+    if getattr(cls, "_superopt_registry", False):
+        return
+    orig = cls.data
+    orig_as = cls.data_as
+
+    def data(self):
+        v = orig.fget(self)
+        _register(getattr(self, "_arr", None), v)
+        return v
+
+    def data_as(self, obj):                 # INT F13: a data_as pointer stored in a struct field loses _arr
+        p = orig_as(self, obj)
+        _register(getattr(self, "_arr", None), orig.fget(self))
+        return p
+
+    cls.data = property(data)
+    cls.data_as = data_as
+    cls._superopt_registry = True
+    cls._superopt_orig = (orig, orig_as)
+
+
+def _uninstall_numpy_registry():
+    """Restore numpy (used by unit tests that install the registry inside a normal pytest session)."""
+    import numpy as np
+    cls = type(np.zeros(1).ctypes)
+    if getattr(cls, "_superopt_registry", False):
+        cls.data, cls.data_as = cls._superopt_orig
+        cls._superopt_registry = False
+    _views.clear()
+
+
+def _view_and_reason(addr):
+    """(view, None) or (None, ABSTAIN reason). Never touches memory outside a live registered owner."""
+    import numpy as np
+    e = _views.get(addr)
+    if e is None:
+        return None, "UNKNOWN_POINTER"
+    bref, off, shape, strides, dtype = e
+    base = bref()
+    if base is None:
+        return None, "OWNER_DEAD"
+    try:
+        return np.ndarray(shape, dtype=dtype, buffer=base, offset=off, strides=strides), None
+    except (TypeError, ValueError):
+        return None, "BOUNDS_REJECTED"
+
+
+def _view_at(addr):
+    return _view_and_reason(addr)[0]
+
+
+def registry_selftest() -> dict:
+    """INT F13: prove the registry works in THIS numpy before any witness relies on it."""
+    import gc
+    import numpy as np
+    checks = {}
+    a = np.arange(48, dtype=np.int16).reshape(6, 8)
+    v = a[1:4, ::2]
+    addr = v.ctypes.data
+    got = _view_at(addr)
+    checks["data_view_exact"] = bool(got is not None and got.shape == v.shape and got.strides == v.strides
+                                     and np.shares_memory(got, a) and np.array_equal(got, v))
+    p = a[3:].ctypes.data_as(ctypes.c_void_p).value
+    got2 = _view_at(p)
+    checks["data_as_registered"] = bool(got2 is not None and got2.shape == (3, 8) and np.shares_memory(got2, a))
+    b = np.zeros(7)
+    db = b.ctypes.data
+    del b
+    gc.collect()
+    checks["dead_owner_abstains"] = _view_and_reason(db)[1] in ("OWNER_DEAD", "UNKNOWN_POINTER") and _view_at(db) is None
+    checks["unknown_pointer_abstains"] = _view_and_reason(0x10)[1] == "UNKNOWN_POINTER"
+    for k in (addr, p, db):
+        _views.pop(k, None)
+    ok = all(checks.values())
+    import numpy
+    _SELFTEST.update({"ok": ok, "checks": checks, "numpy": numpy.__version__})
+    return dict(_SELFTEST)
 
 
 class _DlInfo(ctypes.Structure):
@@ -58,8 +169,8 @@ def is_kernel_library(lib: str | None) -> bool:
 
 
 def _log(ev: dict):
-    ev["nodeid"] = _current["nodeid"]
-    with open(LOG, "a") as f:
+    ev.setdefault("nodeid", _current["nodeid"])
+    with _LOG_LOCK, open(LOG, "a") as f:
         f.write(json.dumps(ev) + "\n")
 
 
@@ -73,8 +184,34 @@ def _sha(lib: str) -> str | None:
     return _sha_cache[lib]
 
 
-def _addresses(obj, depth=0, out=None):
-    """Candidate data addresses reachable from a ctypes argument (pointers, byref(struct), ints)."""
+_DESC_FIELDS = {"aligned": ("aligned",), "offset": ("offset", "off"), "sizes": ("sizes", "size"),
+                "strides": ("strides", "stride")}
+_PTR_FIELD_TYPES = (ctypes.c_void_p, ctypes.c_char_p)
+
+
+def _descriptor(obj):
+    """B's MemRef struct reading, kept as a DIAGNOSTIC: integer fields only, nothing is dereferenced."""
+    names = {f[0]: f[1] for f in getattr(obj, "_fields_", ())}
+    pick = {}
+    for k, alts in _DESC_FIELDS.items():
+        n = next((a for a in alts if a in names), None)
+        if n is None:
+            return None
+        pick[k] = n
+    try:
+        al = getattr(obj, pick["aligned"])
+        al = al if isinstance(al, int) else ctypes.cast(al, ctypes.c_void_p).value
+        return {"aligned": int(al or 0), "offset": int(getattr(obj, pick["offset"])),
+                "sizes": [int(x) for x in getattr(obj, pick["sizes"])],
+                "strides": [int(x) for x in getattr(obj, pick["strides"])]}
+    except (TypeError, ValueError):
+        return None
+
+
+def _addresses(obj, depth=0, out=None, descs=None):
+    """Candidate data addresses reachable from a ctypes argument (pointers, byref(struct), ints).
+    Kinds: arr (data_as pointer with _arr), ptr (pointer-typed value or pointer-typed struct field),
+    addr (a large plain int - may be a size, so never an ABSTAIN by itself)."""
     out = [] if out is None else out
     if depth > 4 or obj is None:
         return out
@@ -84,129 +221,113 @@ def _addresses(obj, depth=0, out=None):
     if isinstance(obj, ctypes._Pointer) or isinstance(obj, ctypes.c_void_p) or isinstance(obj, ctypes.c_char_p):
         v = ctypes.cast(obj, ctypes.c_void_p).value
         if v:
-            out.append(("addr", v))
+            out.append(("ptr", v))
     elif isinstance(obj, ctypes.Structure):
-        for name, *_ in obj._fields_:
-            _addresses(getattr(obj, name), depth + 1, out)
+        d = _descriptor(obj)
+        if d is not None and descs is not None:
+            descs.append(d)
+        for name, ftype, *_ in obj._fields_:
+            val = getattr(obj, name)
+            if isinstance(val, int) and val > 4096 and isinstance(ftype, type) and issubclass(ftype, _PTR_FIELD_TYPES):
+                out.append(("ptr", val))
+            else:
+                _addresses(val, depth + 1, out, descs)
     elif isinstance(obj, ctypes.Array):
         for x in obj[:16]:
-            _addresses(x, depth + 1, out)
+            _addresses(x, depth + 1, out, descs)
     elif type(obj).__name__ == "CArgObject":
-        _addresses(getattr(obj, "_obj", None), depth + 1, out)
+        _addresses(getattr(obj, "_obj", None), depth + 1, out, descs)
     elif isinstance(obj, int) and obj > 4096:
         out.append(("addr", obj))
     return out
 
 
-def _extract_memref_views(obj, depth=0, out=None):
-    """Extract raw uint8 ndarray views directly from MLIR MemRef structs
-    (fields: allocated, aligned, offset, sizes, strides) passed directly or via ctypes.byref."""
+def _descriptor_fits(d, view) -> bool:
+    """Does the MemRef descriptor stay inside the registered owner? Element size comes from the
+    REGISTERED dtype, never from the descriptor's pointer type."""
+    isz = view.itemsize
+    base = view
+    while isinstance(base.base, __import__("numpy").ndarray):
+        base = base.base
+    b0 = base.__array_interface__["data"][0]
+    lo_e = d["offset"] + sum(min(0, (s - 1) * st) for s, st in zip(d["sizes"], d["strides"]) if s > 0)
+    hi_e = d["offset"] + sum(max(0, (s - 1) * st) for s, st in zip(d["sizes"], d["strides"]) if s > 0)
+    if any(s <= 0 for s in d["sizes"]):
+        return True                                  # empty descriptor touches nothing
+    lo, hi = d["aligned"] + lo_e * isz, d["aligned"] + (hi_e + 1) * isz
+    return b0 <= lo and hi <= b0 + base.nbytes
+
+
+def _arrays_and_abstain(args):
+    """([(argpos, view, positions)], [abstain records], [descriptors])."""
     import numpy as np
-    out = [] if out is None else out
-    if depth > 4 or obj is None:
-        return out
-    if type(obj).__name__ == "CArgObject":
-        inner = getattr(obj, "_obj", None)
-        if inner is not None:
-            return _extract_memref_views(inner, depth + 1, out)
-        # Python 3.14+ CArgObject hides ._obj; cast CArgObject directly to c_void_p to inspect struct memory
-        try:
-            # Extract raw struct pointer from CArgObject via ctypes.memmove
-            raw_hdr = (ctypes.c_uint64 * 5)()
-            ctypes.memmove(raw_hdr, obj, ctypes.sizeof(raw_hdr))
-            s_addr = ctypes.addressof(raw_hdr)
-            if s_addr and s_addr > 4096:
-                hdr = (ctypes.c_uint64 * 5).from_address(s_addr)
-                alloc_ptr, align_ptr, offset_elems, dim0, dim1 = hdr[0], hdr[1], int(hdr[2]), int(hdr[3]), int(hdr[4])
-                if align_ptr > 4096 and 0 <= offset_elems < (1 << 30):
-                    # Support both 1D (dim0 = len, dim1 = stride=1) and 2D (dim0*dim1 elems)
-                    total_elems = dim0 * dim1 if dim1 > 1 else dim0
-                    nbytes = total_elems * 8
-                    base_addr = align_ptr + offset_elems * 8
-                    if 0 < nbytes <= (256 << 20):
-                        arr_view = np.ctypeslib.as_array(ctypes.cast(ctypes.c_void_p(base_addr), ctypes.POINTER(ctypes.c_uint8)), shape=(nbytes,))
-                        out.append((base_addr, arr_view))
-                        return out
-        except Exception:   # noqa: BLE001
-            pass
-        return out
-    if isinstance(obj, ctypes._Pointer):
-        try:
-            return _extract_memref_views(obj.contents, depth + 1, out)
-        except Exception:   # noqa: BLE001
-            return out
-    if isinstance(obj, ctypes.Structure):
-        fnames = [f[0] for f in getattr(obj, "_fields_", ())]
-        if "aligned" in fnames and "sizes" in fnames:
-            try:
-                aligned_val = getattr(obj, "aligned")
-                if not isinstance(aligned_val, int):
-                    aligned_val = ctypes.cast(aligned_val, ctypes.c_void_p).value
-                sizes_obj = getattr(obj, "sizes")
-                total_elems = 1
-                for dim in sizes_obj:
-                    total_elems *= max(0, int(dim))
-                elem_bytes = 8
-                for fname, ftype in getattr(obj, "_fields_", ()):
-                    if fname == "aligned" and isinstance(getattr(ftype, "_type_", None), type):
-                        elem_bytes = ctypes.sizeof(ftype._type_)
-                offset_elems = int(getattr(obj, "offset", 0)) if "offset" in fnames else 0
-                base_addr = int(aligned_val) + offset_elems * elem_bytes
-                nbytes = total_elems * elem_bytes
-                if base_addr > 4096 and nbytes > 0:
-                    arr_view = np.ctypeslib.as_array(ctypes.cast(ctypes.c_void_p(base_addr), ctypes.POINTER(ctypes.c_uint8)), shape=(nbytes,))
-                    out.append((base_addr, arr_view))
-                    return out
-            except Exception:   # noqa: BLE001
-                pass
-        for name in fnames:
-            _extract_memref_views(getattr(obj, name), depth + 1, out)
-    return out
+    found: dict = {}
+    abstain, descs_all = [], []
+    for pos, a in enumerate(args):
+        descs: list = []
+        cands = _addresses(a, descs=descs)
+        bad = set()
+        for d in descs:
+            descs_all.append(dict(d, arg=pos))
+            view = _view_at(d["aligned"])
+            if view is not None and not _descriptor_fits(d, view):
+                bad.add(d["aligned"])
+                abstain.append({"arg": pos, "address": d["aligned"], "reason": "DESCRIPTOR_EXCEEDS_OWNER"})
+        for kind, v in cands:
+            if kind == "arr":
+                arr = v
+            else:
+                if v in bad:
+                    continue
+                arr, why = _view_and_reason(v)
+                if arr is None and kind == "ptr" and v not in (x["address"] for x in abstain):
+                    abstain.append({"arg": pos, "address": v, "reason": why})
+            if isinstance(arr, np.ndarray) and arr.size:
+                key = (arr.__array_interface__["data"][0], arr.shape, arr.strides, arr.dtype.str)
+                if key not in found:
+                    found[key] = [pos, arr, {pos}]
+                else:
+                    found[key][2].add(pos)
+                    found[key][0] = min(found[key][0], pos)
+    # a pointer that was unknown at one level but found through _arr elsewhere is not an abstain
+    known = {a.__array_interface__["data"][0] for _, a, _ in found.values()}
+    abstain = [x for x in abstain if x["address"] not in known or x["reason"] == "DESCRIPTOR_EXCEEDS_OWNER"]
+    entries = sorted(((p, a, sorted(ps)) for p, a, ps in found.values()), key=lambda x: x[0])
+    return entries, abstain, descs_all
 
 
 def _arrays_for(args):
-    """[(argpos, ndarray)] written-candidate arrays, one per data address, keyed by the position
-    of the call argument through which it was reached (stable across runs, unlike addresses)."""
-    import numpy as np
-    per_pos = [(pos, _addresses(a)) for pos, a in enumerate(args)]
-    want: dict[int, int] = {}
-    found: dict[int, tuple[int, object]] = {}
-    for pos, a in enumerate(args):
-        for base_addr, arr_view in _extract_memref_views(a):
-            if base_addr not in found or pos < found[base_addr][0]:
-                found[base_addr] = (pos, arr_view)
-    for pos, cands in per_pos:
-        for k, v in cands:
-            if k == "arr" and isinstance(v, np.ndarray) and v.size:
-                d = v.ctypes.data
-                if d not in found or pos < found[d][0]:
-                    found[d] = (pos, v)
-            elif k == "addr":
-                want.setdefault(v, pos)
-    missing = {a: p for a, p in want.items() if a not in found}
-    if missing:
-        for o in gc.get_objects():
-            if isinstance(o, np.ndarray) and o.size > 0:
-                try:
-                    d = o.ctypes.data
-                    if d in missing and (d not in found or o.nbytes > found[d][1].nbytes):
-                        found[d] = (missing[d], o)
-                except Exception:   # noqa: BLE001
-                    pass
-    return sorted(found.values(), key=lambda x: x[0])
+    """[(argpos, view, positions)]: arrays reachable from the call arguments, one per memory region
+    (address, shape, strides, dtype), keyed by the position of the argument through which they were reached."""
+    return _arrays_and_abstain(args)[0]
 
 
-def _perturb(a):
+def _bounds(a):
     import numpy as np
-    flat = a.reshape(-1)
-    i = flat.size // 2
-    v = flat[i]
+    f = np.lib.array_utils.byte_bounds if hasattr(np.lib, "array_utils") else np.byte_bounds
+    return f(a)
+
+
+def _changed(old, new):
+    import numpy as np
+    neq = old != new
+    if np.issubdtype(new.dtype, np.floating):
+        neq &= ~(np.isnan(old) & np.isnan(new))
+    return np.flatnonzero(neq)
+
+
+def _perturb(a, i):
+    """Change element i (C-order index of the VIEW; works for non-contiguous views). Returns its address."""
+    import numpy as np
+    idx = np.unravel_index(i, a.shape)
+    v = a[idx]
     if np.issubdtype(a.dtype, np.floating) or np.issubdtype(a.dtype, np.complexfloating):
-        flat[i] = 0.0 if not np.isfinite(v) else v + max(1.0, abs(float(v.real if np.iscomplexobj(v) else v)))
+        a[idx] = 0.0 if not np.isfinite(v) else v + max(1.0, abs(float(v.real if np.iscomplexobj(v) else v)))
     elif a.dtype == np.bool_:
-        flat[i] = not v
+        a[idx] = not v
     else:
-        flat[i] = v + 1
+        a[idx] = v + 1
+    return int(a.__array_interface__["data"][0] + sum(int(k) * st for k, st in zip(idx, a.strides)))
 
 
 def _hooked_call(orig_call):
@@ -218,20 +339,41 @@ def _hooked_call(orig_call):
             _log({"event": "call", "lib": lib, "symbol": sym, "sha256": _sha(lib), "knocked_out": True})
             return None if getattr(self, "restype", None) is None else 0
         _log({"event": "call_begin", "lib": lib, "symbol": sym, "sha256": _sha(lib)})   # survives a crash in the call
-        arrays = _arrays_for(args)
-        before = [a.tobytes() for _, a in arrays]
-        res = orig_call(self, *args, **kw)
-        written = [(pos, a) for (pos, a), b in zip(arrays, before) if a.size > 1 and a.tobytes() != b]
-        roles = [f"{sym}#arg{pos}" for pos, _ in written]
-        perturbed = []
-        if MODE == "perturb":
-            want = ROLES.get(_current["nodeid"])
-            for (pos, a), role in zip(written, roles):
-                if role == want:
-                    _perturb(a)
-                    perturbed.append(role)
+        with _CALL_LOCK:                                   # F13-B: no concurrent writer during the diff
+            entries, abstain, descs = _arrays_and_abstain(args)
+            arrays = [(p, a) for p, a, _ in entries]
+            before = [a.copy() for _, a in arrays]
+            res = orig_call(self, *args, **kw)
+            written, roles, changed_at = [], [], {}
+            for (pos, a), b in zip(arrays, before):
+                if a.size > 1:
+                    d = _changed(b, a)
+                    if len(d):
+                        written.append((pos, a))
+                        roles.append(f"{sym}#arg{pos}")
+                        changed_at[pos] = int(d[len(d) // 2])
+            regions = {pos: _bounds(a) for pos, a in arrays}
+            aliased = {(p, q) for _, _, ps in entries for p in ps for q in ps if p < q}          # same region
+            aliased |= {(p, q) for p in regions for q in regions                               # overlapping regions
+                        if p < q and regions[p][0] < regions[q][1] and regions[q][0] < regions[p][1]}
+            aliased = sorted(aliased)
+            perturbed, pinfo = [], []
+            if MODE == "perturb":
+                want = ROLES.get(_current["nodeid"])
+                for (pos, a), role in zip(written, roles):
+                    if role == want and not _SELFTEST.get("ok"):
+                        abstain.append({"arg": pos, "reason": "REGISTRY_SELFTEST_FAILED", "role": role})
+                    elif role == want:
+                        addr = _perturb(a, changed_at[pos])
+                        lo, hi = regions[pos]
+                        perturbed.append(role)
+                        pinfo.append({"role": role, "index": changed_at[pos], "address": addr,
+                                      "view_bounds": [int(lo), int(hi)], "inside_view": bool(lo <= addr < hi)})
         _log({"event": "call", "lib": lib, "symbol": sym, "sha256": _sha(lib), "written_roles": roles,
-              "written_dtypes": [str(a.dtype) for _, a in written], "perturbed": perturbed})
+              "written_dtypes": [str(a.dtype) for _, a in written], "perturbed": perturbed,
+              "perturbation": pinfo, "aliased_with": [[f"arg{p}", f"arg{q}"] for p, q in aliased],
+              "abstain": abstain, "descriptors": descs, "registry_ok": _SELFTEST.get("ok"),
+              "serialized": True})
         return res
     return __call__
 
@@ -259,6 +401,8 @@ def CFUNCTYPE(restype, *argtypes, **kw):
 
 
 def pytest_configure(config):
+    _install_numpy_registry()
+    _log({"event": "registry_selftest", **registry_selftest()})
     ctypes.CDLL = CDLL
     ctypes.CFUNCTYPE = CFUNCTYPE
     ctypes.cdll = ctypes.LibraryLoader(CDLL)

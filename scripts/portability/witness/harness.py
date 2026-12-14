@@ -115,6 +115,8 @@ def run(repo: Path, ids: list[str], isa_prefixes=("avx512",), out_dir: Path | No
                    "lib_sha256": sorted({e["sha256"] for e in calls if e.get("sha256")}),
                    "written_roles": roles[t], "perturbation": pert.get(t, {}), "knockout_outcome": ko_out,
                    "isa_breakdown": isa_bd, "scalar_tail_boundary": is_subvec,
+                   "abstain": sorted({json.dumps({k: v for k, v in x.items() if k != "address"}, sort_keys=True)
+                                      for e in calls if e["event"] == "call" for x in e.get("abstain", [])}),
                    "gdb": idet}
     (out_dir / "witness.json").write_text(json.dumps(rows, indent=1))
     return rows

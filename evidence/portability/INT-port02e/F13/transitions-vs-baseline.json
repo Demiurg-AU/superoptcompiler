@@ -1,0 +1,252 @@
+{
+ "before_counts": {
+  "ERROR": 16,
+  "FAIL": 114,
+  "PASS": 536,
+  "SKIP": 4
+ },
+ "after_counts": {
+  "ERROR": 16,
+  "FAIL": 114,
+  "PASS": 575,
+  "SKIP": 4
+ },
+ "transitions": [
+  {
+   "id": "tests.test_int_f13_memref_safety::test_data_as_in_struct_field_found_through_registry",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_int_f13_memref_safety::test_dead_owner_abstains",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_int_f13_memref_safety::test_descriptor_beyond_owner_abstains",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_int_f13_memref_safety::test_descriptor_diagnostic_is_recorded_without_dereference",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_int_f13_memref_safety::test_disabled_registry_never_yields_m_pass",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_int_f13_memref_safety::test_dtype_and_perturbation_inside_registered_view[test_dtype_float32]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_int_f13_memref_safety::test_dtype_and_perturbation_inside_registered_view[test_dtype_float64]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_int_f13_memref_safety::test_dtype_and_perturbation_inside_registered_view[test_dtype_int32]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_int_f13_memref_safety::test_dtype_and_perturbation_inside_registered_view[test_dtype_int8]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_int_f13_memref_safety::test_dtype_and_perturbation_inside_registered_view[test_dtype_uint16]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_int_f13_memref_safety::test_overlapping_buffers_are_one_region_per_view",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_int_f13_memref_safety::test_reconstruction_outside_base_is_rejected",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_int_f13_memref_safety::test_registry_selftest_passes_in_witness_runs",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_int_f13_memref_safety::test_result_ignored_is_rejected",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_int_f13_memref_safety::test_selftest_detects_missing_registry",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_int_f13_memref_safety::test_unknown_pointer_abstains",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_int_f13_memref_safety::test_view_extent_is_exact_per_dtype[float32]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_int_f13_memref_safety::test_view_extent_is_exact_per_dtype[float64]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_int_f13_memref_safety::test_view_extent_is_exact_per_dtype[int32]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_int_f13_memref_safety::test_view_extent_is_exact_per_dtype[int8]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_int_f13_memref_safety::test_view_extent_is_exact_per_dtype[uint16]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_int_f13_memref_safety::test_written_buffer_found_and_perturbation_detected[test_data_as_in_struct_field]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_int_f13_memref_safety::test_written_buffer_found_and_perturbation_detected[test_dtype_float32]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_int_f13_memref_safety::test_written_buffer_found_and_perturbation_detected[test_dtype_float64]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_int_f13_memref_safety::test_written_buffer_found_and_perturbation_detected[test_dtype_int32]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_int_f13_memref_safety::test_written_buffer_found_and_perturbation_detected[test_dtype_int8]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_int_f13_memref_safety::test_written_buffer_found_and_perturbation_detected[test_dtype_uint16]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_int_f13_memref_safety::test_written_buffer_found_and_perturbation_detected[test_rowslice_uint16]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_port02e_witness_abi::test_concurrent_calls_serialized_and_all_recognised",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_port02e_witness_abi::test_every_rowslice_call_recognised",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_port02e_witness_abi::test_inplace_aliasing_is_reported",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_port02e_witness_abi::test_output_buffer_recognised_and_perturbation_detected[test_descriptor_rowslice_views]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_port02e_witness_abi::test_output_buffer_recognised_and_perturbation_detected[test_descriptor_whole]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_port02e_witness_abi::test_output_buffer_recognised_and_perturbation_detected[test_inplace_aliasing]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_port02e_witness_abi::test_output_buffer_recognised_and_perturbation_detected[test_strided_column_block]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_port02e_witness_abi::test_output_buffer_recognised_and_perturbation_detected[test_threaded_rowslices]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_port02e_witness_abi::test_perturbed_element_is_one_the_call_changed",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_port02e_witness_abi::test_result_ignored_on_production_abi_is_rejected",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_port02e_witness_abi::test_strided_perturbation_lands_inside_the_view",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  }
+ ],
+ "unregistered": [],
+ "verdict": "PASS"
+}

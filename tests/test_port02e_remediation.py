@@ -3,7 +3,7 @@ import ctypes
 import numpy as np
 from scripts.portability.owner_gate import classify_failure_domain
 from scripts.portability.witness.isa_roles import classify_isa_role as _classify_isa_role
-from scripts.portability.witness.superopt_witness_plugin import _arrays_for
+from scripts.portability.witness.superopt_witness_plugin import _arrays_for, _install_numpy_registry, _uninstall_numpy_registry
 
 
 def test_f10_isa_breakdown_and_f13_memref2d():
@@ -20,10 +20,14 @@ def test_f10_isa_breakdown_and_f13_memref2d():
             ("strides", ctypes.c_int64 * 2),
         ]
 
+    _install_numpy_registry()   # INT F13: views come from the registry (as in a witness run), not from size guessing
     arr = np.zeros((16, 16), dtype=np.uint64)
     ptr = arr.ctypes.data_as(ctypes.c_void_p)
     desc = _FakeMemRef2D(ptr, ptr, 0, (16, 16), (16, 1))
-    views = _arrays_for([ctypes.byref(desc)])
+    try:
+        views = _arrays_for([ctypes.byref(desc)])
+    finally:
+        _uninstall_numpy_registry()
     assert len(views) == 1 and views[0][0] == 0 and views[0][1].nbytes == 16 * 16 * 8
 
 
