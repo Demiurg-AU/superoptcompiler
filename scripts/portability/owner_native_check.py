@@ -11,11 +11,13 @@ Steps
     is only a description (AUD-012)
  3. port01_evidence.py into the run directory
  4. legacy require_cpu() vs new evaluator; on the owner machine BOTH must allow (AUD-001)
- 5. native AVX-512 execution witness: build a kernel with -march=tigerlake, check zmm in the
-    binary, run it, compare with the scalar result, record the binary hash (AUD-004)
+ 5. ISA execution witness: build a test kernel with -march=tigerlake, check zmm in the
+    binary, run it, compare with the scalar result, record the binary hash (AUD-004);
+    production kernels: the 71 CPU_COMPATIBILITY_HOLD tests of the PORT-00 baseline must run
+    and PASS on the owner machine (KERNEL_EXECUTION, NUMERICAL_CORRECTNESS)
  6. full pytest on this branch AND on the pre-PORT base commit; raw junit + logs kept
     (AUD-009); rc/junit completeness checked (AUD-006); worktree removed in finally (AUD-010);
-    the Rust build dir is shared only if engine/ sources are identical (AUD-005)
+    the base commit gets its own cargo build; toolchain, Cargo.lock, RUSTFLAGS, hashes recorded (AUD-005)
  7. gate: scripts/portability/owner_gate.py against the FROZEN list of new test ids
     evidence/portability/OWNER-CHECK/expected-new-test-ids.json (AUD-003)
 """
@@ -37,12 +39,46 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 EV = ROOT / "evidence" / "portability"
 BASE_COMMIT = "8e463b9"
-STAGES = ("PORT-00", "PORT-01", "PORT-02", "PORT-02a", "OWNER-CHECK")
+STAGES = ("PORT-00", "PORT-01", "PORT-02", "PORT-02a", "PORT-02b", "OWNER-CHECK")
 FROZEN = EV / "OWNER-CHECK" / "expected-new-test-ids.json"
 _NAME = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$")
 
 sys.path.insert(0, str(ROOT))
 from scripts.portability.owner_gate import JunitError, evaluate, statuses  # noqa: E402
+
+HOLD_MARK = "CPU_COMPATIBILITY_HOLD"
+
+
+def production_kernel_ids() -> list[str]:
+    """The production AVX-512 tests frozen by PORT-00 (held by the CPU contract off Tiger Lake)."""
+    b = json.loads((EV / "PORT-00" / "baseline-tests.json").read_text())["tests"]
+    return sorted(t for t, v in b.items() if HOLD_MARK in v.get("message", ""))
+
+
+def production_kernels(after: dict, msgs: dict) -> dict:
+    ids = production_kernel_ids()
+    per = {t: ("HELD" if HOLD_MARK in msgs.get(t, "") else after.get(t, "MISSING")) for t in ids}
+    return {"registered": len(ids), "pass": sum(v == "PASS" for v in per.values()),
+            "still_held": sum(v == "HELD" for v in per.values()),
+            "missing": sum(v == "MISSING" for v in per.values()),
+            "other": {t: v for t, v in per.items() if v not in ("PASS", "HELD")},
+            "per_test": per}
+
+
+def cargo_build(engine: Path, target: Path) -> dict:
+    """Separate cargo build with its own target dir; records what determines the binary."""
+    info = {"rustc": sh(["rustc", "-V"]).stdout.strip() if shutil.which("rustc") else None,
+            "cargo_lock_sha256": sha256(engine / "Cargo.lock") if (engine / "Cargo.lock").exists() else None,
+            "RUSTFLAGS": os.environ.get("RUSTFLAGS"), "CARGO_BUILD_TARGET": os.environ.get("CARGO_BUILD_TARGET"),
+            "target_dir": str(target)}
+    if not shutil.which("cargo"):
+        return {**info, "rc": None, "error": "cargo not found"}
+    env = dict(os.environ, CARGO_TARGET_DIR=str(target))
+    p = subprocess.run(["cargo", "build", "--release", "-q"], cwd=engine, env=env, capture_output=True,
+                       text=True, timeout=1800)
+    exe = target / "release" / "superopt-egraph"
+    return {**info, "rc": p.returncode, "stderr_tail": p.stderr.strip()[-300:],
+            "binary_sha256": sha256(exe) if exe.exists() else None}
 
 
 def sh(cmd, cwd=ROOT, **kw):
@@ -110,7 +146,7 @@ def execution_witness(work: Path) -> dict:
             "note": "rc -4 / SIGILL means the CPU or OS cannot execute AVX-512"}
 
 
-def run_pytest(cwd: Path, run_dir: Path, tag: str) -> tuple[dict, dict]:
+def run_pytest(cwd: Path, run_dir: Path, tag: str, msgs: dict | None = None) -> tuple[dict, dict]:
     junit = run_dir / f"{tag}.junit.xml"
     env = dict(os.environ, PYTHONPATH=str(cwd))
     try:
@@ -125,7 +161,7 @@ def run_pytest(cwd: Path, run_dir: Path, tag: str) -> tuple[dict, dict]:
     meta: dict = {"rc": rc, "tail": out.strip().splitlines()[-1:] if out else []}
     st: dict = {}
     try:
-        st = statuses(junit)
+        st = statuses(junit, msgs)
         meta.update(junit_ok=True, n_tests=len(st))
     except (OSError, JunitError, Exception) as e:  # noqa: BLE001 - any parse failure invalidates the run
         meta.update(junit_ok=False, junit_error=str(e)[:200], n_tests=0)
@@ -186,7 +222,9 @@ def main() -> int:
     with tempfile.TemporaryDirectory(prefix="superopt-exec-") as tmp:
         rep["execution_witness"] = execution_witness(Path(tmp))
 
-    rep["pytest_branch"], after = run_pytest(ROOT, run_dir, "branch")
+    msgs: dict = {}
+    rep["pytest_branch"], after = run_pytest(ROOT, run_dir, "branch", msgs)
+    rep["production_kernels"] = production_kernels(after, msgs)
     if a.skip_base_run:
         rep["delta"] = "NOT_TESTED"
     else:
@@ -197,13 +235,13 @@ def main() -> int:
             if r.returncode != 0:
                 rep["delta"] = {"status": "NOT_TESTED", "why": r.stderr.strip()[-300:]}
             else:
-                same_engine = sh(["git", "diff", "--quiet", BASE_COMMIT, "HEAD", "--", "engine/"]).returncode == 0
-                tgt = ROOT / "engine/egraph/target"
-                rep["engine_build_shared"] = bool(same_engine and tgt.exists())   # AUD-005
-                if rep["engine_build_shared"]:
-                    os.symlink(tgt, wt / "engine/egraph/target")
-                elif shutil.which("cargo") and (wt / "engine/egraph/Cargo.toml").exists():
-                    sh(["cargo", "build", "--release", "-q"], cwd=wt / "engine/egraph", timeout=1800)
+                # AUD-005: never share the branch's build; the base gets its own target dir
+                head_bin = ROOT / "engine/egraph/target/release/superopt-egraph"
+                b = cargo_build(wt / "engine/egraph", wt / "engine/egraph/target")
+                rep["engine_build"] = {"shared_target": False, "base_rc": b.get("rc"),
+                                       "base_binary_sha256": b.get("binary_sha256"),
+                                       "branch_binary_sha256": sha256(head_bin) if head_bin.exists() else None,
+                                       "base": b}
                 rep["pytest_base"], base = run_pytest(wt, run_dir, "baseline")
                 trans = [{"test": t, "from": s, "to": after.get(t, "MISSING")}
                          for t, s in base.items() if after.get(t) != s]
@@ -228,7 +266,8 @@ def finish(run_dir: Path, rep: dict, frozen: list[str]) -> int:
     files = sorted(p for p in run_dir.rglob("*") if p.is_file() and p.name != "SHA256SUMS")
     (run_dir / "SHA256SUMS").write_text(
         "".join(f"{sha256(p)}  {p.relative_to(run_dir)}\n" for p in files))
-    print(json.dumps({k: v["status"] for k, v in rep["gate"].items()}, indent=1))
+    print(json.dumps({k: v["status"] + ("" if v.get("required", True) else " (informational)")
+                      for k, v in rep["gate"].items()}, indent=1))
     print(f"\nevidence: {run_dir.relative_to(ROOT)}")
     return 0 if rep["verdict"] == "PASS" else 1
 

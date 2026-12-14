@@ -10,7 +10,7 @@ from pathlib import Path
 
 import pytest
 
-from scripts.portability.owner_gate import JunitError, evaluate, statuses
+from scripts.portability.owner_gate import INFORMATIONAL, REQUIRED, JunitError, evaluate, statuses
 
 ROOT = Path(__file__).resolve().parents[1]
 IDS = ["tests.test_a::t1", "tests.test_a::t2"]
@@ -21,6 +21,8 @@ def good():
         "committed_checksums": {"PORT-00": True, "PORT-01": True},
         "legacy_vs_new": {"legacy_require_cpu": "PASS", "new_evaluator": {"eligible": True}},
         "execution_witness": {"zmm_refs": 8, "rc": 0, "result_ok": True, "binary_sha256": "ab" * 32},
+        "production_kernels": {"registered": 71, "pass": 71, "still_held": 0, "missing": 0, "other": {}},
+        "engine_build": {"shared_target": False, "base_rc": 0, "base_binary_sha256": "cd" * 32},
         "pytest_branch": {"rc": 1, "junit_ok": True, "n_tests": 500},
         "pytest_base": {"rc": 1, "junit_ok": True, "n_tests": 498},
         "delta": {"existing_transitions": [], "new_tests": {i: "PASS" for i in IDS}},
@@ -52,10 +54,10 @@ def _mut(path, value):
     ("disagree", ("legacy_vs_new", "new_evaluator"), {"eligible": False}, "DISPATCH_AGREEMENT"),
     ("checksum_broken", ("committed_checksums", "PORT-01"), False, "EVIDENCE_INTEGRITY"),
     ("no_checksums", ("committed_checksums",), {}, "EVIDENCE_INTEGRITY"),
-    ("sigill_AUD004", ("execution_witness", "rc"), -4, "NATIVE_EXECUTION"),
-    ("scalar_fallback_no_zmm", ("execution_witness", "zmm_refs"), 0, "NATIVE_EXECUTION"),
-    ("wrong_result", ("execution_witness", "result_ok"), False, "NATIVE_EXECUTION"),
-    ("no_execution", ("execution_witness",), KeyError, "NATIVE_EXECUTION"),
+    ("sigill_AUD004", ("execution_witness", "rc"), -4, "ISA_EXECUTION"),
+    ("scalar_fallback_no_zmm", ("execution_witness", "zmm_refs"), 0, "ISA_EXECUTION"),
+    ("wrong_result", ("execution_witness", "result_ok"), False, "ISA_EXECUTION"),
+    ("no_execution", ("execution_witness",), KeyError, "ISA_EXECUTION"),
     ("pytest_interrupted_AUD006", ("pytest_branch", "rc"), 2, "PYTEST_RUNS"),
     ("pytest_internal", ("pytest_base", "rc"), 3, "PYTEST_RUNS"),
     ("pytest_no_tests", ("pytest_base", "rc"), 5, "PYTEST_RUNS"),
@@ -65,6 +67,13 @@ def _mut(path, value):
     ("extra_new_test", ("delta", "new_tests"), {**{i: "PASS" for i in IDS}, "tests.test_z::t": "PASS"}, "PREREGISTRATION"),
     ("new_test_skipped", ("delta", "new_tests"), {IDS[0]: "PASS", IDS[1]: "SKIP"}, "PREREGISTRATION"),
     ("no_delta", ("delta",), "NOT_TESTED", "REGRESSION"),
+    ("kernels_still_held", ("production_kernels", "still_held"), 71, "KERNEL_EXECUTION"),
+    ("kernels_none_pass", ("production_kernels", "pass"), 0, "KERNEL_EXECUTION"),
+    ("kernel_numeric_fail", ("production_kernels", "pass"), 70, "NUMERICAL_CORRECTNESS"),
+    ("no_kernel_witness", ("production_kernels",), KeyError, "KERNEL_EXECUTION"),
+    ("shared_rust_target_AUD005", ("engine_build", "shared_target"), True, "BUILD_INDEPENDENCE"),
+    ("base_build_failed", ("engine_build", "base_rc"), 101, "BUILD_INDEPENDENCE"),
+    ("no_build_record", ("engine_build",), KeyError, "BUILD_INDEPENDENCE"),
 ])
 def test_negative_control_never_passes(name, path, value, gate):
     r = _mut(path, value)
@@ -99,3 +108,27 @@ def test_frozen_id_list_matches_registered_files():
                      ["expected_new_tests"]["files"])
     mods = {"tests/" + i.split("::")[0].split(".")[-1] + ".py" for i in frozen["ids"]}
     assert mods == files
+
+
+def test_required_set_is_explicit_and_complete():
+    """One source of truth for the number of acceptance conditions (review of the 6-vs-7 slip)."""
+    g = evaluate(good(), IDS)
+    assert len(REQUIRED) == 10 and len(set(REQUIRED)) == 10
+    assert set(g) == set(REQUIRED) | set(INFORMATIONAL) | {"OWNER_ACCEPTANCE"}
+    assert g["OWNER_ACCEPTANCE"]["required"] == list(REQUIRED)
+    assert all(g[k]["status"] == "NOT_APPLICABLE" and g[k]["required"] is False for k in INFORMATIONAL)
+
+
+def test_production_kernel_list_is_the_frozen_baseline():
+    sys.path.insert(0, str(ROOT))
+    from scripts.portability.owner_native_check import production_kernel_ids
+    ids = production_kernel_ids()
+    assert len(ids) == 71 and all("::" in i for i in ids)
+
+
+def test_junit_messages_expose_cpu_hold(tmp_path):
+    x = tmp_path / "j.xml"
+    x.write_text('<testsuite><testcase classname="a" name="k"><failure message="RuntimeError: '
+                 'CPU_COMPATIBILITY_HOLD:model">tb</failure></testcase></testsuite>')
+    msgs = {}
+    assert statuses(x, msgs) == {"a::k": "FAIL"} and "CPU_COMPATIBILITY_HOLD" in msgs["a::k"]
