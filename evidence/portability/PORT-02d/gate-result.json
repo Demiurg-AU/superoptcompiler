@@ -102,6 +102,13 @@
   "failed_run": {
    "id": 49273814541,
    "cause": "numpy not installed in portability.yml (8 failures; 3 vacuous passes exposed)"
+  },
+  "passing_run": {
+   "id": 49274313881,
+   "commit": "4da9340",
+   "ubuntu-22.04": "131 passed",
+   "ubuntu-24.04": "131 passed",
+   "arm64": "107 passed, 3 deselected (131 - 10 x86 ISA-inventory - 11 x86 witness - 3 x86 probe)"
   }
  }
 }
