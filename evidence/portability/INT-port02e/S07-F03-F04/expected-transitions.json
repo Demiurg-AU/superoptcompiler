@@ -1,0 +1,74 @@
+{
+ "task": "INT step S07-F03/F04: honest numerical certificates (no PROVEN_BOUNDED without a derivation; explicit error kind)",
+ "preregistered_before": "the S07-F03/F04 code commit on integration/port02e",
+ "base": "integration/port02e @ 4deac52 (after TC-01)",
+ "root_cause": {
+  "S07-F03": "cross_platform.build_certified_transformer_block issues PROVEN_BOUNDED eps_layer*10 with no derivation",
+  "S07-F04": "eps_ulp is used as an absolute tolerance (max_abs <= eps) in universal_kernel/dispatch/cross_platform/cli",
+  "extra (master audit section 10)": "universal_kernel issues PROVEN_BOUNDED from ONE random sample; universal_dispatch._potential_contract claims PROVEN_BOUNDED before any build; at base 804f83d production code issued no PROVEN_BOUNDED at all"
+ },
+ "design": {
+  "contracts.py": [
+   "new mode EMPIRICALLY_BOUNDED, ordered below ESTIMATED_BOUNDED (PROVEN 3 > ESTIMATED 2 > EMPIRICAL 1): an empirical bound never satisfies an estimated or proven request",
+   "new field error_kind in {ulp, abs, rel}, default 'ulp' (the PORT-01 meaning of eps_ulp; the Lean-checked 19-contract domain is unchanged)",
+   "satisfies: kinds must match, except a bound of exactly 0 (exact agreement) which satisfies every kind",
+   "derivation/assumptions are carried with the certificate (not part of the order)"
+  ],
+  "derivations (absolute error of kernel vs scalar_reference, u = unit roundoff of dtype, gamma_n = n u/(1-n u), IEEE-754 round-to-nearest, no fast-math, FTZ/DAZ off, no overflow; input domain = the certification sampler's domain, recorded)": {
+   "any op with zero elements": "0 (nothing computed)",
+   "elementwise_add, elementwise_mul": "0: kernel and reference perform the same single correctly rounded operation on the same operands",
+   "fma (a*b+c)": "u(2S+P)+u^2 P with P=Ba*Bb, S=P+Bc (kernel may contract to FMA, reference rounds twice)",
+   "dot_product (length n)": "2 gamma_n n Ba Bb (Higham Thm 3.1, any summation order, with or without FMA, for kernel and reference)",
+   "matmul_2d (inner k)": "2 gamma_k k Ba Bb per entry",
+   "rope": "gamma_2 (|x0 c|+|x1 s|) for the kernel + reference error (float64 evaluation rounded to dtype) <= 2 Bx (gamma_2 + u(1+gamma_2_f64) + gamma_2_f64)",
+   "silu, fused_swiglu, softmax, rmsnorm": "no derivation (libm exp/expf accuracy not guaranteed; rmsnorm reference evaluated in float64 with a different scale order) -> EMPIRICALLY_BOUNDED only"
+  },
+  "certificate issuance": "PROVEN_BOUNDED (error_kind abs) only where a derivation exists AND the certification sample respects it (a violated proven bound raises PROVEN_BOUND_VIOLATED). When the derived bound b is <= the requested eps, the certificate states the requested eps (true, since error <= b <= eps) and records b; when b > eps the certificate states b and does not satisfy the request. Otherwise EMPIRICALLY_BOUNDED (abs, eps = the checked tolerance, sample size and seed recorded)",
+  "dispatch": "_potential_contract derives statically: PROVEN where a derivation exists, otherwise EMPIRICALLY_BOUNDED",
+  "composite transformer block": "layers requested EMPIRICALLY_BOUNDED abs; composite contract UNVERIFIED (no composition theorem)",
+  "cli select-backend": "new --contract option, default EMPIRICALLY_BOUNDED (abs); requests are absolute"
+ },
+ "test_changes": {
+  "rule": "requests in tests/test_stage05..07 compare absolute errors; they get error_kind='abs' spelled out. No assertion is removed or loosened.",
+  "files": [
+   "tests/test_stage05_universal_kernel.py",
+   "tests/test_stage06_universal_dispatch.py",
+   "tests/test_stage07_cross_platform.py",
+   "tests/test_int_tc01_toolchain.py"
+  ]
+ },
+ "new_tests": [
+  "tests.test_int_numeric_contracts::"
+ ],
+ "expected_new": {
+  "PROVEN issued only with a derivation": "matmul f64, dot f64, fma f32, rope f32, elementwise add (bound 0)",
+  "silu/softmax/rmsnorm/swiglu requested PROVEN": "refused (CONTRACT_NOT_SATISFIED / BackendRefused)",
+  "same ops requested EMPIRICALLY_BOUNDED": "satisfied; certificate EMPIRICALLY_BOUNDED with sample size",
+  "empirical never satisfies estimated/proven": "satisfies() false",
+  "kind mismatch": "abs bound does not satisfy an ulp or rel request (unless 0)",
+  "derived bound sound on adversarial inputs": "observed error <= derived bound on domain-edge inputs (dot/matmul/fma/rope)",
+  "composite block": "contract UNVERIFIED; block still builds and runs",
+  "order": "preorder (reflexive, transitive) on an extended domain with EMPIRICAL and the three kinds"
+ },
+ "expected_transitions": {
+  "REGRESSION (PASS -> FAIL), cause: the test demands PROVEN_BOUNDED where no derivation exists": [
+   "tests.test_stage05_universal_kernel::test_stage05_silu_float32_differential_against_scalar_reference",
+   "tests.test_stage06_universal_dispatch::test_stage06_transformer_layers_certified_on_avx512[2-rmsnorm]",
+   "tests.test_stage06_universal_dispatch::test_stage06_transformer_layers_certified_on_avx512[2-softmax]",
+   "tests.test_stage06_universal_dispatch::test_stage06_transformer_layers_certified_on_avx512[2-fused_swiglu]",
+   "tests.test_stage06_universal_dispatch::test_stage06_transformer_layers_certified_on_avx512[18-rmsnorm]",
+   "tests.test_stage06_universal_dispatch::test_stage06_transformer_layers_certified_on_avx512[18-softmax]",
+   "tests.test_stage06_universal_dispatch::test_stage06_transformer_layers_certified_on_avx512[18-fused_swiglu]",
+   "tests.test_stage06_universal_dispatch::test_stage06_transformer_layers_certified_on_avx512[130-rmsnorm]",
+   "tests.test_stage06_universal_dispatch::test_stage06_transformer_layers_certified_on_avx512[130-softmax]",
+   "tests.test_stage06_universal_dispatch::test_stage06_transformer_layers_certified_on_avx512[130-fused_swiglu]",
+   "tests.test_stage06_universal_dispatch::test_stage06_auto_dispatch_adapts_to_avx2_only_and_arm64_hardware"
+  ],
+  "REGRESSION (PASS -> FAIL), cause: the test compares against the composite PROVEN x10 bound, which is now UNVERIFIED (no eps)": [
+   "tests.test_stage07_cross_platform::test_stage07_composed_transformer_block_end_to_end_certified[16]",
+   "tests.test_stage07_cross_platform::test_stage07_composed_transformer_block_end_to_end_certified[130]"
+  ],
+  "unchanged (PASS)": "stage05 matmul (now with a real derivation), stage06 dims 0 and all rope, stage06 cli select-backend (default contract EMPIRICALLY_BOUNDED), stage07 cross compile, PORT-01 contract tests, Lean bridge domain"
+ },
+ "these failures are kept": "they mark claims the code cannot prove; they turn PASS again only with a real derivation (e.g. a libm accuracy proof) - an open obligation, not a test edit"
+}
