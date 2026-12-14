@@ -87,7 +87,7 @@ def _rejected(lines: list[str], march: str, workdir: Path) -> set[int]:
     for m in re.finditer(r":(\d+): Error", p.stderr):
         bad.add(int(m.group(1)) - 1)
     if p.returncode != 0 and not bad:
-        raise RuntimeError(f"ISA_INVENTORY_ASSEMBLER_FAILURE:{p.stderr[:200]}")
+        raise RuntimeError(f"ISA_INVENTORY_ASSEMBLER_FAILURE:{p.stderr[-400:]}")
     return bad
 
 
@@ -100,9 +100,11 @@ def _supported_extensions(workdir: Path) -> tuple[list[str], list[str]]:
     src.write_text("")
     ok, bad = [], []
     for x in GAS2LINUX:
-        p = subprocess.run(["as", "--64", f"-march=generic64+{x}", "-o", str(workdir / "e.o"), str(src)],
-                           capture_output=True, text=True)
-        (ok if p.returncode == 0 else bad).append(x)
+        # both the extension and its knock-out form must be known to this gas
+        good = all(subprocess.run(["as", "--64", f"-march={m}", "-o", str(workdir / "e.o"), str(src)],
+                                  capture_output=True, text=True).returncode == 0
+                   for m in (f"generic64+{x}", f"generic64+{x}+no{x}"))
+        (ok if good else bad).append(x)
     return ok, bad
 
 
