@@ -99,7 +99,9 @@ def test_exact_holds_when_the_manifest_is_for_another_version(tmp_path):
     (root / "DISTRIBUTION.json").write_text(json.dumps(d))
     tc = evaluate_toolchain_contract(root=root, mode=MODE_EXACT)
     assert tc["capabilities"]["cross_execute_aarch64"]["status"] == "HOLD"
-    assert "MANIFEST_NOT_VALID" in tc["tools"]["clang"]["reason"]          # digest matches, manifest does not
+    # the clang whose digest matches is rejected for the manifest version (another clang may be rejected first)
+    reasons = [r["reason"] for r in tc["tools"]["clang"].get("rejected") or []]
+    assert tc["tools"]["clang"]["status"] != "VERIFIED" and any("MANIFEST_NOT_VALID" in r for r in reasons), reasons
     assert evaluate_toolchain_contract(root=root, mode=MODE_COMPAT)["capabilities"]["cross_execute_aarch64"]["status"] == "READY"
 
 
@@ -109,9 +111,10 @@ def test_unknown_mode_is_refused(monkeypatch):
         evaluate_toolchain_contract()
 
 
-def _spec(op="dot_product", shape=(16,)):
-    return ComputeKernelSpec(name=f"c20_{op}", op=op, dtype="float64", shape=shape,
-                             contract=Contract("EMPIRICALLY_BOUNDED", eps_ulp=1e-9, reference="scalar_reference",
+def _spec(op="fma", shape=(64,)):
+    # fma float32: the non-libm cross path; the op other cross tests use, vectorized by clang 14 and 18 (CI)
+    return ComputeKernelSpec(name=f"c20_{op}", op=op, dtype="float32", shape=shape,
+                             contract=Contract("EMPIRICALLY_BOUNDED", eps_ulp=1e-5, reference="scalar_reference",
                                                error_kind="abs"))
 
 
