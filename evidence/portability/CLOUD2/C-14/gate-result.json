@@ -1,0 +1,13 @@
+{
+ "gate": "C-14 backend auto-selection safety",
+ "verdict": "PASS_SCOPED",
+ "full_suite": {"PASS": 855, "FAIL": 115, "ERROR": 16, "SKIP": 4, "transitions_vs_C-13": "14 NEW + 1 registered REGRESSION of the fca57ee frozen-list guard (addendum)", "unregistered": 0},
+ "fixed": {
+  "STALE_DLOPEN": "observed: a second build in the same directory certified the first library (346.5 > 0). Now (a) builds are content-addressed (source + flags + compiler sha256) and (b) run() loads through load_verified by digest. A test replaces the bytes at the same path after a first load: the new code runs",
+  "TOCTOU": "hash-then-dlopen replaced by a sealed memfd snapshot loaded by digest",
+  "ABI": "host LP64 little-endian required for eligibility; built library must be ELF64 LE with the host e_machine before execution (ELFCLASS32, foreign e_machine refused)",
+  "FALLBACK": "an eligible profile failing certification is recorded (CERTIFICATION_FAILED:<cause>) and the next one tried; none -> NO_CERTIFIED_UNIVERSAL_KERNEL with all causes; a forced backend is never replaced (BACKEND_NOT_CERTIFIABLE)"},
+ "re-asserted": ["OS_STATE_DISABLED never selected and refused when forced", "forced incompatible arch/ISA refused", "contract mismatch refused when forced", "unknown SUPEROPT_BACKEND refused", "selection independent of call order"],
+ "mutation_checks": {"M1 load by path": "caught by the digest test (added after the first mutation run showed M1 surviving: content-addressed directories alone hid it)", "M2 ELF check removed": "caught", "M3 forced backend falls back": "caught", "M4 failure not recorded": "caught"},
+ "status": "C-14: VERIFIED_DERIVED (this container; x86 AVX-512 host; ARM64 and AVX2-only paths via CI)"
+}

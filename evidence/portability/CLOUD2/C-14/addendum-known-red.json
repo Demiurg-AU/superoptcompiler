@@ -1,0 +1,7 @@
+{
+ "test": "tests.test_int_accept::test_frozen_list_is_consistent_with_this_checkout",
+ "status_on_this_branch": "FAIL by design until a new list is frozen at the end of phase II",
+ "reason": "the guard protects the OWNER-NATIVE-03 list frozen at fca57ee (C-13). Any test added on integration/cloud-completion-v2 makes the checkout differ from that list. The checkpoint fca57ee and its procedure are unchanged and still consistent there (CI green at fca57ee)",
+ "registered": "in the C-14 allow list as REGRESSION; it was not in the C-14 preregistration text (disclosed here)",
+ "resolution": "freeze OWNER-NATIVE-04 on this branch at its final commit (same mechanism as C-13), only when the owner decides a run on the v2 branch"
+}

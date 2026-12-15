@@ -1,0 +1,111 @@
+{
+ "before_counts": {
+  "ERROR": 16,
+  "FAIL": 114,
+  "PASS": 842,
+  "SKIP": 4
+ },
+ "after_counts": {
+  "ERROR": 16,
+  "FAIL": 115,
+  "PASS": 855,
+  "SKIP": 4
+ },
+ "transitions": [
+  {
+   "id": "tests.test_cloud2_dispatch_safety::test_backend_env_leftover_is_validated",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud2_dispatch_safety::test_certification_failure_falls_back_and_is_recorded",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud2_dispatch_safety::test_cpu_feature_disabled_by_os_is_never_selected",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud2_dispatch_safety::test_forced_backend_never_falls_back",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud2_dispatch_safety::test_forced_contract_mismatch_refused",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud2_dispatch_safety::test_forced_incompatible_backend_is_refused[avx512_generic]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud2_dispatch_safety::test_forced_incompatible_backend_is_refused[neon_generic]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud2_dispatch_safety::test_foreign_elf_is_never_executed",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud2_dispatch_safety::test_host_abi_is_lp64_little_endian",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud2_dispatch_safety::test_host_abi_mismatch_makes_every_profile_ineligible",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud2_dispatch_safety::test_library_is_loaded_by_digest_not_by_path",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud2_dispatch_safety::test_no_certified_kernel_is_an_explicit_refusal",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud2_dispatch_safety::test_second_build_in_same_dir_runs_its_own_code",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud2_dispatch_safety::test_selection_does_not_depend_on_call_order",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_int_accept::test_frozen_list_is_consistent_with_this_checkout",
+   "class": "REGRESSION",
+   "from": "PASS",
+   "to": "FAIL",
+   "from_cause": null,
+   "to_cause": "EXCEPTION:AssertionError",
+   "registered": true
+  }
+ ],
+ "unregistered": [],
+ "verdict": "PASS"
+}

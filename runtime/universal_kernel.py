@@ -308,12 +308,18 @@ class CompiledUniversalKernel:
     research: bool = False                              # RESEARCH mode: non-certifying
 
     def run(self, inputs: dict[str, np.ndarray]) -> np.ndarray:
-        actual = hashlib.sha256(Path(self.so_path).read_bytes()).hexdigest()      # C-09: tamper check before load
-        if actual != self.so_sha256:
-            raise RuntimeError(f"TOOLCHAIN_DRIFT:ARTIFACT_TAMPERED:{self.so_sha256}!={actual}")
+        # C-09 + C-14: load exactly the certified bytes (sealed memfd snapshot, by digest) - never the path again:
+        # no check-then-load race, and no stale library that an earlier run mapped at the same path
+        from runtime.verified_library import load_verified
+        try:
+            lib = load_verified(str(self.so_path), self.so_sha256)
+        except RuntimeError as e:
+            if "BACKEND_INTEGRITY_FAILURE" not in str(e):
+                raise
+            actual = hashlib.sha256(Path(self.so_path).read_bytes()).hexdigest()
+            raise RuntimeError(f"TOOLCHAIN_DRIFT:ARTIFACT_TAMPERED:{self.so_sha256}!={actual}") from None
         dt = np.dtype(self.spec.dtype)
         c_ptr = ctypes.POINTER({"uint64": ctypes.c_uint64, "float32": ctypes.c_float, "float64": ctypes.c_double}[self.spec.dtype])
-        lib = ctypes.CDLL(str(self.so_path))
         fn = getattr(lib, self.symbol)
         fn.restype = None
 
@@ -351,6 +357,24 @@ class CompiledUniversalKernel:
             return out
         raise ValueError(f"UNSUPPORTED_COMPUTE_OP:{self.spec.op}")
 
+_HOST_E_MACHINE = {"x86_64": 62, "aarch64": 183, "riscv64": 243}
+
+
+def elf_matches_host(path) -> tuple[bool, str]:
+    """C-14: ELF64, little-endian, e_machine of this host (read from the header, nothing executed)."""
+    import platform
+    h = Path(path).read_bytes()[:20]
+    if len(h) < 20 or h[:4] != b"\x7fELF":
+        return False, "NOT_ELF"
+    if h[4] != 2:
+        return False, f"ELFCLASS{32 if h[4] == 1 else h[4]}"
+    if h[5] != 1:
+        return False, "BIG_ENDIAN"
+    mach = int.from_bytes(h[18:20], "little")
+    want = _HOST_E_MACHINE.get(platform.machine())
+    return (mach == want), f"E_MACHINE:{mach}!={want}" if mach != want else "OK"
+
+
 def compile_and_certify_kernel(spec: ComputeKernelSpec, out_dir: Path, *, profile: str = "avx512_generic", seed: int = 202605,
                                hw=None) -> CompiledUniversalKernel:
     mode = toolchain_mode()
@@ -358,13 +382,17 @@ def compile_and_certify_kernel(spec: ComputeKernelSpec, out_dir: Path, *, profil
     clang_info = tc["tools"]["clang"]
     if clang_info["status"] != STATUS_VERIFIED:
         raise RuntimeError(f"TOOLCHAIN_NOT_READY:{clang_info['reason']}")
-    out_dir = Path(out_dir)
-    out_dir.mkdir(parents=True, exist_ok=True)
     symbol = f"superopt_{spec.op}_{profile}"
+    source = emit_portable_c_kernel(spec, symbol=symbol)
+    flags = _target_flags_for_profile(profile)
+    # C-14: content-addressed build directory (source + flags + compiler identity): a later build with other
+    # source never overwrites an earlier certified artifact; the file name stays (generator contracts match it)
+    key = hashlib.sha256("\0".join([source, *flags, clang_info.get("sha256") or ""]).encode()).hexdigest()[:16]
+    out_dir = Path(out_dir) / key
+    out_dir.mkdir(parents=True, exist_ok=True)
     c_file = out_dir / f"{symbol}.c"
     so_file = out_dir / f"{symbol}.so"
-    c_file.write_text(emit_portable_c_kernel(spec, symbol=symbol), encoding="utf-8")
-    flags = _target_flags_for_profile(profile)
+    c_file.write_text(source, encoding="utf-8")
     subprocess.run([clang_info["resolved_path"], *flags, "-fPIC", "-shared", str(c_file), "-lm", "-o", str(so_file)], check=True, capture_output=True, text=True)
     isa_markers: list[str] = []
     objdump_info = tc["tools"]["llvm-objdump"]
@@ -396,6 +424,10 @@ def compile_and_certify_kernel(spec: ComputeKernelSpec, out_dir: Path, *, profil
             inputs = {"a": rng.uniform(-2.0, 2.0, size=(n,)).astype(dt), "b": rng.uniform(0.2, 2.0, size=(n,)).astype(dt), "c": rng.uniform(-2.0, 2.0, size=(n,)).astype(dt)}
     ref_out = reference_execute(spec, inputs)
     so_sha = hashlib.sha256(so_file.read_bytes()).hexdigest()
+    abi_ok, abi_why = elf_matches_host(so_file)                      # C-14: never execute a foreign ABI
+    if not abi_ok:
+        from runtime.hw.dispatch import BackendRefused
+        raise BackendRefused(f"ABI_MISMATCH:{profile}:{abi_why}")
     # INT S07-F05: never execute code the host cannot run (SIGILL); refuse safely instead
     from runtime.hw.dispatch import BackendRefused
     from runtime.universal_dispatch import host_can_execute

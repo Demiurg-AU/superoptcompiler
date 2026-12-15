@@ -61,6 +61,20 @@ def host_can_execute(profile: str, hw: HardwareProfile | None = None) -> tuple[b
     return not reasons, tuple(reasons)
 
 
+def host_abi() -> tuple[bool, str]:
+    """C-14: the universal kernels assume LP64 little-endian (size_t n passed in a 64-bit register)."""
+    import ctypes
+    import sys as _sys
+    why = []
+    if ctypes.sizeof(ctypes.c_void_p) != 8:
+        why.append(f"POINTER_{ctypes.sizeof(ctypes.c_void_p) * 8}")
+    if ctypes.sizeof(ctypes.c_size_t) != 8:
+        why.append(f"SIZE_T_{ctypes.sizeof(ctypes.c_size_t) * 8}")
+    if _sys.byteorder != "little":
+        why.append("BIG_ENDIAN")
+    return not why, ";".join(why) or "LP64_LE"
+
+
 def best_host_profile(hw: HardwareProfile | None = None) -> str:
     """INT S07-F05: the profile tests should expect on this machine (UNIVERSAL_PREFERENCE order)."""
     hw = hw if hw is not None else discover()
@@ -92,6 +106,9 @@ def evaluate_profile_eligibility(
         if disabled:
             reasons.append("OS_STATE_DISABLED:" + ",".join(sorted(disabled)))
 
+    abi_ok, abi_why = host_abi()
+    if not abi_ok:
+        reasons.append(f"ABI_MISMATCH:{abi_why}")
     cand_contract = _potential_contract(spec, profile)
     ok_c, why_c = satisfies(cand_contract, spec.contract)
     if not ok_c:
@@ -144,22 +161,37 @@ def select_and_build_universal_kernel(
     candidates = [forced] if forced else list(UNIVERSAL_PREFERENCE)
     decisions = [evaluate_profile_eligibility(p, profile_hw, spec, toolchain=tc) for p in candidates]
 
-    winner: str | None = None
-    for d in decisions:
-        if d.eligible:
-            winner = d.kernel
-            break
-
-    if winner is None:
+    if not any(d.eligible for d in decisions):
         if forced:
             raise BackendRefused(f"BACKEND_NOT_ELIGIBLE:{forced}:" + ";".join(decisions[0].reasons))
         raise BackendRefused("NO_ELIGIBLE_UNIVERSAL_KERNEL:SAFE_REFUSAL")
+    if compile_binary and out_dir is None:
+        raise ValueError("OUT_DIR_REQUIRED_WHEN_COMPILE_BINARY_TRUE")
 
+    # C-14: an eligible profile that fails certification is recorded and the next eligible one is tried
+    # (never for a forced backend); no certified kernel at all -> explicit refusal with every cause
+    winner: str | None = None
     compiled: CompiledUniversalKernel | None = None
-    if compile_binary:
-        if out_dir is None:
-            raise ValueError("OUT_DIR_REQUIRED_WHEN_COMPILE_BINARY_TRUE")
-        compiled = compile_and_certify_kernel(spec, out_dir, profile=winner, hw=profile_hw)
+    failures: list[str] = []
+    for i, d in enumerate(decisions):
+        if not d.eligible:
+            continue
+        if not compile_binary:
+            winner = d.kernel
+            break
+        try:
+            compiled = compile_and_certify_kernel(spec, out_dir,
+                                                  profile=d.kernel, hw=profile_hw)
+            winner = d.kernel
+            break
+        except (AssertionError, ValueError, BackendRefused, RuntimeError, OSError) as e:
+            cause = f"CERTIFICATION_FAILED:{type(e).__name__}:{str(e)[:200]}"
+            decisions[i] = Decision(d.kernel, False, tuple(d.reasons) + (cause,))
+            failures.append(f"{d.kernel}:{cause}")
+            if forced:
+                raise BackendRefused(f"BACKEND_NOT_CERTIFIABLE:{forced}:{cause}") from e
+    if winner is None:
+        raise BackendRefused("NO_CERTIFIED_UNIVERSAL_KERNEL:" + " | ".join(failures))
 
     return AutoDispatchResult(
         selected_profile=winner,
