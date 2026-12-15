@@ -1,0 +1,10 @@
+{
+ "what": "C-28 tests assumed every x86 runner can execute avx512_generic",
+ "found_by": "Portability CI run 49643417042 (commit 8feb4b3): both x86 runners -> 10 native-cell cells NOT_TESTED for avx512_generic and the injected-refusal fallback test failed; the same tests passed on runners with AVX-512 (runs 49638700753, 49643465448). Also on that run: the known gdb 'Couldn't write extended state status' witness flake",
+ "classification": "TEST DEFECT (assumption about the runner), not a code defect: the matrix tool refused safely (NOT_TESTED, never a PASS)",
+ "fix": "test_native_cells_on_this_host: NATIVE_EXECUTED+PASS required exactly when host_can_execute(profile) is true, otherwise NOT_TESTED with HOST_CANNOT_EXECUTE and no status; test_fallback_records_the_refused_profile injects the refusal at the first profile this host really uses. Test ids unchanged (v4 guard intact)",
+ "negative_control": "simulated host without AVX-512 (pytest plugin replacing host_can_execute for avx512*): 11/11 selected tests PASS with safe refusal",
+ "mutant": {
+  "native_cell ignores the host gate (simulated no-AVX-512 host)": "caught (1 failed)"
+ }
+}

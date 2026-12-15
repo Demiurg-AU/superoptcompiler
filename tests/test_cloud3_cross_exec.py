@@ -30,7 +30,14 @@ def test_native_cells_on_this_host(tmp_path, op, dtype):
         for p in cm.native_profiles():
             c = cm.native_cell(op, dtype, n, p, tmp_path / f"{p}-{n}")
             assert c["arch"] == platform.machine()
-            assert c["class"] == "NATIVE_EXECUTED" and c["status"] == "PASS", c
+            # C-30: the x86 profile list is fixed; a runner without that ISA (CI runner models vary) must refuse
+            # safely, never run or pass. The gate is judged independently of the cell.
+            from runtime.hw.discovery import discover
+            from runtime.universal_dispatch import host_can_execute
+            if host_can_execute(p, discover())[0]:
+                assert c["class"] == "NATIVE_EXECUTED" and c["status"] == "PASS", c
+            else:
+                assert c["class"] == "NOT_TESTED" and c["reason"].startswith("HOST_CANNOT_EXECUTE:") and "status" not in c, c
 
 
 def test_native_profiles_cover_the_vector_unit():
@@ -88,6 +95,12 @@ def test_fallback_records_the_refused_profile(tmp_path, monkeypatch):
     import runtime.universal_dispatch as ud
     real = ud.compile_and_certify_kernel
     first = cm.native_profiles()[-1] if platform.machine() != "x86_64" else None
+    if first is None:
+        # C-30: refuse the first profile THIS host would really use (CI runner models vary; without AVX-512 the
+        # dispatcher never reaches avx512_generic, so injecting there would test nothing)
+        from runtime.hw.discovery import discover
+        from runtime.universal_dispatch import host_can_execute
+        first = next(p for p in ud.UNIVERSAL_PREFERENCE if host_can_execute(p, discover())[0])
 
     def flaky(spec, out_dir, *a, **k):
         if k.get("profile") == (first or ud.UNIVERSAL_PREFERENCE[0]):

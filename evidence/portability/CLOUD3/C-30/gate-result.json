@@ -45,7 +45,14 @@
   "integration/cloud-completion-v2": "7d9dcfc",
   "status": "all unchanged (git ls-remote)"
  },
- "ci": "main CI + Portability CI on the final SHA: see final report (run after this commit)",
+ "ci": {
+  "6b5a4d9": {
+   "main": "49643465522 success",
+   "portability": "49643465448 success (arm64, x86 22.04, x86 24.04)"
+  },
+  "8feb4b3": "49643417042 failure: runner without AVX-512 (test defect, ci-runner-variation.json) + gdb XSAVE flake",
+  "final": "see report"
+ },
  "open_obligations": "open-obligations.json",
  "status_change": {
   "what": "mutation summary in this gate (commit 8feb4b3)",
