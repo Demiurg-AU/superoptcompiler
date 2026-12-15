@@ -1,0 +1,90 @@
+{
+ "before_counts": {
+  "ERROR": 16,
+  "FAIL": 117,
+  "PASS": 824,
+  "SKIP": 4
+ },
+ "after_counts": {
+  "ERROR": 16,
+  "FAIL": 115,
+  "PASS": 835,
+  "SKIP": 4
+ },
+ "transitions": [
+  {
+   "id": "tests.test_cloud_composite_block::test_block_error_within_the_certified_bound[130]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud_composite_block::test_block_error_within_the_certified_bound[16]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud_composite_block::test_bound_matches_an_independent_recomputation[130]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud_composite_block::test_bound_matches_an_independent_recomputation[16]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud_composite_block::test_domain_limit_gives_unverified",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud_composite_block::test_missing_characterization_gives_unverified",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud_composite_block::test_numpy_simd_mismatch_gives_unverified",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud_composite_block::test_silu_derivative_below_one_plus_inv_e",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud_composite_block::test_softmax_inf_norm_lipschitz_is_half",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_stage07_cross_platform::test_stage07_composed_transformer_block_end_to_end_certified[130]",
+   "class": "FIX",
+   "from": "FAIL",
+   "to": "PASS",
+   "from_cause": "EXCEPTION:TypeError",
+   "to_cause": null,
+   "registered": true
+  },
+  {
+   "id": "tests.test_stage07_cross_platform::test_stage07_composed_transformer_block_end_to_end_certified[16]",
+   "class": "FIX",
+   "from": "FAIL",
+   "to": "PASS",
+   "from_cause": "EXCEPTION:TypeError",
+   "to_cause": null,
+   "registered": true
+  }
+ ],
+ "unregistered": [],
+ "verdict": "PASS"
+}

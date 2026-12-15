@@ -371,6 +371,7 @@ class ComposedTransformerBlock:
     selected_profiles: dict[str, str]
     layer_artifacts: dict[str, AutoDispatchResult]
     composite_contract: Contract
+    composite_derivation: dict | None = None            # C-12: stage table of E_{i+1} <= eps_k + delta_r + L E_i
 
     def run(self, inputs: dict[str, np.ndarray]) -> np.ndarray:
         """Execute RMSNorm -> RoPE -> Softmax -> Fused SwiGLU using certified native kernels."""
@@ -398,6 +399,7 @@ class ComposedTransformerBlock:
             "dtype": self.dtype,
             "selected_profiles": dict(self.selected_profiles),
             "composite_contract": asdict(self.composite_contract),
+            "composite_derivation": self.composite_derivation,
             "layer_sha256": {k: v.compiled.so_sha256 for k, v in self.layer_artifacts.items() if v.compiled},
             "toolchain_mode": sorted({v.compiled.toolchain_mode for v in self.layer_artifacts.values() if v.compiled}),
         }
@@ -427,9 +429,14 @@ def build_certified_transformer_block(
         layers[op] = res
         profiles[op] = res.selected_profile
 
-    # INT S07-F03: no composition theorem (error amplification through softmax/rmsnorm not derived) -> UNVERIFIED.
-    # The former 'eps_layer * 10' PROVEN_BOUNDED had no derivation.
-    composite_contract = Contract("UNVERIFIED")
+    # C-12: composition theorem E_{i+1} <= eps_k + delta_r + L E_i (runtime/numeric_bounds.composite_block_bound).
+    # UNVERIFIED when a premise is missing (dtype, characterization of this machine, exp domain).
+    composite_contract, derivation = Contract("UNVERIFIED"), None
+    if dtype == "float32":
+        derivation = composite_block_derivation(dim)
+        if derivation.get("status") == "PROVEN":
+            composite_contract = Contract("PROVEN_BOUNDED", eps_ulp=derivation["eps"], reference="scalar_reference",
+                                          error_kind="abs")
 
     return ComposedTransformerBlock(
         dim=dim,
@@ -437,4 +444,28 @@ def build_certified_transformer_block(
         selected_profiles=profiles,
         layer_artifacts=layers,
         composite_contract=composite_contract,
+        composite_derivation=derivation,
     )
+
+
+def composite_block_derivation(dim: int) -> dict:
+    """C-12: the block bound on THIS machine (characterizations keyed by glibc/libm/CPU FMA/numpy + numpy SIMD)."""
+    import math
+    from fractions import Fraction as Fr
+
+    from runtime import numeric_bounds as nb
+    from runtime import numeric_characterization as ch
+    g = ch.load("expf_rel_wide")
+    m = ch.load("np_expf32_rel_wide")
+    if g is None or m is None:
+        return {"status": "UNVERIFIED", "reason": "WIDE_EXP_CHARACTERIZATION_MISSING_FOR_THIS_MACHINE"}
+    from runtime.numeric_characterization.run_wide import numpy_simd
+    if m.get("numpy_simd") != numpy_simd():
+        return {"status": "UNVERIFIED", "reason": "NUMPY_SIMD_DISPATCH_DIFFERS_FROM_CHARACTERIZATION"}
+    r = nb.composite_block_bound(dim, Fr(str(g["max_rel_error"])), Fr(str(m["max_rel_error"])))
+    out = {"status": r["status"], "reason": r.get("reason"),
+           "stages": {k: {kk: float(vv) for kk, vv in v.items()} for k, v in r.get("stages", {}).items()}}
+    if r["status"] == "PROVEN":
+        out.update(eps=math.nextafter(float(r["bound"]), math.inf), domain=r["domain"], theorem=r["theorem"],
+                   assumptions=r["assumptions"], rho_expf=g["max_rel_error"], rho_np_expf32=m["max_rel_error"])
+    return out

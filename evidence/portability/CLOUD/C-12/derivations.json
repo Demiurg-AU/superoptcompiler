@@ -1,0 +1,243 @@
+{
+ "16": {
+  "status": "PROVEN",
+  "reason": null,
+  "stages": {
+   "rmsnorm": {
+    "E": 7.152557542911008e-07,
+    "H": 6.000000715255754
+   },
+   "rope": {
+    "eps_k": 1.0115292702702055e-06,
+    "delta_r": 5.057645767273798e-07,
+    "L": 1.4142200842940806,
+    "E": 2.528822900122972e-06,
+    "H": 8.485322528822808
+   },
+   "softmax": {
+    "eps_k": 3.0959492693228917e-06,
+    "delta_r": 5.960646587432647e-08,
+    "L": 0.5,
+    "E": 4.419967185258704e-06,
+    "P": 1.0000030959492694,
+    "tmax": 16.970645057645616
+   },
+   "gate": {
+    "E": 4.104521026581917e-05,
+    "H": 8.485349304717094
+   },
+   "swiglu": {
+    "eps_k": 3.0345976805402996e-06,
+    "delta_r": 4.982459468747289e-06,
+    "L": 2.05182,
+    "E": 9.223444047690068e-05
+   }
+  },
+  "eps": 9.223444047690069e-05,
+  "domain": {
+   "x": [
+    -2,
+    2
+   ],
+   "|w|<=": 1.5,
+   "|c|+|s|<=": 1.4142200842940806,
+   "|c|,|s|<=": 1,
+   "|up|<=": 1.5
+  },
+  "theorem": "E_{i+1} <= eps_k(k vs exact) + delta_r(r vs exact) + L_f E_i per stage; gate by the product rule",
+  "assumptions": [
+   "IEEE-754 binary32/64 round to nearest, no fast-math",
+   "glibc expf of this machine (exhaustive on [-64,64])",
+   "numpy float32 exp of this machine and SIMD dispatch (exhaustive on [-64,64])",
+   "A-expl: numpy float64 exp rel error <= 2^-40",
+   "sqrt correctly rounded"
+  ],
+  "rho_expf": 5.960463944632053e-08,
+  "rho_np_expf32": 2.1264182072228764e-07
+ },
+ "64": {
+  "status": "PROVEN",
+  "reason": null,
+  "stages": {
+   "rmsnorm": {
+    "E": 1.4305115725310517e-06,
+    "H": 12.000001430511572
+   },
+   "rope": {
+    "eps_k": 2.0230585405404215e-06,
+    "delta_r": 1.0115291534547652e-06,
+    "L": 1.4142200842940806,
+    "E": 5.057645890683709e-06,
+    "H": 16.970645057645704
+   },
+   "softmax": {
+    "eps_k": 7.980080949645387e-06,
+    "delta_r": 5.96064712033973e-08,
+    "L": 0.5,
+    "E": 1.0568510366190637e-05,
+    "P": 1.0000079800809496,
+    "tmax": 33.94129011529141
+   },
+   "gate": {
+    "E": 0.00018643519915037337,
+    "H": 16.97078149630438
+   },
+   "swiglu": {
+    "eps_k": 6.0692250037381964e-06,
+    "delta_r": 9.964967607320226e-06,
+    "L": 2.05182,
+    "E": 0.0003985656629317775
+   }
+  },
+  "eps": 0.00039856566293177754,
+  "domain": {
+   "x": [
+    -2,
+    2
+   ],
+   "|w|<=": 1.5,
+   "|c|+|s|<=": 1.4142200842940806,
+   "|c|,|s|<=": 1,
+   "|up|<=": 1.5
+  },
+  "theorem": "E_{i+1} <= eps_k(k vs exact) + delta_r(r vs exact) + L_f E_i per stage; gate by the product rule",
+  "assumptions": [
+   "IEEE-754 binary32/64 round to nearest, no fast-math",
+   "glibc expf of this machine (exhaustive on [-64,64])",
+   "numpy float32 exp of this machine and SIMD dispatch (exhaustive on [-64,64])",
+   "A-expl: numpy float64 exp rel error <= 2^-40",
+   "sqrt correctly rounded"
+  ],
+  "rho_expf": 5.960463944632053e-08,
+  "rho_np_expf32": 2.1264182072228764e-07
+ },
+ "130": {
+  "status": "PROVEN",
+  "reason": null,
+  "stages": {
+   "rmsnorm": {
+    "E": 2.0387928007188447e-06,
+    "H": 17.102633415279872
+   },
+   "rope": {
+    "eps_k": 2.8833020393264176e-06,
+    "delta_r": 1.4416508531755832e-06,
+    "L": 1.4142200842940806,
+    "E": 7.20825461899277e-06,
+    "H": 24.1868905535099
+   },
+   "softmax": {
+    "eps_k": 1.3634607466281062e-05,
+    "delta_r": 5.96064785308697e-08,
+    "L": 0.5,
+    "E": 1.7298341254308316e-05,
+    "P": 1.0000136346074662,
+    "tmax": 48.3737811070198
+   },
+   "gate": {
+    "E": 0.00042848478093063865,
+    "H": 24.187221773939104
+   },
+   "swiglu": {
+    "eps_k": 8.650025409455622e-06,
+    "delta_r": 1.4202344278656828e-05,
+    "L": 2.05182,
+    "E": 0.0009020260128972155
+   }
+  },
+  "eps": 0.0009020260128972156,
+  "domain": {
+   "x": [
+    -2,
+    2
+   ],
+   "|w|<=": 1.5,
+   "|c|+|s|<=": 1.4142200842940806,
+   "|c|,|s|<=": 1,
+   "|up|<=": 1.5
+  },
+  "theorem": "E_{i+1} <= eps_k(k vs exact) + delta_r(r vs exact) + L_f E_i per stage; gate by the product rule",
+  "assumptions": [
+   "IEEE-754 binary32/64 round to nearest, no fast-math",
+   "glibc expf of this machine (exhaustive on [-64,64])",
+   "numpy float32 exp of this machine and SIMD dispatch (exhaustive on [-64,64])",
+   "A-expl: numpy float64 exp rel error <= 2^-40",
+   "sqrt correctly rounded"
+  ],
+  "rho_expf": 5.960463944632053e-08,
+  "rho_np_expf32": 2.1264182072228764e-07
+ },
+ "200": {
+  "status": "PROVEN",
+  "reason": null,
+  "stages": {
+   "rmsnorm": {
+    "E": 2.5288114040552267e-06,
+    "H": 21.21320596440783
+   },
+   "rope": {
+    "eps_k": 3.5762960318837845e-06,
+    "delta_r": 1.7881478094394076e-06,
+    "L": 1.4142200842940806,
+    "E": 8.940739718330007e-06,
+    "H": 30.00014550342857
+   },
+   "softmax": {
+    "eps_k": 1.9193138738577085e-05,
+    "delta_r": 5.960648630243134e-08,
+    "L": 0.5,
+    "E": 2.372311508404452e-05,
+    "P": 1.0000191931387385,
+    "tmax": 60.00029100685714
+   },
+   "gate": {
+    "E": 0.000724214180310665,
+    "H": 30.000723088565735
+   },
+   "swiglu": {
+    "eps_k": 1.0729095695386782e-05,
+    "delta_r": 1.7615937948340412e-05,
+    "L": 2.05182,
+    "E": 0.0015143021730887557
+   }
+  },
+  "eps": 0.001514302173088756,
+  "domain": {
+   "x": [
+    -2,
+    2
+   ],
+   "|w|<=": 1.5,
+   "|c|+|s|<=": 1.4142200842940806,
+   "|c|,|s|<=": 1,
+   "|up|<=": 1.5
+  },
+  "theorem": "E_{i+1} <= eps_k(k vs exact) + delta_r(r vs exact) + L_f E_i per stage; gate by the product rule",
+  "assumptions": [
+   "IEEE-754 binary32/64 round to nearest, no fast-math",
+   "glibc expf of this machine (exhaustive on [-64,64])",
+   "numpy float32 exp of this machine and SIMD dispatch (exhaustive on [-64,64])",
+   "A-expl: numpy float64 exp rel error <= 2^-40",
+   "sqrt correctly rounded"
+  ],
+  "rho_expf": 5.960463944632053e-08,
+  "rho_np_expf32": 2.1264182072228764e-07
+ },
+ "256": {
+  "status": "UNVERIFIED",
+  "reason": "softmax argument range 67.9 beyond characterized exp domain",
+  "stages": {
+   "rmsnorm": {
+    "E": 2.8610236566529036e-06,
+    "H": 24.000002861023656
+   },
+   "rope": {
+    "eps_k": 4.0461170810809295e-06,
+    "delta_r": 2.0230583069095735e-06,
+    "L": 1.4142200842940806,
+    "E": 1.0115292504869532e-05,
+    "H": 33.941290115292134
+   }
+  }
+ }
+}

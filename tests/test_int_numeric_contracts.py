@@ -171,7 +171,12 @@ def test_dispatch_refuses_proven_rmsnorm_and_accepts_empirical(tmp_path):
     assert r.compiled.certified_contract.mode == "EMPIRICALLY_BOUNDED"
 
 
-def test_composite_block_is_unverified_but_runs(tmp_path):
+def test_composite_block_is_unverified_but_runs(tmp_path, monkeypatch):
+    # C-12 (registered): the composition theorem certifies the block on a characterized machine; the premise
+    # "no derivation available" is now explicit (wide exp characterizations absent -> UNVERIFIED).
+    from runtime import numeric_characterization as ch
+    real = ch.load
+    monkeypatch.setattr(ch, "load", lambda kind, **m: None if kind.endswith("_wide") else real(kind, **m))
     block = build_certified_transformer_block(dim=16, out_dir=tmp_path, dtype="float32")
     assert block.composite_contract.mode == "UNVERIFIED"
     cert = block.to_certificate()

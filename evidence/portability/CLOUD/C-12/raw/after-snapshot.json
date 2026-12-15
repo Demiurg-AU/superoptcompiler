@@ -1,0 +1,4042 @@
+{
+ "counts": {
+  "ERROR": 16,
+  "FAIL": 115,
+  "PASS": 835,
+  "SKIP": 4
+ },
+ "env": {
+  "PATH": "/root/.claude/rm-guard/676a9d4e2190af33cb27804ab892b695/refuse:/home/claude/.npm-global/bin:/nix/var/nix/profiles/default/bin:/root/.local/bin:/root/.cargo/bin:/usr/local/go/bin:/opt/node22/bin:/opt/maven/bin:/opt/gradle/bin:/opt/rbenv/bin:/root/.bun/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+  "dirty": true,
+  "head": "90b57a5c037a0c2a9907c8036b0fda2e32b7ae1e",
+  "machine": "x86_64",
+  "numpy": "2.5.3",
+  "pytest": "9.1.1",
+  "python": "3.13.18",
+  "tools": {
+   "clang": "/usr/bin/clang",
+   "clang-18": "/usr/bin/clang-18",
+   "gcc": "/usr/bin/gcc",
+   "gdb": "/usr/bin/gdb",
+   "llc-22": null,
+   "mlir-opt": null,
+   "qemu-aarch64": "/usr/bin/qemu-aarch64",
+   "z3": "/usr/local/bin/z3"
+  }
+ },
+ "rc": 1,
+ "seconds": 291.0,
+ "tests": {
+  "tests.test_a12_batch.BatchContract::test_batch_hits": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_a12_batch.BatchContract::test_bounded": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_a12_batch.BatchContract::test_corrupt_cached_native": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_a12_batch.BatchContract::test_miss_atomic": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_a12_batch.BatchContract::test_output_conflict": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_a12_batch.BatchContract::test_post_context_drift": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_a12_batch.BatchContract::test_pre_context_drift": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_a12_batch.BatchContract::test_single_api_unchanged": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_a12_context_hash.ContextHash::test_asset_tamper": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_a12_context_hash.ContextHash::test_context_drift_source_and_z3": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_a12_context_hash.ContextHash::test_digest_identity_and_coverage": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_a12_context_hash.ContextHash::test_identical_z3_copies_remain_independent": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_a12_context_hash.ContextHash::test_invalid_workers_rejected": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_a12_context_hash.ContextHash::test_large_first_order_and_result_mapping": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_a12_context_hash.ContextHash::test_missing_tool_and_invalid_inventory": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_a12_context_hash.ContextHash::test_persistent_manifest_change_during_scan": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_a12_context_hash.ContextHash::test_phased_unified_digest_and_coverage": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_a12_context_hash.ContextHash::test_tool_same_size_and_mtime_tamper": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_a12_integration.A12Integration::test_cross_terms": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_a12_integration.A12Integration::test_frozen_bytes": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_a12_integration.A12Integration::test_modular_differential": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_a12_integration.A12Integration::test_nonpoly_and_other_widths": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_a12_integration.A12Integration::test_width_isolation": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_a12_scalar_session.SessionContract::test_artifact_mismatch_rejected": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_a12_scalar_session.SessionContract::test_bounded_and_no_cross_session": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_a12_scalar_session.SessionContract::test_capacity_bytes": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_a12_scalar_session.SessionContract::test_context_changed_during_compile": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_a12_scalar_session.SessionContract::test_context_changed_during_hit": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_a12_scalar_session.SessionContract::test_context_drift": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_a12_scalar_session.SessionContract::test_context_failure_and_existing_output": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_a12_scalar_session.SessionContract::test_contract_misses": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_a12_scalar_session.SessionContract::test_exact_reuse_and_original_mutation": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_a12_scalar_session.SessionContract::test_incomplete_final_proof_not_cached": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_a12_scalar_session.SessionContract::test_noncacheable_fallback": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_a12_scalar_session.SessionContract::test_wrong_report_contract": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_alive_gate::test_duplicate_summary": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_alive_gate::test_empty_output": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_alive_gate::test_invalid_transformation": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_alive_gate::test_missing_error_count": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_alive_gate::test_multiple_transformations": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_alive_gate::test_negative_with_missing_errors": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_alive_gate::test_nonzero_error_count": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_alive_gate::test_nonzero_exit_code": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_alive_gate::test_supported_error_formats[0 Alive2 errors]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_alive_gate::test_supported_error_formats[0 errors transformations]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_alive_gate::test_supported_error_formats[0 errors]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_alive_gate::test_unproven_transformation": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_alive_gate::test_valid_transformation": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_alive_gate::test_zero_transformations": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_array_v012::test_alias_rejected": {
+   "cause": "LLVM22_TOOL_MISSING",
+   "domain": "ENV_MISSING",
+   "status": "ERROR"
+  },
+  "tests.test_array_v012::test_array_dag": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_array_v012::test_invalid_dtype": {
+   "cause": "LLVM22_TOOL_MISSING",
+   "domain": "ENV_MISSING",
+   "status": "ERROR"
+  },
+  "tests.test_array_v012::test_length_mismatch": {
+   "cause": "LLVM22_TOOL_MISSING",
+   "domain": "ENV_MISSING",
+   "status": "ERROR"
+  },
+  "tests.test_array_v012::test_loop_emission": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_array_v012::test_native_array[0]": {
+   "cause": "LLVM22_TOOL_MISSING",
+   "domain": "ENV_MISSING",
+   "status": "ERROR"
+  },
+  "tests.test_array_v012::test_native_array[17]": {
+   "cause": "LLVM22_TOOL_MISSING",
+   "domain": "ENV_MISSING",
+   "status": "ERROR"
+  },
+  "tests.test_array_v012::test_native_array[1]": {
+   "cause": "LLVM22_TOOL_MISSING",
+   "domain": "ENV_MISSING",
+   "status": "ERROR"
+  },
+  "tests.test_array_v012::test_native_array[257]": {
+   "cause": "LLVM22_TOOL_MISSING",
+   "domain": "ENV_MISSING",
+   "status": "ERROR"
+  },
+  "tests.test_array_v012::test_native_array[4096]": {
+   "cause": "LLVM22_TOOL_MISSING",
+   "domain": "ENV_MISSING",
+   "status": "ERROR"
+  },
+  "tests.test_array_v012::test_native_array[7]": {
+   "cause": "LLVM22_TOOL_MISSING",
+   "domain": "ENV_MISSING",
+   "status": "ERROR"
+  },
+  "tests.test_array_v012::test_native_array[8]": {
+   "cause": "LLVM22_TOOL_MISSING",
+   "domain": "ENV_MISSING",
+   "status": "ERROR"
+  },
+  "tests.test_array_v012::test_noncontiguous_rejected": {
+   "cause": "LLVM22_TOOL_MISSING",
+   "domain": "ENV_MISSING",
+   "status": "ERROR"
+  },
+  "tests.test_array_v012::test_readonly_output": {
+   "cause": "LLVM22_TOOL_MISSING",
+   "domain": "ENV_MISSING",
+   "status": "ERROR"
+  },
+  "tests.test_auto_gemm_optc_v032::test_cli_optimize_c_auto_gemm_execution": {
+   "cause": "CPU_CONTRACT_TIGERLAKE_ONLY",
+   "domain": "CPU_CONTRACT",
+   "status": "FAIL"
+  },
+  "tests.test_auto_gemm_optc_v032::test_detect_c_gemm_2d_variants": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_avx512_fusion_v024::test_avx512_partition_and_fused_pipeline": {
+   "cause": "LLVM22_TOOL_MISSING",
+   "domain": "ENV_MISSING",
+   "status": "FAIL"
+  },
+  "tests.test_buffer_contract_v0181::test_changed_metadata[uint32]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_buffer_contract_v0181::test_changed_metadata[uint64]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_buffer_contract_v0181::test_changed_output[uint32]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_buffer_contract_v0181::test_changed_output[uint64]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_buffer_contract_v0181::test_foreign[uint32]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_buffer_contract_v0181::test_foreign[uint64]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_buffer_contract_v0181::test_forged_extent[False-uint32]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_buffer_contract_v0181::test_forged_extent[False-uint64]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_buffer_contract_v0181::test_forged_extent[True-uint32]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_buffer_contract_v0181::test_forged_extent[True-uint64]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_buffer_contract_v0181::test_non_array_output": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_buffer_contract_v0181::test_owned_view[0-uint32]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_buffer_contract_v0181::test_owned_view[0-uint64]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_buffer_contract_v0181::test_owned_view[1-uint32]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_buffer_contract_v0181::test_owned_view[1-uint64]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_buffer_contract_v0181::test_owned_view[17-uint32]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_buffer_contract_v0181::test_owned_view[17-uint64]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_buffer_contract_v0181::test_owner_shrunk_after_view[uint32]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_buffer_contract_v0181::test_owner_shrunk_after_view[uint64]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_build_info_v0183::test_assets_tampering[0]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_build_info_v0183::test_assets_tampering[1]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_build_info_v0183::test_assets_tampering[2]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_build_info_v0183::test_assets_tampering[3]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_build_info_v0183::test_assets_valid": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_build_info_v0183::test_dispatch_rejects_tampered_policy": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_build_info_v0183::test_dispatch_rejects_unproven_entries": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_build_info_v0183::test_fresh_baseline_dispatch": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_build_info_v0183::test_version_mismatch": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_cache_blocked_gemm_v031::test_cache_blocked_gemm_execution_with_tails": {
+   "cause": "CPU_CONTRACT_TIGERLAKE_ONLY",
+   "domain": "CPU_CONTRACT",
+   "status": "FAIL"
+  },
+  "tests.test_cache_blocked_gemm_v031::test_cache_blocked_gemm_proof_and_prefetch_mlir": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_cache_blocked_gemm_v031::test_cli_optimize_gemm_cache_tile": {
+   "cause": "CPU_CONTRACT_TIGERLAKE_ONLY",
+   "domain": "CPU_CONTRACT",
+   "status": "FAIL"
+  },
+  "tests.test_cli_optimize_c_v029::test_cli_optimize_c_end_to_end_with_c_client": {
+   "cause": "ENV_CHECK_FAILED:ALIVE_TV_MISSING",
+   "domain": "ENV_MISSING",
+   "status": "FAIL"
+  },
+  "tests.test_cli_v014::test_array_compile": {
+   "cause": "CPU_CONTRACT_TIGERLAKE_ONLY",
+   "domain": "CPU_CONTRACT",
+   "status": "FAIL"
+  },
+  "tests.test_cli_v014::test_cli_version": {
+   "cause": "CLI_EXIT_3_UNSPECIFIED",
+   "domain": "COMPILER_DEFECT",
+   "status": "FAIL"
+  },
+  "tests.test_cli_v014::test_dispatch[0]": {
+   "cause": "CPU_CONTRACT_TIGERLAKE_ONLY",
+   "domain": "CPU_CONTRACT",
+   "status": "FAIL"
+  },
+  "tests.test_cli_v014::test_dispatch[1024]": {
+   "cause": "CPU_CONTRACT_TIGERLAKE_ONLY",
+   "domain": "CPU_CONTRACT",
+   "status": "FAIL"
+  },
+  "tests.test_cli_v014::test_dispatch[1048576]": {
+   "cause": "CPU_CONTRACT_TIGERLAKE_ONLY",
+   "domain": "CPU_CONTRACT",
+   "status": "FAIL"
+  },
+  "tests.test_cli_v014::test_dispatch[12345]": {
+   "cause": "CPU_CONTRACT_TIGERLAKE_ONLY",
+   "domain": "CPU_CONTRACT",
+   "status": "FAIL"
+  },
+  "tests.test_cli_v014::test_dispatch[16384]": {
+   "cause": "CPU_CONTRACT_TIGERLAKE_ONLY",
+   "domain": "CPU_CONTRACT",
+   "status": "FAIL"
+  },
+  "tests.test_cli_v014::test_dispatch[17]": {
+   "cause": "CPU_CONTRACT_TIGERLAKE_ONLY",
+   "domain": "CPU_CONTRACT",
+   "status": "FAIL"
+  },
+  "tests.test_cli_v014::test_dispatch[262144]": {
+   "cause": "CPU_CONTRACT_TIGERLAKE_ONLY",
+   "domain": "CPU_CONTRACT",
+   "status": "FAIL"
+  },
+  "tests.test_cli_v014::test_dispatch[4194304]": {
+   "cause": "CPU_CONTRACT_TIGERLAKE_ONLY",
+   "domain": "CPU_CONTRACT",
+   "status": "FAIL"
+  },
+  "tests.test_cli_v014::test_invalid_dispatch": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_cli_v014::test_multivar_compile": {
+   "cause": "CPU_CONTRACT_TIGERLAKE_ONLY",
+   "domain": "CPU_CONTRACT",
+   "status": "FAIL"
+  },
+  "tests.test_cli_v014::test_output_overwrite_rejected": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_cli_v014::test_runtime_execution": {
+   "cause": "CPU_CONTRACT_TIGERLAKE_ONLY",
+   "domain": "CPU_CONTRACT",
+   "status": "FAIL"
+  },
+  "tests.test_cli_v014::test_scalar_compile": {
+   "cause": "CPU_CONTRACT_TIGERLAKE_ONLY",
+   "domain": "CPU_CONTRACT",
+   "status": "FAIL"
+  },
+  "tests.test_cloud_composite_block::test_block_error_within_the_certified_bound[130]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_cloud_composite_block::test_block_error_within_the_certified_bound[16]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_cloud_composite_block::test_bound_matches_an_independent_recomputation[130]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_cloud_composite_block::test_bound_matches_an_independent_recomputation[16]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_cloud_composite_block::test_domain_limit_gives_unverified": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_cloud_composite_block::test_missing_characterization_gives_unverified": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_cloud_composite_block::test_numpy_simd_mismatch_gives_unverified": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_cloud_composite_block::test_silu_derivative_below_one_plus_inv_e": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_cloud_composite_block::test_softmax_inf_norm_lipschitz_is_half": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_cloud_cross_platform::test_host_characterization_never_bounds_a_target_run": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_cloud_cross_platform::test_native_arm64_execution_or_explicit_host_mismatch[dot_product-float64-shape1]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_cloud_cross_platform::test_native_arm64_execution_or_explicit_host_mismatch[fma-float32-shape0]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_cloud_cross_platform::test_native_arm64_execution_or_explicit_host_mismatch[matmul_2d-float64-shape2]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_cloud_cross_platform::test_native_arm64_execution_or_explicit_host_mismatch[rmsnorm-float32-shape4]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_cloud_cross_platform::test_native_arm64_execution_or_explicit_host_mismatch[rope-float32-shape3]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_cloud_cross_platform::test_native_universal_dispatch_on_this_host[dot_product-float64-shape1]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_cloud_cross_platform::test_native_universal_dispatch_on_this_host[fma-float32-shape0]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_cloud_cross_platform::test_native_universal_dispatch_on_this_host[matmul_2d-float64-shape2]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_cloud_cross_platform::test_native_universal_dispatch_on_this_host[rmsnorm-float32-shape4]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_cloud_cross_platform::test_native_universal_dispatch_on_this_host[rope-float32-shape3]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_cloud_cross_platform::test_qemu_result_is_never_labelled_native": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_cloud_cross_platform::test_rmsnorm_executes_under_qemu_with_target_libm[130-aarch64_neon]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_cloud_cross_platform::test_rmsnorm_executes_under_qemu_with_target_libm[130-riscv64_rvv]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_cloud_cross_platform::test_rmsnorm_executes_under_qemu_with_target_libm[18-aarch64_neon]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_cloud_cross_platform::test_rmsnorm_executes_under_qemu_with_target_libm[18-riscv64_rvv]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_cloud_cross_platform::test_rmsnorm_executes_under_qemu_with_target_libm[2-aarch64_neon]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_cloud_cross_platform::test_rmsnorm_executes_under_qemu_with_target_libm[2-riscv64_rvv]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_cloud_cross_platform::test_softmax_needs_a_target_characterization[aarch64_neon]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_cloud_cross_platform::test_softmax_needs_a_target_characterization[riscv64_rvv]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_cloud_cross_platform::test_sysroot_missing_abstains": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_cloud_cross_platform::test_wrong_hosted_result_is_rejected": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_cloud_cross_platform::test_x86_fallback_chain_selects_and_runs": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_cloud_f10_counterexamples::test_counterexample_executes_but_does_not_compute[aux]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_cloud_f10_counterexamples::test_counterexample_executes_but_does_not_compute[overwritten]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_cloud_f10_counterexamples::test_counterexample_executes_but_does_not_compute[scratch]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_cloud_f10_counterexamples::test_counterexample_executes_but_does_not_compute[unused]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_cloud_f10_counterexamples::test_counterexample_executes_but_does_not_compute[zero]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_cloud_f10_counterexamples::test_perturbation_was_really_applied[aux]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_cloud_f10_counterexamples::test_perturbation_was_really_applied[overwritten]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_cloud_f10_counterexamples::test_perturbation_was_really_applied[scratch]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_cloud_f10_counterexamples::test_perturbation_was_really_applied[unused]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_cloud_f10_counterexamples::test_positive_control_still_computes": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_cloud_f10_counterexamples::test_store_not_reaching_output_is_not_output_store[overwritten]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_cloud_f10_counterexamples::test_store_not_reaching_output_is_not_output_store[scratch]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_cloud_f10_counterexamples::test_zero_idiom_is_never_a_computation_instance": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_cloud_f11_links::test_assertion_in_other_file_is_causal[test_helper_equal]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_cloud_f11_links::test_assertion_in_other_file_is_causal[test_helper_testing_assert]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_cloud_f11_links::test_evidence_has_no_absolute_paths": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_cloud_f11_links::test_helper_registry_recorded_with_hash": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_cloud_f11_links::test_rule_requires_linked_failed_check": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_cloud_f11_links::test_rule_requires_registered_line_and_assertion": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_cloud_f11_links::test_unlinked_numeric_failure_is_never_m_pass[test_copy_compare]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_cloud_f11_links::test_unlinked_numeric_failure_is_never_m_pass[test_unrelated_numeric]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_cloud_f13_hardening::test_asan_ubsan_over_all_universal_kernels": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_cloud_f13_hardening::test_concurrent_registration_and_resolution": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_cloud_f13_hardening::test_every_dtype_exact_extent[bf16]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_cloud_f13_hardening::test_every_dtype_exact_extent[float16]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_cloud_f13_hardening::test_every_dtype_exact_extent[float32]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_cloud_f13_hardening::test_every_dtype_exact_extent[float64]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_cloud_f13_hardening::test_every_dtype_exact_extent[int16]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_cloud_f13_hardening::test_every_dtype_exact_extent[int32]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_cloud_f13_hardening::test_every_dtype_exact_extent[int64]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_cloud_f13_hardening::test_every_dtype_exact_extent[int8]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_cloud_f13_hardening::test_every_dtype_exact_extent[uint16]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_cloud_f13_hardening::test_every_dtype_exact_extent[uint8]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_cloud_f13_hardening::test_malformed_descriptor": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_cloud_f13_hardening::test_negative_and_nonstandard_strides[col_step3]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_cloud_f13_hardening::test_negative_and_nonstandard_strides[rev1d]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_cloud_f13_hardening::test_negative_and_nonstandard_strides[rev2d_step]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_cloud_f13_hardening::test_negative_and_nonstandard_strides[transpose]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_cloud_f13_hardening::test_negative_stride_running_below_the_owner_is_rejected": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_cloud_f13_hardening::test_registered_view_never_escapes_its_base": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_cloud_f13_hardening::test_size_overflow_cannot_wrap": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_cloud_f13_hardening::test_zero_size_is_explicit": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_cloud_f16_frontend_contracts::test_all_axes_present": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_cloud_f16_frontend_contracts::test_axis_condition_not_total_elements": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_cloud_f16_frontend_contracts::test_contracts_are_not_stale": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_cloud_f16_frontend_contracts::test_degenerate_size_never_required": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_cloud_f16_frontend_contracts::test_derive_guard_and_unresolved": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_cloud_f16_frontend_contracts::test_derive_scalar_ir_is_compiler_dependent": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_cloud_f16_frontend_contracts::test_every_avx512_builder_has_a_contract": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_cloud_f16_frontend_contracts::test_frozen_file_is_json_with_count": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_cloud_f16_frontend_contracts::test_gemm_needs_both_axes": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_cloud_f16_frontend_contracts::test_guarded_or_unresolved_never_required[gemm_packed8x16.so]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_cloud_f16_frontend_contracts::test_guarded_or_unresolved_never_required[paged_kv.so]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_cloud_f16_frontend_contracts::test_guarded_or_unresolved_never_required[pool2d_max.so]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_cloud_f16_frontend_contracts::test_guarded_or_unresolved_never_required[tree_attn.so]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_cloud_f16_frontend_contracts::test_missing_descriptors_not_evaluable": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_cloud_f16_frontend_contracts::test_required_but_not_executed_fails": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_cloud_f16_frontend_contracts::test_scalar_ir_never_promises_vector_isa[hadamard_fwht_f64.so]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_cloud_f16_frontend_contracts::test_scalar_ir_never_promises_vector_isa[mxfp4_gemm_f32.so]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_cloud_f16_frontend_contracts::test_scalar_ir_never_promises_vector_isa[rope_4d_f64.so]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_cloud_f16_frontend_contracts::test_symbol_mismatch_gives_no_contract": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_cloud_ids::test_no_duplicate_ids": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_cloud_ids::test_stable_ids_of_f14b_present": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_cloud_numeric_proofs::test_analytic_bound_holds_on_adversarial_inputs[130-rmsnorm]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_cloud_numeric_proofs::test_analytic_bound_holds_on_adversarial_inputs[130-softmax]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_cloud_numeric_proofs::test_analytic_bound_holds_on_adversarial_inputs[18-rmsnorm]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_cloud_numeric_proofs::test_analytic_bound_holds_on_adversarial_inputs[18-softmax]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_cloud_numeric_proofs::test_analytic_bound_holds_on_adversarial_inputs[2-rmsnorm]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_cloud_numeric_proofs::test_analytic_bound_holds_on_adversarial_inputs[2-softmax]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_cloud_numeric_proofs::test_certificate_is_proven_only_with_a_matching_characterization[fused_swiglu-130]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_cloud_numeric_proofs::test_certificate_is_proven_only_with_a_matching_characterization[rmsnorm-18]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_cloud_numeric_proofs::test_certificate_is_proven_only_with_a_matching_characterization[silu-131]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_cloud_numeric_proofs::test_certificate_is_proven_only_with_a_matching_characterization[softmax-130]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_cloud_numeric_proofs::test_exhaustive_proof_is_bound_to_the_kernel_binary": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_cloud_numeric_proofs::test_other_machine_gets_no_proof": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_cloud_numeric_proofs::test_rmsnorm_bound_contains_every_error_source[130]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_cloud_numeric_proofs::test_rmsnorm_bound_contains_every_error_source[18]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_cloud_numeric_proofs::test_rmsnorm_bound_contains_every_error_source[2]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_cloud_numeric_proofs::test_rmsnorm_bound_values[130-False]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_cloud_numeric_proofs::test_rmsnorm_bound_values[18-True]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_cloud_numeric_proofs::test_rmsnorm_bound_values[2-True]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_cloud_numeric_proofs::test_rmsnorm_bound_values[64-False]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_cloud_numeric_proofs::test_softmax_bound_contains_every_error_source[130]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_cloud_numeric_proofs::test_softmax_bound_contains_every_error_source[18]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_cloud_numeric_proofs::test_softmax_bound_contains_every_error_source[2]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_cloud_numeric_proofs::test_softmax_bound_values[130-True]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_cloud_numeric_proofs::test_softmax_bound_values[18-True]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_cloud_numeric_proofs::test_softmax_bound_values[2-True]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_cloud_numeric_proofs::test_stored_characterizations_for_this_machine_are_loadable": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_cloud_numeric_proofs::test_stored_exhaustive_maximum_reproduces_on_a_subrange": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_cloud_numeric_proofs::test_z3_confirms_the_relative_factors[130]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_cloud_numeric_proofs::test_z3_confirms_the_relative_factors[18]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_cloud_numeric_proofs::test_z3_confirms_the_relative_factors[2]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_cloud_numeric_proofs::test_z3_refutes_a_too_small_factor": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_cloud_rmsnorm_f64acc::test_bound_includes_the_reference_term": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_cloud_rmsnorm_f64acc::test_bound_is_derived_and_z3_confirms_the_factor[1024]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_cloud_rmsnorm_f64acc::test_bound_is_derived_and_z3_confirms_the_factor[130]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_cloud_rmsnorm_f64acc::test_bound_is_derived_and_z3_confirms_the_factor[18]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_cloud_rmsnorm_f64acc::test_bound_is_derived_and_z3_confirms_the_factor[1]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_cloud_rmsnorm_f64acc::test_bound_is_derived_and_z3_confirms_the_factor[2]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_cloud_rmsnorm_f64acc::test_bound_is_derived_and_z3_confirms_the_factor[64]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_cloud_rmsnorm_f64acc::test_kernel_accumulates_in_binary64_with_reference_eps": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_cloud_rmsnorm_f64acc::test_new_kernel_meets_the_contract_on_the_counterexample[130-avx2_generic]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_cloud_rmsnorm_f64acc::test_new_kernel_meets_the_contract_on_the_counterexample[130-avx512_generic]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_cloud_rmsnorm_f64acc::test_new_kernel_meets_the_contract_on_the_counterexample[130-scalar_c]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_cloud_rmsnorm_f64acc::test_new_kernel_meets_the_contract_on_the_counterexample[64-avx2_generic]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_cloud_rmsnorm_f64acc::test_new_kernel_meets_the_contract_on_the_counterexample[64-avx512_generic]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_cloud_rmsnorm_f64acc::test_new_kernel_meets_the_contract_on_the_counterexample[64-scalar_c]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_cloud_rmsnorm_f64acc::test_old_float32_accumulation_really_violated_1e5[130]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_cloud_rmsnorm_f64acc::test_old_float32_accumulation_really_violated_1e5[64]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_cloud_rmsnorm_f64acc::test_random_inputs_within_bound[130]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_cloud_rmsnorm_f64acc::test_random_inputs_within_bound[18]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_cloud_rmsnorm_f64acc::test_random_inputs_within_bound[2]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_cloud_rmsnorm_f64acc::test_random_inputs_within_bound[64]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_cloud_rmsnorm_f64acc::test_z3_rejects_a_too_small_factor": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_cloud_solver_policy::test_false_bound_is_refuted": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_cloud_solver_policy::test_fresh_processes_use_identical_resources": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_cloud_solver_policy::test_identical_runs_identical_status_and_query": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_cloud_solver_policy::test_independent_checker_distinguishes_unknown_from_refutation": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_cloud_solver_policy::test_resource_limit_is_retried_once_then_abstains": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_cloud_solver_policy::test_sat_is_fail_with_model": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_cloud_solver_policy::test_unknown_like_statuses_abstain_never_pass": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_cloud_solver_policy::test_unsat_and_sat_are_kept_apart": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_cloud_solver_validation::test_lean_proofs_use_standard_axioms_only": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_cloud_solver_validation::test_lying_model_is_rejected": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_cloud_solver_validation::test_pr031_pr032_inventory": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_cloud_solver_validation::test_recheck_disagreement_is_disputed": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_cloud_solver_validation::test_record_is_bound_to_its_exact_query": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_cloud_solver_validation::test_repository_queries_validate": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_cloud_solver_validation::test_sat_model_is_substituted_into_every_assertion": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_cloud_solver_validation::test_unproven_axioms_are_detected": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_cloud_solver_validation::test_unsat_is_rechecked_in_a_fresh_process_and_proof_bound": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_cloud_toolchain_tamper::test_corrupted_manifest_is_drift": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_cloud_toolchain_tamper::test_cross_gcc_that_cannot_link_libm_is_unfit": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_cloud_toolchain_tamper::test_cross_tools_are_in_the_contract_with_identity_and_fitness": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_cloud_toolchain_tamper::test_exact_mode_without_manifest_entries_holds_cross_execution": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_cloud_toolchain_tamper::test_hosted_path_obeys_the_capability": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_cloud_toolchain_tamper::test_hosted_run_records_tool_provenance": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_cloud_toolchain_tamper::test_incompatible_manifest_version_is_drift": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_cloud_toolchain_tamper::test_missing_manifest_is_env_missing": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_cloud_toolchain_tamper::test_qemu_that_runs_nothing_is_unfit": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_cloud_toolchain_tamper::test_ready_capability_records_sysroot_and_qemu_provenance": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_cloud_toolchain_tamper::test_swapped_valid_library_is_refused": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_cloud_toolchain_tamper::test_sysroot_missing_is_visible_in_the_contract": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_cloud_toolchain_tamper::test_tampered_library_is_never_executed": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_contract_v095::test_idempotent_contract": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_contract_v095::test_literal_newline_rejected": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_contract_v095::test_noundef_contract": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_contract_v095::test_real_line_breaks": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_contract_v095::test_wrong_target_rejected": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_core::test_equivalence[(x + 0) * 1-x]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_core::test_equivalence[x & x-x]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_core::test_equivalence[x * 0-0]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_core::test_equivalence[x * 1-x]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_core::test_equivalence[x + 0-x]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_core::test_equivalence[x + 5-5 + x]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_core::test_equivalence[x - x-0]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_core::test_equivalence[x ^ x-0]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_core::test_native": {
+   "cause": "LLVM22_TOOL_MISSING",
+   "domain": "ENV_MISSING",
+   "status": "FAIL"
+  },
+  "tests.test_core::test_optimizer": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_core::test_reject_incorrect[x & 1-x]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_core::test_reject_incorrect[x * 2-x]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_core::test_reject_incorrect[x + 1-x]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_core::test_reject_incorrect[x - 1-x + 1]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_core::test_unsupported": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_cpu_routes_v0182::test_compile_program_cpu_hold[baseline-array]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_cpu_routes_v0182::test_compile_program_cpu_hold[baseline-scalar]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_cpu_routes_v0182::test_compile_program_cpu_hold[baseline-vector]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_cpu_routes_v0182::test_compile_program_cpu_hold[verified-array]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_cpu_routes_v0182::test_compile_program_cpu_hold[verified-scalar]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_cpu_routes_v0182::test_compile_program_cpu_hold[verified-vector]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_cpu_routes_v0182::test_direct_codegen_cpu_hold[array]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_cpu_routes_v0182::test_direct_codegen_cpu_hold[scalar]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_cpu_routes_v0182::test_direct_codegen_cpu_hold[vector]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_cpu_routes_v0182::test_direct_loader_cpu_hold[array]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_cpu_routes_v0182::test_direct_loader_cpu_hold[vector]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_cpu_routes_v0182::test_dispatch_cpu_hold": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_defined_contract::test_defined_input_equivalence": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_defined_contract::test_defined_input_negative": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_defined_contract::test_emitter_declares_defined_input": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_eclass_ilp_extractor::test_rust_egg_saturation_to_z3_ilp_cse_bridge": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_eclass_ilp_extractor::test_tensat_eclass_ilp_chooses_cheaper_fused_alternative_and_shares_cse": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_eclass_ilp_extractor::test_tensat_eclass_ilp_rejects_cyclic_rewrite_loops": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_eclass_ilp_extractor::test_tensat_eclass_ilp_unsat_on_pure_cycle": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_gemm_and_c_extractor_v028::test_c_source_extractor_end_to_end": {
+   "cause": "LLVM22_TOOL_MISSING",
+   "domain": "ENV_MISSING",
+   "status": "FAIL"
+  },
+  "tests.test_gemm_and_c_extractor_v028::test_gemm_avx512_register_tiled[shape0]": {
+   "cause": "CPU_CONTRACT_TIGERLAKE_ONLY",
+   "domain": "CPU_CONTRACT",
+   "status": "FAIL"
+  },
+  "tests.test_gemm_and_c_extractor_v028::test_gemm_avx512_register_tiled[shape1]": {
+   "cause": "CPU_CONTRACT_TIGERLAKE_ONLY",
+   "domain": "CPU_CONTRACT",
+   "status": "FAIL"
+  },
+  "tests.test_gemm_and_c_extractor_v028::test_gemm_avx512_register_tiled[shape2]": {
+   "cause": "CPU_CONTRACT_TIGERLAKE_ONLY",
+   "domain": "CPU_CONTRACT",
+   "status": "FAIL"
+  },
+  "tests.test_gemm_and_c_extractor_v028::test_gemm_avx512_register_tiled[shape3]": {
+   "cause": "CPU_CONTRACT_TIGERLAKE_ONLY",
+   "domain": "CPU_CONTRACT",
+   "status": "FAIL"
+  },
+  "tests.test_gemm_and_c_extractor_v028::test_gemm_avx512_register_tiled[shape4]": {
+   "cause": "CPU_CONTRACT_TIGERLAKE_ONLY",
+   "domain": "CPU_CONTRACT",
+   "status": "FAIL"
+  },
+  "tests.test_installer_cpu_v0182::test_archive_bad_paths[../escape]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_installer_cpu_v0182::test_archive_bad_paths[/absolute]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_installer_cpu_v0182::test_archive_bad_paths[a/../escape]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_installer_cpu_v0182::test_archive_bad_paths[a//b]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_installer_cpu_v0182::test_archive_bad_paths[a\\\\b]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_installer_cpu_v0182::test_archive_bad_paths[a\\nb]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_installer_cpu_v0182::test_archive_limits[MAX_FILE_BYTES-2-ARCHIVE_FILE_SIZE_LIMIT]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_installer_cpu_v0182::test_archive_limits[MAX_MANIFEST-2-PACKAGE_MANIFEST_TOO_LARGE]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_installer_cpu_v0182::test_archive_limits[MAX_MEMBERS-2-ARCHIVE_MEMBER_LIMIT]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_installer_cpu_v0182::test_archive_limits[MAX_TAR_BYTES-1024-TAR_EXPANSION_LIMIT]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_installer_cpu_v0182::test_archive_symlink_rejected": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_installer_cpu_v0182::test_bad_internal_manifest[0000000000000000000000000000000000000000000000000000000000000000  ./superoptc\\n]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_installer_cpu_v0182::test_bad_internal_manifest[]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_installer_cpu_v0182::test_bad_internal_manifest[manifest2]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_installer_cpu_v0182::test_compressed_size_limit": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_installer_cpu_v0182::test_cpu_affinity": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_installer_cpu_v0182::test_cpu_failure_precedes_extraction": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_installer_cpu_v0182::test_cpu_missing_isa[avx2]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_installer_cpu_v0182::test_cpu_missing_isa[avx512_vnni]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_installer_cpu_v0182::test_cpu_missing_isa[avx512f]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_installer_cpu_v0182::test_cpu_missing_isa[avx]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_installer_cpu_v0182::test_cpu_one_bad_core": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_installer_cpu_v0182::test_cpu_platform[kwargs0]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_installer_cpu_v0182::test_cpu_platform[kwargs1]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_installer_cpu_v0182::test_cpu_supported": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_installer_cpu_v0182::test_cpu_wrong_model[kwargs0]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_installer_cpu_v0182::test_cpu_wrong_model[kwargs1]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_installer_cpu_v0182::test_cpu_wrong_model[kwargs2]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_installer_cpu_v0182::test_cpuinfo_reject[-CPUINFO_EMPTY]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_installer_cpu_v0182::test_cpuinfo_reject[flags : avx2-PROCESSOR_ID_MISSING]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_installer_cpu_v0182::test_cpuinfo_reject[processor: 0\\nprocessor: 1-MALFORMED_CPUINFO]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_installer_cpu_v0182::test_cpuinfo_reject[text3-PROCESSOR_ID_INVALID]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_installer_cpu_v0182::test_cpuinfo_unavailable": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_installer_cpu_v0182::test_dangling_destination_symlink": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_installer_cpu_v0182::test_duplicate_normalized_path": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_installer_cpu_v0182::test_existing_destination": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_installer_cpu_v0182::test_forbidden_member_type[1]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_installer_cpu_v0182::test_forbidden_member_type[3]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_installer_cpu_v0182::test_forbidden_member_type[4]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_installer_cpu_v0182::test_forbidden_member_type[6]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_installer_cpu_v0182::test_forbidden_member_type[S]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_installer_cpu_v0182::test_forbidden_symlink[.venv/bin/python3-../../toolchain/alive-tv]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_installer_cpu_v0182::test_forbidden_symlink[.venv/bin/python3-/usr/bin/sh]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_installer_cpu_v0182::test_forbidden_symlink[.venv/lib64-../../tmp]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_installer_cpu_v0182::test_forbidden_symlink[unsafe-link-/tmp]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_installer_cpu_v0182::test_gnu_long_name_and_valid_venv_links": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_installer_cpu_v0182::test_gnu_tar_command_compatible": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_installer_cpu_v0182::test_implicit_tree_limit": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_installer_cpu_v0182::test_missing_internal_manifest": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_installer_cpu_v0182::test_multiple_manifest_records": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_installer_cpu_v0182::test_pax_rejected": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_installer_cpu_v0182::test_postpublication_failure_rolls_back": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_installer_cpu_v0182::test_publish_race_no_overwrite": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_installer_cpu_v0182::test_shared_cpu_policy": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_installer_cpu_v0182::test_smoke_content_mutation_not_published": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_installer_cpu_v0182::test_smoke_failure_not_published": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_installer_cpu_v0182::test_snapshot_is_the_verified_bytes": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_installer_cpu_v0182::test_symlink_cycle": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_installer_cpu_v0182::test_symlink_missing_target": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_installer_cpu_v0182::test_symlink_parent_rejected": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_installer_cpu_v0182::test_truncated_archive": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_installer_cpu_v0182::test_valid_install": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_installer_cpu_v0182::test_wrong_archive_checksum": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_installer_cpu_v0182::test_wrong_manifest_target": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_int_accept::test_expected_status_rules": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_int_accept::test_frozen_list_is_consistent_with_this_checkout": {
+   "cause": "EXCEPTION:AssertionError",
+   "domain": "COMPILER_DEFECT",
+   "status": "FAIL"
+  },
+  "tests.test_int_accept::test_owner_check_uses_the_new_list_and_verifies_integration_evidence": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_int_causal_witness::test_causal_levels_need_a_passing_test": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_int_causal_witness::test_empty_problem_expects_no_computation": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_int_causal_witness::test_failing_test_has_no_m_claim": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_int_causal_witness::test_forbidden_vector_isa_executed_fails": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_int_causal_witness::test_foreign_failure_is_never_m_pass[test_foreign_exception_on_mismatch]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_int_causal_witness::test_foreign_failure_is_never_m_pass[test_non_numeric_assert]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_int_causal_witness::test_full_vector_problem_requires_isa": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_int_causal_witness::test_gate_uses_contract_where_it_decides": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_int_causal_witness::test_genuine_numeric_failure_is_causal": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_int_causal_witness::test_registry_marks_numeric_not_string_asserts": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_int_causal_witness::test_scalar_library_without_vector_isa_meets_its_contract": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_int_causal_witness::test_scalar_tail_is_optional_not_a_failure": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_int_causal_witness::test_unknown_contract_keeps_factual_i": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_int_causal_witness::test_vector_computation_is_causal": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_int_causal_witness::test_vector_store_of_scalar_result_is_not_computation": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_int_causal_witness::test_zero_idiom_and_moves_are_not_arithmetic": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_int_f13_memref_safety::test_data_as_in_struct_field_found_through_registry": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_int_f13_memref_safety::test_dead_owner_abstains": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_int_f13_memref_safety::test_descriptor_beyond_owner_abstains": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_int_f13_memref_safety::test_descriptor_diagnostic_is_recorded_without_dereference": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_int_f13_memref_safety::test_disabled_registry_never_yields_m_pass": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_int_f13_memref_safety::test_dtype_and_perturbation_inside_registered_view[test_dtype_float32]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_int_f13_memref_safety::test_dtype_and_perturbation_inside_registered_view[test_dtype_float64]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_int_f13_memref_safety::test_dtype_and_perturbation_inside_registered_view[test_dtype_int32]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_int_f13_memref_safety::test_dtype_and_perturbation_inside_registered_view[test_dtype_int8]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_int_f13_memref_safety::test_dtype_and_perturbation_inside_registered_view[test_dtype_uint16]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_int_f13_memref_safety::test_overlapping_buffers_are_one_region_per_view": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_int_f13_memref_safety::test_reconstruction_outside_base_is_rejected": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_int_f13_memref_safety::test_registry_selftest_passes_in_witness_runs": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_int_f13_memref_safety::test_result_ignored_is_rejected": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_int_f13_memref_safety::test_selftest_detects_missing_registry": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_int_f13_memref_safety::test_unknown_pointer_abstains": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_int_f13_memref_safety::test_view_extent_is_exact_per_dtype[float32]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_int_f13_memref_safety::test_view_extent_is_exact_per_dtype[float64]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_int_f13_memref_safety::test_view_extent_is_exact_per_dtype[int32]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_int_f13_memref_safety::test_view_extent_is_exact_per_dtype[int8]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_int_f13_memref_safety::test_view_extent_is_exact_per_dtype[uint16]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_int_f13_memref_safety::test_written_buffer_found_and_perturbation_detected[test_data_as_in_struct_field]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_int_f13_memref_safety::test_written_buffer_found_and_perturbation_detected[test_dtype_float32]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_int_f13_memref_safety::test_written_buffer_found_and_perturbation_detected[test_dtype_float64]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_int_f13_memref_safety::test_written_buffer_found_and_perturbation_detected[test_dtype_int32]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_int_f13_memref_safety::test_written_buffer_found_and_perturbation_detected[test_dtype_int8]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_int_f13_memref_safety::test_written_buffer_found_and_perturbation_detected[test_dtype_uint16]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_int_f13_memref_safety::test_written_buffer_found_and_perturbation_detected[test_rowslice_uint16]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_int_numeric_contracts::test_bound_values_recomputed_independently[elementwise_add-float32-shape3-0.0]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_int_numeric_contracts::test_bound_values_recomputed_independently[fma-float32-shape1-9.536743306171047e-07]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_int_numeric_contracts::test_bound_values_recomputed_independently[matmul_2d-float64-shape0-5.551115123125786e-15]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_int_numeric_contracts::test_bound_values_recomputed_independently[rope-float32-shape2-7.152557950362916e-07]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_int_numeric_contracts::test_cli_select_backend_contract_option": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_int_numeric_contracts::test_composite_block_is_unverified_but_runs": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_int_numeric_contracts::test_derivation_exists_for_arithmetic_ops[dot_product-float64-shape3]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_int_numeric_contracts::test_derivation_exists_for_arithmetic_ops[elementwise_add-float32-shape0]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_int_numeric_contracts::test_derivation_exists_for_arithmetic_ops[elementwise_mul-float64-shape1]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_int_numeric_contracts::test_derivation_exists_for_arithmetic_ops[fma-float32-shape2]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_int_numeric_contracts::test_derivation_exists_for_arithmetic_ops[matmul_2d-float64-shape4]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_int_numeric_contracts::test_derivation_exists_for_arithmetic_ops[rope-float32-shape5]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_int_numeric_contracts::test_derived_bound_holds_on_domain_edge_inputs[dot_product-float32-shape0]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_int_numeric_contracts::test_derived_bound_holds_on_domain_edge_inputs[fma-float32-shape2]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_int_numeric_contracts::test_derived_bound_holds_on_domain_edge_inputs[matmul_2d-float32-shape1]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_int_numeric_contracts::test_derived_bound_holds_on_domain_edge_inputs[rope-float32-shape3]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_int_numeric_contracts::test_dispatch_refuses_proven_rmsnorm_and_accepts_empirical": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_int_numeric_contracts::test_dot_bound_value_is_higham": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_int_numeric_contracts::test_empirical_never_satisfies_estimated_or_proven": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_int_numeric_contracts::test_error_kinds_must_match_unless_exact": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_int_numeric_contracts::test_matmul_f64_proven_with_derivation_recorded": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_int_numeric_contracts::test_no_derivation_for_libm_or_reordered_ops[fused_swiglu]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_int_numeric_contracts::test_no_derivation_for_libm_or_reordered_ops[rmsnorm]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_int_numeric_contracts::test_no_derivation_for_libm_or_reordered_ops[silu]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_int_numeric_contracts::test_no_derivation_for_libm_or_reordered_ops[softmax]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_int_numeric_contracts::test_order_is_preorder_on_extended_domain": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_int_numeric_contracts::test_proven_but_too_loose_bound_is_refused": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_int_numeric_contracts::test_silu_empirical_request_satisfied_and_labelled": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_int_numeric_contracts::test_silu_proven_request_refused": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_int_rest::test_best_profile_follows_hardware": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_int_rest::test_cross_kernel_really_executes_under_qemu_or_abstains[dot_product-float64-shape1-aarch64_neon]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_int_rest::test_cross_kernel_really_executes_under_qemu_or_abstains[dot_product-float64-shape1-riscv64_rvv]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_int_rest::test_cross_kernel_really_executes_under_qemu_or_abstains[elementwise_add-float64-shape4-aarch64_neon]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_int_rest::test_cross_kernel_really_executes_under_qemu_or_abstains[elementwise_add-float64-shape4-riscv64_rvv]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_int_rest::test_cross_kernel_really_executes_under_qemu_or_abstains[fma-float32-shape0-aarch64_neon]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_int_rest::test_cross_kernel_really_executes_under_qemu_or_abstains[fma-float32-shape0-riscv64_rvv]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_int_rest::test_cross_kernel_really_executes_under_qemu_or_abstains[matmul_2d-float64-shape2-aarch64_neon]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_int_rest::test_cross_kernel_really_executes_under_qemu_or_abstains[matmul_2d-float64-shape2-riscv64_rvv]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_int_rest::test_cross_kernel_really_executes_under_qemu_or_abstains[rope-float32-shape3-aarch64_neon]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_int_rest::test_cross_kernel_really_executes_under_qemu_or_abstains[rope-float32-shape3-riscv64_rvv]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_int_rest::test_host_cannot_execute_profile_is_refused_not_run": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_int_rest::test_libm_op_abstains_instead_of_claiming_execution": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_int_rest::test_one_domain_table[AssertionError: assert 'ABSTAIN' == 'PASS'-VERIFIER_ABSTAIN]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_int_rest::test_one_domain_table[AssertionError: assert 3 == 4-COMPILER_DEFECT]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_int_rest::test_one_domain_table[BackendRefused: HOST_CANNOT_EXECUTE_PROFILE:avx512_generic-CPU_CONTRACT]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_int_rest::test_one_domain_table[FileNotFoundError: [Errno 2] No such file or directory: 'clang-22'-ENV_MISSING]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_int_rest::test_one_domain_table[RuntimeError: Baseline verification failed-BASELINE_DRIFT]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_int_rest::test_one_domain_table[RuntimeError: CPU_COMPATIBILITY_HOLD:UNSUPPORTED_CPU_MODEL:0-CPU_CONTRACT]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_int_rest::test_one_domain_table[RuntimeError: DISTRIBUTION_VERSION_MISMATCH-TOOLCHAIN_DRIFT]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_int_rest::test_one_domain_table[TOOLCHAIN_NOT_READY:TOOLCHAIN_DRIFT:TOOL_UNFIT-TOOLCHAIN_DRIFT]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_int_rest::test_one_domain_table[superoptc: ENV_CHECK_FAILED:ALIVE_TV_MISSING: x-ENV_MISSING]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_int_rest::test_scalar_instructions_are_not_vector_isa": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_int_rest::test_unvectorized_object_is_rejected": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_int_rest::test_wrong_result_on_target_is_rejected": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_int_tc01_toolchain::test_always_unsat_z3_is_drift": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_int_tc01_toolchain::test_cross_object_targets_checked_by_elf_machine": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_int_tc01_toolchain::test_exact_reproduction_hash_mismatch_holds": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_int_tc01_toolchain::test_exact_reproduction_without_manifest_entry_holds": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_int_tc01_toolchain::test_headerless_clang_rejected_and_next_fit_clang_selected": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_int_tc01_toolchain::test_lean_accepting_false_proof_is_unfit": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_int_tc01_toolchain::test_mode_and_identity_recorded_on_kernel": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_int_tc01_toolchain::test_mode_selection": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_int_tc01_toolchain::test_multicall_binary_invoked_through_found_path": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_int_tc01_toolchain::test_only_headerless_clang_is_drift_not_verified": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_int_tc01_toolchain::test_research_mode_kernel_does_not_certify": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_integer_width_v0162::test_import[16]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_integer_width_v0162::test_import[32]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_integer_width_v0162::test_import[64]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_integer_width_v0162::test_import[8]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_integer_width_v0162::test_modular_identity[16]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_integer_width_v0162::test_modular_identity[32]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_integer_width_v0162::test_modular_identity[64]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_integer_width_v0162::test_modular_identity[8]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_integer_width_v0162::test_reject_nsw": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_integer_width_v0162::test_reject_range": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_integer_width_v0162::test_width_emission": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_integer_width_v0162::test_wrong_candidate[16]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_integer_width_v0162::test_wrong_candidate[32]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_integer_width_v0162::test_wrong_candidate[64]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_integer_width_v0162::test_wrong_candidate[8]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_known_bits_v026::test_demanded_bits_pruning": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_known_bits_v026::test_fused_avx512_pipeline_auto_vpternlog": {
+   "cause": "LLVM22_TOOL_MISSING",
+   "domain": "ENV_MISSING",
+   "status": "FAIL"
+  },
+  "tests.test_known_bits_v026::test_known_bits_forward_and_z3": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_lean4_tensor_lower_correct::test_lean4_all_modules_build_and_typecheck": {
+   "cause": null,
+   "status": "SKIP"
+  },
+  "tests.test_legacy_archive_v0182::test_changed_link_contract_rejected[links0]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_legacy_archive_v0182::test_changed_link_contract_rejected[links1]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_legacy_archive_v0182::test_changed_link_contract_rejected[links2]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_legacy_archive_v0182::test_exact_alias_only_and_manifest_preserved": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_legacy_archive_v0182::test_no_overwrite": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_legacy_archive_v0182::test_unpinned_input_rejected": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_machine_v022.MachineV022::test_decoder_rejects": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_machine_v022.MachineV022::test_pareto": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_machine_v022.MachineV022::test_proof_and_wrong_op": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_machine_v022.MachineV022::test_search_cache_and_budget": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_mlir_v010::test_alive2_lowering": {
+   "cause": "LLVM22_TOOL_MISSING",
+   "domain": "ENV_MISSING",
+   "status": "FAIL"
+  },
+  "tests.test_mlir_v010::test_common_subexpressions": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_mlir_v010::test_contract_loss_rejected": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_mlir_v010::test_mlir_operations[x&255-arith.andi]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_mlir_v010::test_mlir_operations[x*3-arith.muli]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_mlir_v010::test_mlir_operations[x+1-arith.addi]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_mlir_v010::test_mlir_operations[x-1-arith.subi]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_mlir_v010::test_mlir_operations[x^255-arith.xori]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_mlir_v010::test_mlir_operations[x|255-arith.ori]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_mlir_v010::test_negative_constant": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_mlir_v010::test_real_lowering": {
+   "cause": "LLVM22_TOOL_MISSING",
+   "domain": "ENV_MISSING",
+   "status": "FAIL"
+  },
+  "tests.test_multivar_v011::test_dag": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_multivar_v011::test_duplicate_parameters": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_multivar_v011::test_equivalence[(x^y)+2*(x&y)-x+y]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_multivar_v011::test_equivalence[(x|y)+(x&y)-x+y]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_multivar_v011::test_equivalence[(x|y)-(x&y)-x^y]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_multivar_v011::test_equivalence[x*y+x*z-x*(y+z)]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_multivar_v011::test_equivalence[x+y-y+x]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_multivar_v011::test_native_mlir_contract": {
+   "cause": "LLVM22_TOOL_MISSING",
+   "domain": "ENV_MISSING",
+   "status": "FAIL"
+  },
+  "tests.test_multivar_v011::test_negative[x*y-x+y]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_multivar_v011::test_negative[x+y-x]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_multivar_v011::test_negative[x+z-x+y]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_multivar_v011::test_negative[x^y-x|y]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_multivar_v011::test_optimizer": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_multivar_v011::test_reject_unsupported[True]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_multivar_v011::test_reject_unsupported[f(x)]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_multivar_v011::test_reject_unsupported[unknown+1]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_multivar_v011::test_reject_unsupported[x**2]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_multivar_v011::test_reject_unsupported[x/2]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_option_a_elf_contract_v0291::test_option_a_standalone_elf_contract": {
+   "cause": "CPU_CONTRACT_TIGERLAKE_ONLY",
+   "domain": "CPU_CONTRACT",
+   "status": "FAIL"
+  },
+  "tests.test_p7::test_adapter_failures_and_boundary": {
+   "cause": "CPU_CONTRACT_TIGERLAKE_ONLY",
+   "domain": "CPU_CONTRACT",
+   "status": "ERROR"
+  },
+  "tests.test_p7::test_contract_export_and_cpp": {
+   "cause": "CPU_CONTRACT_TIGERLAKE_ONLY",
+   "domain": "CPU_CONTRACT",
+   "status": "ERROR"
+  },
+  "tests.test_p7::test_generator_refuses_unproven_or_changed_ir": {
+   "cause": "CPU_CONTRACT_TIGERLAKE_ONLY",
+   "domain": "CPU_CONTRACT",
+   "status": "ERROR"
+  },
+  "tests.test_p7::test_python_checked_scalar": {
+   "cause": "CPU_CONTRACT_TIGERLAKE_ONLY",
+   "domain": "CPU_CONTRACT",
+   "status": "ERROR"
+  },
+  "tests.test_performance_v020.PerformanceContract::test_invalid_timing": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_performance_v020.PerformanceContract::test_machine_identity": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_performance_v020.PerformanceContract::test_no_cherry_picking": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_phase4_cloud_mirror::test_bidirectional_experience_sync_rejects_unverified_records": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_phase4_cloud_mirror::test_content_addressed_artifact_put_fetch_and_tamper_detection": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_phase4_cloud_mirror::test_failsafe_when_remote_unreachable": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_phase5_distributed_compute::test_distributed_search_with_live_http_worker": {
+   "cause": "CPU_CONTRACT_TIGERLAKE_ONLY",
+   "domain": "CPU_CONTRACT",
+   "status": "FAIL"
+  },
+  "tests.test_phase5_distributed_compute::test_offline_node_failsafe_and_cli": {
+   "cause": "CPU_CONTRACT_TIGERLAKE_ONLY",
+   "domain": "CPU_CONTRACT",
+   "status": "FAIL"
+  },
+  "tests.test_phase5_distributed_compute::test_zero_trust_rejects_malicious_node_and_recovers_locally": {
+   "cause": "CPU_CONTRACT_TIGERLAKE_ONLY",
+   "domain": "CPU_CONTRACT",
+   "status": "FAIL"
+  },
+  "tests.test_polynomial_v013::test_bounds": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_polynomial_v013::test_modular_overflow": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_polynomial_v013::test_negative_proof": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_polynomial_v013::test_polynomial_reduction": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_polynomial_v013::test_scalar_ir": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_polynomial_v013::test_unused_input": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_polynomial_v013::test_vector_ir": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_port01_hw_contract::test_amx_needs_linux_permission": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_port01_hw_contract::test_arm64_decode": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_port01_hw_contract::test_contract_partial_order": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_port01_hw_contract::test_decode_levels_and_family_model": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_port01_hw_contract::test_forced_backend_cannot_bypass_contract[avx2-avx512_generic-ISA_MISSING]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_port01_hw_contract::test_forced_backend_cannot_bypass_contract[avx2-legacy_tigerlake_native-LEGACY_MODEL_RESTRICTION]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_port01_hw_contract::test_forced_backend_cannot_bypass_contract[avx512_amx-amx_tile-OS_PERMISSION]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_port01_hw_contract::test_forced_backend_cannot_bypass_contract[no_avx2-avx2_generic-ISA_MISSING]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_port01_hw_contract::test_forced_eligible_backend_is_honoured": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_port01_hw_contract::test_forced_unknown_backend": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_port01_hw_contract::test_hardware_compatible_kernel_refused_on_numerical_contract": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_port01_hw_contract::test_legacy_artifact_not_unlocked_by_avx512_alone": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_port01_hw_contract::test_legacy_flags_fully_decodable": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_port01_hw_contract::test_native_probe_runs_and_matches_platform": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_port01_hw_contract::test_new_evaluator_agrees_with_legacy_contract[avx2]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_port01_hw_contract::test_new_evaluator_agrees_with_legacy_contract[avx512_amx]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_port01_hw_contract::test_new_evaluator_agrees_with_legacy_contract[avx512_no_amx]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_port01_hw_contract::test_new_evaluator_agrees_with_legacy_contract[no_avx2]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_port01_hw_contract::test_os_state_gates_features": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_port01_hw_contract::test_probe_object_contains_no_simd_extension_instructions": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_port01_hw_contract::test_real_registry_refuses_safely_without_implementations": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_port01_hw_contract::test_selection_respects_order_and_eligibility": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_port02_paths::test_cloud_mirror_uses_resolver_from_other_cwd_and_home": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_port02_paths::test_existing_legacy_layout_is_kept": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_port02_paths::test_no_user_home_literals_in_sources": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_port02_paths::test_precedence_explicit_env_xdg": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_port02_paths::test_xdg_default_under_arbitrary_home": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_port02c_superoptc_diag::test_checks_not_weakened_order_and_exit_code": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_port02c_superoptc_diag::test_missing_alive_names_cause": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_port02c_superoptc_diag::test_missing_venv_names_cause": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_port02c_superoptc_diag::test_provenance_failure_names_cause_and_keeps_inner_error": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_port02c_superoptc_diag::test_real_repo_states_cause": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_port02c_z3_resolver::test_explicit_path_wins": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_port02c_z3_resolver::test_invalid_explicit_is_not_overridden_by_valid_path": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_port02c_z3_resolver::test_lying_solver_abstains_never_passes[sat-Z3_SELFTEST_FAILED:expected_unsat]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_port02c_z3_resolver::test_lying_solver_abstains_never_passes[unknown-Z3_SELFTEST_FAILED:expected_unsat]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_port02c_z3_resolver::test_lying_solver_abstains_never_passes[unsat-Z3_SELFTEST_FAILED:expected_sat]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_port02c_z3_resolver::test_no_solver_anywhere_abstains": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_port02c_z3_resolver::test_non_z3_executable_abstains": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_port02c_z3_resolver::test_not_executable_abstains": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_port02c_z3_resolver::test_real_solver_resolves_and_verifies": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_port02c_z3_resolver::test_result_records_solver_identity": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_port02c_z3_resolver::test_wrong_path_abstains": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_port02d_witness::test_genuine_evidence_is_specific": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_port02d_witness::test_isa_by_encoding_not_by_register_name": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_port02d_witness::test_missing_gdb_is_not_tested_never_pass": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_port02d_witness::test_reached_but_faulted_is_not_executed": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_port02d_witness::test_witness_verdicts[test_called_result_ignored]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_port02d_witness::test_witness_verdicts[test_genuine]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_port02d_witness::test_witness_verdicts[test_genuine_via_cfunctype_address]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_port02d_witness::test_witness_verdicts[test_loaded_not_called]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_port02d_witness::test_witness_verdicts[test_scalar_tail_only]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_port02d_witness::test_witness_verdicts[test_side_effect_only]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_port02d_witness::test_witness_verdicts[test_symbol_without_required_isa]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_port02e_remediation::test_f10_isa_breakdown_and_f13_memref2d": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_port02e_remediation::test_f15_f17_failure_domain_separation": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_port02e_witness_abi::test_concurrent_calls_serialized_and_all_recognised": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_port02e_witness_abi::test_every_rowslice_call_recognised": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_port02e_witness_abi::test_inplace_aliasing_is_reported": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_port02e_witness_abi::test_output_buffer_recognised_and_perturbation_detected[test_descriptor_rowslice_views]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_port02e_witness_abi::test_output_buffer_recognised_and_perturbation_detected[test_descriptor_whole]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_port02e_witness_abi::test_output_buffer_recognised_and_perturbation_detected[test_inplace_aliasing]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_port02e_witness_abi::test_output_buffer_recognised_and_perturbation_detected[test_strided_column_block]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_port02e_witness_abi::test_output_buffer_recognised_and_perturbation_detected[test_threaded_rowslices]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_port02e_witness_abi::test_perturbed_element_is_one_the_call_changed": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_port02e_witness_abi::test_result_ignored_on_production_abi_is_rejected": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_port02e_witness_abi::test_strided_perturbation_lands_inside_the_view": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_port_owner_gate::test_cause_aware_regression[t0-True]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_port_owner_gate::test_cause_aware_regression[t1-False]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_port_owner_gate::test_cause_aware_regression[t2-True]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_port_owner_gate::test_cause_aware_regression[t3-False]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_port_owner_gate::test_cause_aware_regression[t4-False]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_port_owner_gate::test_cause_aware_regression[t5-False]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_port_owner_gate::test_cause_codes_are_stable[-UNCLASSIFIED]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_port_owner_gate::test_cause_codes_are_stable[AssertionError: assert 'ABSTAIN' == 'PASS'-VERIFIER_ABSTAIN]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_port_owner_gate::test_cause_codes_are_stable[Command '[...]' returned non-zero exit status 3.-CLI_EXIT_3_UNSPECIFIED]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_port_owner_gate::test_cause_codes_are_stable[FileNotFoundError: [Errno 2] No such file or directory: 'clang-22'-LLVM22_TOOL_MISSING]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_port_owner_gate::test_cause_codes_are_stable[RuntimeError: Baseline verification failed-BASELINE_VERIFICATION_FAILED]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_port_owner_gate::test_cause_codes_are_stable[RuntimeError: CPU_COMPATIBILITY_HOLD:UNSUPPORTED_CPU_MODEL:0-CPU_CONTRACT_TIGERLAKE_ONLY]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_port_owner_gate::test_cause_codes_are_stable[something\\nE       KeyError: 'x'-EXCEPTION:KeyError]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_port_owner_gate::test_cause_codes_are_stable[superoptc: ENV_CHECK_FAILED:ALIVE_TV_MISSING: x-ENV_CHECK_FAILED:ALIVE_TV_MISSING]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_port_owner_gate::test_duplicate_junit_ids_rejected_AUD008": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_port_owner_gate::test_empty_frozen_list_never_passes": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_port_owner_gate::test_frozen_id_list_matches_registered_files": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_port_owner_gate::test_junit_messages_expose_cpu_hold": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_port_owner_gate::test_negative_control_never_passes[base_build_failed-path27-101-BUILD_INDEPENDENCE]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_port_owner_gate::test_negative_control_never_passes[both_refuse_AUD001-path0-value0-NATIVE_ELIGIBILITY]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_port_owner_gate::test_negative_control_never_passes[checksum_broken-path2-False-EVIDENCE_INTEGRITY]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_port_owner_gate::test_negative_control_never_passes[disagree-path1-value1-DISPATCH_AGREEMENT]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_port_owner_gate::test_negative_control_never_passes[extra_new_test-path14-value14-PREREGISTRATION]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_port_owner_gate::test_negative_control_never_passes[junit_broken-path11-False-PYTEST_RUNS]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_port_owner_gate::test_negative_control_never_passes[missing_new_test_AUD003-path13-value13-PREREGISTRATION]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_port_owner_gate::test_negative_control_never_passes[new_test_skipped-path15-value15-PREREGISTRATION]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_port_owner_gate::test_negative_control_never_passes[no_build_record-path28-KeyError-BUILD_INDEPENDENCE]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_port_owner_gate::test_negative_control_never_passes[no_checksums-path3-value3-EVIDENCE_INTEGRITY]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_port_owner_gate::test_negative_control_never_passes[no_delta-path16-NOT_TESTED-REGRESSION]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_port_owner_gate::test_negative_control_never_passes[no_execution-path7-KeyError-ISA_EXECUTION]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_port_owner_gate::test_negative_control_never_passes[pytest_internal-path9-3-PYTEST_RUNS]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_port_owner_gate::test_negative_control_never_passes[pytest_interrupted_AUD006-path8-2-PYTEST_RUNS]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_port_owner_gate::test_negative_control_never_passes[pytest_no_tests-path10-5-PYTEST_RUNS]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_port_owner_gate::test_negative_control_never_passes[regression-path12-value12-REGRESSION]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_port_owner_gate::test_negative_control_never_passes[scalar_fallback_no_zmm-path5-0-ISA_EXECUTION]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_port_owner_gate::test_negative_control_never_passes[shared_rust_target_AUD005-path26-True-BUILD_INDEPENDENCE]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_port_owner_gate::test_negative_control_never_passes[sigill_AUD004-path4--4-ISA_EXECUTION]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_port_owner_gate::test_negative_control_never_passes[w_gdb_missing_scoped-path20-NOT_TESTED-KERNEL_EXECUTION]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_port_owner_gate::test_negative_control_never_passes[w_isa_not_executed-path19-FAIL-KERNEL_EXECUTION]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_port_owner_gate::test_negative_control_never_passes[w_level_upgrade-path25-value25-NUMERICAL_EMPIRICAL]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_port_owner_gate::test_negative_control_never_passes[w_loaded_not_called-path17-FAIL-KERNEL_EXECUTION]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_port_owner_gate::test_negative_control_never_passes[w_missing_row-path23-KeyError-KERNEL_EXECUTION]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_port_owner_gate::test_negative_control_never_passes[w_no_written_buffer-path22-NOT_TESTED-NUMERICAL_EMPIRICAL]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_port_owner_gate::test_negative_control_never_passes[w_not_run-path24-value24-KERNEL_EXECUTION]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_port_owner_gate::test_negative_control_never_passes[w_result_ignored_K-path18-FAIL-KERNEL_EXECUTION]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_port_owner_gate::test_negative_control_never_passes[w_side_effect_only_M-path21-FAIL-NUMERICAL_EMPIRICAL]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_port_owner_gate::test_negative_control_never_passes[wrong_result-path6-False-ISA_EXECUTION]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_port_owner_gate::test_out_name_confined_AUD011": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_port_owner_gate::test_production_kernel_list_is_the_frozen_baseline": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_port_owner_gate::test_regression_allows_only_registered_fail_to_pass[trans0-True]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_port_owner_gate::test_regression_allows_only_registered_fail_to_pass[trans1-True]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_port_owner_gate::test_regression_allows_only_registered_fail_to_pass[trans2-False]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_port_owner_gate::test_regression_allows_only_registered_fail_to_pass[trans3-False]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_port_owner_gate::test_regression_allows_only_registered_fail_to_pass[trans4-False]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_port_owner_gate::test_regression_allows_only_registered_fail_to_pass[trans5-False]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_port_owner_gate::test_required_set_is_explicit_and_complete": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_port_owner_gate::test_t7_only_test_needs_no_execution_witness": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_port_owner_gate::test_transition_classes": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_port_owner_gate::test_valid_report_passes": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_portx_avx10_apx::test_apx_needs_xcr0_component_19": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_portx_avx10_apx::test_avx10_needs_zmm_state": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_portx_avx10_apx::test_avx10_version_levels_cumulative": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_portx_avx10_apx::test_avx10_without_version_leaf_gives_no_level": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_portx_avx10_apx::test_native_probe_reports_leaf_0x24_field": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_portx_dispatch_lean_bridge::test_domain_sizes_match": {
+   "cause": null,
+   "status": "SKIP"
+  },
+  "tests.test_portx_dispatch_lean_bridge::test_python_order_is_preorder_on_domain": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_portx_dispatch_lean_bridge::test_python_satisfies_equals_lean_model_on_all_pairs": {
+   "cause": null,
+   "status": "SKIP"
+  },
+  "tests.test_portx_isa_inventory::test_binutils_238_like_no_knockout_is_exact_or_fail_closed": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_portx_isa_inventory::test_inferred_requirements[a512-void add(int *a, const int *b, int n){ for(int i=0;i<n;i++) a[i]+=b[i]; }\\n-flags2-need2-absent2]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_portx_isa_inventory::test_inferred_requirements[avx2-void add(int *a, const int *b, int n){ for(int i=0;i<n;i++) a[i]+=b[i]; }\\n-flags1-need1-absent1]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_portx_isa_inventory::test_inferred_requirements[base-void add(int *a, const int *b, int n){ for(int i=0;i<n;i++) a[i]+=b[i]; }\\n-flags0-need0-absent0]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_portx_isa_inventory::test_inferred_requirements[gf-#include <immintrin.h>\\n__m128i g(__m128i a, __m128i b){ return _mm_gf2p8mul_epi8(a,b); }\\nint pc(unsigned long x){ return __builtin_popcountl(x); }\\n-flags4-need4-absent4]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_portx_isa_inventory::test_inferred_requirements[vp2-#include <immintrin.h>\\nvoid f(__m512i a, __m512i b, __mmask16 *k0, __mmask16 *k1){ _mm512_2intersect_epi32(a,b,k0,k1); }\\n-flags3-need3-absent3]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_portx_isa_inventory::test_march_tigerlake_object_needs_less_than_march": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_portx_isa_inventory::test_missing_table_entry_cannot_under_report": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_portx_isa_inventory::test_old_assembler_fails_closed": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_portx_isa_inventory::test_unknown_extension_fails_closed": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_predication_v027::test_predicated_avx512_native_execution[0]": {
+   "cause": "CPU_CONTRACT_TIGERLAKE_ONLY",
+   "domain": "CPU_CONTRACT",
+   "status": "FAIL"
+  },
+  "tests.test_predication_v027::test_predicated_avx512_native_execution[17]": {
+   "cause": "CPU_CONTRACT_TIGERLAKE_ONLY",
+   "domain": "CPU_CONTRACT",
+   "status": "FAIL"
+  },
+  "tests.test_predication_v027::test_predicated_avx512_native_execution[1]": {
+   "cause": "CPU_CONTRACT_TIGERLAKE_ONLY",
+   "domain": "CPU_CONTRACT",
+   "status": "FAIL"
+  },
+  "tests.test_predication_v027::test_predicated_avx512_native_execution[257]": {
+   "cause": "CPU_CONTRACT_TIGERLAKE_ONLY",
+   "domain": "CPU_CONTRACT",
+   "status": "FAIL"
+  },
+  "tests.test_predication_v027::test_predicated_avx512_native_execution[7]": {
+   "cause": "CPU_CONTRACT_TIGERLAKE_ONLY",
+   "domain": "CPU_CONTRACT",
+   "status": "FAIL"
+  },
+  "tests.test_predication_v027::test_predicated_avx512_native_execution[8]": {
+   "cause": "CPU_CONTRACT_TIGERLAKE_ONLY",
+   "domain": "CPU_CONTRACT",
+   "status": "FAIL"
+  },
+  "tests.test_predication_v027::test_predicated_z3_proof_and_branch_optimization": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_reductions_v024::test_verified_reductions_and_tails": {
+   "cause": "CPU_CONTRACT_TIGERLAKE_ONLY",
+   "domain": "CPU_CONTRACT",
+   "status": "FAIL"
+  },
+  "tests.test_remediation_v0181::test_mandatory_proof_failure[baseline]": {
+   "cause": "CPU_CONTRACT_TIGERLAKE_ONLY",
+   "domain": "CPU_CONTRACT",
+   "status": "FAIL"
+  },
+  "tests.test_remediation_v0181::test_mandatory_proof_failure[verified]": {
+   "cause": "CPU_CONTRACT_TIGERLAKE_ONLY",
+   "domain": "CPU_CONTRACT",
+   "status": "FAIL"
+  },
+  "tests.test_remediation_v0181::test_optimizer_failure[baseline-array]": {
+   "cause": "CPU_CONTRACT_TIGERLAKE_ONLY",
+   "domain": "CPU_CONTRACT",
+   "status": "FAIL"
+  },
+  "tests.test_remediation_v0181::test_optimizer_failure[baseline-scalar]": {
+   "cause": "CPU_CONTRACT_TIGERLAKE_ONLY",
+   "domain": "CPU_CONTRACT",
+   "status": "FAIL"
+  },
+  "tests.test_remediation_v0181::test_optimizer_failure[baseline-vector]": {
+   "cause": "CPU_CONTRACT_TIGERLAKE_ONLY",
+   "domain": "CPU_CONTRACT",
+   "status": "FAIL"
+  },
+  "tests.test_remediation_v0181::test_optimizer_failure[verified-array]": {
+   "cause": "CPU_CONTRACT_TIGERLAKE_ONLY",
+   "domain": "CPU_CONTRACT",
+   "status": "FAIL"
+  },
+  "tests.test_remediation_v0181::test_optimizer_failure[verified-scalar]": {
+   "cause": "CPU_CONTRACT_TIGERLAKE_ONLY",
+   "domain": "CPU_CONTRACT",
+   "status": "FAIL"
+  },
+  "tests.test_remediation_v0181::test_optimizer_failure[verified-vector]": {
+   "cause": "CPU_CONTRACT_TIGERLAKE_ONLY",
+   "domain": "CPU_CONTRACT",
+   "status": "FAIL"
+  },
+  "tests.test_remediation_v0181::test_public_wrappers[array]": {
+   "cause": "CPU_CONTRACT_TIGERLAKE_ONLY",
+   "domain": "CPU_CONTRACT",
+   "status": "FAIL"
+  },
+  "tests.test_remediation_v0181::test_public_wrappers[vector]": {
+   "cause": "CPU_CONTRACT_TIGERLAKE_ONLY",
+   "domain": "CPU_CONTRACT",
+   "status": "FAIL"
+  },
+  "tests.test_remediation_v0181::test_real_egraph_unavailable[baseline]": {
+   "cause": "CPU_CONTRACT_TIGERLAKE_ONLY",
+   "domain": "CPU_CONTRACT",
+   "status": "FAIL"
+  },
+  "tests.test_remediation_v0181::test_real_egraph_unavailable[verified]": {
+   "cause": "CPU_CONTRACT_TIGERLAKE_ONLY",
+   "domain": "CPU_CONTRACT",
+   "status": "FAIL"
+  },
+  "tests.test_remediation_v0181::test_rejected_candidate[ABSTAIN]": {
+   "cause": "CPU_CONTRACT_TIGERLAKE_ONLY",
+   "domain": "CPU_CONTRACT",
+   "status": "FAIL"
+  },
+  "tests.test_remediation_v0181::test_rejected_candidate[FAIL]": {
+   "cause": "CPU_CONTRACT_TIGERLAKE_ONLY",
+   "domain": "CPU_CONTRACT",
+   "status": "FAIL"
+  },
+  "tests.test_remediation_v0191.ImportContract::test_comment_not_function": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_remediation_v0191.ImportContract::test_negative": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_remediation_v0191.ImportContract::test_positive": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_remediation_v0191.LoaderContract::test_replacement_and_inplace_mutation": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_remediation_v0191.ToolchainContract::test_inventory_drift": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_remediation_v0191.ToolchainContract::test_launchers_system_path_precedes_venv": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_remediation_v0191.ToolchainContract::test_shadowed_z3": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_remediation_v0192.FinalIRContract::test_proof_gate": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_remediation_v0192.LoopContract::test_mutated_template": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_remediation_v0192.LoopContract::test_smt": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_remediation_v0192.RealFinalIRContract::test_alive2_rejects_wrong_final_ir": {
+   "cause": "LLVM22_TOOL_MISSING",
+   "domain": "ENV_MISSING",
+   "status": "FAIL"
+  },
+  "tests.test_search_v0201.SearchContract::test_file_split": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_search_v0201.SearchContract::test_machine_model": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_search_v0201.SearchContract::test_selection": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_search_v021.SearchV021::test_budget": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_search_v021.SearchV021::test_cache_and_negative": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_search_v021.SearchV021::test_critical_chain": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_search_v021.SearchV021::test_multivar_synthesis": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_search_v021.SearchV021::test_real_egraph": {
+   "cause": null,
+   "status": "SKIP"
+  },
+  "tests.test_stage04_toolchain_contract::test_stage04_error_domain_separation_and_native_probe": {
+   "cause": "ALIVE2_MISSING",
+   "domain": "ENV_MISSING",
+   "status": "FAIL"
+  },
+  "tests.test_stage04_toolchain_contract::test_stage04_lying_z3_detected_as_toolchain_drift": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_stage04_toolchain_contract::test_stage04_manifest_version_and_hash_drift_detected": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_stage04_toolchain_contract::test_stage04_missing_alive2_degrades_to_abstain_without_blocking_z3": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_stage05_universal_kernel::test_cli_toolchain_status_reports_verified_tools_and_capabilities": {
+   "cause": "VERIFIER_ABSTAIN",
+   "domain": "VERIFIER_ABSTAIN",
+   "status": "FAIL"
+  },
+  "tests.test_stage05_universal_kernel::test_stage05_silu_float32_differential_against_scalar_reference": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_stage05_universal_kernel::test_stage05_universal_fma_uint64_bit_exact_across_profiles_and_tails[avx2_generic-shape0]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_stage05_universal_kernel::test_stage05_universal_fma_uint64_bit_exact_across_profiles_and_tails[avx2_generic-shape1]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_stage05_universal_kernel::test_stage05_universal_fma_uint64_bit_exact_across_profiles_and_tails[avx2_generic-shape2]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_stage05_universal_kernel::test_stage05_universal_fma_uint64_bit_exact_across_profiles_and_tails[avx2_generic-shape3]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_stage05_universal_kernel::test_stage05_universal_fma_uint64_bit_exact_across_profiles_and_tails[avx2_generic-shape4]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_stage05_universal_kernel::test_stage05_universal_fma_uint64_bit_exact_across_profiles_and_tails[avx512_generic-shape0]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_stage05_universal_kernel::test_stage05_universal_fma_uint64_bit_exact_across_profiles_and_tails[avx512_generic-shape1]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_stage05_universal_kernel::test_stage05_universal_fma_uint64_bit_exact_across_profiles_and_tails[avx512_generic-shape2]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_stage05_universal_kernel::test_stage05_universal_fma_uint64_bit_exact_across_profiles_and_tails[avx512_generic-shape3]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_stage05_universal_kernel::test_stage05_universal_fma_uint64_bit_exact_across_profiles_and_tails[avx512_generic-shape4]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_stage05_universal_kernel::test_stage05_universal_fma_uint64_bit_exact_across_profiles_and_tails[scalar_c-shape0]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_stage05_universal_kernel::test_stage05_universal_fma_uint64_bit_exact_across_profiles_and_tails[scalar_c-shape1]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_stage05_universal_kernel::test_stage05_universal_fma_uint64_bit_exact_across_profiles_and_tails[scalar_c-shape2]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_stage05_universal_kernel::test_stage05_universal_fma_uint64_bit_exact_across_profiles_and_tails[scalar_c-shape3]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_stage05_universal_kernel::test_stage05_universal_fma_uint64_bit_exact_across_profiles_and_tails[scalar_c-shape4]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_stage05_universal_kernel::test_stage05_universal_matmul_2d_edge_and_tail_shapes[shape0]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_stage05_universal_kernel::test_stage05_universal_matmul_2d_edge_and_tail_shapes[shape1]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_stage05_universal_kernel::test_stage05_universal_matmul_2d_edge_and_tail_shapes[shape2]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_stage06_universal_dispatch::test_cli_select_backend_command": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_stage06_universal_dispatch::test_stage06_auto_dispatch_adapts_to_avx2_only_and_arm64_hardware": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_stage06_universal_dispatch::test_stage06_transformer_layers_certified_on_avx512[0-fused_swiglu]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_stage06_universal_dispatch::test_stage06_transformer_layers_certified_on_avx512[0-rmsnorm]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_stage06_universal_dispatch::test_stage06_transformer_layers_certified_on_avx512[0-rope]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_stage06_universal_dispatch::test_stage06_transformer_layers_certified_on_avx512[0-softmax]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_stage06_universal_dispatch::test_stage06_transformer_layers_certified_on_avx512[130-fused_swiglu]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_stage06_universal_dispatch::test_stage06_transformer_layers_certified_on_avx512[130-rmsnorm]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_stage06_universal_dispatch::test_stage06_transformer_layers_certified_on_avx512[130-rope]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_stage06_universal_dispatch::test_stage06_transformer_layers_certified_on_avx512[130-softmax]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_stage06_universal_dispatch::test_stage06_transformer_layers_certified_on_avx512[18-fused_swiglu]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_stage06_universal_dispatch::test_stage06_transformer_layers_certified_on_avx512[18-rmsnorm]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_stage06_universal_dispatch::test_stage06_transformer_layers_certified_on_avx512[18-rope]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_stage06_universal_dispatch::test_stage06_transformer_layers_certified_on_avx512[18-softmax]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_stage06_universal_dispatch::test_stage06_transformer_layers_certified_on_avx512[2-fused_swiglu]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_stage06_universal_dispatch::test_stage06_transformer_layers_certified_on_avx512[2-rmsnorm]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_stage06_universal_dispatch::test_stage06_transformer_layers_certified_on_avx512[2-rope]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_stage06_universal_dispatch::test_stage06_transformer_layers_certified_on_avx512[2-softmax]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_stage07_cross_platform::test_stage07_composed_transformer_block_end_to_end_certified[130]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_stage07_cross_platform::test_stage07_composed_transformer_block_end_to_end_certified[16]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_stage07_cross_platform::test_stage07_cross_compile_emits_real_neon_and_rvv_instructions[dot_product-aarch64_neon]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_stage07_cross_platform::test_stage07_cross_compile_emits_real_neon_and_rvv_instructions[dot_product-riscv64_rvv]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_stage07_cross_platform::test_stage07_cross_compile_emits_real_neon_and_rvv_instructions[fma-aarch64_neon]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_stage07_cross_platform::test_stage07_cross_compile_emits_real_neon_and_rvv_instructions[fma-riscv64_rvv]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_stage07_cross_platform::test_stage07_cross_compile_emits_real_neon_and_rvv_instructions[rmsnorm-aarch64_neon]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_stage07_cross_platform::test_stage07_cross_compile_emits_real_neon_and_rvv_instructions[rmsnorm-riscv64_rvv]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_symbolic_guard_and_unified_ir::test_cgc_and_stablehlo_lower_identical_graph_and_dtype": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_symbolic_guard_and_unified_ir::test_dag_cse_preserves_multi_use_matmul_and_swiglu_rmsnorm": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_symbolic_guard_and_unified_ir::test_multi_op_chain_fusion_rmsnorm_matmul_silu_and_add": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_symbolic_guard_and_unified_ir::test_symbolic_shape_guard_over_free_mnk_variables": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_v02::test_affine[((x*3)+(x*5))^0-x*8]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_v02::test_affine[(x+10)-(x+3)-7]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_v02::test_affine[(x+5)*3-x*3+15]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_v02::test_affine[x*18446744073709551615+x-0]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_v02::test_affine[x*3+x*5-x*8]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_v02::test_affine[x*7-x*6-x]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_v02::test_affine[x+x+x+x-x*4]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_v02::test_negative_canaries[x&255-x]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_v02::test_negative_canaries[x*0-1]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_v02::test_negative_canaries[x*8-x*7]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_v02::test_negative_canaries[x+1-x]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_v02::test_negative_canaries[x^x-x]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_v02::test_real_improvement": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_v02::test_undefined_register": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_v02::test_unsupported_ir": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_v030_full_audit_integrations::test_cli_optimize_c_with_knownbits_mba_and_mca": {
+   "cause": "LLVM22_TOOL_MISSING",
+   "domain": "ENV_MISSING",
+   "status": "FAIL"
+  },
+  "tests.test_v030_full_audit_integrations::test_cli_optimize_gemm_and_mca": {
+   "cause": "CPU_CONTRACT_TIGERLAKE_ONLY",
+   "domain": "CPU_CONTRACT",
+   "status": "FAIL"
+  },
+  "tests.test_v030_full_audit_integrations::test_known_bits_integrated_in_optimize_combined": {
+   "cause": "LLVM22_TOOL_MISSING",
+   "domain": "ENV_MISSING",
+   "status": "FAIL"
+  },
+  "tests.test_v033_gemm_selflearn::test_detect_c_gemm_2d_generalized_variants": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_v033_gemm_selflearn::test_generalized_gemm_avx512_execution_with_tails": {
+   "cause": "CPU_CONTRACT_TIGERLAKE_ONLY",
+   "domain": "CPU_CONTRACT",
+   "status": "FAIL"
+  },
+  "tests.test_v033_gemm_selflearn::test_k3_self_learning_store_and_cli": {
+   "cause": "CPU_CONTRACT_TIGERLAKE_ONLY",
+   "domain": "CPU_CONTRACT",
+   "status": "FAIL"
+  },
+  "tests.test_v033_gemm_selflearn::test_z3_generalized_gemm_proof": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_v035_cmake_and_fp_gemm::test_cmake_vcpkg_bridge_and_f64_cli_end_to_end": {
+   "cause": "CPU_CONTRACT_TIGERLAKE_ONLY",
+   "domain": "CPU_CONTRACT",
+   "status": "FAIL"
+  },
+  "tests.test_v035_cmake_and_fp_gemm::test_float32_and_float64_gemm_avx512_execution_with_tails": {
+   "cause": "CPU_CONTRACT_TIGERLAKE_ONLY",
+   "domain": "CPU_CONTRACT",
+   "status": "FAIL"
+  },
+  "tests.test_v035_cmake_and_fp_gemm::test_z3_ieee754_float_generalized_gemm_proofs": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_v036_tensor_kernels::test_cli_autodetect_transpose_and_conv2d_with_cmake": {
+   "cause": "CPU_CONTRACT_TIGERLAKE_ONLY",
+   "domain": "CPU_CONTRACT",
+   "status": "FAIL"
+  },
+  "tests.test_v036_tensor_kernels::test_conv2d_avx512_execution_with_tails": {
+   "cause": "CPU_CONTRACT_TIGERLAKE_ONLY",
+   "domain": "CPU_CONTRACT",
+   "status": "FAIL"
+  },
+  "tests.test_v036_tensor_kernels::test_transpose_2d_execution_with_tails": {
+   "cause": "CPU_CONTRACT_TIGERLAKE_ONLY",
+   "domain": "CPU_CONTRACT",
+   "status": "FAIL"
+  },
+  "tests.test_v036_tensor_kernels::test_z3_transpose_and_conv2d_proofs": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_v037_pooling_and_k3_tensors::test_8x8_avx512_transpose_with_tails": {
+   "cause": "CPU_CONTRACT_TIGERLAKE_ONLY",
+   "domain": "CPU_CONTRACT",
+   "status": "FAIL"
+  },
+  "tests.test_v037_pooling_and_k3_tensors::test_k3_self_learning_transpose_and_conv2d_cli": {
+   "cause": "CPU_CONTRACT_TIGERLAKE_ONLY",
+   "domain": "CPU_CONTRACT",
+   "status": "FAIL"
+  },
+  "tests.test_v037_pooling_and_k3_tensors::test_maxpool2d_and_avgpool2d_stride1_and_stride2": {
+   "cause": "CPU_CONTRACT_TIGERLAKE_ONLY",
+   "domain": "CPU_CONTRACT",
+   "status": "FAIL"
+  },
+  "tests.test_v037_pooling_and_k3_tensors::test_z3_8x8_transpose_and_pool2d_proofs": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_v038_fusion_parallel_rust::test_cli_fused_conv_and_rust_ffi_crate_export": {
+   "cause": "CPU_CONTRACT_TIGERLAKE_ONLY",
+   "domain": "CPU_CONTRACT",
+   "status": "FAIL"
+  },
+  "tests.test_v038_fusion_parallel_rust::test_fused_conv2d_bias_relu_proof_and_execution": {
+   "cause": "CPU_CONTRACT_TIGERLAKE_ONLY",
+   "domain": "CPU_CONTRACT",
+   "status": "FAIL"
+  },
+  "tests.test_v038_fusion_parallel_rust::test_parallel_multithreaded_gemm_race_free": {
+   "cause": "CPU_CONTRACT_TIGERLAKE_ONLY",
+   "domain": "CPU_CONTRACT",
+   "status": "FAIL"
+  },
+  "tests.test_v039_audit_remediation::test_task01_ieee754_zero_ulp_bit_exact_single_k_block": {
+   "cause": "CPU_CONTRACT_TIGERLAKE_ONLY",
+   "domain": "CPU_CONTRACT",
+   "status": "FAIL"
+  },
+  "tests.test_v039_audit_remediation::test_task02_task03_task04_native_c_abi_clang_ast_and_ir_tv": {
+   "cause": "ASSERTION_FAILED",
+   "domain": "COMPILER_DEFECT",
+   "status": "FAIL"
+  },
+  "tests.test_v039_audit_remediation::test_task05_packed_b_gemm_bijection_and_tails": {
+   "cause": "CPU_CONTRACT_TIGERLAKE_ONLY",
+   "domain": "CPU_CONTRACT",
+   "status": "FAIL"
+  },
+  "tests.test_v03::test_factorization": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_v03::test_real_egraph[(x&17)|(x&32)]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_v03::test_real_egraph[(x*x)+(x*3)+(x*5)]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_v03::test_real_egraph[(x*x)+(x*3)]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_v03::test_real_egraph[(x*x)-(x*3)]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_v03::test_real_egraph[(x+123)-123]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_v03::test_real_egraph[(x^17)^17]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_v03::test_real_egraph[x&(x|7)]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_v03::test_real_egraph[x|(x&255)]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_v03::test_reject_bad_expression": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_v03::test_roundtrip[(x+3)^(x&255)]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_v03::test_roundtrip[x*18446744073709551615]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_v03::test_roundtrip[x*x+x*3]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_v03::test_roundtrip[x+123]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_v03::test_roundtrip[x]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_v040_round2_audit::test_r2_task01_clang_ast_64bit_int64_abi": {
+   "cause": "ASSERTION_FAILED",
+   "domain": "COMPILER_DEFECT",
+   "status": "FAIL"
+  },
+  "tests.test_v040_round2_audit::test_r2_task02_unified_rust_ffi_f64_native_abi": {
+   "cause": "CPU_CONTRACT_TIGERLAKE_ONLY",
+   "domain": "CPU_CONTRACT",
+   "status": "FAIL"
+  },
+  "tests.test_v040_round2_audit::test_r2_task04_8x16_packed_ab_parallel_with_tails": {
+   "cause": "CPU_CONTRACT_TIGERLAKE_ONLY",
+   "domain": "CPU_CONTRACT",
+   "status": "FAIL"
+  },
+  "tests.test_v040_round2_audit::test_section_b1_alive2_llvm_ir_translation_verifier": {
+   "cause": "ALIVE2_MISSING",
+   "domain": "ENV_MISSING",
+   "status": "FAIL"
+  },
+  "tests.test_v041_section_c_parametric_batched::test_c1_parametric_3d_batched_gemm_f64_and_f32": {
+   "cause": "CPU_CONTRACT_TIGERLAKE_ONLY",
+   "domain": "CPU_CONTRACT",
+   "status": "FAIL"
+  },
+  "tests.test_v041_section_c_parametric_batched::test_c2_zmm_8x8_vectorized_pack_a_parallel_gemm": {
+   "cause": "CPU_CONTRACT_TIGERLAKE_ONLY",
+   "domain": "CPU_CONTRACT",
+   "status": "FAIL"
+  },
+  "tests.test_v042_vnni_int8_quantized::test_cli_int8_vnni_quantized_matmul_native_abi": {
+   "cause": "CPU_CONTRACT_TIGERLAKE_ONLY",
+   "domain": "CPU_CONTRACT",
+   "status": "FAIL"
+  },
+  "tests.test_v042_vnni_int8_quantized::test_z3_int8_overflow_bound_and_rejection": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_v043_fused_attention::test_fused_self_attention_avx512_execution_and_tails": {
+   "cause": "CPU_CONTRACT_TIGERLAKE_ONLY",
+   "domain": "CPU_CONTRACT",
+   "status": "FAIL"
+  },
+  "tests.test_v043_fused_attention::test_z3_safe_softmax_proof": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_v044_gpu_ptx_backend::test_build_verified_nvidia_ptx_kernel_via_llc22": {
+   "cause": "LLVM22_TOOL_MISSING",
+   "domain": "ENV_MISSING",
+   "status": "FAIL"
+  },
+  "tests.test_v044_gpu_ptx_backend::test_cli_compile_gpu_ptx_command": {
+   "cause": "LLVM22_TOOL_MISSING",
+   "domain": "ENV_MISSING",
+   "status": "FAIL"
+  },
+  "tests.test_v044_gpu_ptx_backend::test_cuda_driver_api_wrapper_generation_and_syntax": {
+   "cause": "LLVM22_TOOL_MISSING",
+   "domain": "ENV_MISSING",
+   "status": "FAIL"
+  },
+  "tests.test_v044_gpu_ptx_backend::test_z3_gpu_grid_memory_safety_and_block_limit": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_v045_bf16_and_batched_mha::test_bf16_gemm_f32_avx512_proof_and_execution": {
+   "cause": "CPU_CONTRACT_TIGERLAKE_ONLY",
+   "domain": "CPU_CONTRACT",
+   "status": "FAIL"
+  },
+  "tests.test_v045_bf16_and_batched_mha::test_cli_compile_attention_batched_mha_native_abi": {
+   "cause": "CPU_CONTRACT_TIGERLAKE_ONLY",
+   "domain": "CPU_CONTRACT",
+   "status": "FAIL"
+  },
+  "tests.test_v046_cli_bf16_and_rust_exports::test_cli_compile_bf16_attention_and_gpu_rust_crates": {
+   "cause": "CPU_CONTRACT_TIGERLAKE_ONLY",
+   "domain": "CPU_CONTRACT",
+   "status": "FAIL"
+  },
+  "tests.test_v046_cli_bf16_and_rust_exports::test_optimize_c_autodetect_bf16_gemm": {
+   "cause": "CPU_CONTRACT_TIGERLAKE_ONLY",
+   "domain": "CPU_CONTRACT",
+   "status": "FAIL"
+  },
+  "tests.test_v047_bf16_batched_mha::test_bf16_batched_mha_z3_proof_cli_and_rust_ffi": {
+   "cause": "CPU_CONTRACT_TIGERLAKE_ONLY",
+   "domain": "CPU_CONTRACT",
+   "status": "FAIL"
+  },
+  "tests.test_v048_fused_rmsnorm_layernorm::test_cli_fused_rmsnorm_f64_and_layernorm_bf16_with_rust_ffi": {
+   "cause": "CPU_CONTRACT_TIGERLAKE_ONLY",
+   "domain": "CPU_CONTRACT",
+   "status": "FAIL"
+  },
+  "tests.test_v048_fused_rmsnorm_layernorm::test_z3_norm_division_by_zero_proof_and_rejection": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_v049_fused_gated_mlp::test_cli_fused_swiglu_f64_and_geglu_bf16_with_rust_ffi": {
+   "cause": "CPU_CONTRACT_TIGERLAKE_ONLY",
+   "domain": "CPU_CONTRACT",
+   "status": "FAIL"
+  },
+  "tests.test_v049_fused_gated_mlp::test_z3_gated_mlp_proofs": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_v04::test_budget": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_v04::test_constant_pool": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_v04::test_counterexamples[x&255-x]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_v04::test_counterexamples[x*2-x]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_v04::test_counterexamples[x*x-x]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_v04::test_counterexamples[x+1-x]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_v04::test_counterexamples[x^128-x]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_v04::test_discovery": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_v04::test_synthesis_correctness[(x&15)+(x&240)]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_v04::test_synthesis_correctness[(x&255)|(x&65280)]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_v04::test_synthesis_correctness[(x*x)+(x*3)]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_v04::test_synthesis_correctness[(x+255)-(x^255)]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_v04::test_synthesis_correctness[(x^255)+2*(x&255)]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_v04::test_synthesis_correctness[(x^255)^(x^127)]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_v04::test_synthesis_correctness[(x|255)-(x&255)]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_v04::test_synthesis_correctness[(x|7)^(x&7)]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_v050_online_flash_gqa::test_cli_online_causal_gqa_flash_attention_f64_and_bf16": {
+   "cause": "CPU_CONTRACT_TIGERLAKE_ONLY",
+   "domain": "CPU_CONTRACT",
+   "status": "FAIL"
+  },
+  "tests.test_v050_online_flash_gqa::test_z3_online_flash_gqa_invariants": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_v051_rope_and_fp8::test_cli_rope_4d_and_fp8_gemm_with_rust_ffi": {
+   "cause": "CPU_CONTRACT_TIGERLAKE_ONLY",
+   "domain": "CPU_CONTRACT",
+   "status": "FAIL"
+  },
+  "tests.test_v051_rope_and_fp8::test_z3_rope_isometry_and_fp8_finiteness": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_v07::test_discovery_large_constant": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_v07::test_parameter_instantiation": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_v07::test_parametric_synthesis[(x+255)-(x^255)-2*(x&255)]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_v07::test_parametric_synthesis[(x^12345)+2*(x&12345)-x+12345]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_v07::test_parametric_synthesis[(x^12345)^(x^98765)-12345^98765]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_v07::test_parametric_synthesis[(x|98765)+(x&98765)-x+98765]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_v07::test_zero_budget": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_v07::test_zero_cost": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_v08::test_full_width_preservation": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_v08::test_machine_model": {
+   "cause": "LLVM22_TOOL_MISSING",
+   "domain": "ENV_MISSING",
+   "status": "FAIL"
+  },
+  "tests.test_v08::test_machine_selection": {
+   "cause": "LLVM22_TOOL_MISSING",
+   "domain": "ENV_MISSING",
+   "status": "FAIL"
+  },
+  "tests.test_v08::test_normalization[(x*3999196469104984066)&511-(x*2)&511]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_v08::test_normalization[(x*4107592926735892482)&131071-(x*2)&131071]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_v08::test_normalization[(x*65539)&255-(x*3)&255]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_v08::test_normalization[(x+65537)&255-(x+1)&255]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_v08::test_normalization[(x^65537)&255-(x^1)&255]": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_v08::test_normalized_constant_cost": {
+   "cause": "LLVM22_TOOL_MISSING",
+   "domain": "ENV_MISSING",
+   "status": "FAIL"
+  },
+  "tests.test_v100_end_to_end_transformer_block::test_v100_full_verified_transformer_decoder_block": {
+   "cause": "CPU_CONTRACT_TIGERLAKE_ONLY",
+   "domain": "CPU_CONTRACT",
+   "status": "FAIL"
+  },
+  "tests.test_v110_speculative_tree_attention::test_cli_speculative_tree_attention_matches_sequential_branches_and_rust_ffi": {
+   "cause": "CPU_CONTRACT_TIGERLAKE_ONLY",
+   "domain": "CPU_CONTRACT",
+   "status": "FAIL"
+  },
+  "tests.test_v110_speculative_tree_attention::test_z3_speculative_tree_mask_proof_and_leak_rejection": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_v120_hadamard_mxfp4::test_cli_hadamard_fwht_and_mxfp4_4bit_gemm_with_rust_ffi": {
+   "cause": "CPU_CONTRACT_TIGERLAKE_ONLY",
+   "domain": "CPU_CONTRACT",
+   "status": "FAIL"
+  },
+  "tests.test_v120_hadamard_mxfp4::test_z3_hadamard_and_mxfp4_invariants": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_v130_paged_kv_attention::test_cli_paged_kv_gqa_decode_attention_and_rust_ffi": {
+   "cause": "CPU_CONTRACT_TIGERLAKE_ONLY",
+   "domain": "CPU_CONTRACT",
+   "status": "FAIL"
+  },
+  "tests.test_v130_paged_kv_attention::test_z3_paged_kv_isolation_and_collision_rejection": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_v140_certified_adaptive_execution::test_cli_certified_adaptive_sparse_attn_and_verify_smt2": {
+   "cause": "CPU_CONTRACT_TIGERLAKE_ONLY",
+   "domain": "CPU_CONTRACT",
+   "status": "FAIL"
+  },
+  "tests.test_v140_certified_adaptive_execution::test_z3_and_independent_smt2_proofs_for_cae_and_cow_kv": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_v150_mla_and_batch_invariance::test_cli_mla_absorption_and_bitwise_batch_invariance": {
+   "cause": "CPU_CONTRACT_TIGERLAKE_ONLY",
+   "domain": "CPU_CONTRACT",
+   "status": "FAIL"
+  },
+  "tests.test_v150_mla_and_batch_invariance::test_z3_and_smt2_proofs_for_mla_and_batch_invariance": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_v160_ieee754_ulp_verifier::test_cli_verify_ieee754_and_verify_smt2": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_v160_ieee754_ulp_verifier::test_ieee754_qf_fp_and_higham_ulp_bounds_hold_empirically": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_v170_cuda_tensor_core_mma::test_z3_and_cli_cuda_tensor_core_mma_ptx": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_v200_pytorch_backend::test_v200_verified_llama_decoder_runtime_and_decorator": {
+   "cause": "CPU_CONTRACT_TIGERLAKE_ONLY",
+   "domain": "CPU_CONTRACT",
+   "status": "FAIL"
+  },
+  "tests.test_v210_safetensors_llm_inference::test_v210_safetensors_llm_end_to_end_generation": {
+   "cause": "CPU_CONTRACT_TIGERLAKE_ONLY",
+   "domain": "CPU_CONTRACT",
+   "status": "FAIL"
+  },
+  "tests.test_v220_neuro_symbolic_loop::test_v220_neuro_symbolic_filters_hallucinations_and_certifies_valid_rewrites": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_v250_nonlinear_swizzle_onnx::test_differential_python_fuser_matches_lean4_verified_model": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_v250_nonlinear_swizzle_onnx::test_v250_taylor_estimate_and_non_vacuous_swizzle_mutants": {
+   "cause": null,
+   "status": "PASS"
+  },
+  "tests.test_vector_p6_v024::test_verified_vector_mba_and_tail_sizes": {
+   "cause": "CPU_CONTRACT_TIGERLAKE_ONLY",
+   "domain": "CPU_CONTRACT",
+   "status": "FAIL"
+  },
+  "tests.test_vpternlog_v026::test_vpternlog_avx512_native_execution[0]": {
+   "cause": "CPU_CONTRACT_TIGERLAKE_ONLY",
+   "domain": "CPU_CONTRACT",
+   "status": "FAIL"
+  },
+  "tests.test_vpternlog_v026::test_vpternlog_avx512_native_execution[17]": {
+   "cause": "CPU_CONTRACT_TIGERLAKE_ONLY",
+   "domain": "CPU_CONTRACT",
+   "status": "FAIL"
+  },
+  "tests.test_vpternlog_v026::test_vpternlog_avx512_native_execution[1]": {
+   "cause": "CPU_CONTRACT_TIGERLAKE_ONLY",
+   "domain": "CPU_CONTRACT",
+   "status": "FAIL"
+  },
+  "tests.test_vpternlog_v026::test_vpternlog_avx512_native_execution[257]": {
+   "cause": "CPU_CONTRACT_TIGERLAKE_ONLY",
+   "domain": "CPU_CONTRACT",
+   "status": "FAIL"
+  },
+  "tests.test_vpternlog_v026::test_vpternlog_avx512_native_execution[7]": {
+   "cause": "CPU_CONTRACT_TIGERLAKE_ONLY",
+   "domain": "CPU_CONTRACT",
+   "status": "FAIL"
+  },
+  "tests.test_vpternlog_v026::test_vpternlog_avx512_native_execution[8]": {
+   "cause": "CPU_CONTRACT_TIGERLAKE_ONLY",
+   "domain": "CPU_CONTRACT",
+   "status": "FAIL"
+  },
+  "tests.test_vpternlog_v026::test_vpternlog_truth_table_and_z3": {
+   "cause": null,
+   "status": "PASS"
+  }
+ }
+}

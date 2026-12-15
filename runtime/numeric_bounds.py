@@ -172,3 +172,69 @@ def z3_check_rmsnorm_f64acc_factor(n: int) -> dict:
     den = r * (1 + d1)
     s.add(z3.Or(num > (1 + Q(rho)) * den, num < (1 - Q(rho)) * den))
     return deterministic_check(s, f"rmsnorm_f64acc_factor_n{n}")
+
+
+# ---- C-12: composite block RMSNorm -> RoPE -> Softmax -> gate -> SwiGLU ----
+
+INV_E_UP = Fr(36788, 100000)          # > 1/e = 0.3678794...; silu'(x) <= 1 + 1/e (proof in C-12 gate result)
+SQRT2_UP = Fr(141422, 100000)         # > sqrt(2) = 1.4142135...
+
+
+def _softmax_rel(n: int, rho: Fr, tmax: Fr) -> tuple[Fr, Fr]:
+    """(kernel rel vs exact, reference rel vs exact incl. float32 rounding), inputs with t = x - max in [-tmax, 0]."""
+    rho_t = rho                                                     # measured vs expl (glibc) or float64 exp + A-expl (numpy)
+    th_up = (1 + rho_t) * exp_up(tmax * U) - 1
+    th_lo = 1 - (1 - rho_t) * (1 / exp_up(tmax * U))
+    th = max(th_up, th_lo)
+    g = gamma(max(n - 1, 0)) if n > 1 else Fr(0)
+    rel_k = max((1 + th) * (1 + U) / ((1 - th) * (1 - g)) - 1, 1 - (1 - th) * (1 - U) / ((1 + th) * (1 + g)))
+    rel_r64 = (1 + A_EXPL + U64) * (1 + U64) / ((1 - A_EXPL - U64) * (1 - gamma(n, U64))) - 1
+    return rel_k, rel_r64 + U * (1 + rel_r64)
+
+
+def _silu_rel(rho: Fr, u: Fr) -> Fr:
+    """x/(1+e(-x)) * b with e rel rho, three roundings u: out/(silu(x) b) in [(1-u)^2/((1+rho)(1+u)), (1+u)^2/((1-rho)(1-u))]."""
+    return max((1 + u) ** 2 / ((1 - rho) * (1 - u)) - 1, 1 - (1 - u) ** 2 / ((1 + rho) * (1 + u)))
+
+
+def composite_block_bound(n: int, rho_expf: Fr, rho_np32: Fr, wb: Fr = Fr(3, 2), upb: Fr = Fr(3, 2),
+                          cs_sum: Fr | None = None, exp_domain: Fr = Fr(64)) -> dict:
+    """|K_out - R_out| for every output element, by E_{i+1} <= eps_k + delta_r + L E_i (kernel/reference vs exact).
+    Returns None-like dict with status UNVERIFIED when a stage leaves the characterized exp domain."""
+    if n <= 0 or n % 2:
+        return {"status": "UNVERIFIED", "reason": "n must be positive and even"}
+    cs = cs_sum if cs_sum is not None else SQRT2_UP * (1 + U)
+    st = {}
+    r1 = rmsnorm_f64acc_bound(n, bw=wb)
+    E1 = r1["bound"]
+    H1 = r1["E_max"] + E1
+    st["rmsnorm"] = {"E": E1, "H": H1}
+    g2, g2_64 = gamma(2), gamma(2, U64)
+    lin = cs * H1
+    ek2, dr2 = g2 * lin, (U * (1 + g2_64) + g2_64) * lin
+    E2 = ek2 + dr2 + cs * E1
+    H2 = cs * H1 + max(ek2, dr2)
+    st["rope"] = {"eps_k": ek2, "delta_r": dr2, "L": cs, "E": E2, "H": H2}
+    tmax = 2 * H2
+    if tmax > exp_domain:
+        return {"status": "UNVERIFIED", "reason": f"softmax argument range {float(tmax):.3g} beyond characterized exp domain", "stages": st}
+    ek3, dr3 = _softmax_rel(n, rho_expf, tmax)
+    E3 = ek3 + dr3 + E2 / 2
+    P = 1 + max(ek3, dr3)
+    st["softmax"] = {"eps_k": ek3, "delta_r": dr3, "L": Fr(1, 2), "E": E3, "P": P, "tmax": tmax}
+    E4 = P * E2 + H2 * E3 + (2 * U + U64 * (1 + U)) * P * H2
+    H4 = P * H2 * (1 + U) * (1 + U64)
+    st["gate"] = {"E": E4, "H": H4}
+    if H4 > exp_domain:
+        return {"status": "UNVERIFIED", "reason": "swiglu argument beyond characterized exp domain", "stages": st}
+    ek5 = _silu_rel(rho_expf, U) * H4 * upb
+    dr5 = _silu_rel(rho_np32, U) * H4 * upb
+    L5 = (1 + INV_E_UP) * upb
+    E5 = ek5 + dr5 + L5 * E4
+    st["swiglu"] = {"eps_k": ek5, "delta_r": dr5, "L": L5, "E": E5}
+    return {"status": "PROVEN", "bound": E5, "stages": st,
+            "theorem": "E_{i+1} <= eps_k(k vs exact) + delta_r(r vs exact) + L_f E_i per stage; gate by the product rule",
+            "domain": {"x": [-2, 2], "|w|<=": float(wb), "|c|+|s|<=": float(cs), "|c|,|s|<=": 1, "|up|<=": float(upb)},
+            "assumptions": ["IEEE-754 binary32/64 round to nearest, no fast-math", "glibc expf of this machine (exhaustive on [-64,64])",
+                            "numpy float32 exp of this machine and SIMD dispatch (exhaustive on [-64,64])",
+                            "A-expl: numpy float64 exp rel error <= 2^-40", "sqrt correctly rounded"]}

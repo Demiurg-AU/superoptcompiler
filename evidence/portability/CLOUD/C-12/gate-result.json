@@ -1,0 +1,18 @@
+{
+ "gate": "C-12 composite block error composition",
+ "verdict": "PASS_SCOPED",
+ "full_suite": {"PASS": 835, "FAIL": 115, "ERROR": 16, "SKIP": 4, "transitions_vs_C-11": "2 FIX (registered) + 9 NEW, 0 unregistered"},
+ "bounds": {"dim 16": "9.22e-5", "dim 130": "9.02e-4", "dim 200": "1.51e-3", "dim 256": "UNVERIFIED (softmax arguments beyond the characterized exp domain [-64, 64])"},
+ "proofs": {
+  "softmax Lipschitz": "J_ij = p_i(delta_ij - p_j); row i absolute sum = p_i(1 - p_i) + p_i sum_{j != i} p_j = 2 p_i (1 - p_i) <= 1/2; R^n convex, mean value inequality in the inf-norm => |s(x) - s(y)|_inf <= |x - y|_inf / 2",
+  "silu derivative": "silu'(x) = s + x s (1 - s), s = sigma(x). x >= 0: s <= 1 and x s (1 - s) <= x (1 - s) = x / (1 + e^x) <= x e^-x <= 1/e. x < 0: x s(1-s) <= 0 so silu' <= s <= 1/2, and silu' >= -s |x| (1-s) >= -|x| e^{x} >= -1/e. Hence |silu'| <= 1 + 1/e < 1.36788",
+  "|silu(x)| <= |x|": "sigma in (0, 1)",
+  "gate": "|K3 K2 - R3 R2| <= |K3| |K2 - R2| + |R2| |K3 - R3| <= P E2 + H2 E3, plus one float32 rounding of K3 K2 and binary64 then float32 rounding of R3 R2"},
+ "characterizations": {"glibc expf on [-64,64]": "2,231,369,732 inputs, rho 5.9605e-8", "numpy float32 exp on [-64,64]": "2,231,369,730 inputs, rho 2.1264e-7 (incl. A-expl), SIMD dispatch recorded"},
+ "mutation_checks": {"M1 softmax L 1/4": "caught (2)", "M2 swiglu reference as float64": "caught (2)", "M3 gate cross term dropped": "caught (2)", "M4 domain check skipped": "caught (1)"},
+ "observed": "40 random + 1 adversarial input per size: errors far below the bound (worst-case composition, not an estimate)",
+ "limitations": ["the bound is a worst-case composition, loose by orders of magnitude on typical inputs",
+                 "valid only on a machine whose glibc/libm/CPU FMA/numpy + numpy SIMD dispatch match the characterizations (otherwise UNVERIFIED)",
+                 "dim must be even and 2 H2 <= 64 (dim <= ~200 for the stated domain)"],
+ "status_changes": {"composite block": "UNVERIFIED -> PROVEN_BOUNDED (machine-conditional)", "13 expected FAILs of the order": "C-03: 9, C-11: 2, C-12: 2 -> all 13 FIXED in this container"}
+}
