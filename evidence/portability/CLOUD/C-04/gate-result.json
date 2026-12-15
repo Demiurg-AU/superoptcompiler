@@ -1,0 +1,11 @@
+{
+ "gate": "C-04 F13 hardening + sanitizers",
+ "verdict": "PASS_SCOPED",
+ "full_suite": "PASS 716 / FAIL 119 / ERROR 16 / SKIP 4; vs C-03: 21 NEW, 0 transitions",
+ "registry": "10 dtypes incl. float16 and bf16-as-uint16 exact; negative / stepped / transposed strides exact; ZERO_SIZE and DESCRIPTOR_MALFORMED explicit; 2^62 x 2^62 descriptor rejected without wrap-around; a negative-stride descriptor running below its owner rejected; 8 threads x 250 views without error; view outliving its slice resolves to the live base, then OWNER_DEAD",
+ "sanitizers": "196 kernel x dtype x size cases (sizes 0, 1, 7, 8, 9, 63, 64, 65, 130; matmul incl. zero dims) under gcc -fsanitize=address,undefined with exact-size heap buffers: 196 clean; off-by-one negative control reported (heap-buffer-overflow). clang 18 here has no compiler-rt, the tool picks the first compiler that can link a sanitized program. File: sanitizers-asan-ubsan.json",
+ "mutation_checks": {"M1 ZERO_SIZE removed": "caught", "M2 malformed check removed": "caught", "M3 negative-stride lower extent ignored": "first survived -> added test_negative_stride_running_below_the_owner_is_rejected -> caught"},
+ "bugs_fixed": ["zero-size buffers were reported as UNKNOWN_POINTER", "a negative descriptor size counted as an empty descriptor that fits"],
+ "deviations": [{"what": "sanitizer driver frees every buffer", "why": "LeakSanitizer flagged the driver's own leaks in the first run (not kernel defects)"}],
+ "open": ["the witness plugin itself runs in Python (no native code to sanitize); ASan for the frontend *_avx512 generated kernels is not covered here"]
+}

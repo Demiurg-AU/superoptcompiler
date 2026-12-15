@@ -1,1 +1,6 @@
-ad051ade17107af89031dfd2599f5a0ed72f21a2b303483876c1745f41d3e5c2  expected-transitions.json
+ad051ade17107af89031dfd2599f5a0ed72f21a2b303483876c1745f41d3e5c2  ./expected-transitions.json
+ad14c95df97a085ff9d8d4724e69b5eebff5e7267ba665261ae8f787542298f8  ./gate-result.json
+467ae52387961916bde7f4b6e0dd6167c251c5354e3757af67a9a646a8c54c8a  ./raw/after-junit.xml
+aa56db3e8161b15bf6f64a152fda228152cd2753feb7524a1d988e38595dd91a  ./raw/after-snapshot.json
+37faaa339b3ad7faeebfe78d9732612f75e8c3bb81d4f92b97a09b2dabadc9aa  ./sanitizers-asan-ubsan.json
+b9169eb1cb4f55a4ce11f12d1bab9d38b3ac3ad80da8248a942ee51eaff66bdd  ./transitions-vs-C-03.json

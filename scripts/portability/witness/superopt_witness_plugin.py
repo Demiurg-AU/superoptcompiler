@@ -46,7 +46,7 @@ _SELFTEST: dict = {"ok": None}
 def _register(arr, v):
     import weakref
     import numpy as np
-    if v and isinstance(arr, np.ndarray) and arr.size:
+    if v and isinstance(arr, np.ndarray):          # C-04: zero-size arrays registered too (-> ZERO_SIZE, not UNKNOWN)
         base = arr
         while isinstance(base.base, np.ndarray):
             base = base.base
@@ -100,6 +100,8 @@ def _view_and_reason(addr):
     base = bref()
     if base is None:
         return None, "OWNER_DEAD"
+    if 0 in shape:
+        return None, "ZERO_SIZE"
     try:
         return np.ndarray(shape, dtype=dtype, buffer=base, offset=off, strides=strides), None
     except (TypeError, ValueError):
@@ -270,6 +272,10 @@ def _arrays_and_abstain(args):
         bad = set()
         for d in descs:
             descs_all.append(dict(d, arg=pos))
+            if any(x < 0 for x in d["sizes"]):                     # C-04
+                bad.add(d["aligned"])
+                abstain.append({"arg": pos, "address": d["aligned"], "reason": "DESCRIPTOR_MALFORMED"})
+                continue
             view = _view_at(d["aligned"])
             if view is not None and not _descriptor_fits(d, view):
                 bad.add(d["aligned"])
