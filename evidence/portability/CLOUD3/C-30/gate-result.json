@@ -24,42 +24,16 @@
  "suite_alt_env": "raw/alt-env-llvm22-lean-junit.xml: 41 FAIL / 4 ERROR / 1 SKIP / 1200 PASS",
  "failure_classification": "failure-classification.json (134 rows, 0 unclassified)",
  "mutation_checks": {
-  "C-23": {
-   "mutants": 0,
-   "caught": 0
-  },
-  "C-24-A": {
-   "mutants": 0,
-   "caught": 0
-  },
-  "C-24-B": {
-   "mutants": 2,
-   "caught": 2
-  },
-  "C-24": {
-   "mutants": 0,
-   "caught": 0
-  },
-  "C-25": {
-   "mutants": 3,
-   "caught": 3
-  },
-  "C-26": {
-   "mutants": 3,
-   "caught": 3
-  },
-  "C-27": {
-   "mutants": 0,
-   "caught": 0
-  },
-  "C-28": {
-   "mutants": 0,
-   "caught": 0
-  },
-  "C-29": {
-   "mutants": 4,
-   "caught": 4
-  }
+  "C-23": "4/4 caught",
+  "C-24": "3/3 valid mutants caught (M3 invalid — it edited the test — replaced by M3')",
+  "C-24-A": "4/4 caught",
+  "C-24-B": "2/2 caught",
+  "C-25": "3/3 caught (M3 survived the first run; test strengthened)",
+  "C-26": "3/3 caught",
+  "C-27": "3/3 caught (variants changed after prereg, disclosed)",
+  "C-28": "2 caught (M2 survived the first run; test fixed); M3 not run (reason recorded)",
+  "C-29": "4/4 caught",
+  "M-01": "1 caught (see M-01 gate)"
  },
  "evidence_checksums": "all 58 SHA256SUMS files under evidence/ verify; no pre-existing evidence file modified or deleted since 7d9dcfc",
  "historical_branches": {
@@ -72,5 +46,11 @@
   "status": "all unchanged (git ls-remote)"
  },
  "ci": "main CI + Portability CI on the final SHA: see final report (run after this commit)",
- "open_obligations": "open-obligations.json"
+ "open_obligations": "open-obligations.json",
+ "status_change": {
+  "what": "mutation summary in this gate (commit 8feb4b3)",
+  "old": "counts 0/0 for C-23, C-24, C-24-A, C-27, C-28 (my summarizer read only list-shaped files)",
+  "new": "per-task counts above, read from each mutation-checks.json",
+  "source": "evidence/portability/CLOUD3/*/mutation-checks.json"
+ }
 }
