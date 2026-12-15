@@ -2,12 +2,31 @@
 import math
 import z3
 from verifier.independent_smt_checker import build_smt2_proof_object, verify_smt2_proof_independently
+from verifier.solver_policy import deterministic_check, new_solver
 
 UNIT_ROUNDOFF = {
     "f32": 2.0 ** -24,   # IEEE-754 binary32: 24-bit significand (including implicit bit)
     "bf16": 2.0 ** -8,   # bfloat16: 8-bit significand
     "f64": 2.0 ** -53,   # IEEE-754 binary64: 53-bit significand
 }
+
+def _verdict_unless_unsat(rec: dict, what: str, runs: list) -> dict | None:
+    """C-02: SAT refutes (FAIL); anything else that is not UNSAT is no verdict (ABSTAIN)."""
+    if rec["status"] == "UNSAT":
+        return None
+    if rec["status"] == "SAT":
+        return {"verdict": "FAIL", "reason": f"{what}_FAILED", "model": rec["attempts"][-1].get("model"), "solver_runs": runs}
+    return {"verdict": "ABSTAIN", "reason": f"{what}_{rec['status']}", "solver_runs": runs}
+
+
+def _independent(smt2: dict, runs: list) -> dict:
+    try:
+        return verify_smt2_proof_independently(smt2)
+    except RuntimeError as e:
+        msg = str(e)
+        verdict = "FAIL" if "CHECK_FAILED" in msg or "CVC5_VERIFICATION_FAILED" in msg else "ABSTAIN"
+        return {"verdict": verdict, "reason": msg[:200], "solver_runs": runs}
+
 
 def prove_ieee754_dot_product_error_bound(k_len: int = 128, dtype: str = "f32", max_abs_input: float = 4.0) -> dict:
     """Formally prove in Z3 (with independent SMT-LIB2 export & verification):
@@ -54,13 +73,16 @@ def prove_ieee754_dot_product_error_bound(k_len: int = 128, dtype: str = "f32", 
     # Prove result is strictly finite (never NaN and never Inf)
     viol_fp = z3.Or(z3.fpIsNaN(res_fp), z3.fpIsInf(res_fp))
 
-    s_fp = z3.Solver()
-    s_fp.set(timeout=4000)
+    s_fp = new_solver()
     s_fp.add(dom_fp, viol_fp)
     smt2_fp = build_smt2_proof_object(s_fp, theorem_name=f"ieee754_qf_fp_finiteness_{dtype}_k{k_len}", logic="QF_FP")
-    if s_fp.check() != z3.unsat:
-        return {"verdict": "FAIL", "reason": "IEEE754_QF_FP_FINITENESS_FAILED"}
-    indep_fp = verify_smt2_proof_independently(smt2_fp)
+    runs = [deterministic_check(s_fp, "qf_fp_finiteness")]                # C-02: deterministic, statuses kept apart
+    bad = _verdict_unless_unsat(runs[-1], "IEEE754_QF_FP_FINITENESS", runs)
+    if bad:
+        return bad
+    indep_fp = _independent(smt2_fp, runs)
+    if indep_fp.get("verdict") != "PASS":
+        return indep_fp
 
     # 2. Exact rational Higham error-bound verification in QF_NRA
     from fractions import Fraction
@@ -69,8 +91,7 @@ def prove_ieee754_dot_product_error_bound(k_len: int = 128, dtype: str = "f32", 
     fg = (k_len * fu) / (1 - k_len * fu)
     ferr = fg * k_len * fb * fb
     u_r, k_r, b_r, g_r, err_r = z3.Reals("u_r k_r b_r g_r err_r")
-    s_nra = z3.Solver()
-    s_nra.set(timeout=3000)
+    s_nra = new_solver()
     dom_nra = z3.And(
         u_r == z3.Q(fu.numerator, fu.denominator),
         k_r == z3.Q(k_len, 1),
@@ -82,9 +103,13 @@ def prove_ieee754_dot_product_error_bound(k_len: int = 128, dtype: str = "f32", 
     )
     s_nra.add(dom_nra, err_r > z3.Q(ferr.numerator, ferr.denominator))
     smt2_nra = build_smt2_proof_object(s_nra, theorem_name=f"higham_ieee754_error_bound_{dtype}_k{k_len}", logic="QF_NRA")
-    if s_nra.check() != z3.unsat:
-        return {"verdict": "FAIL", "reason": "HIGHAM_ERROR_BOUND_FAILED"}
-    indep_nra = verify_smt2_proof_independently(smt2_nra)
+    runs.append(deterministic_check(s_nra, "higham_bound"))
+    bad = _verdict_unless_unsat(runs[-1], "HIGHAM_ERROR_BOUND", runs)
+    if bad:
+        return bad
+    indep_nra = _independent(smt2_nra, runs)
+    if indep_nra.get("verdict") != "PASS":
+        return indep_nra
 
     return {
         "verdict": "PASS",
@@ -97,6 +122,7 @@ def prove_ieee754_dot_product_error_bound(k_len: int = 128, dtype: str = "f32", 
         "ieee754_nan_inf_free_proven": True,
         "smt2_proof_object": smt2_fp,
         "smt2_higham_proof_object": smt2_nra,
+        "solver_runs": runs,
         "independent_verification": {
             "qf_fp": indep_fp,
             "qf_nra": indep_nra,

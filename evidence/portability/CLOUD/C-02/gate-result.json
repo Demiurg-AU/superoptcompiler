@@ -1,0 +1,12 @@
+{
+ "gate": "C-02 FLAKE-01",
+ "verdict": "PASS_SCOPED",
+ "full_suite": "PASS 655 / FAIL 128 / ERROR 16 / SKIP 4; vs C-01: 8 NEW, 0 transitions",
+ "implemented": "verifier/solver_policy.py (rlimit 50M, fixed seeds, statuses SAT/UNSAT/UNKNOWN/RESOURCE_LIMIT/TIMEOUT/ENVIRONMENT_ERROR, one retry x4 on RESOURCE_LIMIT, canonical query hash); ieee754_ulp_verifier: only UNSAT supports PASS, SAT -> FAIL with model, the rest -> ABSTAIN with reason; independent_smt_checker: isolated z3 with the same limits, errors FAILED (sat) / UNKNOWN / TIMEOUT",
+ "finding_for_D-04": "the SAME query printed by to_smt2() differs within one process (let names $x16.. $x28 come from internal AST ids, and sharing differs: 955 vs 981 chars). This is the mechanism that can put a '$x128' into a script and trip a guard that searches for '128'. D-04 (necessity of B's regex fix): DISPUTED -> PLAUSIBLE_UNVERIFIED (mechanism reproduced, the owner's failing script still not seen). The canonical query hash now uses assertion s-expressions, which carry no such names.",
+ "determinism": "status and canonical query hash identical in-process; status, hash and rlimit used identical across fresh processes (test_fresh_processes_use_identical_resources)",
+ "mutation_checks": {"M1 UNKNOWN->FAIL": "1 of 8 FAIL", "M2 no retry": "1 of 8 FAIL", "M3 UNKNOWN->PASS": "1 of 8 FAIL", "M4 wall-clock 1 ms": "5 of 8 FAIL (TIMEOUT, never PASS)"},
+ "deviations": [{"what": "query_sha256 = canonical s-expression hash; raw text hash kept as smt2_text_sha256", "why": "the raw to_smt2 text is not stable within a process (found while testing)"},
+                {"what": "cvc5 path: wall-clock 5 s -> 120 s safety limit, TIMEOUT reported separately; no cvc5 resource flags", "why": "cvc5 is not installed in this contour, its flags could not be verified"}],
+ "open": "wall-clock timeouts in integer_width, loop_contract, known_bits, nonlinear_taylor_ulp, parallel_gemm (there 'unknown' = rewrite not accepted, a conservative direction; converting changes which rewrites are found)"
+}

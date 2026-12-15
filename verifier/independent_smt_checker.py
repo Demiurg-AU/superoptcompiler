@@ -50,24 +50,28 @@ def verify_smt2_proof_independently(proof_obj: dict) -> dict:
         with tempfile.TemporaryDirectory(prefix="superopt-cvc5-") as td:
             f = pathlib.Path(td) / "proof.smt2"
             f.write_text(script, encoding="utf-8")
-            p = subprocess.run([cvc5_bin, str(f)], capture_output=True, text=True, timeout=5)
+            try:   # C-02: wall clock only as safety net; cvc5 resource limits not verified here (no cvc5 in this contour)
+                p = subprocess.run([cvc5_bin, str(f)], capture_output=True, text=True, timeout=120)
+            except subprocess.TimeoutExpired:
+                raise RuntimeError("CVC5_TIMEOUT: wall-clock safety limit (environment, not a verdict)")
             out = p.stdout.strip().splitlines()
             if not out or out[-1].strip() != "unsat":
                 raise RuntimeError(f"CVC5_VERIFICATION_FAILED: {p.stdout} {p.stderr}")
             verifiers_used.append("cvc5")
 
     # 2. Isolated fresh Python+Z3 process (zero shared state with compiler)
-    check_code = (
-        "import sys, z3; "
-        "s = z3.Solver(); s.set(timeout=3000); "
-        "s.from_string(sys.stdin.read()); "
-        "res = s.check(); "
-        "print(str(res)); "
-        "sys.exit(0 if res == z3.unsat else 2)"
-    )
-    p2 = subprocess.run([sys.executable, "-c", check_code], input=script, capture_output=True, text=True, timeout=6)
-    if p2.returncode != 0 or p2.stdout.strip() != "unsat":
+    # C-02: deterministic resource limit (rlimit) and fixed seed; wall clock only as a safety net
+    from verifier.solver_policy import WALL_SAFETY_MS, isolated_check_code
+    try:
+        p2 = subprocess.run([sys.executable, "-c", isolated_check_code()], input=script, capture_output=True, text=True,
+                            timeout=WALL_SAFETY_MS / 1000)
+    except subprocess.TimeoutExpired:
+        raise RuntimeError("INDEPENDENT_SMT2_CHECK_TIMEOUT: wall-clock safety limit (environment, not a verdict)")
+    first = (p2.stdout.strip().splitlines() or [""])[0]
+    if p2.returncode == 3 or first == "sat":
         raise RuntimeError(f"INDEPENDENT_SMT2_CHECK_FAILED: {p2.stdout} {p2.stderr}")
+    if p2.returncode != 0 or first != "unsat":
+        raise RuntimeError(f"INDEPENDENT_SMT2_CHECK_UNKNOWN: {p2.stdout.strip()} {p2.stderr[-200:]}")
     verifiers_used.append(f"isolated-z3-{z3.get_version_string()}")
 
     return {

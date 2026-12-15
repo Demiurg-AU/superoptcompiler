@@ -1,0 +1,66 @@
+{
+ "before_counts": {
+  "ERROR": 16,
+  "FAIL": 128,
+  "PASS": 647,
+  "SKIP": 4
+ },
+ "after_counts": {
+  "ERROR": 16,
+  "FAIL": 128,
+  "PASS": 655,
+  "SKIP": 4
+ },
+ "transitions": [
+  {
+   "id": "tests.test_cloud_solver_policy::test_false_bound_is_refuted",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud_solver_policy::test_fresh_processes_use_identical_resources",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud_solver_policy::test_identical_runs_identical_status_and_query",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud_solver_policy::test_independent_checker_distinguishes_unknown_from_refutation",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud_solver_policy::test_resource_limit_is_retried_once_then_abstains",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud_solver_policy::test_sat_is_fail_with_model",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud_solver_policy::test_unknown_like_statuses_abstain_never_pass",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud_solver_policy::test_unsat_and_sat_are_kept_apart",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  }
+ ],
+ "unregistered": [],
+ "verdict": "PASS"
+}
