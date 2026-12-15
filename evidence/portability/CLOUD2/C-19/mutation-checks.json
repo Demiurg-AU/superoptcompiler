@@ -1,0 +1,22 @@
+{
+ "M1 bf16 NaN branch removed": {
+  "caught": true,
+  "summary": "1 failed, 32 passed, 1 deselected in 1.66s"
+ },
+ "M2 tie rule lower-code": {
+  "caught": true,
+  "summary": "4 failed, 29 passed, 1 deselected in 1.64s"
+ },
+ "M3 fp8 non-finite check removed": {
+  "caught": true,
+  "summary": "3 failed, 30 passed, 1 deselected, 2 warnings in 1.62s"
+ },
+ "M4 MX exponent floor -> ceil": {
+  "caught": true,
+  "summary": "1 failed, 32 passed, 1 deselected in 1.62s"
+ },
+ "M5 truncating bf16": {
+  "caught": true,
+  "summary": "2 failed, 31 passed, 1 deselected in 1.68s"
+ }
+}

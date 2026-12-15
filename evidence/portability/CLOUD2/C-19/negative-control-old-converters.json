@@ -1,0 +1,36 @@
+{
+ "source": "frontend converters at c664253 (before C-19)",
+ "bf16_chunk_0x7F_nan_inputs": 8388607,
+ "bf16_nan_not_kept_nan": 65536,
+ "e2m1_midpoints": [
+  6.0,
+  0.25,
+  0.75,
+  1.25,
+  1.75,
+  2.5,
+  3.5,
+  5.0
+ ],
+ "old": [
+  6.0,
+  0.0,
+  0.5,
+  1.0,
+  1.5,
+  2.0,
+  3.0,
+  4.0
+ ],
+ "ml_dtypes_rne": [
+  6.0,
+  0.0,
+  1.0,
+  1.0,
+  2.0,
+  2.0,
+  4.0,
+  4.0
+ ],
+ "old_mismatches": 3
+}

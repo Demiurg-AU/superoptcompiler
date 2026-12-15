@@ -1,0 +1,234 @@
+{
+ "before_counts": {
+  "ERROR": 16,
+  "FAIL": 124,
+  "PASS": 904,
+  "SKIP": 4
+ },
+ "after_counts": {
+  "ERROR": 16,
+  "FAIL": 124,
+  "PASS": 940,
+  "SKIP": 4
+ },
+ "transitions": [
+  {
+   "id": "tests.test_cloud2_mixed_precision::test_bf16_decode_every_code",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud2_mixed_precision::test_bf16_keeps_nan_as_nan_and_inf_as_inf",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud2_mixed_precision::test_bf16_overflow_goes_to_inf_like_ieee",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud2_mixed_precision::test_bf16_products_are_not_guaranteed_exact_in_fp32",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud2_mixed_precision::test_bf16_rounds_to_nearest_even_on_every_midpoint",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud2_mixed_precision::test_e8m0_scale_decode",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud2_mixed_precision::test_every_code_decodes_identically_in_both_references[bf16]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud2_mixed_precision::test_every_code_decodes_identically_in_both_references[e2m1]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud2_mixed_precision::test_every_code_decodes_identically_in_both_references[e4m3fn]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud2_mixed_precision::test_every_code_decodes_identically_in_both_references[e5m2]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud2_mixed_precision::test_every_code_decodes_identically_in_both_references[fp16]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud2_mixed_precision::test_exhaustive_float32_evidence",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud2_mixed_precision::test_fp32_accumulation_within_gamma_bound[e4m3fn]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud2_mixed_precision::test_fp32_accumulation_within_gamma_bound[e5m2]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud2_mixed_precision::test_fp8_quantizer_matches_reference_on_its_own_scaled_values[e4m3fn-e4m3]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud2_mixed_precision::test_fp8_quantizer_matches_reference_on_its_own_scaled_values[e5m2-e5m2]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud2_mixed_precision::test_int8_int32_accumulation_limit_is_exact",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud2_mixed_precision::test_int_quantization_reference",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud2_mixed_precision::test_mx_all_zero_block_and_sizes",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud2_mixed_precision::test_mx_block_scaling_follows_the_shared_exponent_rule",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud2_mixed_precision::test_mxfp4_quantizer_rne_and_ties",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud2_mixed_precision::test_narrow_products_are_exact_in_fp32[e2m1]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud2_mixed_precision::test_narrow_products_are_exact_in_fp32[e4m3fn]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud2_mixed_precision::test_narrow_products_are_exact_in_fp32[e5m2]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud2_mixed_precision::test_narrowing_rounds_to_nearest_even_on_every_midpoint[e2m1]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud2_mixed_precision::test_narrowing_rounds_to_nearest_even_on_every_midpoint[e4m3fn]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud2_mixed_precision::test_narrowing_rounds_to_nearest_even_on_every_midpoint[e5m2]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud2_mixed_precision::test_outlier_per_tensor_vs_mx_each_within_its_own_bound",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud2_mixed_precision::test_production_luts_match_the_reference_on_finite_codes[e2m1]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud2_mixed_precision::test_production_luts_match_the_reference_on_finite_codes[e4m3fn]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud2_mixed_precision::test_production_luts_match_the_reference_on_finite_codes[e5m2]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud2_mixed_precision::test_quantizers_refuse_non_finite_inputs[-inf]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud2_mixed_precision::test_quantizers_refuse_non_finite_inputs[inf]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud2_mixed_precision::test_quantizers_refuse_non_finite_inputs[nan]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud2_py310_compat::test_load_verified_without_file_digest",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud2_py310_compat::test_wrong_digest_still_refused_without_file_digest",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  }
+ ],
+ "unregistered": [],
+ "verdict": "PASS"
+}

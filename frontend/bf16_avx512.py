@@ -22,9 +22,15 @@ def descriptor2d(arr: np.ndarray) -> MemRef2D:
     return MemRef2D(ptr, ptr, 0, (s0, s1), (st0, st1))
 
 def float32_to_bf16_u16(arr_f32: np.ndarray) -> np.ndarray:
-    u32 = arr_f32.astype(np.float32).view(np.uint32)
+    """float32 -> bf16 bits, round to nearest even; overflow rounds to Inf (IEEE).
+    C-19: NaN stays NaN (quiet bit set, sign kept). The bias trick alone turned NaN 0x7FFFFFFF into -0.0
+    (uint32 wrap) and NaN 0x7F800001 into +Inf."""
+    u32 = np.ascontiguousarray(arr_f32, dtype=np.float32).view(np.uint32)
     rounding_bias = ((u32 >> 16) & np.uint32(1)) + np.uint32(0x7FFF)
-    return ((u32 + rounding_bias) >> 16).astype(np.uint16)
+    rne = ((u32.astype(np.uint64) + rounding_bias) >> 16).astype(np.uint16)
+    nan = (u32 & np.uint32(0x7FFFFFFF)) > np.uint32(0x7F800000)
+    qnan = ((u32 >> 16) | np.uint32(0x0040)).astype(np.uint16)
+    return np.where(nan, qnan, rne).astype(np.uint16)
 
 def bf16_u16_to_float32(arr_u16: np.ndarray) -> np.ndarray:
     return (arr_u16.astype(np.uint32) << 16).view(np.float32)

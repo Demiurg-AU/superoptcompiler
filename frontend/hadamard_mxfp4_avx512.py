@@ -4,6 +4,7 @@ import pathlib
 import numpy as np
 import z3
 from frontend.array_compiler import require_cpu, run
+from frontend.fp8_avx512 import rne_codes_from_lut
 
 MXFP4_E2M1_LUT = np.array(
     [0.0, 0.5, 1.0, 1.5, 2.0, 3.0, 4.0, 6.0, -0.0, -0.5, -1.0, -1.5, -2.0, -3.0, -4.0, -6.0],
@@ -14,11 +15,14 @@ def quantize_pack_mxfp4_u8(arr_2d: np.ndarray) -> tuple[np.ndarray, float]:
     """Quantize float32 [Rows, K] (K even) to packed uint8 [Rows, K//2] (2 E2M1 nibbles per byte) + scale."""
     if arr_2d.ndim != 2 or arr_2d.shape[1] % 2 != 0:
         raise ValueError("MXFP4_REQUIRES_2D_EVEN_K")
+    if not np.all(np.isfinite(arr_2d)):
+        raise ValueError("NONFINITE_INPUT")
     amax = float(np.max(np.abs(arr_2d))) if arr_2d.size > 0 else 0.0
     scale = (amax / 6.0) if amax > 0.0 else 1.0
-    scaled = (arr_2d.astype(np.float32) / np.float32(scale)).reshape(-1, 1)
-    nibbles = np.argmin(np.abs(scaled - MXFP4_E2M1_LUT.reshape(1, 16)), axis=1).astype(np.uint8)
-    nibbles = nibbles.reshape(arr_2d.shape[0], arr_2d.shape[1])
+    scaled = arr_2d.astype(np.float32) / np.float32(scale)
+    # C-19: RNE ties-to-even (was argmin: ties to the lower code), saturating at 6.0.
+    # Scaling is one fp32 per tensor, NOT the OCP MX E8M0 scale per 32-element block.
+    nibbles = rne_codes_from_lut(scaled, MXFP4_E2M1_LUT, 0x8)
     packed = (nibbles[:, 0::2] & 0x0F) | ((nibbles[:, 1::2] & 0x0F) << 4)
     return np.ascontiguousarray(packed), scale
 

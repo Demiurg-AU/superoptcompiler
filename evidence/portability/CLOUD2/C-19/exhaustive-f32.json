@@ -1,0 +1,30 @@
+{
+ "what": "C-19: all 2^32 float32 bit patterns through the production narrowing converters, against ml_dtypes.",
+ "ml_dtypes": "0.7.0",
+ "numpy": "2.5.3",
+ "chunks": 256,
+ "seconds": 549.8,
+ "totals": {
+  "patterns": 4294967296,
+  "bf16_mismatch": 0,
+  "e4m3fn": {
+   "in_range": 2277507074,
+   "mismatch_in_range": 0,
+   "saturated": 2000683006,
+   "mismatch_saturation": 0
+  },
+  "e5m2": {
+   "in_range": 2394947586,
+   "mismatch_in_range": 0,
+   "saturated": 1883242494,
+   "mismatch_saturation": 0
+  },
+  "e2m1": {
+   "in_range": 2172649474,
+   "mismatch_in_range": 0,
+   "saturated": 2105540606,
+   "mismatch_saturation": 0
+  }
+ },
+ "first_bf16_mismatch": null
+}

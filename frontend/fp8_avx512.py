@@ -31,15 +31,40 @@ def build_fp8_lut_f32(fmt: str = "e4m3") -> np.ndarray:
                 lut[b] = np.float32(sign * (2.0 ** (exp - 15)) * (1.0 + mant / 4.0))
     return lut
 
+def rne_codes_from_lut(x: np.ndarray, lut: np.ndarray, sign_bit: int) -> np.ndarray:
+    """Round-to-nearest, ties-to-even-code over a sign-magnitude LUT (codes below sign_bit are the non-negative
+    values, increasing with the code). Values beyond the largest finite magnitude saturate to it. NaN-coded LUT
+    entries (sanitized to 0.0) are excluded. x must be finite."""
+    pos = lut[:sign_bit].astype(np.float64)
+    codes = np.arange(sign_bit)
+    keep = np.ones(sign_bit, dtype=bool)
+    keep[1:] = pos[1:] > pos[:-1]                  # drops sanitized NaN entries (non-increasing)
+    vals, codes = pos[keep], codes[keep]
+    ax = np.abs(x.astype(np.float64)).ravel()
+    i = np.clip(np.searchsorted(vals, ax, side="left"), 1, len(vals) - 1)
+    lo, hi = vals[i - 1], vals[i]
+    mid = (lo + hi) * 0.5                          # exact: lo, hi have few significant bits
+    c_lo, c_hi = codes[i - 1], codes[i]
+    tie = np.where(c_lo % 2 == 0, c_lo, c_hi)
+    c = np.where(ax < mid, c_lo, np.where(ax > mid, c_hi, tie))
+    c = np.where(ax <= vals[0], codes[0], c)
+    c = np.where(ax >= vals[-1], codes[-1], c)
+    neg = np.signbit(x.ravel())
+    return (c | np.where(neg, sign_bit, 0)).astype(np.uint8).reshape(x.shape)
+
+
 def quantize_f32_to_fp8_u8(arr: np.ndarray, fmt: str = "e4m3") -> tuple[np.ndarray, float]:
-    """Per-tensor symmetric quantization from float32 to uint8 FP8 codes + scale."""
+    """Per-tensor symmetric quantization from float32 to uint8 FP8 codes + scale.
+    C-19: round to nearest, ties to even (OCP OFP8), saturating; NaN/Inf inputs are refused."""
+    a = np.asarray(arr, dtype=np.float32)
+    if not np.all(np.isfinite(a)):
+        raise ValueError("NONFINITE_INPUT")
     lut = build_fp8_lut_f32(fmt)
     max_repr = float(np.max(np.abs(lut)))
-    amax = float(np.max(np.abs(arr))) if arr.size > 0 else 0.0
+    amax = float(np.max(np.abs(a))) if a.size > 0 else 0.0
     scale = (amax / max_repr) if amax > 0.0 else 1.0
-    scaled = (arr.astype(np.float32) / np.float32(scale)).reshape(-1, 1)
-    idx = np.argmin(np.abs(scaled - lut.reshape(1, 256)), axis=1).astype(np.uint8)
-    return idx.reshape(arr.shape), scale
+    scaled = a / np.float32(scale)
+    return rne_codes_from_lut(scaled, lut, 0x80), scale
 
 def prove_fp8_dequant_finiteness(fmt: str = "e4m3") -> dict:
     """Formally prove in Z3 (BitVec 8 -> Real/FP32 bounds) that every valid FP8 E4M3/E5M2 code maps to a finite, NaN-free float32 value."""

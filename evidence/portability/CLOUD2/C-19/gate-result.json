@@ -1,0 +1,26 @@
+{
+ "gate": "C-19 mixed precision (BF16, FP16, FP8 E4M3FN/E5M2, INT8, INT4, MXFP4/E2M1, E8M0)",
+ "verdict": "PASS_SCOPED",
+ "defects_fixed": {
+  "bf16 NaN": "float32_to_bf16_u16 turned NaN 0x7FFFFFFF into -0.0 and 0xFFFFFFFF into +0.0 (uint32 wrap) and low-payload NaN into Inf; 65,536 NaN patterns of chunk 0x7F were not kept NaN (negative-control-old-converters.json). Now NaN -> quiet NaN, sign kept",
+  "fp8/mxfp4 ties": "argmin quantizer rounded ties to the lower code; OCP rounding is RNE. 1.1875 -> 1.125 (now 1.25); e2m1 0.75 -> 0.5, 1.75 -> 1.5, 3.5 -> 3.0 (now 1.0, 2.0, 4.0)",
+  "fp8/mxfp4 non-finite": "NaN in a tensor became code 0 silently; one Inf made every value code 0 (scale inf). Now NONFINITE_INPUT"},
+ "references": {"1": "runtime/mixed_precision.py, exact Fraction arithmetic from the format parameters", "2": "ml_dtypes 0.7.0 (installed --no-deps; numpy stays 2.5.3)"},
+ "evidence": {
+  "exhaustive-f32.json": "all 2^32 float32 patterns: bf16 0 mismatches vs ml_dtypes (NaN rule: both NaN, sign kept); e4m3fn / e5m2 / e2m1 rounding core 0 mismatches on every finite in-range input and 0 wrong saturations; 256 chunks counted",
+  "tests": "36 new: every code of e4m3fn/e5m2/e2m1/bf16/fp16/e8m0 decoded identically by both references and the production LUTs; every midpoint +-1 ulp; quantizers vs reference on their own scaled values; MX block rule; fp32 accumulation within gamma_n with exact narrow products; int8 K limit exact; outlier comparison",
+  "mutation": "5/5 caught (M1 bf16 NaN, M2 tie lower-code, M3 non-finite check, M4 MX exponent, M5 truncating bf16)"},
+ "contracts_and_status": {
+  "narrowing rounding (bf16, e4m3fn, e5m2, e2m1)": "VERIFIED_DERIVED: exhaustive over float32 against ml_dtypes, midpoints against the exact reference",
+  "fp16": "production path is numpy float16; decode checked over all codes; encode not separately exhaustive (numpy, not project code)",
+  "e4m3fn/e5m2/e2m1 products exact in fp32": "VERIFIED_DERIVED (range argument + all e2m1/e4m3 pairs sampled exactly)",
+  "fp32 dequant-dot accumulation <= gamma_n sum|a b|": "VERIFIED_DERIVED for left-to-right fp32 summation with exact products; matches C-18 finding that the kernels use separate vmulps/vaddps (no FMA). Kernel-level reduction order not re-checked here",
+  "bf16 products exact in fp32": "CONTRADICTED in general (exponent range); bf16 GEMM bounds must not assume exact products",
+  "int8 int32 accumulation K <= 131071": "VERIFIED_DERIVED (exact integer arithmetic); note C-18: kernel uses vpmaddwd, not VNNI",
+  "int4/int8 quantization": "reference only (RNE, symmetric clamp); no production int4 quantizer exists",
+  "MXFP4 kernel scaling": "one fp32 scale per tensor — NOT OCP MX (E8M0 per 32-element block; v1.0 rule from concordant secondary sources, primary PDF not read). Element encoding E2M1 conforms. Spec-conformant block quantizer exists in the reference only",
+  "outliers": "measured (test): with one outlier of 1000 among values ~0.01, per-tensor e2m1 flushes every non-zero value of the outlier-free block to 0; MX block scaling keeps them; both within their own bounds (s, 2s)"},
+ "full_suite": {"PASS": 940, "FAIL": 124, "ERROR": 16, "SKIP": 4, "transitions_vs_C-18": "36 NEW (34 mixed precision + 2 CI-FIX-01), 0 changed", "existing_quantizer_tests": "v047/v051/v120 etc. unchanged in this environment (they stop at the Tiger Lake CPU gate before numerics); their numeric outcome with the fixed quantizers is NOT_TESTED here"},
+ "ci": "workflow installs ml_dtypes==0.7.0 (wheel exists for 3.10 and 3.12)",
+ "open": ["primary OCP MX / OFP8 PDFs not read: rounding and block rule rest on concordant secondary sources + ml_dtypes", "kernel-level numeric differential with fixed quantizers needs a Tiger Lake host"]
+}
