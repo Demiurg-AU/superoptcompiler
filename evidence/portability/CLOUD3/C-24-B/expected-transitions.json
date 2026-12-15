@@ -1,0 +1,11 @@
+{
+ "task": "C-24-B (continuation of the owner's P0 C-24-A: 'check all actual consumers of DISTRIBUTION.json')",
+ "defect": "found in C-29/C-30 alt-env LLVM-22 run: since C-24-A selects DISTRIBUTION-2.5.0.json, runtime/cli.py reads provenance()['source_commit'] (status + 4 certificate writers) and the prepared 2.5.0 manifest lacks it -> KeyError -> every optimize-c/compile-* CLI command answers HOLD \"'source_commit'\" (14 tests). Masked in the default-PATH suite by mlir-opt-22 missing earlier in the same commands",
+ "consumers_checked": "every runtime read of the selected manifest: cli.py source_commit x5; build_info/_asset_requests alive2/egraph/dispatch_policy/baseline; dispatch.py dispatch_policy/baseline; scalar_session provenance + system_tools; toolchain_contract system_tools/contract_tools",
+ "fix": "the generator records the release-identity fields the 2.4.0 manifest has (source_commit, source_tree, alive2_revision, cargo_lock_sha256, python_hash_lock_sha256, dependency_manifest_sha256, global_target_110, source_rebuild) with values that are TRUE for a prepared manifest (source_commit = the code revision it was completed from, an existing commit; dependency manifest ABSENT -> null; source_rebuild NOT_REBUILT); the committed 2.5.0 file gets exactly these fields added (other measured fields untouched); 2.4.0 untouched; no check relaxed",
+ "expected": {"tests.test_cloud3_distribution_250::test_250_has_every_field_the_240_manifest_has": "NEW PASS",
+              "tests.test_cloud3_distribution_250::test_cli_status_reports_an_existing_source_commit": "NEW PASS",
+              "14 CLI tests (alt-env LLVM 22)": "no longer HOLD on KeyError; may still stop on other recorded causes (TOOLCHAIN_DRIFT clang++-21, assets ABSENT, CPU gate)"},
+ "negative_control": "removing source_commit from a copy of the 2.5.0 manifest (selected via SUPEROPT_DISTRIBUTION_MANIFEST) makes cli status fail visibly, not silently",
+ "new_tests": ["tests.test_cloud3_distribution_250::"]
+}
