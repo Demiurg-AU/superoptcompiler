@@ -162,3 +162,96 @@ def test_research_mode_has_no_certificate(tmp_path, monkeypatch):
     assert k.research and k.certificate is None
     with pytest.raises(RuntimeError, match="CERTIFICATE_STALE:NO_CERTIFICATE"):
         k.run_certified({"a": np.ones(64, np.float32), "b": np.ones(64, np.float32), "c": np.ones(64, np.float32)})
+
+
+# ---- ENV-RECHAR-01: the real glibc 2.39-0ubuntu8.12 -> 8.13 update as a negative control ----
+OLD_KEY = "27bb648d33e12c71"
+
+
+def _old_env():
+    """Conditions and characterization files recorded under the previous libm (kept unchanged in the repo)."""
+    files = sorted(ch.DATA.glob(f"*-{OLD_KEY}.json"))
+    cond = json.loads(files[0].read_text())["conditions"]
+    return {k: cond.get(k) for k in ("glibc", "libm_sha256", "cpu_fma", "numpy")}, files
+
+
+def _resign(c: dict) -> dict:
+    body = {k: v for k, v in c.items() if k != "cert_sha256"}
+    return body | {"cert_sha256": C.sha256_bytes(json.dumps(body, sort_keys=True, default=str).encode())}
+
+
+def _proven_softmax(tmp_path):
+    k = _k(tmp_path, "softmax", (18,))
+    assert k.derivation and k.certificate["characterization_files"] and k.certificate["math_library"]
+    return k
+
+
+def test_old_environment_certificate_is_refused_in_the_new_environment(tmp_path):
+    old_math, old_files = _old_env()
+    assert old_math != C.math_conditions("softmax")                   # the environments really differ
+    k = _proven_softmax(tmp_path)
+    d = Path(k.so_path).parent
+    rec = json.loads((d / "cert.json").read_text())
+    kinds = C._CHAR_KINDS["softmax"]
+    rec["certificate"] = _resign(dict(rec["certificate"], math_library=old_math, characterization_files={
+        f.name: C.sha256_bytes(f.read_bytes()) for f in old_files if any(f.name.startswith(x + "-") for x in kinds)}))
+    (d / "cert.json").write_text(json.dumps(rec))                     # a well-formed, correctly signed old certificate
+    with pytest.raises(RuntimeError, match="CERTIFICATE_STALE:.*math_library.*characterization_files"):
+        C.load_certified_kernel(d)
+
+
+def test_new_certificate_in_its_environment_is_accepted_only_after_verification(tmp_path, monkeypatch):
+    k = _proven_softmax(tmp_path)
+    d = Path(k.so_path).parent
+    calls = []
+    real = C.verify
+    monkeypatch.setattr(C, "verify", lambda kern, hw=None: calls.append(1) or real(kern, hw))
+    k2 = C.load_certified_kernel(d)
+    assert calls and k2.certificate["math_library"] == C.math_conditions("softmax")
+    x = np.linspace(-2, 2, 18).astype(np.float32)
+    out = k2.run_certified({"a": x})
+    assert np.all(np.isfinite(out))
+
+
+@pytest.mark.parametrize("damage", ["truncated", "negative_max", "nan_max", "no_conditions"])
+def test_damaged_characterization_is_refused(tmp_path, monkeypatch, damage):
+    import shutil
+    data = tmp_path / "data"
+    shutil.copytree(ch.DATA, data)
+    f = data / f"expf_rel_rig-{ch.conditions_key()}.json"
+    rec = json.loads(f.read_text())
+    if damage == "truncated":
+        f.write_text(f.read_text()[: len(f.read_text()) // 2])
+    elif damage == "no_conditions":
+        rec.pop("conditions")
+        f.write_text(json.dumps(rec))
+    else:
+        rec["max_rel_error"] = -1.0 if damage == "negative_max" else float("nan")
+        f.write_text(json.dumps(rec))
+    monkeypatch.setattr(ch, "DATA", data)
+    assert ch.load("expf_rel_rig") is None
+    from runtime.hw.dispatch import BackendRefused
+    with pytest.raises(BackendRefused):
+        _k(tmp_path / "k", "softmax", (18,))                           # PROVEN is refused, nothing half-used
+
+
+def test_missing_characterization_refuses_certification(tmp_path, monkeypatch):
+    monkeypatch.setattr(ch, "DATA", tmp_path / "empty")
+    from runtime.hw.dispatch import BackendRefused
+    with pytest.raises(BackendRefused):
+        _k(tmp_path / "k", "softmax", (18,))
+
+
+def test_incompatible_certificate_is_never_applied_automatically(tmp_path):
+    old_math, _ = _old_env()
+    k = _proven_softmax(tmp_path)
+    d = Path(k.so_path).parent
+    rec = json.loads((d / "cert.json").read_text())
+    rec["certificate"] = _resign(dict(rec["certificate"], math_library=old_math))
+    (d / "cert.json").write_text(json.dumps(rec))
+    again = _k(tmp_path, "softmax", (18,))                            # same out_dir: rebuild, not reuse
+    assert again.certificate["math_library"] == C.math_conditions("softmax")
+    assert C.verify(again)["status"] == "VALID"
+    users = [p for p in (Path(__file__).resolve().parents[1] / "runtime").rglob("*.py")
+             if '"cert.json"' in p.read_text() and p.name != "certificate.py"]
+    assert users == []                                               # only certificate.py reads/writes cert.json

@@ -1,0 +1,35 @@
+{
+ "conditions": {
+  "cpu_fma": true,
+  "glibc": "glibc 2.39",
+  "libm_path": "/usr/lib/x86_64-linux-gnu/libm.so.6",
+  "libm_sha256": "9f251faba7797b5ff70da47a84169d1d1d3f31516660f55cf301bb5647222416",
+  "numpy": "2.5.3"
+ },
+ "domain": [
+  -4.0,
+  0.0
+ ],
+ "inputs": 1082130434,
+ "kind": "expf_rel_rig",
+ "max_rel_error": 5.959911376356051e-08,
+ "parts": [
+  {
+   "at": -0.6930854916572571,
+   "inputs": 1082130434,
+   "max_rel_error": 5.959911376356051e-08
+  }
+ ],
+ "seconds": 522.6,
+ "tool": {
+  "flags": [
+   "-O2",
+   "-ffp-contract=off",
+   "-fno-fast-math",
+   "-shared",
+   "-fPIC"
+  ],
+  "reference": "interval enclosure: IEEE round-to-nearest + outward widening per operation, Cody-Waite ln2, Taylor 20 + remainder",
+  "rigorous_exp_c_sha256": "c86be6e5f35038ef922f55e17eef3f5041f6637e8b1db01cd2be1888c5a3e37d"
+ }
+}

@@ -1,3 +1,4 @@
+5dbff8ac6a509b1291543531552a72084929a84413172f8ac4e2c15c500e1688  ./ADDENDUM-ENV-RECHAR-01.md
 b1cd6d80260b3fe339cdf58f4a0e1e9713f62a96ae74253b9addced28726a22d  ./expected-transitions.json
 60a37cc411a2445d3fd157a7cd494baf8f00552eb969eb90d76df9fa209dd46d  ./gate-result.json
 694e8aeda827ed9df3d955598a829d4af7c2c958ca6d12d7207c5331e25db7ca  ./mutation-checks-after-ci-fix.json

@@ -1,0 +1,40 @@
+{
+ "old": {
+  "conditions_key": "27bb648d33e12c71",
+  "conditions": {
+   "cpu_fma": true,
+   "glibc": "glibc 2.39",
+   "libm_path": "/usr/lib/x86_64-linux-gnu/libm.so.6",
+   "libm_sha256": "5dcc4d25466e29ca390ed6fabb371c69b65dff6fa4e91c34561057a020d6994a",
+   "numpy": "2.5.3"
+  },
+  "glibc_packages": "2.39-0ubuntu8.12 (libc6, libc-bin, libc6-dev, libc-dev-bin, libc6-i386), from dpkg.log of 2026-12-15 13:26",
+  "distinct_conditions_in_old_files": 1
+ },
+ "new": {
+  "conditions_key": "215130c480d9ad22",
+  "conditions": {
+   "glibc": "glibc 2.39",
+   "libm_path": "/usr/lib/x86_64-linux-gnu/libm.so.6",
+   "libm_sha256": "9f251faba7797b5ff70da47a84169d1d1d3f31516660f55cf301bb5647222416",
+   "cpu_fma": true,
+   "numpy": "2.5.3"
+  },
+  "glibc_packages": [
+   "libc-bin 2.39-0ubuntu8.13",
+   "libc-dev-bin 2.39-0ubuntu8.13",
+   "libc6 2.39-0ubuntu8.13",
+   "libc6-dev 2.39-0ubuntu8.13",
+   "libc6-i386 2.39-0ubuntu8.13"
+  ]
+ },
+ "differences": {
+  "libm_sha256": [
+   "5dcc4d25466e29ca390ed6fabb371c69b65dff6fa4e91c34561057a020d6994a",
+   "9f251faba7797b5ff70da47a84169d1d1d3f31516660f55cf301bb5647222416"
+  ]
+ },
+ "cause": "apt install of LLVM 22 (apt.llvm.org) pulled libc6 2.39-0ubuntu8.12 -> 8.13 as a dependency side effect (ENV-INCIDENT-01, C-17)",
+ "why_incompatible": "characterizations are measurements of THIS libm binary; load() requires equal glibc, libm_sha256, cpu_fma, numpy. libm bytes changed, so a measured maximum of the old libm says nothing proven about the new one",
+ "decision": "owner, 2026-12-15 14:56 CET: option (b) \u2014 keep old files unchanged, recompute for the new environment; no glibc downgrade, no apt-mark hold"
+}

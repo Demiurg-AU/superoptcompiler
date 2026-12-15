@@ -1,0 +1,14 @@
+{
+ "N1 math library not compared": {
+  "caught": true,
+  "summary": "2 failed, 20 passed in 16.06s"
+ },
+ "N2 damaged characterization accepted": {
+  "caught": true,
+  "summary": "2 failed, 20 passed in 16.79s"
+ },
+ "N3 char files not bound": {
+  "caught": true,
+  "summary": "2 failed, 20 passed in 18.28s"
+ }
+}

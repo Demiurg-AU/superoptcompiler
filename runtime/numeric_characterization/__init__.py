@@ -53,13 +53,30 @@ def conditions_key(c: dict | None = None) -> str:
     return hashlib.sha256(json.dumps(keep, sort_keys=True).encode()).hexdigest()[:16]
 
 
+def _read_valid(f: Path) -> dict | None:
+    """Parsed characterization, or None when unreadable, not an object, without conditions, or with a measured
+    maximum that is not a finite non-negative number."""
+    try:
+        d = json.loads(f.read_text())
+    except (OSError, ValueError):
+        return None
+    if not isinstance(d, dict) or not isinstance(d.get("conditions"), dict):
+        return None
+    for k, v in d.items():
+        if k.startswith("max_") and (isinstance(v, bool) or not isinstance(v, (int, float)) or not (0 <= v < float("inf"))):
+            return None
+    return d
+
+
 def load(kind: str, **match) -> dict | None:
     """The characterization of `kind` valid on THIS machine (and matching extra fields), or None."""
     prof = match.get("profile")
     f = DATA / (f"{kind}-{prof}-{conditions_key()}.json" if prof else f"{kind}-{conditions_key()}.json")
     if not f.exists():
         return None
-    d = json.loads(f.read_text())
+    d = _read_valid(f)                       # ENV-RECHAR-01: a damaged file is refused, never half-used
+    if d is None:
+        return None
     cur = machine_conditions()
     if any(d["conditions"].get(k) != cur.get(k) for k in ("glibc", "libm_sha256", "cpu_fma", "numpy")):
         return None
@@ -113,7 +130,9 @@ def load_target(kind: str, triple: str) -> dict | None:
     f = DATA / f"{kind}-target-{triple}-{target_key(cur)}.json"
     if not f.exists():
         return None
-    d = json.loads(f.read_text())
+    d = _read_valid(f)
+    if d is None:
+        return None
     if any(d["conditions"].get(k) != cur.get(k) for k in ("triple", "libm_a_sha256", "cross_gcc", "qemu")):
         return None
     return d

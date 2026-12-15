@@ -1,0 +1,31 @@
+{
+ "kind": "expf_rel_wide",
+ "domain": [
+  -64.0,
+  64.0
+ ],
+ "inputs": 2231369732,
+ "parts": [
+  {
+   "inputs": 1115684866,
+   "max_rel_error": 5.959911324252505e-08,
+   "at": -0.693085492,
+   "inexact": 595591167
+  },
+  {
+   "inputs": 1115684866,
+   "max_rel_error": 5.960463944632053e-08,
+   "at": 5.96046412e-08,
+   "inexact": 587202557
+  }
+ ],
+ "max_rel_error": 5.960463944632053e-08,
+ "reference": "expl (x87 80-bit)",
+ "conditions": {
+  "glibc": "glibc 2.39",
+  "libm_path": "/usr/lib/x86_64-linux-gnu/libm.so.6",
+  "libm_sha256": "9f251faba7797b5ff70da47a84169d1d1d3f31516660f55cf301bb5647222416",
+  "cpu_fma": true,
+  "numpy": "2.5.3"
+ }
+}

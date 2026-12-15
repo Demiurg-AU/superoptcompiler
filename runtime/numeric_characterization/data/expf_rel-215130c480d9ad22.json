@@ -1,0 +1,19 @@
+{
+ "at": -0.693085492,
+ "conditions": {
+  "cpu_fma": true,
+  "glibc": "glibc 2.39",
+  "libm_path": "/usr/lib/x86_64-linux-gnu/libm.so.6",
+  "libm_sha256": "9f251faba7797b5ff70da47a84169d1d1d3f31516660f55cf301bb5647222416",
+  "numpy": "2.5.3"
+ },
+ "domain": "every binary32 t in [-4, 0]",
+ "inexact": 562036735,
+ "inputs": 1082130434,
+ "kind": "expf_rel",
+ "max_rel_error": 5.959911324252505e-08,
+ "reference": "expl (x87 80-bit); assumption A-expl: rel error <= 2^-40",
+ "seconds": 47.9,
+ "tool_run_py_sha256": "86ce372303d6ec255daeb5db94f5235fcf4827c650f4f0cc44efee9d720b9020",
+ "tool_sha256": "89f87622a092360ceeb0a208a1a1d4ccb3f2909f1ac2856d7c61b8133c64305d"
+}

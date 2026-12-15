@@ -1,0 +1,37 @@
+{
+ "kind": "np_expf32_rel_wide",
+ "domain": [
+  -64.0,
+  64.0
+ ],
+ "inputs": 2231369730,
+ "max_rel_vs_float64_exp": 2.1264091122758544e-07,
+ "at": -62.02950668334961,
+ "max_rel_error": 2.1264182072228764e-07,
+ "derivation": "w(1+2^-50) + A-expl (numpy float64 exp <= 2^-40)",
+ "numpy_simd": {
+  "features": {
+   "FMA3": true,
+   "AVX2": true,
+   "AVX512F": true,
+   "AVX512_SKX": true,
+   "AVX512_ICL": true,
+   "AVX512_SPR": true,
+   "ASIMD": false,
+   "SVE": false
+  },
+  "dispatch": [
+   "X86_V3",
+   "X86_V4",
+   "AVX512_ICL",
+   "AVX512_SPR"
+  ]
+ },
+ "conditions": {
+  "glibc": "glibc 2.39",
+  "libm_path": "/usr/lib/x86_64-linux-gnu/libm.so.6",
+  "libm_sha256": "9f251faba7797b5ff70da47a84169d1d1d3f31516660f55cf301bb5647222416",
+  "cpu_fma": true,
+  "numpy": "2.5.3"
+ }
+}

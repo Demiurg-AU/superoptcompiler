@@ -1,0 +1,189 @@
+{
+ "files": {
+  "expf_rel-215130c480d9ad22.json": {
+   "sha256": "718a4ff72059af1bac528a62a0e32396f2d5adae5e355127b8f0c4e3fb362d77",
+   "conditions_match_host": true,
+   "inputs": 1082130434,
+   "expected_inputs_independent": 1082130434,
+   "measured_equal_to_old": {
+    "max_rel_error": true
+   },
+   "full_range": true
+  },
+  "expf_rel_rig-215130c480d9ad22.json": {
+   "sha256": "1fc82dcd04e21601ed0e8606cef1a9603a6b79d28a98404359ba8ce809268194",
+   "conditions_match_host": true,
+   "inputs": 1082130434,
+   "expected_inputs_independent": 1082130434,
+   "measured_equal_to_old": {
+    "max_rel_error": true
+   },
+   "full_range": true,
+   "reference_check_parts": [
+    {
+     "at": -0.6930854916572571,
+     "true": 5.959911324257242e-08,
+     "reported": 5.959911376356051e-08,
+     "conservative": true,
+     "gap": 5.209880952007242e-16
+    }
+   ]
+  },
+  "expf_rel_wide-215130c480d9ad22.json": {
+   "sha256": "63b9cd12322f4791d969be1da71ad4f762d6873637d13bc82b05599fe0e8e589",
+   "conditions_match_host": true,
+   "inputs": 2231369732,
+   "expected_inputs_independent": 2231369732,
+   "measured_equal_to_old": {
+    "max_rel_error": true
+   },
+   "full_range": true
+  },
+  "expf_rel_wide_rig-215130c480d9ad22.json": {
+   "sha256": "0b184434cd820e39c32bd3997e9dc0414884f6ebf5fbf58fbb15b6266fbf9b49",
+   "conditions_match_host": true,
+   "inputs": 2231369732,
+   "expected_inputs_independent": 2231369732,
+   "measured_equal_to_old": {
+    "max_rel_error": true
+   },
+   "full_range": true,
+   "reference_check_parts": [
+    {
+     "at": -0.6930854916572571,
+     "true": 5.959911324257242e-08,
+     "reported": 5.959911376356051e-08,
+     "conservative": true,
+     "gap": 5.209880952007242e-16
+    },
+    {
+     "at": 5.9604641222676946e-08,
+     "true": 5.960463944632035e-08,
+     "reported": 5.9604639890409767e-08,
+     "conservative": true,
+     "gap": 4.440894149908545e-16
+    }
+   ]
+  },
+  "fused_swiglu-avx2_generic-215130c480d9ad22.json": {
+   "sha256": "c3eab1f2b9ab7cd940c53d0debae59ee61de9ad08aa280757d0191f6ad7f5e74",
+   "conditions_match_host": true,
+   "inputs": 2147483650,
+   "expected_inputs_independent": 2147483650,
+   "measured_equal_to_old": {
+    "max_abs_S": true,
+    "max_abs_diff_kernel_vs_reference": true,
+    "max_swiglu_term": true
+   },
+   "full_range": true
+  },
+  "fused_swiglu-avx512_generic-215130c480d9ad22.json": {
+   "sha256": "32a997a20d2e9086f8e2c5ce09fd2c3cb5d33b703df77e89913248444321b09a",
+   "conditions_match_host": true,
+   "inputs": 2147483650,
+   "expected_inputs_independent": 2147483650,
+   "measured_equal_to_old": {
+    "max_abs_S": true,
+    "max_abs_diff_kernel_vs_reference": true,
+    "max_swiglu_term": true
+   },
+   "full_range": true
+  },
+  "fused_swiglu-scalar_c-215130c480d9ad22.json": {
+   "sha256": "daa063b1d07582e4ece900974507c258ba78f75e64c03a646c30d3c3bccb5e80",
+   "conditions_match_host": true,
+   "inputs": 2147483650,
+   "expected_inputs_independent": 2147483650,
+   "measured_equal_to_old": {
+    "max_abs_S": true,
+    "max_abs_diff_kernel_vs_reference": true,
+    "max_swiglu_term": true
+   },
+   "full_range": true
+  },
+  "np_expf32_rel_wide-215130c480d9ad22.json": {
+   "sha256": "ce2847285feda8c4a6463aa2de6ccb3b41260a46636d0886af16208174a2a279",
+   "conditions_match_host": true,
+   "inputs": 2231369730,
+   "expected_inputs_independent": 2231369730,
+   "measured_equal_to_old": {
+    "max_rel_vs_float64_exp": true,
+    "max_rel_error": true
+   },
+   "full_range": true
+  },
+  "np_expf32_rel_wide_rig-215130c480d9ad22.json": {
+   "sha256": "c5b5a260a79b9708e48d9c52e787be4ae1262929afae2686ec12cbacc40834c7",
+   "conditions_match_host": true,
+   "inputs": 2231369730,
+   "expected_inputs_independent": 2231369730,
+   "measured_equal_to_old": {
+    "max_rel_error": true
+   },
+   "full_range": true,
+   "worst_point": -62.02950668334961,
+   "reference_check": {
+    "true_rel_error_at_worst": 2.1264091122106226e-07,
+    "reported": 2.1264091200702646e-07,
+    "conservative": true,
+    "gap": 7.859642010978702e-16
+   }
+  },
+  "silu-avx2_generic-215130c480d9ad22.json": {
+   "sha256": "e588985c3f21ce24aa9fa8675f66029b05cb4f52223c96974da7a19f340b8010",
+   "conditions_match_host": true,
+   "inputs": 2147483650,
+   "expected_inputs_independent": 2147483650,
+   "measured_equal_to_old": {
+    "max_abs_S": true,
+    "max_abs_diff_kernel_vs_reference": true,
+    "max_swiglu_term": true
+   },
+   "full_range": true
+  },
+  "silu-avx512_generic-215130c480d9ad22.json": {
+   "sha256": "1965a1a1c08622c5e345ce2076727482d26a64a347196191fc585c7dbde2e572",
+   "conditions_match_host": true,
+   "inputs": 2147483650,
+   "expected_inputs_independent": 2147483650,
+   "measured_equal_to_old": {
+    "max_abs_S": true,
+    "max_abs_diff_kernel_vs_reference": true,
+    "max_swiglu_term": true
+   },
+   "full_range": true
+  },
+  "silu-scalar_c-215130c480d9ad22.json": {
+   "sha256": "c4058a4d489104cda1a04dfddfa8585f892d0f15d20f67fc719be239431fa1e9",
+   "conditions_match_host": true,
+   "inputs": 2147483650,
+   "expected_inputs_independent": 2147483650,
+   "measured_equal_to_old": {
+    "max_abs_S": true,
+    "max_abs_diff_kernel_vs_reference": true,
+    "max_swiglu_term": true
+   },
+   "full_range": true
+  }
+ },
+ "rig_vs_expl": {
+  "expf_rel": 5.959911324252505e-08,
+  "expf_rel_rig": 5.959911376356051e-08,
+  "rig_minus_expl": 5.210354628713215e-16,
+  "within_2^-40": true
+ },
+ "softmax_bounds_new_env": {
+  "2": {
+   "status": null,
+   "bound": 7.748496723197852e-07
+  },
+  "18": {
+   "status": null,
+   "bound": 1.728526662138316e-06
+  },
+  "130": {
+   "status": null,
+   "bound": 8.404367456126475e-06
+  }
+ }
+}
