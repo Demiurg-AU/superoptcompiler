@@ -1,0 +1,15 @@
+{
+ "task": "C-10 SOLVER-VALIDATION-01 preparation (NOT acceptance): SAT model checking, UNSAT evidence bound to the exact query, unproven-axiom detection in Lean, PR031/PR032 inventory",
+ "preregistered_before": "C-10 code",
+ "scope_statement": "this stage prepares the validation harness and runs it on the repository's own queries and proofs. It does not declare SOLVER-VALIDATION-01 accepted; that remains an owner/auditor decision",
+ "contract": {
+  "SAT": "every SAT verdict carries a model; the model is substituted into EVERY original assertion (model_completion) and must evaluate to true, else SOLVER_MODEL_INVALID (verdict never PASS/FAIL from that model)",
+  "UNSAT": "status UNSAT_SINGLE_SOLVER unless an independent re-check agrees: z3 in a fresh process on the canonical SMT-LIB2 text of the same query (different seed) -> UNSAT_RECHECKED_SAME_SOLVER; a second solver (cvc5) if installed -> UNSAT_CROSS_SOLVER. A z3 proof object is produced when supported and its sha256 is bound to canonical_query_sha256; proof CHECKING by an independent checker is NOT available here -> recorded as NOT_TESTED",
+  "binding": "every record carries canonical_query_sha256 of the exact assertion set; a record re-used for another query is rejected",
+  "Lean": "for every theorem in modules SuperOpt.*: collectAxioms; allowed = {propext, Classical.choice, Quot.sound}; sorryAx, Lean.ofReduceBool / native_decide, or any user axiom -> UNPROVEN_AXIOM with the theorem name. Frozen proofs are read, never modified",
+  "PR031/PR032": "inventory only: if absent in the repository, recorded NOT_PRESENT"
+ },
+ "mutants": {"M1": "SAT model not checked", "M2": "binding check removed", "M3": "sorryAx treated as standard", "M4": "re-check result ignored"},
+ "new_tests": ["tests.test_cloud_solver_validation::"],
+ "allowed_transitions": []
+}
