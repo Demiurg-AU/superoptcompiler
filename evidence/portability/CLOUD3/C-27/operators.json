@@ -1,0 +1,79 @@
+{
+ "class": "NATIVE_EXECUTION_NON_TIGERLAKE",
+ "host_missing_vs_tigerlake": [
+  "avx512_vp2intersect"
+ ],
+ "bf16_gemm": {
+  "proof": "PASS",
+  "gemm_vs_exact": {
+   "status": "PASS",
+   "max_abs_err": 3.56137752532959e-06,
+   "max_err_over_bound": 0.023460510980593645
+  },
+  "chain_fp32_bf16_gemm": {
+   "status": "PASS",
+   "max_err_over_bound": 0.1437367937001007
+  },
+  "nan_propagation": {
+   "status": "PASS",
+   "rows_with_nan": [
+    2
+   ]
+  },
+  "inf_times_zero": {
+   "status": "PASS"
+  }
+ },
+ "fp8_e4m3_gemm": {
+  "proof": "PASS",
+  "scales": [
+   0.08928571428571429,
+   0.007514329361064094
+  ],
+  "gemm_vs_exact": {
+   "status": "PASS",
+   "max_abs_err": 2.916392986662686e-06,
+   "max_err_over_bound": 0.024102120828281493
+  },
+  "outlier_code_is_max": true,
+  "outlier_effect": {
+   "values_flushed_to_zero_by_per_tensor_scale": 0,
+   "scale_a": 0.08928571428571429
+  }
+ },
+ "fp8_e5m2_gemm": {
+  "proof": "PASS",
+  "scales": [
+   0.0006975446428571429,
+   6.682150914067668e-05
+  ],
+  "gemm_vs_exact": {
+   "status": "PASS",
+   "max_abs_err": 4.5791384764015675e-06,
+   "max_err_over_bound": 0.018234394981859133
+  },
+  "outlier_code_is_max": true,
+  "outlier_effect": {
+   "values_flushed_to_zero_by_per_tensor_scale": 0,
+   "scale_a": 0.0006975446428571429
+  }
+ },
+ "mxfp4_gemm": {
+  "proof": "PASS",
+  "scaling": "one fp32 scale per tensor (project format), NOT OCP MX",
+  "gemm_vs_exact": {
+   "status": "PASS",
+   "max_abs_err": 2.4810433387756348e-06,
+   "max_err_over_bound": 0.01733497711554993
+  }
+ },
+ "int8_gemm": {
+  "proof": "PASS",
+  "random_exact": true,
+  "worst_case_at_limit": {
+   "K": 131071,
+   "expected": 2147467264,
+   "all_equal": true
+  }
+ }
+}

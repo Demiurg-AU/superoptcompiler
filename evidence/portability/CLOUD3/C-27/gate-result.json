@@ -1,0 +1,14 @@
+{
+ "gate": "C-27 mixed-precision operators",
+ "verdict": "PASS_SCOPED",
+ "execution_class": "NATIVE_EXECUTION_NON_TIGERLAKE (operators.json; host lacks only avx512_vp2intersect vs Tiger Lake; no kernel uses it per C-18 histograms)",
+ "results": {"bf16 GEMM": "within gamma_{K+1} bound vs exact decoded operands (max err/bound 0.023); fp32->bf16->GEMM chain within the propagated bound (0.14); NaN in A row 2 poisons exactly row 2; Inf x 0 -> NaN only in its row",
+             "fp8 E4M3 / E5M2 GEMM": "within bound (0.024 / 0.018); outlier takes the largest finite code, no NaN; 0 values flushed by the per-tensor scale in this tensor",
+             "MXFP4 GEMM (project format)": "within bound (0.017); scaling = one fp32 scale per tensor; OCP MX conformance NOT claimed",
+             "INT8 GEMM": "exact int32 equality (random, K=96) and the worst case at the proven limit K=131071 (all 16 outputs = 2147467264)",
+             "FP16, INT4": "no production operator exists; reference only (C-19)"},
+ "conversion": "C-19 exhaustive results unchanged; RNE and saturation of the quantizers re-exercised by the chains",
+ "deviations": ["exploratory run before the preregistration (disclosed there)", "negative control 'reference from truncated bf16' implemented as 'reference from shifted operands' (the truncated-value variant coincides with RNE on these inputs and would not discriminate)", "mutant M2 of the prereg targets the harness, not testable by the repository tests; replaced by M2'/M3' on the checker"],
+ "mutation_checks": "3/3 caught",
+ "tests": "9 (checker logic host-independent; kernel evidence read from operators.json)"
+}

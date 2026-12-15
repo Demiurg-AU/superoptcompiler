@@ -224,3 +224,28 @@ def product_exact_in_fp32(fmt: str) -> bool:
     lo = 1 - f.bias - f.mbits                     # smallest subnormal exponent
     hi = _emax(fmt)
     return 2 * p <= 24 and 2 * lo >= -149 and 2 * hi + 1 <= 127
+
+
+def gemm_bound_check(Av, Bv, C0, out, alpha, beta, K) -> dict:
+    """C-27: out (M x N floats from an fp32 kernel computing alpha*A@B + beta*C0 with separate roundings) against
+    the exact value from the DECODED operands Av, Bv (Fractions). Every narrow product is exact in fp32, so
+    |out - exact| <= gamma_{K+1} (|alpha| sum|a b| + |beta c0|) (Higham; recursive summation in any order)."""
+    M, N = len(C0), len(C0[0])
+    worst_ratio, worst_err = Fr(0), Fr(0)
+    for i in range(M):
+        for j in range(N):
+            c0 = Fr(float(C0[i][j]))
+            S = sum(Av[i][k] * Bv[k][j] for k in range(K))
+            A1 = sum(abs(Av[i][k] * Bv[k][j]) for k in range(K))
+            exact = Fr(alpha) * S + Fr(beta) * c0
+            bound = gamma(K + 1) * (abs(Fr(alpha)) * A1 + abs(Fr(beta) * c0))
+            o = float(out[i][j])
+            if not math.isfinite(o):
+                return {"status": "FAIL", "reason": f"non-finite output at {i},{j}"}
+            err = abs(Fr(o) - exact)
+            if err > bound:
+                return {"status": "FAIL", "reason": f"bound violated at {i},{j}", "err": float(err), "bound": float(bound)}
+            if bound:
+                worst_ratio = max(worst_ratio, err / bound)
+            worst_err = max(worst_err, err)
+    return {"status": "PASS", "max_abs_err": float(worst_err), "max_err_over_bound": float(worst_ratio)}

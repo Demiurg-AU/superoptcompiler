@@ -1,0 +1,14 @@
+{
+ "M1 bound gamma_1": {
+  "caught": true,
+  "summary": "1 failed, 8 passed in 0.11s"
+ },
+ "M2' non-finite outputs not rejected": {
+  "caught": true,
+  "summary": "1 failed, 8 passed in 0.12s"
+ },
+ "M3' bound check disabled": {
+  "caught": true,
+  "summary": "2 failed, 7 passed in 0.12s"
+ }
+}

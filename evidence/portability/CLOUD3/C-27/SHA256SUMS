@@ -1,1 +1,4 @@
 761521a680eaf355f1c3556961e4cbd4e02246c66c96fd626486c29dbfc09efe  ./expected-transitions.json
+5be66ad7e19961cf875c8af4b86c3825f5893d0a3ed32bc200bd5dfac6884cb0  ./gate-result.json
+a02649cb5d06ee0363acb12842131125ceed6004781d72e26e2e55d13b583d2a  ./mutation-checks.json
+7ab25d84e63d9de1cf3eb1fb6368a38321768439ff29208ffd658c23b69e4d62  ./operators.json
