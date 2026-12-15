@@ -1,0 +1,76 @@
+{
+ "task": "C-30 final cloud check",
+ "suite_default_env": {
+  "counts": {
+   "ERROR": 16,
+   "FAIL": 114,
+   "PASS": 1112,
+   "SKIP": 4
+  },
+  "verdict_vs_SUITE-v3a": "PASS",
+  "unregistered": [],
+  "registered_transitions": [
+   {
+    "id": "tests.test_int_accept::test_frozen_list_is_consistent_with_this_checkout",
+    "class": "FIX",
+    "from": "FAIL",
+    "to": "PASS",
+    "from_cause": "EXCEPTION:AssertionError",
+    "to_cause": null,
+    "registered": true
+   }
+  ]
+ },
+ "suite_alt_env": "raw/alt-env-llvm22-lean-junit.xml: 41 FAIL / 4 ERROR / 1 SKIP / 1200 PASS",
+ "failure_classification": "failure-classification.json (134 rows, 0 unclassified)",
+ "mutation_checks": {
+  "C-23": {
+   "mutants": 0,
+   "caught": 0
+  },
+  "C-24-A": {
+   "mutants": 0,
+   "caught": 0
+  },
+  "C-24-B": {
+   "mutants": 2,
+   "caught": 2
+  },
+  "C-24": {
+   "mutants": 0,
+   "caught": 0
+  },
+  "C-25": {
+   "mutants": 3,
+   "caught": 3
+  },
+  "C-26": {
+   "mutants": 3,
+   "caught": 3
+  },
+  "C-27": {
+   "mutants": 0,
+   "caught": 0
+  },
+  "C-28": {
+   "mutants": 0,
+   "caught": 0
+  },
+  "C-29": {
+   "mutants": 4,
+   "caught": 4
+  }
+ },
+ "evidence_checksums": "all 58 SHA256SUMS files under evidence/ verify; no pre-existing evidence file modified or deleted since 7d9dcfc",
+ "historical_branches": {
+  "main": "8e463b9",
+  "port/02-next": "a01529d",
+  "stage-07-universal-runtime": "1f560f6",
+  "integration/port02e": "1823105",
+  "integration/cloud-completion": "fca57ee",
+  "integration/cloud-completion-v2": "7d9dcfc",
+  "status": "all unchanged (git ls-remote)"
+ },
+ "ci": "main CI + Portability CI on the final SHA: see final report (run after this commit)",
+ "open_obligations": "open-obligations.json"
+}

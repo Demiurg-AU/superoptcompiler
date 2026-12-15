@@ -1,0 +1,6 @@
+{"transitions":[{"id":"tests.test_int_accept::test_frozen_list_is_consistent_with_this_checkout","class":"FIX"}],
+ "new_tests":["tests.test_cloud3_m01::","tests.test_cloud3_mixed_operators::","tests.test_cloud3_cross_exec::",
+  "tests.test_cloud3_smt_validation::","tests.test_cloud3_isa_contracts::","tests.test_cloud3_distribution_250::",
+  "tests.test_cloud3_distribution_selector::","tests.test_cloud3_char_provenance::",
+  "tests.test_cloud_toolchain_tamper::test_exact_mode_with_pinned_cross_tools_is_ready_only_if_every_pin_verifies",
+  "tests.test_int_accept::test_frozen_v3_list_is_consistent_with_its_checkpoint"]}

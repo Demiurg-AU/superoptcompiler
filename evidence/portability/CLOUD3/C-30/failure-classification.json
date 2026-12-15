@@ -1,0 +1,970 @@
+{
+ "what": "C-30 cause classification of every non-passing test of the final default-environment run (114 FAIL, 16 ERROR, 4 SKIP), each re-run in an alternate environment",
+ "default_env": "this cloud host, default PATH (clang 18), runtime Tiger Lake gate (host = Intel model != 141, lacks only avx512_vp2intersect)",
+ "alt_env": "same host; Tiger Lake gate replaced IN-PROCESS and in subprocesses (sitecustomize) by the Tiger Lake flag set minus avx512_vp2intersect; LLVM 22 isolated tools on PATH; Lean 4.36.0 in the user's home (official release tarball sha256 2b7ab1ed…)",
+ "counts_by_default_cause": {
+  "LLVM22_ISOLATED_NOT_ON_DEFAULT_PATH": 30,
+  "CPU_GATE_NOT_TIGERLAKE": 95,
+  "ALIVE2_NOT_PROVISIONED": 4,
+  "LEAN_NOT_ON_DEFAULT_PATH": 3,
+  "OPT_IN_TEST_NOT_SELECTED": 1,
+  "LEAN_AND_LLVM22_NOT_ON_DEFAULT_PATH": 1
+ },
+ "counts_by_alt_outcome": {
+  "PASS_WITH_ENV": 96,
+  "BLOCKED:ALIVE2_NOT_PROVISIONED": 27,
+  "BLOCKED:RELEASE_ASSETS_ABSENT": 9,
+  "BLOCKED:CLANG21_NOT_ON_HOST": 2
+ },
+ "no_automatic_environment_writeoff": "every row has a second run: 'PASS_WITH_ENV' rows pass when only the named environment item is supplied; 'BLOCKED' rows name the missing item (alive2 alive-tv binary, release assets built with it, clang-21) — none of them failed for a code defect in the alt run",
+ "defects_found_and_fixed_during_classification": [
+  "C-24-B: KeyError 'source_commit' (cli.py) with the 2.5.0 manifest — 12 CLI tests; hidden in the default env by mlir-opt-22 missing first",
+  "C-29: SUPEROPT_DISTRIBUTION_MANIFEST overrode test fixture trees (22 false FAILs under the ON-04 procedure) — override scoped to ROOT, tests hermetic",
+  "C-30: test_exact_mode_without_manifest_entries premise (manifest selection changed by C-24-A) made explicit; counterpart test added"
+ ],
+ "observations_not_fixed": [
+  "silu/swiglu certification with LLVM 22 on PATH: binary differs from the characterized one -> CONTRACT_NOT_SATISFIED (safe refusal, correct: an exhaustive proof covers one binary)",
+  "test_remediation_v0181 passes in a full run but fails alone on this host (TOOLCHAIN_DRIFT clang++-21): order-dependent; on this host the isolated run is the truthful one",
+  "verifier.ir_translation_validator calls f32/f64 references with (alpha, beta); a 6-argument float matmul C function is refused (HOLD), never certified — false refusal, not a false PASS"
+ ],
+ "rows": {
+  "tests.test_array_v012::test_native_array[0]": {
+   "default_env": "ERROR",
+   "cause": "LLVM22_ISOLATED_NOT_ON_DEFAULT_PATH",
+   "alt_env_llvm22_lean": "PASS",
+   "alt_cause": null,
+   "verdict": "ENVIRONMENT — PASSES once the environment is provided (alt gate: Tiger Lake flags minus avx512_vp2intersect; LLVM 22 isolated tools; Lean 4.36)"
+  },
+  "tests.test_array_v012::test_native_array[1]": {
+   "default_env": "ERROR",
+   "cause": "LLVM22_ISOLATED_NOT_ON_DEFAULT_PATH",
+   "alt_env_llvm22_lean": "PASS",
+   "alt_cause": null,
+   "verdict": "ENVIRONMENT — PASSES once the environment is provided (alt gate: Tiger Lake flags minus avx512_vp2intersect; LLVM 22 isolated tools; Lean 4.36)"
+  },
+  "tests.test_array_v012::test_native_array[7]": {
+   "default_env": "ERROR",
+   "cause": "LLVM22_ISOLATED_NOT_ON_DEFAULT_PATH",
+   "alt_env_llvm22_lean": "PASS",
+   "alt_cause": null,
+   "verdict": "ENVIRONMENT — PASSES once the environment is provided (alt gate: Tiger Lake flags minus avx512_vp2intersect; LLVM 22 isolated tools; Lean 4.36)"
+  },
+  "tests.test_array_v012::test_native_array[8]": {
+   "default_env": "ERROR",
+   "cause": "LLVM22_ISOLATED_NOT_ON_DEFAULT_PATH",
+   "alt_env_llvm22_lean": "PASS",
+   "alt_cause": null,
+   "verdict": "ENVIRONMENT — PASSES once the environment is provided (alt gate: Tiger Lake flags minus avx512_vp2intersect; LLVM 22 isolated tools; Lean 4.36)"
+  },
+  "tests.test_array_v012::test_native_array[17]": {
+   "default_env": "ERROR",
+   "cause": "LLVM22_ISOLATED_NOT_ON_DEFAULT_PATH",
+   "alt_env_llvm22_lean": "PASS",
+   "alt_cause": null,
+   "verdict": "ENVIRONMENT — PASSES once the environment is provided (alt gate: Tiger Lake flags minus avx512_vp2intersect; LLVM 22 isolated tools; Lean 4.36)"
+  },
+  "tests.test_array_v012::test_native_array[257]": {
+   "default_env": "ERROR",
+   "cause": "LLVM22_ISOLATED_NOT_ON_DEFAULT_PATH",
+   "alt_env_llvm22_lean": "PASS",
+   "alt_cause": null,
+   "verdict": "ENVIRONMENT — PASSES once the environment is provided (alt gate: Tiger Lake flags minus avx512_vp2intersect; LLVM 22 isolated tools; Lean 4.36)"
+  },
+  "tests.test_array_v012::test_native_array[4096]": {
+   "default_env": "ERROR",
+   "cause": "LLVM22_ISOLATED_NOT_ON_DEFAULT_PATH",
+   "alt_env_llvm22_lean": "PASS",
+   "alt_cause": null,
+   "verdict": "ENVIRONMENT — PASSES once the environment is provided (alt gate: Tiger Lake flags minus avx512_vp2intersect; LLVM 22 isolated tools; Lean 4.36)"
+  },
+  "tests.test_array_v012::test_length_mismatch": {
+   "default_env": "ERROR",
+   "cause": "LLVM22_ISOLATED_NOT_ON_DEFAULT_PATH",
+   "alt_env_llvm22_lean": "PASS",
+   "alt_cause": null,
+   "verdict": "ENVIRONMENT — PASSES once the environment is provided (alt gate: Tiger Lake flags minus avx512_vp2intersect; LLVM 22 isolated tools; Lean 4.36)"
+  },
+  "tests.test_array_v012::test_invalid_dtype": {
+   "default_env": "ERROR",
+   "cause": "LLVM22_ISOLATED_NOT_ON_DEFAULT_PATH",
+   "alt_env_llvm22_lean": "PASS",
+   "alt_cause": null,
+   "verdict": "ENVIRONMENT — PASSES once the environment is provided (alt gate: Tiger Lake flags minus avx512_vp2intersect; LLVM 22 isolated tools; Lean 4.36)"
+  },
+  "tests.test_array_v012::test_alias_rejected": {
+   "default_env": "ERROR",
+   "cause": "LLVM22_ISOLATED_NOT_ON_DEFAULT_PATH",
+   "alt_env_llvm22_lean": "PASS",
+   "alt_cause": null,
+   "verdict": "ENVIRONMENT — PASSES once the environment is provided (alt gate: Tiger Lake flags minus avx512_vp2intersect; LLVM 22 isolated tools; Lean 4.36)"
+  },
+  "tests.test_array_v012::test_noncontiguous_rejected": {
+   "default_env": "ERROR",
+   "cause": "LLVM22_ISOLATED_NOT_ON_DEFAULT_PATH",
+   "alt_env_llvm22_lean": "PASS",
+   "alt_cause": null,
+   "verdict": "ENVIRONMENT — PASSES once the environment is provided (alt gate: Tiger Lake flags minus avx512_vp2intersect; LLVM 22 isolated tools; Lean 4.36)"
+  },
+  "tests.test_array_v012::test_readonly_output": {
+   "default_env": "ERROR",
+   "cause": "LLVM22_ISOLATED_NOT_ON_DEFAULT_PATH",
+   "alt_env_llvm22_lean": "PASS",
+   "alt_cause": null,
+   "verdict": "ENVIRONMENT — PASSES once the environment is provided (alt gate: Tiger Lake flags minus avx512_vp2intersect; LLVM 22 isolated tools; Lean 4.36)"
+  },
+  "tests.test_auto_gemm_optc_v032::test_cli_optimize_c_auto_gemm_execution": {
+   "default_env": "FAIL",
+   "cause": "CPU_GATE_NOT_TIGERLAKE",
+   "alt_env_llvm22_lean": "PASS",
+   "alt_cause": null,
+   "verdict": "ENVIRONMENT — PASSES once the environment is provided (alt gate: Tiger Lake flags minus avx512_vp2intersect; LLVM 22 isolated tools; Lean 4.36)"
+  },
+  "tests.test_avx512_fusion_v024::test_avx512_partition_and_fused_pipeline": {
+   "default_env": "FAIL",
+   "cause": "LLVM22_ISOLATED_NOT_ON_DEFAULT_PATH",
+   "alt_env_llvm22_lean": "PASS",
+   "alt_cause": null,
+   "verdict": "ENVIRONMENT — PASSES once the environment is provided (alt gate: Tiger Lake flags minus avx512_vp2intersect; LLVM 22 isolated tools; Lean 4.36)"
+  },
+  "tests.test_cache_blocked_gemm_v031::test_cache_blocked_gemm_execution_with_tails": {
+   "default_env": "FAIL",
+   "cause": "CPU_GATE_NOT_TIGERLAKE",
+   "alt_env_llvm22_lean": "PASS",
+   "alt_cause": null,
+   "verdict": "ENVIRONMENT — PASSES once the environment is provided (alt gate: Tiger Lake flags minus avx512_vp2intersect; LLVM 22 isolated tools; Lean 4.36)"
+  },
+  "tests.test_cache_blocked_gemm_v031::test_cli_optimize_gemm_cache_tile": {
+   "default_env": "FAIL",
+   "cause": "CPU_GATE_NOT_TIGERLAKE",
+   "alt_env_llvm22_lean": "PASS",
+   "alt_cause": null,
+   "verdict": "ENVIRONMENT — PASSES once the environment is provided (alt gate: Tiger Lake flags minus avx512_vp2intersect; LLVM 22 isolated tools; Lean 4.36)"
+  },
+  "tests.test_cli_optimize_c_v029::test_cli_optimize_c_end_to_end_with_c_client": {
+   "default_env": "FAIL",
+   "cause": "ALIVE2_NOT_PROVISIONED",
+   "alt_env_llvm22_lean": "FAIL",
+   "alt_cause": "ALIVE2_NOT_PROVISIONED",
+   "verdict": "ENVIRONMENT NOT AVAILABLE IN THIS CLOUD — ALIVE2_NOT_PROVISIONED"
+  },
+  "tests.test_cli_v014::test_cli_version": {
+   "default_env": "FAIL",
+   "cause": "ALIVE2_NOT_PROVISIONED",
+   "alt_env_llvm22_lean": "FAIL",
+   "alt_cause": "ALIVE2_NOT_PROVISIONED",
+   "verdict": "ENVIRONMENT NOT AVAILABLE IN THIS CLOUD — ALIVE2_NOT_PROVISIONED"
+  },
+  "tests.test_cli_v014::test_dispatch[0]": {
+   "default_env": "FAIL",
+   "cause": "CPU_GATE_NOT_TIGERLAKE",
+   "alt_env_llvm22_lean": "FAIL",
+   "alt_cause": "RELEASE_ASSETS_ABSENT",
+   "verdict": "ENVIRONMENT NOT AVAILABLE IN THIS CLOUD — RELEASE_ASSETS_ABSENT"
+  },
+  "tests.test_cli_v014::test_dispatch[17]": {
+   "default_env": "FAIL",
+   "cause": "CPU_GATE_NOT_TIGERLAKE",
+   "alt_env_llvm22_lean": "FAIL",
+   "alt_cause": "RELEASE_ASSETS_ABSENT",
+   "verdict": "ENVIRONMENT NOT AVAILABLE IN THIS CLOUD — RELEASE_ASSETS_ABSENT"
+  },
+  "tests.test_cli_v014::test_dispatch[1024]": {
+   "default_env": "FAIL",
+   "cause": "CPU_GATE_NOT_TIGERLAKE",
+   "alt_env_llvm22_lean": "FAIL",
+   "alt_cause": "RELEASE_ASSETS_ABSENT",
+   "verdict": "ENVIRONMENT NOT AVAILABLE IN THIS CLOUD — RELEASE_ASSETS_ABSENT"
+  },
+  "tests.test_cli_v014::test_dispatch[16384]": {
+   "default_env": "FAIL",
+   "cause": "CPU_GATE_NOT_TIGERLAKE",
+   "alt_env_llvm22_lean": "FAIL",
+   "alt_cause": "RELEASE_ASSETS_ABSENT",
+   "verdict": "ENVIRONMENT NOT AVAILABLE IN THIS CLOUD — RELEASE_ASSETS_ABSENT"
+  },
+  "tests.test_cli_v014::test_dispatch[262144]": {
+   "default_env": "FAIL",
+   "cause": "CPU_GATE_NOT_TIGERLAKE",
+   "alt_env_llvm22_lean": "FAIL",
+   "alt_cause": "RELEASE_ASSETS_ABSENT",
+   "verdict": "ENVIRONMENT NOT AVAILABLE IN THIS CLOUD — RELEASE_ASSETS_ABSENT"
+  },
+  "tests.test_cli_v014::test_dispatch[1048576]": {
+   "default_env": "FAIL",
+   "cause": "CPU_GATE_NOT_TIGERLAKE",
+   "alt_env_llvm22_lean": "FAIL",
+   "alt_cause": "RELEASE_ASSETS_ABSENT",
+   "verdict": "ENVIRONMENT NOT AVAILABLE IN THIS CLOUD — RELEASE_ASSETS_ABSENT"
+  },
+  "tests.test_cli_v014::test_dispatch[4194304]": {
+   "default_env": "FAIL",
+   "cause": "CPU_GATE_NOT_TIGERLAKE",
+   "alt_env_llvm22_lean": "FAIL",
+   "alt_cause": "RELEASE_ASSETS_ABSENT",
+   "verdict": "ENVIRONMENT NOT AVAILABLE IN THIS CLOUD — RELEASE_ASSETS_ABSENT"
+  },
+  "tests.test_cli_v014::test_dispatch[12345]": {
+   "default_env": "FAIL",
+   "cause": "CPU_GATE_NOT_TIGERLAKE",
+   "alt_env_llvm22_lean": "FAIL",
+   "alt_cause": "RELEASE_ASSETS_ABSENT",
+   "verdict": "ENVIRONMENT NOT AVAILABLE IN THIS CLOUD — RELEASE_ASSETS_ABSENT"
+  },
+  "tests.test_cli_v014::test_runtime_execution": {
+   "default_env": "FAIL",
+   "cause": "CPU_GATE_NOT_TIGERLAKE",
+   "alt_env_llvm22_lean": "FAIL",
+   "alt_cause": "RELEASE_ASSETS_ABSENT",
+   "verdict": "ENVIRONMENT NOT AVAILABLE IN THIS CLOUD — RELEASE_ASSETS_ABSENT"
+  },
+  "tests.test_cli_v014::test_scalar_compile": {
+   "default_env": "FAIL",
+   "cause": "CPU_GATE_NOT_TIGERLAKE",
+   "alt_env_llvm22_lean": "FAIL",
+   "alt_cause": "ALIVE2_NOT_PROVISIONED",
+   "verdict": "ENVIRONMENT NOT AVAILABLE IN THIS CLOUD — ALIVE2_NOT_PROVISIONED"
+  },
+  "tests.test_cli_v014::test_multivar_compile": {
+   "default_env": "FAIL",
+   "cause": "CPU_GATE_NOT_TIGERLAKE",
+   "alt_env_llvm22_lean": "FAIL",
+   "alt_cause": "ALIVE2_NOT_PROVISIONED",
+   "verdict": "ENVIRONMENT NOT AVAILABLE IN THIS CLOUD — ALIVE2_NOT_PROVISIONED"
+  },
+  "tests.test_cli_v014::test_array_compile": {
+   "default_env": "FAIL",
+   "cause": "CPU_GATE_NOT_TIGERLAKE",
+   "alt_env_llvm22_lean": "FAIL",
+   "alt_cause": "ALIVE2_NOT_PROVISIONED",
+   "verdict": "ENVIRONMENT NOT AVAILABLE IN THIS CLOUD — ALIVE2_NOT_PROVISIONED"
+  },
+  "tests.test_core::test_native": {
+   "default_env": "FAIL",
+   "cause": "LLVM22_ISOLATED_NOT_ON_DEFAULT_PATH",
+   "alt_env_llvm22_lean": "PASS",
+   "alt_cause": null,
+   "verdict": "ENVIRONMENT — PASSES once the environment is provided (alt gate: Tiger Lake flags minus avx512_vp2intersect; LLVM 22 isolated tools; Lean 4.36)"
+  },
+  "tests.test_gemm_and_c_extractor_v028::test_c_source_extractor_end_to_end": {
+   "default_env": "FAIL",
+   "cause": "LLVM22_ISOLATED_NOT_ON_DEFAULT_PATH",
+   "alt_env_llvm22_lean": "PASS",
+   "alt_cause": null,
+   "verdict": "ENVIRONMENT — PASSES once the environment is provided (alt gate: Tiger Lake flags minus avx512_vp2intersect; LLVM 22 isolated tools; Lean 4.36)"
+  },
+  "tests.test_gemm_and_c_extractor_v028::test_gemm_avx512_register_tiled[shape0]": {
+   "default_env": "FAIL",
+   "cause": "CPU_GATE_NOT_TIGERLAKE",
+   "alt_env_llvm22_lean": "PASS",
+   "alt_cause": null,
+   "verdict": "ENVIRONMENT — PASSES once the environment is provided (alt gate: Tiger Lake flags minus avx512_vp2intersect; LLVM 22 isolated tools; Lean 4.36)"
+  },
+  "tests.test_gemm_and_c_extractor_v028::test_gemm_avx512_register_tiled[shape1]": {
+   "default_env": "FAIL",
+   "cause": "CPU_GATE_NOT_TIGERLAKE",
+   "alt_env_llvm22_lean": "PASS",
+   "alt_cause": null,
+   "verdict": "ENVIRONMENT — PASSES once the environment is provided (alt gate: Tiger Lake flags minus avx512_vp2intersect; LLVM 22 isolated tools; Lean 4.36)"
+  },
+  "tests.test_gemm_and_c_extractor_v028::test_gemm_avx512_register_tiled[shape2]": {
+   "default_env": "FAIL",
+   "cause": "CPU_GATE_NOT_TIGERLAKE",
+   "alt_env_llvm22_lean": "PASS",
+   "alt_cause": null,
+   "verdict": "ENVIRONMENT — PASSES once the environment is provided (alt gate: Tiger Lake flags minus avx512_vp2intersect; LLVM 22 isolated tools; Lean 4.36)"
+  },
+  "tests.test_gemm_and_c_extractor_v028::test_gemm_avx512_register_tiled[shape3]": {
+   "default_env": "FAIL",
+   "cause": "CPU_GATE_NOT_TIGERLAKE",
+   "alt_env_llvm22_lean": "PASS",
+   "alt_cause": null,
+   "verdict": "ENVIRONMENT — PASSES once the environment is provided (alt gate: Tiger Lake flags minus avx512_vp2intersect; LLVM 22 isolated tools; Lean 4.36)"
+  },
+  "tests.test_gemm_and_c_extractor_v028::test_gemm_avx512_register_tiled[shape4]": {
+   "default_env": "FAIL",
+   "cause": "CPU_GATE_NOT_TIGERLAKE",
+   "alt_env_llvm22_lean": "PASS",
+   "alt_cause": null,
+   "verdict": "ENVIRONMENT — PASSES once the environment is provided (alt gate: Tiger Lake flags minus avx512_vp2intersect; LLVM 22 isolated tools; Lean 4.36)"
+  },
+  "tests.test_known_bits_v026::test_fused_avx512_pipeline_auto_vpternlog": {
+   "default_env": "FAIL",
+   "cause": "LLVM22_ISOLATED_NOT_ON_DEFAULT_PATH",
+   "alt_env_llvm22_lean": "PASS",
+   "alt_cause": null,
+   "verdict": "ENVIRONMENT — PASSES once the environment is provided (alt gate: Tiger Lake flags minus avx512_vp2intersect; LLVM 22 isolated tools; Lean 4.36)"
+  },
+  "tests.test_lean4_tensor_lower_correct::test_lean4_all_modules_build_and_typecheck": {
+   "default_env": "SKIP",
+   "cause": "LEAN_NOT_ON_DEFAULT_PATH",
+   "alt_env_llvm22_lean": "PASS",
+   "alt_cause": null,
+   "verdict": "ENVIRONMENT — PASSES once the environment is provided (alt gate: Tiger Lake flags minus avx512_vp2intersect; LLVM 22 isolated tools; Lean 4.36)"
+  },
+  "tests.test_mlir_v010::test_real_lowering": {
+   "default_env": "FAIL",
+   "cause": "LLVM22_ISOLATED_NOT_ON_DEFAULT_PATH",
+   "alt_env_llvm22_lean": "PASS",
+   "alt_cause": null,
+   "verdict": "ENVIRONMENT — PASSES once the environment is provided (alt gate: Tiger Lake flags minus avx512_vp2intersect; LLVM 22 isolated tools; Lean 4.36)"
+  },
+  "tests.test_mlir_v010::test_alive2_lowering": {
+   "default_env": "FAIL",
+   "cause": "LLVM22_ISOLATED_NOT_ON_DEFAULT_PATH",
+   "alt_env_llvm22_lean": "FAIL",
+   "alt_cause": "ALIVE2_NOT_PROVISIONED (ABSTAIN, never PASS)",
+   "verdict": "ENVIRONMENT NOT AVAILABLE IN THIS CLOUD — ALIVE2_NOT_PROVISIONED (ABSTAIN, never PASS)"
+  },
+  "tests.test_multivar_v011::test_native_mlir_contract": {
+   "default_env": "FAIL",
+   "cause": "LLVM22_ISOLATED_NOT_ON_DEFAULT_PATH",
+   "alt_env_llvm22_lean": "FAIL",
+   "alt_cause": "ALIVE2_NOT_PROVISIONED (ABSTAIN, never PASS)",
+   "verdict": "ENVIRONMENT NOT AVAILABLE IN THIS CLOUD — ALIVE2_NOT_PROVISIONED (ABSTAIN, never PASS)"
+  },
+  "tests.test_option_a_elf_contract_v0291::test_option_a_standalone_elf_contract": {
+   "default_env": "FAIL",
+   "cause": "CPU_GATE_NOT_TIGERLAKE",
+   "alt_env_llvm22_lean": "FAIL",
+   "alt_cause": "ALIVE2_NOT_PROVISIONED",
+   "verdict": "ENVIRONMENT NOT AVAILABLE IN THIS CLOUD — ALIVE2_NOT_PROVISIONED"
+  },
+  "tests.test_p7::test_contract_export_and_cpp": {
+   "default_env": "ERROR",
+   "cause": "CPU_GATE_NOT_TIGERLAKE",
+   "alt_env_llvm22_lean": "ERROR",
+   "alt_cause": "ALIVE2_NOT_PROVISIONED",
+   "verdict": "ENVIRONMENT NOT AVAILABLE IN THIS CLOUD — ALIVE2_NOT_PROVISIONED"
+  },
+  "tests.test_p7::test_generator_refuses_unproven_or_changed_ir": {
+   "default_env": "ERROR",
+   "cause": "CPU_GATE_NOT_TIGERLAKE",
+   "alt_env_llvm22_lean": "ERROR",
+   "alt_cause": "ALIVE2_NOT_PROVISIONED",
+   "verdict": "ENVIRONMENT NOT AVAILABLE IN THIS CLOUD — ALIVE2_NOT_PROVISIONED"
+  },
+  "tests.test_p7::test_python_checked_scalar": {
+   "default_env": "ERROR",
+   "cause": "CPU_GATE_NOT_TIGERLAKE",
+   "alt_env_llvm22_lean": "ERROR",
+   "alt_cause": "ALIVE2_NOT_PROVISIONED",
+   "verdict": "ENVIRONMENT NOT AVAILABLE IN THIS CLOUD — ALIVE2_NOT_PROVISIONED"
+  },
+  "tests.test_p7::test_adapter_failures_and_boundary": {
+   "default_env": "ERROR",
+   "cause": "CPU_GATE_NOT_TIGERLAKE",
+   "alt_env_llvm22_lean": "ERROR",
+   "alt_cause": "ALIVE2_NOT_PROVISIONED",
+   "verdict": "ENVIRONMENT NOT AVAILABLE IN THIS CLOUD — ALIVE2_NOT_PROVISIONED"
+  },
+  "tests.test_phase5_distributed_compute::test_distributed_search_with_live_http_worker": {
+   "default_env": "FAIL",
+   "cause": "CPU_GATE_NOT_TIGERLAKE",
+   "alt_env_llvm22_lean": "PASS",
+   "alt_cause": null,
+   "verdict": "ENVIRONMENT — PASSES once the environment is provided (alt gate: Tiger Lake flags minus avx512_vp2intersect; LLVM 22 isolated tools; Lean 4.36)"
+  },
+  "tests.test_phase5_distributed_compute::test_zero_trust_rejects_malicious_node_and_recovers_locally": {
+   "default_env": "FAIL",
+   "cause": "CPU_GATE_NOT_TIGERLAKE",
+   "alt_env_llvm22_lean": "PASS",
+   "alt_cause": null,
+   "verdict": "ENVIRONMENT — PASSES once the environment is provided (alt gate: Tiger Lake flags minus avx512_vp2intersect; LLVM 22 isolated tools; Lean 4.36)"
+  },
+  "tests.test_phase5_distributed_compute::test_offline_node_failsafe_and_cli": {
+   "default_env": "FAIL",
+   "cause": "CPU_GATE_NOT_TIGERLAKE",
+   "alt_env_llvm22_lean": "PASS",
+   "alt_cause": null,
+   "verdict": "ENVIRONMENT — PASSES once the environment is provided (alt gate: Tiger Lake flags minus avx512_vp2intersect; LLVM 22 isolated tools; Lean 4.36)"
+  },
+  "tests.test_portx_dispatch_lean_bridge::test_domain_sizes_match": {
+   "default_env": "SKIP",
+   "cause": "LEAN_NOT_ON_DEFAULT_PATH",
+   "alt_env_llvm22_lean": "PASS",
+   "alt_cause": null,
+   "verdict": "ENVIRONMENT — PASSES once the environment is provided (alt gate: Tiger Lake flags minus avx512_vp2intersect; LLVM 22 isolated tools; Lean 4.36)"
+  },
+  "tests.test_portx_dispatch_lean_bridge::test_python_satisfies_equals_lean_model_on_all_pairs": {
+   "default_env": "SKIP",
+   "cause": "LEAN_NOT_ON_DEFAULT_PATH",
+   "alt_env_llvm22_lean": "PASS",
+   "alt_cause": null,
+   "verdict": "ENVIRONMENT — PASSES once the environment is provided (alt gate: Tiger Lake flags minus avx512_vp2intersect; LLVM 22 isolated tools; Lean 4.36)"
+  },
+  "tests.test_predication_v027::test_predicated_avx512_native_execution[0]": {
+   "default_env": "FAIL",
+   "cause": "CPU_GATE_NOT_TIGERLAKE",
+   "alt_env_llvm22_lean": "PASS",
+   "alt_cause": null,
+   "verdict": "ENVIRONMENT — PASSES once the environment is provided (alt gate: Tiger Lake flags minus avx512_vp2intersect; LLVM 22 isolated tools; Lean 4.36)"
+  },
+  "tests.test_predication_v027::test_predicated_avx512_native_execution[1]": {
+   "default_env": "FAIL",
+   "cause": "CPU_GATE_NOT_TIGERLAKE",
+   "alt_env_llvm22_lean": "PASS",
+   "alt_cause": null,
+   "verdict": "ENVIRONMENT — PASSES once the environment is provided (alt gate: Tiger Lake flags minus avx512_vp2intersect; LLVM 22 isolated tools; Lean 4.36)"
+  },
+  "tests.test_predication_v027::test_predicated_avx512_native_execution[7]": {
+   "default_env": "FAIL",
+   "cause": "CPU_GATE_NOT_TIGERLAKE",
+   "alt_env_llvm22_lean": "PASS",
+   "alt_cause": null,
+   "verdict": "ENVIRONMENT — PASSES once the environment is provided (alt gate: Tiger Lake flags minus avx512_vp2intersect; LLVM 22 isolated tools; Lean 4.36)"
+  },
+  "tests.test_predication_v027::test_predicated_avx512_native_execution[8]": {
+   "default_env": "FAIL",
+   "cause": "CPU_GATE_NOT_TIGERLAKE",
+   "alt_env_llvm22_lean": "PASS",
+   "alt_cause": null,
+   "verdict": "ENVIRONMENT — PASSES once the environment is provided (alt gate: Tiger Lake flags minus avx512_vp2intersect; LLVM 22 isolated tools; Lean 4.36)"
+  },
+  "tests.test_predication_v027::test_predicated_avx512_native_execution[17]": {
+   "default_env": "FAIL",
+   "cause": "CPU_GATE_NOT_TIGERLAKE",
+   "alt_env_llvm22_lean": "PASS",
+   "alt_cause": null,
+   "verdict": "ENVIRONMENT — PASSES once the environment is provided (alt gate: Tiger Lake flags minus avx512_vp2intersect; LLVM 22 isolated tools; Lean 4.36)"
+  },
+  "tests.test_predication_v027::test_predicated_avx512_native_execution[257]": {
+   "default_env": "FAIL",
+   "cause": "CPU_GATE_NOT_TIGERLAKE",
+   "alt_env_llvm22_lean": "PASS",
+   "alt_cause": null,
+   "verdict": "ENVIRONMENT — PASSES once the environment is provided (alt gate: Tiger Lake flags minus avx512_vp2intersect; LLVM 22 isolated tools; Lean 4.36)"
+  },
+  "tests.test_reductions_v024::test_verified_reductions_and_tails": {
+   "default_env": "FAIL",
+   "cause": "CPU_GATE_NOT_TIGERLAKE",
+   "alt_env_llvm22_lean": "PASS",
+   "alt_cause": null,
+   "verdict": "ENVIRONMENT — PASSES once the environment is provided (alt gate: Tiger Lake flags minus avx512_vp2intersect; LLVM 22 isolated tools; Lean 4.36)"
+  },
+  "tests.test_remediation_v0181::test_optimizer_failure[baseline-scalar]": {
+   "default_env": "FAIL",
+   "cause": "CPU_GATE_NOT_TIGERLAKE",
+   "alt_env_llvm22_lean": "FAIL",
+   "alt_cause": "ALIVE2_NOT_PROVISIONED",
+   "verdict": "ENVIRONMENT NOT AVAILABLE IN THIS CLOUD — ALIVE2_NOT_PROVISIONED"
+  },
+  "tests.test_remediation_v0181::test_optimizer_failure[baseline-array]": {
+   "default_env": "FAIL",
+   "cause": "CPU_GATE_NOT_TIGERLAKE",
+   "alt_env_llvm22_lean": "FAIL",
+   "alt_cause": "ALIVE2_NOT_PROVISIONED",
+   "verdict": "ENVIRONMENT NOT AVAILABLE IN THIS CLOUD — ALIVE2_NOT_PROVISIONED"
+  },
+  "tests.test_remediation_v0181::test_optimizer_failure[baseline-vector]": {
+   "default_env": "FAIL",
+   "cause": "CPU_GATE_NOT_TIGERLAKE",
+   "alt_env_llvm22_lean": "FAIL",
+   "alt_cause": "ALIVE2_NOT_PROVISIONED",
+   "verdict": "ENVIRONMENT NOT AVAILABLE IN THIS CLOUD — ALIVE2_NOT_PROVISIONED"
+  },
+  "tests.test_remediation_v0181::test_optimizer_failure[verified-scalar]": {
+   "default_env": "FAIL",
+   "cause": "CPU_GATE_NOT_TIGERLAKE",
+   "alt_env_llvm22_lean": "FAIL",
+   "alt_cause": "ALIVE2_NOT_PROVISIONED",
+   "verdict": "ENVIRONMENT NOT AVAILABLE IN THIS CLOUD — ALIVE2_NOT_PROVISIONED"
+  },
+  "tests.test_remediation_v0181::test_optimizer_failure[verified-array]": {
+   "default_env": "FAIL",
+   "cause": "CPU_GATE_NOT_TIGERLAKE",
+   "alt_env_llvm22_lean": "FAIL",
+   "alt_cause": "ALIVE2_NOT_PROVISIONED",
+   "verdict": "ENVIRONMENT NOT AVAILABLE IN THIS CLOUD — ALIVE2_NOT_PROVISIONED"
+  },
+  "tests.test_remediation_v0181::test_optimizer_failure[verified-vector]": {
+   "default_env": "FAIL",
+   "cause": "CPU_GATE_NOT_TIGERLAKE",
+   "alt_env_llvm22_lean": "FAIL",
+   "alt_cause": "ALIVE2_NOT_PROVISIONED",
+   "verdict": "ENVIRONMENT NOT AVAILABLE IN THIS CLOUD — ALIVE2_NOT_PROVISIONED"
+  },
+  "tests.test_remediation_v0181::test_mandatory_proof_failure[baseline]": {
+   "default_env": "FAIL",
+   "cause": "CPU_GATE_NOT_TIGERLAKE",
+   "alt_env_llvm22_lean": "FAIL",
+   "alt_cause": "CLANG21_NOT_ON_HOST",
+   "verdict": "ENVIRONMENT NOT AVAILABLE IN THIS CLOUD — CLANG21_NOT_ON_HOST"
+  },
+  "tests.test_remediation_v0181::test_mandatory_proof_failure[verified]": {
+   "default_env": "FAIL",
+   "cause": "CPU_GATE_NOT_TIGERLAKE",
+   "alt_env_llvm22_lean": "FAIL",
+   "alt_cause": "CLANG21_NOT_ON_HOST",
+   "verdict": "ENVIRONMENT NOT AVAILABLE IN THIS CLOUD — CLANG21_NOT_ON_HOST"
+  },
+  "tests.test_remediation_v0181::test_public_wrappers[array]": {
+   "default_env": "FAIL",
+   "cause": "CPU_GATE_NOT_TIGERLAKE",
+   "alt_env_llvm22_lean": "FAIL",
+   "alt_cause": "ALIVE2_NOT_PROVISIONED",
+   "verdict": "ENVIRONMENT NOT AVAILABLE IN THIS CLOUD — ALIVE2_NOT_PROVISIONED"
+  },
+  "tests.test_remediation_v0181::test_public_wrappers[vector]": {
+   "default_env": "FAIL",
+   "cause": "CPU_GATE_NOT_TIGERLAKE",
+   "alt_env_llvm22_lean": "FAIL",
+   "alt_cause": "ALIVE2_NOT_PROVISIONED",
+   "verdict": "ENVIRONMENT NOT AVAILABLE IN THIS CLOUD — ALIVE2_NOT_PROVISIONED"
+  },
+  "tests.test_remediation_v0181::test_rejected_candidate[FAIL]": {
+   "default_env": "FAIL",
+   "cause": "CPU_GATE_NOT_TIGERLAKE",
+   "alt_env_llvm22_lean": "FAIL",
+   "alt_cause": "ALIVE2_NOT_PROVISIONED",
+   "verdict": "ENVIRONMENT NOT AVAILABLE IN THIS CLOUD — ALIVE2_NOT_PROVISIONED"
+  },
+  "tests.test_remediation_v0181::test_rejected_candidate[ABSTAIN]": {
+   "default_env": "FAIL",
+   "cause": "CPU_GATE_NOT_TIGERLAKE",
+   "alt_env_llvm22_lean": "FAIL",
+   "alt_cause": "ALIVE2_NOT_PROVISIONED",
+   "verdict": "ENVIRONMENT NOT AVAILABLE IN THIS CLOUD — ALIVE2_NOT_PROVISIONED"
+  },
+  "tests.test_remediation_v0181::test_real_egraph_unavailable[baseline]": {
+   "default_env": "FAIL",
+   "cause": "CPU_GATE_NOT_TIGERLAKE",
+   "alt_env_llvm22_lean": "FAIL",
+   "alt_cause": "ALIVE2_NOT_PROVISIONED",
+   "verdict": "ENVIRONMENT NOT AVAILABLE IN THIS CLOUD — ALIVE2_NOT_PROVISIONED"
+  },
+  "tests.test_remediation_v0181::test_real_egraph_unavailable[verified]": {
+   "default_env": "FAIL",
+   "cause": "CPU_GATE_NOT_TIGERLAKE",
+   "alt_env_llvm22_lean": "FAIL",
+   "alt_cause": "ALIVE2_NOT_PROVISIONED",
+   "verdict": "ENVIRONMENT NOT AVAILABLE IN THIS CLOUD — ALIVE2_NOT_PROVISIONED"
+  },
+  "tests.test_remediation_v0192.RealFinalIRContract::test_alive2_rejects_wrong_final_ir": {
+   "default_env": "FAIL",
+   "cause": "LLVM22_ISOLATED_NOT_ON_DEFAULT_PATH",
+   "alt_env_llvm22_lean": "FAIL",
+   "alt_cause": "ALIVE2_NOT_PROVISIONED (ABSTAIN, never FAIL)",
+   "verdict": "ENVIRONMENT NOT AVAILABLE IN THIS CLOUD — ALIVE2_NOT_PROVISIONED (ABSTAIN, never FAIL)"
+  },
+  "tests.test_search_v021.SearchV021::test_real_egraph": {
+   "default_env": "SKIP",
+   "cause": "OPT_IN_TEST_NOT_SELECTED",
+   "alt_env_llvm22_lean": "SKIP",
+   "alt_cause": "OPT_IN (SUPEROPT_V021_EGRAPH): PASS when selected with the engine built from engine/egraph (Cargo.lock aa2ad68f…), 5/5 module tests PASS",
+   "verdict": "ENVIRONMENT — PASSES once the environment is provided (alt gate: Tiger Lake flags minus avx512_vp2intersect; LLVM 22 isolated tools; Lean 4.36)"
+  },
+  "tests.test_stage04_toolchain_contract::test_stage04_error_domain_separation_and_native_probe": {
+   "default_env": "FAIL",
+   "cause": "ALIVE2_NOT_PROVISIONED",
+   "alt_env_llvm22_lean": "FAIL",
+   "alt_cause": "ALIVE2_NOT_PROVISIONED",
+   "verdict": "ENVIRONMENT NOT AVAILABLE IN THIS CLOUD — ALIVE2_NOT_PROVISIONED"
+  },
+  "tests.test_stage05_universal_kernel::test_cli_toolchain_status_reports_verified_tools_and_capabilities": {
+   "default_env": "FAIL",
+   "cause": "LEAN_AND_LLVM22_NOT_ON_DEFAULT_PATH",
+   "alt_env_llvm22_lean": "PASS",
+   "alt_cause": null,
+   "verdict": "ENVIRONMENT — PASSES once the environment is provided (alt gate: Tiger Lake flags minus avx512_vp2intersect; LLVM 22 isolated tools; Lean 4.36)"
+  },
+  "tests.test_v030_full_audit_integrations::test_known_bits_integrated_in_optimize_combined": {
+   "default_env": "FAIL",
+   "cause": "LLVM22_ISOLATED_NOT_ON_DEFAULT_PATH",
+   "alt_env_llvm22_lean": "PASS",
+   "alt_cause": null,
+   "verdict": "ENVIRONMENT — PASSES once the environment is provided (alt gate: Tiger Lake flags minus avx512_vp2intersect; LLVM 22 isolated tools; Lean 4.36)"
+  },
+  "tests.test_v030_full_audit_integrations::test_cli_optimize_gemm_and_mca": {
+   "default_env": "FAIL",
+   "cause": "CPU_GATE_NOT_TIGERLAKE",
+   "alt_env_llvm22_lean": "PASS",
+   "alt_cause": null,
+   "verdict": "ENVIRONMENT — PASSES once the environment is provided (alt gate: Tiger Lake flags minus avx512_vp2intersect; LLVM 22 isolated tools; Lean 4.36)"
+  },
+  "tests.test_v030_full_audit_integrations::test_cli_optimize_c_with_knownbits_mba_and_mca": {
+   "default_env": "FAIL",
+   "cause": "LLVM22_ISOLATED_NOT_ON_DEFAULT_PATH",
+   "alt_env_llvm22_lean": "PASS",
+   "alt_cause": null,
+   "verdict": "ENVIRONMENT — PASSES once the environment is provided (alt gate: Tiger Lake flags minus avx512_vp2intersect; LLVM 22 isolated tools; Lean 4.36)"
+  },
+  "tests.test_v033_gemm_selflearn::test_generalized_gemm_avx512_execution_with_tails": {
+   "default_env": "FAIL",
+   "cause": "CPU_GATE_NOT_TIGERLAKE",
+   "alt_env_llvm22_lean": "PASS",
+   "alt_cause": null,
+   "verdict": "ENVIRONMENT — PASSES once the environment is provided (alt gate: Tiger Lake flags minus avx512_vp2intersect; LLVM 22 isolated tools; Lean 4.36)"
+  },
+  "tests.test_v033_gemm_selflearn::test_k3_self_learning_store_and_cli": {
+   "default_env": "FAIL",
+   "cause": "CPU_GATE_NOT_TIGERLAKE",
+   "alt_env_llvm22_lean": "PASS",
+   "alt_cause": null,
+   "verdict": "ENVIRONMENT — PASSES once the environment is provided (alt gate: Tiger Lake flags minus avx512_vp2intersect; LLVM 22 isolated tools; Lean 4.36)"
+  },
+  "tests.test_v035_cmake_and_fp_gemm::test_float32_and_float64_gemm_avx512_execution_with_tails": {
+   "default_env": "FAIL",
+   "cause": "CPU_GATE_NOT_TIGERLAKE",
+   "alt_env_llvm22_lean": "PASS",
+   "alt_cause": null,
+   "verdict": "ENVIRONMENT — PASSES once the environment is provided (alt gate: Tiger Lake flags minus avx512_vp2intersect; LLVM 22 isolated tools; Lean 4.36)"
+  },
+  "tests.test_v035_cmake_and_fp_gemm::test_cmake_vcpkg_bridge_and_f64_cli_end_to_end": {
+   "default_env": "FAIL",
+   "cause": "CPU_GATE_NOT_TIGERLAKE",
+   "alt_env_llvm22_lean": "PASS",
+   "alt_cause": null,
+   "verdict": "ENVIRONMENT — PASSES once the environment is provided (alt gate: Tiger Lake flags minus avx512_vp2intersect; LLVM 22 isolated tools; Lean 4.36)"
+  },
+  "tests.test_v036_tensor_kernels::test_transpose_2d_execution_with_tails": {
+   "default_env": "FAIL",
+   "cause": "CPU_GATE_NOT_TIGERLAKE",
+   "alt_env_llvm22_lean": "PASS",
+   "alt_cause": null,
+   "verdict": "ENVIRONMENT — PASSES once the environment is provided (alt gate: Tiger Lake flags minus avx512_vp2intersect; LLVM 22 isolated tools; Lean 4.36)"
+  },
+  "tests.test_v036_tensor_kernels::test_conv2d_avx512_execution_with_tails": {
+   "default_env": "FAIL",
+   "cause": "CPU_GATE_NOT_TIGERLAKE",
+   "alt_env_llvm22_lean": "PASS",
+   "alt_cause": null,
+   "verdict": "ENVIRONMENT — PASSES once the environment is provided (alt gate: Tiger Lake flags minus avx512_vp2intersect; LLVM 22 isolated tools; Lean 4.36)"
+  },
+  "tests.test_v036_tensor_kernels::test_cli_autodetect_transpose_and_conv2d_with_cmake": {
+   "default_env": "FAIL",
+   "cause": "CPU_GATE_NOT_TIGERLAKE",
+   "alt_env_llvm22_lean": "PASS",
+   "alt_cause": null,
+   "verdict": "ENVIRONMENT — PASSES once the environment is provided (alt gate: Tiger Lake flags minus avx512_vp2intersect; LLVM 22 isolated tools; Lean 4.36)"
+  },
+  "tests.test_v037_pooling_and_k3_tensors::test_8x8_avx512_transpose_with_tails": {
+   "default_env": "FAIL",
+   "cause": "CPU_GATE_NOT_TIGERLAKE",
+   "alt_env_llvm22_lean": "PASS",
+   "alt_cause": null,
+   "verdict": "ENVIRONMENT — PASSES once the environment is provided (alt gate: Tiger Lake flags minus avx512_vp2intersect; LLVM 22 isolated tools; Lean 4.36)"
+  },
+  "tests.test_v037_pooling_and_k3_tensors::test_maxpool2d_and_avgpool2d_stride1_and_stride2": {
+   "default_env": "FAIL",
+   "cause": "CPU_GATE_NOT_TIGERLAKE",
+   "alt_env_llvm22_lean": "PASS",
+   "alt_cause": null,
+   "verdict": "ENVIRONMENT — PASSES once the environment is provided (alt gate: Tiger Lake flags minus avx512_vp2intersect; LLVM 22 isolated tools; Lean 4.36)"
+  },
+  "tests.test_v037_pooling_and_k3_tensors::test_k3_self_learning_transpose_and_conv2d_cli": {
+   "default_env": "FAIL",
+   "cause": "CPU_GATE_NOT_TIGERLAKE",
+   "alt_env_llvm22_lean": "PASS",
+   "alt_cause": null,
+   "verdict": "ENVIRONMENT — PASSES once the environment is provided (alt gate: Tiger Lake flags minus avx512_vp2intersect; LLVM 22 isolated tools; Lean 4.36)"
+  },
+  "tests.test_v038_fusion_parallel_rust::test_fused_conv2d_bias_relu_proof_and_execution": {
+   "default_env": "FAIL",
+   "cause": "CPU_GATE_NOT_TIGERLAKE",
+   "alt_env_llvm22_lean": "PASS",
+   "alt_cause": null,
+   "verdict": "ENVIRONMENT — PASSES once the environment is provided (alt gate: Tiger Lake flags minus avx512_vp2intersect; LLVM 22 isolated tools; Lean 4.36)"
+  },
+  "tests.test_v038_fusion_parallel_rust::test_parallel_multithreaded_gemm_race_free": {
+   "default_env": "FAIL",
+   "cause": "CPU_GATE_NOT_TIGERLAKE",
+   "alt_env_llvm22_lean": "PASS",
+   "alt_cause": null,
+   "verdict": "ENVIRONMENT — PASSES once the environment is provided (alt gate: Tiger Lake flags minus avx512_vp2intersect; LLVM 22 isolated tools; Lean 4.36)"
+  },
+  "tests.test_v038_fusion_parallel_rust::test_cli_fused_conv_and_rust_ffi_crate_export": {
+   "default_env": "FAIL",
+   "cause": "CPU_GATE_NOT_TIGERLAKE",
+   "alt_env_llvm22_lean": "PASS",
+   "alt_cause": null,
+   "verdict": "ENVIRONMENT — PASSES once the environment is provided (alt gate: Tiger Lake flags minus avx512_vp2intersect; LLVM 22 isolated tools; Lean 4.36)"
+  },
+  "tests.test_v039_audit_remediation::test_task01_ieee754_zero_ulp_bit_exact_single_k_block": {
+   "default_env": "FAIL",
+   "cause": "CPU_GATE_NOT_TIGERLAKE",
+   "alt_env_llvm22_lean": "PASS",
+   "alt_cause": null,
+   "verdict": "ENVIRONMENT — PASSES once the environment is provided (alt gate: Tiger Lake flags minus avx512_vp2intersect; LLVM 22 isolated tools; Lean 4.36)"
+  },
+  "tests.test_v039_audit_remediation::test_task02_task03_task04_native_c_abi_clang_ast_and_ir_tv": {
+   "default_env": "FAIL",
+   "cause": "LLVM22_ISOLATED_NOT_ON_DEFAULT_PATH",
+   "alt_env_llvm22_lean": "PASS",
+   "alt_cause": null,
+   "verdict": "ENVIRONMENT — PASSES once the environment is provided (alt gate: Tiger Lake flags minus avx512_vp2intersect; LLVM 22 isolated tools; Lean 4.36)"
+  },
+  "tests.test_v039_audit_remediation::test_task05_packed_b_gemm_bijection_and_tails": {
+   "default_env": "FAIL",
+   "cause": "CPU_GATE_NOT_TIGERLAKE",
+   "alt_env_llvm22_lean": "PASS",
+   "alt_cause": null,
+   "verdict": "ENVIRONMENT — PASSES once the environment is provided (alt gate: Tiger Lake flags minus avx512_vp2intersect; LLVM 22 isolated tools; Lean 4.36)"
+  },
+  "tests.test_v040_round2_audit::test_r2_task01_clang_ast_64bit_int64_abi": {
+   "default_env": "FAIL",
+   "cause": "LLVM22_ISOLATED_NOT_ON_DEFAULT_PATH",
+   "alt_env_llvm22_lean": "PASS",
+   "alt_cause": null,
+   "verdict": "ENVIRONMENT — PASSES once the environment is provided (alt gate: Tiger Lake flags minus avx512_vp2intersect; LLVM 22 isolated tools; Lean 4.36)"
+  },
+  "tests.test_v040_round2_audit::test_r2_task02_unified_rust_ffi_f64_native_abi": {
+   "default_env": "FAIL",
+   "cause": "CPU_GATE_NOT_TIGERLAKE",
+   "alt_env_llvm22_lean": "PASS",
+   "alt_cause": null,
+   "verdict": "ENVIRONMENT — PASSES once the environment is provided (alt gate: Tiger Lake flags minus avx512_vp2intersect; LLVM 22 isolated tools; Lean 4.36)"
+  },
+  "tests.test_v040_round2_audit::test_r2_task04_8x16_packed_ab_parallel_with_tails": {
+   "default_env": "FAIL",
+   "cause": "CPU_GATE_NOT_TIGERLAKE",
+   "alt_env_llvm22_lean": "PASS",
+   "alt_cause": null,
+   "verdict": "ENVIRONMENT — PASSES once the environment is provided (alt gate: Tiger Lake flags minus avx512_vp2intersect; LLVM 22 isolated tools; Lean 4.36)"
+  },
+  "tests.test_v040_round2_audit::test_section_b1_alive2_llvm_ir_translation_verifier": {
+   "default_env": "FAIL",
+   "cause": "ALIVE2_NOT_PROVISIONED",
+   "alt_env_llvm22_lean": "FAIL",
+   "alt_cause": "ALIVE2_NOT_PROVISIONED (SKIP inside)",
+   "verdict": "ENVIRONMENT NOT AVAILABLE IN THIS CLOUD — ALIVE2_NOT_PROVISIONED (SKIP inside)"
+  },
+  "tests.test_v041_section_c_parametric_batched::test_c1_parametric_3d_batched_gemm_f64_and_f32": {
+   "default_env": "FAIL",
+   "cause": "CPU_GATE_NOT_TIGERLAKE",
+   "alt_env_llvm22_lean": "PASS",
+   "alt_cause": null,
+   "verdict": "ENVIRONMENT — PASSES once the environment is provided (alt gate: Tiger Lake flags minus avx512_vp2intersect; LLVM 22 isolated tools; Lean 4.36)"
+  },
+  "tests.test_v041_section_c_parametric_batched::test_c2_zmm_8x8_vectorized_pack_a_parallel_gemm": {
+   "default_env": "FAIL",
+   "cause": "CPU_GATE_NOT_TIGERLAKE",
+   "alt_env_llvm22_lean": "PASS",
+   "alt_cause": null,
+   "verdict": "ENVIRONMENT — PASSES once the environment is provided (alt gate: Tiger Lake flags minus avx512_vp2intersect; LLVM 22 isolated tools; Lean 4.36)"
+  },
+  "tests.test_v042_vnni_int8_quantized::test_cli_int8_vnni_quantized_matmul_native_abi": {
+   "default_env": "FAIL",
+   "cause": "CPU_GATE_NOT_TIGERLAKE",
+   "alt_env_llvm22_lean": "PASS",
+   "alt_cause": null,
+   "verdict": "ENVIRONMENT — PASSES once the environment is provided (alt gate: Tiger Lake flags minus avx512_vp2intersect; LLVM 22 isolated tools; Lean 4.36)"
+  },
+  "tests.test_v043_fused_attention::test_fused_self_attention_avx512_execution_and_tails": {
+   "default_env": "FAIL",
+   "cause": "CPU_GATE_NOT_TIGERLAKE",
+   "alt_env_llvm22_lean": "PASS",
+   "alt_cause": null,
+   "verdict": "ENVIRONMENT — PASSES once the environment is provided (alt gate: Tiger Lake flags minus avx512_vp2intersect; LLVM 22 isolated tools; Lean 4.36)"
+  },
+  "tests.test_v044_gpu_ptx_backend::test_build_verified_nvidia_ptx_kernel_via_llc22": {
+   "default_env": "FAIL",
+   "cause": "LLVM22_ISOLATED_NOT_ON_DEFAULT_PATH",
+   "alt_env_llvm22_lean": "PASS",
+   "alt_cause": null,
+   "verdict": "ENVIRONMENT — PASSES once the environment is provided (alt gate: Tiger Lake flags minus avx512_vp2intersect; LLVM 22 isolated tools; Lean 4.36)"
+  },
+  "tests.test_v044_gpu_ptx_backend::test_cli_compile_gpu_ptx_command": {
+   "default_env": "FAIL",
+   "cause": "LLVM22_ISOLATED_NOT_ON_DEFAULT_PATH",
+   "alt_env_llvm22_lean": "PASS",
+   "alt_cause": null,
+   "verdict": "ENVIRONMENT — PASSES once the environment is provided (alt gate: Tiger Lake flags minus avx512_vp2intersect; LLVM 22 isolated tools; Lean 4.36)"
+  },
+  "tests.test_v044_gpu_ptx_backend::test_cuda_driver_api_wrapper_generation_and_syntax": {
+   "default_env": "FAIL",
+   "cause": "LLVM22_ISOLATED_NOT_ON_DEFAULT_PATH",
+   "alt_env_llvm22_lean": "PASS",
+   "alt_cause": null,
+   "verdict": "ENVIRONMENT — PASSES once the environment is provided (alt gate: Tiger Lake flags minus avx512_vp2intersect; LLVM 22 isolated tools; Lean 4.36)"
+  },
+  "tests.test_v045_bf16_and_batched_mha::test_bf16_gemm_f32_avx512_proof_and_execution": {
+   "default_env": "FAIL",
+   "cause": "CPU_GATE_NOT_TIGERLAKE",
+   "alt_env_llvm22_lean": "PASS",
+   "alt_cause": null,
+   "verdict": "ENVIRONMENT — PASSES once the environment is provided (alt gate: Tiger Lake flags minus avx512_vp2intersect; LLVM 22 isolated tools; Lean 4.36)"
+  },
+  "tests.test_v045_bf16_and_batched_mha::test_cli_compile_attention_batched_mha_native_abi": {
+   "default_env": "FAIL",
+   "cause": "CPU_GATE_NOT_TIGERLAKE",
+   "alt_env_llvm22_lean": "PASS",
+   "alt_cause": null,
+   "verdict": "ENVIRONMENT — PASSES once the environment is provided (alt gate: Tiger Lake flags minus avx512_vp2intersect; LLVM 22 isolated tools; Lean 4.36)"
+  },
+  "tests.test_v046_cli_bf16_and_rust_exports::test_optimize_c_autodetect_bf16_gemm": {
+   "default_env": "FAIL",
+   "cause": "CPU_GATE_NOT_TIGERLAKE",
+   "alt_env_llvm22_lean": "PASS",
+   "alt_cause": null,
+   "verdict": "ENVIRONMENT — PASSES once the environment is provided (alt gate: Tiger Lake flags minus avx512_vp2intersect; LLVM 22 isolated tools; Lean 4.36)"
+  },
+  "tests.test_v046_cli_bf16_and_rust_exports::test_cli_compile_bf16_attention_and_gpu_rust_crates": {
+   "default_env": "FAIL",
+   "cause": "CPU_GATE_NOT_TIGERLAKE",
+   "alt_env_llvm22_lean": "PASS",
+   "alt_cause": null,
+   "verdict": "ENVIRONMENT — PASSES once the environment is provided (alt gate: Tiger Lake flags minus avx512_vp2intersect; LLVM 22 isolated tools; Lean 4.36)"
+  },
+  "tests.test_v047_bf16_batched_mha::test_bf16_batched_mha_z3_proof_cli_and_rust_ffi": {
+   "default_env": "FAIL",
+   "cause": "CPU_GATE_NOT_TIGERLAKE",
+   "alt_env_llvm22_lean": "PASS",
+   "alt_cause": null,
+   "verdict": "ENVIRONMENT — PASSES once the environment is provided (alt gate: Tiger Lake flags minus avx512_vp2intersect; LLVM 22 isolated tools; Lean 4.36)"
+  },
+  "tests.test_v048_fused_rmsnorm_layernorm::test_cli_fused_rmsnorm_f64_and_layernorm_bf16_with_rust_ffi": {
+   "default_env": "FAIL",
+   "cause": "CPU_GATE_NOT_TIGERLAKE",
+   "alt_env_llvm22_lean": "PASS",
+   "alt_cause": null,
+   "verdict": "ENVIRONMENT — PASSES once the environment is provided (alt gate: Tiger Lake flags minus avx512_vp2intersect; LLVM 22 isolated tools; Lean 4.36)"
+  },
+  "tests.test_v049_fused_gated_mlp::test_cli_fused_swiglu_f64_and_geglu_bf16_with_rust_ffi": {
+   "default_env": "FAIL",
+   "cause": "CPU_GATE_NOT_TIGERLAKE",
+   "alt_env_llvm22_lean": "PASS",
+   "alt_cause": null,
+   "verdict": "ENVIRONMENT — PASSES once the environment is provided (alt gate: Tiger Lake flags minus avx512_vp2intersect; LLVM 22 isolated tools; Lean 4.36)"
+  },
+  "tests.test_v050_online_flash_gqa::test_cli_online_causal_gqa_flash_attention_f64_and_bf16": {
+   "default_env": "FAIL",
+   "cause": "CPU_GATE_NOT_TIGERLAKE",
+   "alt_env_llvm22_lean": "PASS",
+   "alt_cause": null,
+   "verdict": "ENVIRONMENT — PASSES once the environment is provided (alt gate: Tiger Lake flags minus avx512_vp2intersect; LLVM 22 isolated tools; Lean 4.36)"
+  },
+  "tests.test_v051_rope_and_fp8::test_cli_rope_4d_and_fp8_gemm_with_rust_ffi": {
+   "default_env": "FAIL",
+   "cause": "CPU_GATE_NOT_TIGERLAKE",
+   "alt_env_llvm22_lean": "PASS",
+   "alt_cause": null,
+   "verdict": "ENVIRONMENT — PASSES once the environment is provided (alt gate: Tiger Lake flags minus avx512_vp2intersect; LLVM 22 isolated tools; Lean 4.36)"
+  },
+  "tests.test_v08::test_machine_model": {
+   "default_env": "FAIL",
+   "cause": "LLVM22_ISOLATED_NOT_ON_DEFAULT_PATH",
+   "alt_env_llvm22_lean": "PASS",
+   "alt_cause": null,
+   "verdict": "ENVIRONMENT — PASSES once the environment is provided (alt gate: Tiger Lake flags minus avx512_vp2intersect; LLVM 22 isolated tools; Lean 4.36)"
+  },
+  "tests.test_v08::test_machine_selection": {
+   "default_env": "FAIL",
+   "cause": "LLVM22_ISOLATED_NOT_ON_DEFAULT_PATH",
+   "alt_env_llvm22_lean": "PASS",
+   "alt_cause": null,
+   "verdict": "ENVIRONMENT — PASSES once the environment is provided (alt gate: Tiger Lake flags minus avx512_vp2intersect; LLVM 22 isolated tools; Lean 4.36)"
+  },
+  "tests.test_v08::test_normalized_constant_cost": {
+   "default_env": "FAIL",
+   "cause": "LLVM22_ISOLATED_NOT_ON_DEFAULT_PATH",
+   "alt_env_llvm22_lean": "PASS",
+   "alt_cause": null,
+   "verdict": "ENVIRONMENT — PASSES once the environment is provided (alt gate: Tiger Lake flags minus avx512_vp2intersect; LLVM 22 isolated tools; Lean 4.36)"
+  },
+  "tests.test_v100_end_to_end_transformer_block::test_v100_full_verified_transformer_decoder_block": {
+   "default_env": "FAIL",
+   "cause": "CPU_GATE_NOT_TIGERLAKE",
+   "alt_env_llvm22_lean": "PASS",
+   "alt_cause": null,
+   "verdict": "ENVIRONMENT — PASSES once the environment is provided (alt gate: Tiger Lake flags minus avx512_vp2intersect; LLVM 22 isolated tools; Lean 4.36)"
+  },
+  "tests.test_v110_speculative_tree_attention::test_cli_speculative_tree_attention_matches_sequential_branches_and_rust_ffi": {
+   "default_env": "FAIL",
+   "cause": "CPU_GATE_NOT_TIGERLAKE",
+   "alt_env_llvm22_lean": "PASS",
+   "alt_cause": null,
+   "verdict": "ENVIRONMENT — PASSES once the environment is provided (alt gate: Tiger Lake flags minus avx512_vp2intersect; LLVM 22 isolated tools; Lean 4.36)"
+  },
+  "tests.test_v120_hadamard_mxfp4::test_cli_hadamard_fwht_and_mxfp4_4bit_gemm_with_rust_ffi": {
+   "default_env": "FAIL",
+   "cause": "CPU_GATE_NOT_TIGERLAKE",
+   "alt_env_llvm22_lean": "PASS",
+   "alt_cause": null,
+   "verdict": "ENVIRONMENT — PASSES once the environment is provided (alt gate: Tiger Lake flags minus avx512_vp2intersect; LLVM 22 isolated tools; Lean 4.36)"
+  },
+  "tests.test_v130_paged_kv_attention::test_cli_paged_kv_gqa_decode_attention_and_rust_ffi": {
+   "default_env": "FAIL",
+   "cause": "CPU_GATE_NOT_TIGERLAKE",
+   "alt_env_llvm22_lean": "PASS",
+   "alt_cause": null,
+   "verdict": "ENVIRONMENT — PASSES once the environment is provided (alt gate: Tiger Lake flags minus avx512_vp2intersect; LLVM 22 isolated tools; Lean 4.36)"
+  },
+  "tests.test_v140_certified_adaptive_execution::test_cli_certified_adaptive_sparse_attn_and_verify_smt2": {
+   "default_env": "FAIL",
+   "cause": "CPU_GATE_NOT_TIGERLAKE",
+   "alt_env_llvm22_lean": "PASS",
+   "alt_cause": null,
+   "verdict": "ENVIRONMENT — PASSES once the environment is provided (alt gate: Tiger Lake flags minus avx512_vp2intersect; LLVM 22 isolated tools; Lean 4.36)"
+  },
+  "tests.test_v150_mla_and_batch_invariance::test_cli_mla_absorption_and_bitwise_batch_invariance": {
+   "default_env": "FAIL",
+   "cause": "CPU_GATE_NOT_TIGERLAKE",
+   "alt_env_llvm22_lean": "PASS",
+   "alt_cause": null,
+   "verdict": "ENVIRONMENT — PASSES once the environment is provided (alt gate: Tiger Lake flags minus avx512_vp2intersect; LLVM 22 isolated tools; Lean 4.36)"
+  },
+  "tests.test_v200_pytorch_backend::test_v200_verified_llama_decoder_runtime_and_decorator": {
+   "default_env": "FAIL",
+   "cause": "CPU_GATE_NOT_TIGERLAKE",
+   "alt_env_llvm22_lean": "PASS",
+   "alt_cause": null,
+   "verdict": "ENVIRONMENT — PASSES once the environment is provided (alt gate: Tiger Lake flags minus avx512_vp2intersect; LLVM 22 isolated tools; Lean 4.36)"
+  },
+  "tests.test_v210_safetensors_llm_inference::test_v210_safetensors_llm_end_to_end_generation": {
+   "default_env": "FAIL",
+   "cause": "CPU_GATE_NOT_TIGERLAKE",
+   "alt_env_llvm22_lean": "PASS",
+   "alt_cause": null,
+   "verdict": "ENVIRONMENT — PASSES once the environment is provided (alt gate: Tiger Lake flags minus avx512_vp2intersect; LLVM 22 isolated tools; Lean 4.36)"
+  },
+  "tests.test_vector_p6_v024::test_verified_vector_mba_and_tail_sizes": {
+   "default_env": "FAIL",
+   "cause": "CPU_GATE_NOT_TIGERLAKE",
+   "alt_env_llvm22_lean": "PASS",
+   "alt_cause": null,
+   "verdict": "ENVIRONMENT — PASSES once the environment is provided (alt gate: Tiger Lake flags minus avx512_vp2intersect; LLVM 22 isolated tools; Lean 4.36)"
+  },
+  "tests.test_vpternlog_v026::test_vpternlog_avx512_native_execution[0]": {
+   "default_env": "FAIL",
+   "cause": "CPU_GATE_NOT_TIGERLAKE",
+   "alt_env_llvm22_lean": "PASS",
+   "alt_cause": null,
+   "verdict": "ENVIRONMENT — PASSES once the environment is provided (alt gate: Tiger Lake flags minus avx512_vp2intersect; LLVM 22 isolated tools; Lean 4.36)"
+  },
+  "tests.test_vpternlog_v026::test_vpternlog_avx512_native_execution[1]": {
+   "default_env": "FAIL",
+   "cause": "CPU_GATE_NOT_TIGERLAKE",
+   "alt_env_llvm22_lean": "PASS",
+   "alt_cause": null,
+   "verdict": "ENVIRONMENT — PASSES once the environment is provided (alt gate: Tiger Lake flags minus avx512_vp2intersect; LLVM 22 isolated tools; Lean 4.36)"
+  },
+  "tests.test_vpternlog_v026::test_vpternlog_avx512_native_execution[7]": {
+   "default_env": "FAIL",
+   "cause": "CPU_GATE_NOT_TIGERLAKE",
+   "alt_env_llvm22_lean": "PASS",
+   "alt_cause": null,
+   "verdict": "ENVIRONMENT — PASSES once the environment is provided (alt gate: Tiger Lake flags minus avx512_vp2intersect; LLVM 22 isolated tools; Lean 4.36)"
+  },
+  "tests.test_vpternlog_v026::test_vpternlog_avx512_native_execution[8]": {
+   "default_env": "FAIL",
+   "cause": "CPU_GATE_NOT_TIGERLAKE",
+   "alt_env_llvm22_lean": "PASS",
+   "alt_cause": null,
+   "verdict": "ENVIRONMENT — PASSES once the environment is provided (alt gate: Tiger Lake flags minus avx512_vp2intersect; LLVM 22 isolated tools; Lean 4.36)"
+  },
+  "tests.test_vpternlog_v026::test_vpternlog_avx512_native_execution[17]": {
+   "default_env": "FAIL",
+   "cause": "CPU_GATE_NOT_TIGERLAKE",
+   "alt_env_llvm22_lean": "PASS",
+   "alt_cause": null,
+   "verdict": "ENVIRONMENT — PASSES once the environment is provided (alt gate: Tiger Lake flags minus avx512_vp2intersect; LLVM 22 isolated tools; Lean 4.36)"
+  },
+  "tests.test_vpternlog_v026::test_vpternlog_avx512_native_execution[257]": {
+   "default_env": "FAIL",
+   "cause": "CPU_GATE_NOT_TIGERLAKE",
+   "alt_env_llvm22_lean": "PASS",
+   "alt_cause": null,
+   "verdict": "ENVIRONMENT — PASSES once the environment is provided (alt gate: Tiger Lake flags minus avx512_vp2intersect; LLVM 22 isolated tools; Lean 4.36)"
+  }
+ }
+}

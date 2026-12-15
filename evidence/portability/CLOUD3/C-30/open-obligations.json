@@ -1,0 +1,95 @@
+{
+ "what": "Phase III open-obligations register at the final cloud SHA (statuses: VERIFIED_PRIMARY/VERIFIED_DERIVED/PLAUSIBLE_UNVERIFIED/UNDERDETERMINED/NOT_TESTED/HOLD)",
+ "tasks": {
+  "C-23 CHAR-PROVENANCE-01": {
+   "status": "DONE (cloud)",
+   "evidence": "CLOUD3/C-23",
+   "open": [
+    "owner machine: receipts produced only by the ON-04 run — NOT_TESTED"
+   ]
+  },
+  "C-24 DISTRIBUTION 2.5.0": {
+   "status": "PREPARED_NOT_RELEASED (not a release)",
+   "open": [
+    "release decision: owner",
+    "alive2/egraph/dispatch-policy/baseline assets ABSENT in the prepared manifest"
+   ]
+  },
+  "C-24-A P0 DISTRIBUTION_VERSION_MISMATCH": {
+   "status": "FIXED in cloud; owner outcome NOT_TESTED",
+   "note": "cloud next stop TOOLCHAIN_DRIFT clang++-21 (absent here); on the owner machine Step A measures the owner's own manifest"
+  },
+  "C-24-B source_commit consumer": {
+   "status": "FIXED in cloud",
+   "note": "found during C-29/C-30; would have been the owner's next failure after C-24-A (12 CLI tests)"
+  },
+  "M-01 rsqrt / OWNER-NATIVE-02 causal checks": {
+   "status": "see owner_native_02_m_checks"
+  },
+  "C-25 SOLVER-VALIDATION-01": {
+   "status": "PARTIAL",
+   "open": [
+    "5 TIMEOUT + 1 ERROR (spec_tree, probably memory) open — never PASS",
+    "conv2d 2a5a: UNSAT via translation without proofs; external check NOT_TESTED (MEMOUT while producing a proof)",
+    "dot-product error bound: EXTERNAL_INCOMPLETE (44 trusted steps)",
+    "formal acceptance of cross-solver/external-check evidence: owner decision"
+   ]
+  },
+  "C-26 ISA contracts": {
+   "status": "DONE (derivation); execution PARTIAL",
+   "open": [
+    "12 generators NOT_TESTED for execution on this host",
+    "runtime Tiger Lake gate stricter than any generator needs (requires avx512_vp2intersect): changing it is an owner decision, not done"
+   ]
+  },
+  "C-27 mixed precision": {
+   "status": "DONE (cloud, alt gate)",
+   "open": [
+    "MXFP4 is the project's own scaling, NOT OCP MX — no conformance claim"
+   ]
+  },
+  "C-28 cross-platform": {
+   "status": "DONE: arm64 NATIVE (CI runner, 280/280), riscv64 QEMU_EMULATED only",
+   "open": [
+    "riscv64 native: NOT_TESTED"
+   ]
+  },
+  "C-29 OWNER-NATIVE-04": {
+   "status": "PREPARED — owner run NOT_TESTED",
+   "frozen": "v4: 761 ids (757 PASS, 4 ENV_DEPENDENT)"
+  },
+  "C-30 final cloud check": {
+   "status": "DONE",
+   "suite_default": "PASS 1112 / FAIL 114 / ERROR 16 / SKIP 4; 0 unregistered transitions vs SUITE-v3a (1 registered FIX + 55 new tests)",
+   "suite_alt_env": "PASS 1200 / FAIL 41 / ERROR 4 / SKIP 1 (alt gate + LLVM 22 + Lean 4.36)",
+   "classification": "failure-classification.json: 96 pass once the environment is supplied; 38 blocked by items not available here (alive2: 27, release assets built with alive2: 9, clang-21: 2)"
+  }
+ },
+ "owner_native_02_report": {
+  "25 RuntimeError + 4 setup errors DISTRIBUTION_VERSION_MISMATCH": "addressed by C-24-A (selector) + C-24-B (fields) + ON-04 Step A (owner manifest); on the owner machine NOT_TESTED",
+  "2 expected-cause mismatches": "UNDERDETERMINED — need the owner's new logs",
+  "10 SAFE_REFUSAL": "UNDERDETERMINED — need the owner's new logs; note: on the owner machine the 2.5.0 repository pins (measured on this cloud host) would have refused; Step A replaces them by the owner's own measured manifest",
+  "2 TypeError (missing error bound)": "UNDERDETERMINED — need the owner's logs",
+  "historical checkpoint 1823105 / OWNER-NATIVE-02 evidence": "unchanged"
+ },
+ "owner_native_02_m_checks": {
+  "Safetensors LLM": "FAIL before M-01 (undefined rsqrt in fused_rmsnorm_f64/fused_layernorm_f64); FIXED in M-01 (commit 908e580) — PASS in the cloud alt gate; owner NOT_TESTED",
+  "Vector MBA": "PASS in the cloud alt gate already before M-01 (fixed earlier in Phase I/II); owner NOT_TESTED",
+  "VPTERNLOG x4": "PASS in the cloud alt gate (6 sizes + truth table) before M-01; owner NOT_TESTED",
+  "test_v048 CLI case": "NOT_TESTED in the cloud (the alt gate did not reach the CLI subprocess then; since C-29 sitecustomize also covers subprocesses)"
+ },
+ "holds_unchanged": {
+  "EVID-01": "WAITING_FOR_OWNER_DATA",
+  "D-04": "WAITING_FOR_OWNER_DATA",
+  "GNN/MCTS": "FROZEN",
+  "Stage 08": "HOLD",
+  "main merge": "HOLD",
+  "production": "HOLD"
+ },
+ "environment_items_not_available_here": [
+  "alive2 (alive-tv) binary and the release assets built with it",
+  "clang-21 tool set of 2.4.0",
+  "Tiger Lake model 141 / avx512_vp2intersect",
+  "riscv64 hardware"
+ ]
+}

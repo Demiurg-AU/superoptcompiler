@@ -1,0 +1,357 @@
+{
+ "before_counts": {
+  "ERROR": 16,
+  "FAIL": 115,
+  "PASS": 1056,
+  "SKIP": 4
+ },
+ "after_counts": {
+  "ERROR": 16,
+  "FAIL": 114,
+  "PASS": 1112,
+  "SKIP": 4
+ },
+ "transitions": [
+  {
+   "id": "tests.test_cloud3_cross_exec::test_arm64_runner_evidence_native_matrix",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud3_cross_exec::test_concurrent_builds_into_one_cache_directory",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud3_cross_exec::test_fallback_records_the_refused_profile",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud3_cross_exec::test_foreign_target_is_refused_never_emulated_as_native",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud3_cross_exec::test_fp_state_is_restored_after_a_certified_call",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud3_cross_exec::test_native_cells_on_this_host[float32-dot_product]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud3_cross_exec::test_native_cells_on_this_host[float32-elementwise_add]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud3_cross_exec::test_native_cells_on_this_host[float32-fma]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud3_cross_exec::test_native_cells_on_this_host[float32-rmsnorm]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud3_cross_exec::test_native_cells_on_this_host[float32-softmax]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud3_cross_exec::test_native_cells_on_this_host[float64-dot_product]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud3_cross_exec::test_native_cells_on_this_host[float64-elementwise_add]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud3_cross_exec::test_native_cells_on_this_host[float64-fma]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud3_cross_exec::test_native_cells_on_this_host[float64-rmsnorm]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud3_cross_exec::test_native_cells_on_this_host[float64-softmax]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud3_cross_exec::test_native_profiles_cover_the_vector_unit",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud3_distribution_250::test_250_has_every_field_the_240_manifest_has",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud3_distribution_250::test_cli_status_reports_an_existing_source_commit",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud3_distribution_250::test_negative_control_manifest_without_source_commit_fails_visibly",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud3_distribution_selector::test_override_applies_to_this_installation_only",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud3_isa_contracts::test_negative_control_gate_refuses_when_a_feature_is_removed_from_the_host",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud3_isa_contracts::test_negative_control_kernel_needing_a_missing_feature_is_never_run",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud3_isa_contracts::test_negative_control_vnni_and_bf16_instructions_are_detected",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud3_isa_contracts::test_policy_and_negative_predicates_are_not_requirements_and_unknown_ones_are_reported",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud3_isa_contracts::test_vnni_bf16_fma_cases_are_recorded_with_their_decision",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud3_isa_contracts::test_witness_covers_all_30_generators_completely",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud3_isa_contracts::test_ymm_vpmaddwd_needs_avx2_not_avx512bw",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud3_m01::test_after_fix_no_kernel_has_an_unresolvable_symbol",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud3_m01::test_before_fix_the_scan_finds_rsqrt_negative_control",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud3_m01::test_every_frontend_using_math_rsqrt_expands_it",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud3_m01::test_fused_norm_expands_rsqrt_before_the_libm_conversion",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud3_mixed_operators::test_checker_accepts_a_correct_fp32_gemm",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud3_mixed_operators::test_checker_rejects_an_output_beyond_the_bound",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud3_mixed_operators::test_checker_rejects_non_finite_output",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud3_mixed_operators::test_kernel_evidence_specials_and_int8",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud3_mixed_operators::test_kernel_evidence_within_bounds[bf16_gemm]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud3_mixed_operators::test_kernel_evidence_within_bounds[fp8_e4m3_gemm]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud3_mixed_operators::test_kernel_evidence_within_bounds[fp8_e5m2_gemm]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud3_mixed_operators::test_kernel_evidence_within_bounds[mxfp4_gemm]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud3_mixed_operators::test_wrong_reference_operands_are_detected",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud3_smt_validation::test_ethos_is_present_and_pinned",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud3_smt_validation::test_external_check_accepts_a_valid_proof_bound_to_its_query",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud3_smt_validation::test_external_register_never_counts_incomplete_or_untested_as_correct",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud3_smt_validation::test_negative_control_proof_of_a_different_query_is_rejected",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud3_smt_validation::test_negative_control_tampered_assumption_is_rejected",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud3_smt_validation::test_power_translation_unsat_case",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud3_smt_validation::test_reference_rewrites_are_definitional_and_a_wrong_one_is_caught",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud3_smt_validation::test_register_counts_each_query_once_and_never_upgrades_open_statuses",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud3_smt_validation::test_relaxation_never_turns_sat_into_unsat",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud3_smt_validation::test_roundtrip_lemma[11-53]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud3_smt_validation::test_roundtrip_lemma[8-24]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud3_smt_validation::test_to_ieee_bv_unsat_query_is_decided_by_cvc5_after_translation",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud3_smt_validation::test_translation_keeps_the_value_link_of_to_ieee_bv",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud_toolchain_tamper::test_exact_mode_with_pinned_cross_tools_is_ready_only_if_every_pin_verifies",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_int_accept::test_frozen_list_is_consistent_with_this_checkout",
+   "class": "FIX",
+   "from": "FAIL",
+   "to": "PASS",
+   "from_cause": "EXCEPTION:AssertionError",
+   "to_cause": null,
+   "registered": true
+  },
+  {
+   "id": "tests.test_int_accept::test_frozen_v3_list_is_consistent_with_its_checkpoint",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  }
+ ],
+ "unregistered": [],
+ "verdict": "PASS"
+}
