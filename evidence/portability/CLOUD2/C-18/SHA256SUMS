@@ -1,1 +1,11 @@
 b7fbf60ecb5c2e036e238a7498261976128ade5691a2c92f7dbf9d222515bf76  ./expected-transitions.json
+002fc7ecdfe1762d0722c013d003a60f2add73173475bbba2b1c7ad31479788b  ./gate-result.json
+c2eced87d1a69bd71033b9ceff453987419c4ca00a4538f2302ba93fad8d3a95  ./isa-feature-usage.json
+4f82b22b6bf8924b3bf078e3c9da35f44880be0bef482a88ada04db954446a5b  ./llvm22-frontend-check.json
+38a19306679db706021627d4a94cea93423b3dceb537e150a094763f67663932  ./mutation-checks.json
+69e85b7e97375eb877ad6637d3faeeecd99e652c677feb95685043860948b3de  ./raw/after-snapshot.json
+d9089270059cadbba82fcdba9ec7fca72da0202e2cc67f04bc793e4ed34e6876  ./raw/allow.json
+a6151ecca4dec83c23d2ec1ad40d2cba3bf673cc29818e17dd5ad239ff6e0a6a  ./raw/alt-env-llvm22-in-path-diff.json
+92dcaabe389fcfbd2609fc9810f9371902227a4bc7e5131cda17a74e0911d044  ./raw/first-run-stale-bytecode-diff.json
+896a64546186e42467c8d44e7cb194d335449b22069e9bdaabacc1efe312546a  ./raw/junit.xml
+c99028ffd06e36f8d9ad6214acf5af262773adb951283fb17e50e4f0131ac7db  ./transitions-vs-C-17.json

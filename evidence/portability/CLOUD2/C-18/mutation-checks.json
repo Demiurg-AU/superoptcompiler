@@ -1,0 +1,18 @@
+{
+ "M1 data-movement category removed": {
+  "caught": true,
+  "summary": "2 failed, 8 passed in 0.03s"
+ },
+ "M2 arith.constant counted": {
+  "caught": true,
+  "summary": "1 failed, 9 passed in 0.03s"
+ },
+ "M3 CONTRADICTED mapped to CONSISTENT": {
+  "caught": true,
+  "summary": "2 failed, 8 passed in 0.03s"
+ },
+ "M4 objdump field index off by one": {
+  "caught": true,
+  "summary": "7 failed, 3 passed in 0.04s"
+ }
+}

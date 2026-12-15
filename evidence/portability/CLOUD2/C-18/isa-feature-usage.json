@@ -1,0 +1,312 @@
+{
+ "source": "same build as llvm22-frontend-check.json (so sha256 matched)",
+ "patterns": {
+  "AVX512_VNNI": "^vpdp(bus|ws)d",
+  "AVX512_BF16": "^v(dpbf16ps|cvtne2?ps2bf16)",
+  "AVX512BW_PMADDWD": "^vpmaddwd",
+  "FMA": "^vf(n)?m(add|sub)",
+  "AVX512_FP16": "^v\\w+ph$|^vcvtph2|^vcvtps2ph"
+ },
+ "rows": {
+  "bf16_gemm.so": {
+   "so_sha256": "a1ebed611b9677dda31070c0a9ec5a1ff1fae4b435b839d7aaf26a088ed10e37",
+   "features": {
+    "AVX512_VNNI": 0,
+    "AVX512_BF16": 0,
+    "AVX512BW_PMADDWD": 0,
+    "FMA": 0,
+    "AVX512_FP16": 0
+   }
+  },
+  "fp8_e4m3_gemm.so": {
+   "so_sha256": "480265095f692daf7a2fd24bed6a7ddc0d01aac2af2146b5b584d37fb99fbb74",
+   "features": {
+    "AVX512_VNNI": 0,
+    "AVX512_BF16": 0,
+    "AVX512BW_PMADDWD": 0,
+    "FMA": 0,
+    "AVX512_FP16": 0
+   }
+  },
+  "fp8_e5m2_gemm.so": {
+   "so_sha256": "2d34ef7ec2b1cb62a7193c1a2ef9111cd9c3520149a88cbc136638f14db2d601",
+   "features": {
+    "AVX512_VNNI": 0,
+    "AVX512_BF16": 0,
+    "AVX512BW_PMADDWD": 0,
+    "FMA": 0,
+    "AVX512_FP16": 0
+   }
+  },
+  "batched_mha.so": {
+   "so_sha256": "871a704627fcfa838e03629051574910e9501f163e7360f52ae168c8de2a390f",
+   "features": {
+    "AVX512_VNNI": 0,
+    "AVX512_BF16": 0,
+    "AVX512BW_PMADDWD": 0,
+    "FMA": 0,
+    "AVX512_FP16": 0
+   }
+  },
+  "batched_mha_bf16.so": {
+   "so_sha256": "6a81b51e1917c4c6d62cb12e25310beb54b0c84d2e9ee429bbecc8a4cb540ca1",
+   "features": {
+    "AVX512_VNNI": 0,
+    "AVX512_BF16": 0,
+    "AVX512BW_PMADDWD": 0,
+    "FMA": 0,
+    "AVX512_FP16": 0
+   }
+  },
+  "fused_attn.so": {
+   "so_sha256": "269c23726bf3bc7ff89af714d973a6d7cb91f3a1f4913b9d4ada07a05761ea3d",
+   "features": {
+    "AVX512_VNNI": 0,
+    "AVX512_BF16": 0,
+    "AVX512BW_PMADDWD": 0,
+    "FMA": 0,
+    "AVX512_FP16": 0
+   }
+  },
+  "fused_swiglu_f64.so": {
+   "so_sha256": "869fbcd3eac16d8b1bd06923f4299e1f6288ab60d6bdaf86b3df980df247d8f9",
+   "features": {
+    "AVX512_VNNI": 0,
+    "AVX512_BF16": 0,
+    "AVX512BW_PMADDWD": 0,
+    "FMA": 0,
+    "AVX512_FP16": 0
+   }
+  },
+  "fused_geglu_f64.so": {
+   "so_sha256": "95622a70082cc7e6ec9eb94ca9bffcc7151bec5652605c177f8eefeeda3b67fb",
+   "features": {
+    "AVX512_VNNI": 0,
+    "AVX512_BF16": 0,
+    "AVX512BW_PMADDWD": 0,
+    "FMA": 0,
+    "AVX512_FP16": 0
+   }
+  },
+  "fused_rmsnorm_f64.so": {
+   "so_sha256": "4c98f09836ccc108f5a486792211e861b8dc29f580e38397e4016826516bc394",
+   "features": {
+    "AVX512_VNNI": 0,
+    "AVX512_BF16": 0,
+    "AVX512BW_PMADDWD": 0,
+    "FMA": 0,
+    "AVX512_FP16": 0
+   }
+  },
+  "fused_layernorm_f64.so": {
+   "so_sha256": "4b082a821b382e418b15bb219763791b879ba953eedfe0ff01506c58fe740132",
+   "features": {
+    "AVX512_VNNI": 0,
+    "AVX512_BF16": 0,
+    "AVX512BW_PMADDWD": 0,
+    "FMA": 0,
+    "AVX512_FP16": 0
+   }
+  },
+  "gemm_cb.so": {
+   "so_sha256": "9058a11720424ee05ee1631476e498dfe6d88605c25e06a266aad841697e6c59",
+   "features": {
+    "AVX512_VNNI": 0,
+    "AVX512_BF16": 0,
+    "AVX512BW_PMADDWD": 0,
+    "FMA": 0,
+    "AVX512_FP16": 0
+   }
+  },
+  "gemm_f64.so": {
+   "so_sha256": "7f9f83680b64fc5723100a6e4758325c1d8bfbbed6b8f8993780e9bf891714c3",
+   "features": {
+    "AVX512_VNNI": 0,
+    "AVX512_BF16": 0,
+    "AVX512BW_PMADDWD": 0,
+    "FMA": 0,
+    "AVX512_FP16": 0
+   }
+  },
+  "gemm_f32.so": {
+   "so_sha256": "e4975f5f0ab2fd67606188d034cf2080b31fa539bc7b61dc67209203c89b61fb",
+   "features": {
+    "AVX512_VNNI": 0,
+    "AVX512_BF16": 0,
+    "AVX512BW_PMADDWD": 0,
+    "FMA": 0,
+    "AVX512_FP16": 0
+   }
+  },
+  "gemm.so": {
+   "so_sha256": "42687b1940e58fdb4f3bc1a5f1881e66424c79c81e6647aa13e076d41ffe77ff",
+   "features": {
+    "AVX512_VNNI": 0,
+    "AVX512_BF16": 0,
+    "AVX512BW_PMADDWD": 0,
+    "FMA": 0,
+    "AVX512_FP16": 0
+   }
+  },
+  "gemm_gen.so": {
+   "so_sha256": "a877a24beaa31ffbd175c0074499f881e2583cc85c63037bd70a69c72f241e73",
+   "features": {
+    "AVX512_VNNI": 0,
+    "AVX512_BF16": 0,
+    "AVX512BW_PMADDWD": 0,
+    "FMA": 0,
+    "AVX512_FP16": 0
+   }
+  },
+  "gemm_packed8x16.so": {
+   "so_sha256": "72e97599b50d97b41f590fcfb3a8208f0d14875b4d55a2aff19faa9c5d634644",
+   "features": {
+    "AVX512_VNNI": 0,
+    "AVX512_BF16": 0,
+    "AVX512BW_PMADDWD": 0,
+    "FMA": 0,
+    "AVX512_FP16": 0
+   }
+  },
+  "gemm_packed.so": {
+   "so_sha256": "c333fd554413e125c4b24550cdd9d1fcef3ad6986f3c674da91fa213b3e3f8a8",
+   "features": {
+    "AVX512_VNNI": 0,
+    "AVX512_BF16": 0,
+    "AVX512BW_PMADDWD": 0,
+    "FMA": 0,
+    "AVX512_FP16": 0
+   }
+  },
+  "hadamard_fwht_f64.so": {
+   "so_sha256": "02061250cc9092fd837bf3eb02fad9e4f5f54f79aea8ee067e5851f9bce7f7a6",
+   "features": {
+    "AVX512_VNNI": 0,
+    "AVX512_BF16": 0,
+    "AVX512BW_PMADDWD": 0,
+    "FMA": 0,
+    "AVX512_FP16": 0
+   }
+  },
+  "mxfp4_gemm_f32.so": {
+   "so_sha256": "13f94686b26d9c0cd6daab05ed5fa7c45c5357c886cc50d14ae4c89ed8de22af",
+   "features": {
+    "AVX512_VNNI": 0,
+    "AVX512_BF16": 0,
+    "AVX512BW_PMADDWD": 0,
+    "FMA": 0,
+    "AVX512_FP16": 0
+   }
+  },
+  "mla_attn.so": {
+   "so_sha256": "27d7d1fb93b1884361f4ac836c4dc2a984fd625281bf751bdecd7a9575b276b7",
+   "features": {
+    "AVX512_VNNI": 0,
+    "AVX512_BF16": 0,
+    "AVX512BW_PMADDWD": 0,
+    "FMA": 0,
+    "AVX512_FP16": 0
+   }
+  },
+  "online_flash_gqa_f64.so": {
+   "so_sha256": "cce8243ef18bbe1b60fcf08b3c12a68973a4a85af26f5b78e285f10aea79ed7c",
+   "features": {
+    "AVX512_VNNI": 0,
+    "AVX512_BF16": 0,
+    "AVX512BW_PMADDWD": 0,
+    "FMA": 0,
+    "AVX512_FP16": 0
+   }
+  },
+  "paged_kv.so": {
+   "so_sha256": "9fb3ea165fcdfeb7da487af4bd087416bd4cec7b319892e2001b630bb28d9112",
+   "features": {
+    "AVX512_VNNI": 0,
+    "AVX512_BF16": 0,
+    "AVX512BW_PMADDWD": 0,
+    "FMA": 0,
+    "AVX512_FP16": 0
+   }
+  },
+  "rope_4d_f64.so": {
+   "so_sha256": "b2b8d41ede965318f1b27883fb4b29a81f73918f87c3891491706e225fae957e",
+   "features": {
+    "AVX512_VNNI": 0,
+    "AVX512_BF16": 0,
+    "AVX512BW_PMADDWD": 0,
+    "FMA": 0,
+    "AVX512_FP16": 0
+   }
+  },
+  "tree_attn.so": {
+   "so_sha256": "86ff5a79f4c979d42992eb85051759124cb4d9644ec5a1619886421e876f4804",
+   "features": {
+    "AVX512_VNNI": 0,
+    "AVX512_BF16": 0,
+    "AVX512BW_PMADDWD": 0,
+    "FMA": 0,
+    "AVX512_FP16": 0
+   }
+  },
+  "conv2d.so": {
+   "so_sha256": "be9942dd14e32608fdfab0a8067cce1d0b6fd9b5208fe2cffed5ddf48f39640a",
+   "features": {
+    "AVX512_VNNI": 0,
+    "AVX512_BF16": 0,
+    "AVX512BW_PMADDWD": 0,
+    "FMA": 0,
+    "AVX512_FP16": 0
+   }
+  },
+  "fused_conv.so": {
+   "so_sha256": "e13866930f70715954db6bc55d3a67b2d01afcae09d17efadb403ba889235f5a",
+   "features": {
+    "AVX512_VNNI": 0,
+    "AVX512_BF16": 0,
+    "AVX512BW_PMADDWD": 0,
+    "FMA": 0,
+    "AVX512_FP16": 0
+   }
+  },
+  "pool2d_max.so": {
+   "so_sha256": "0e9b97e36844d29418de6f8b3782c0076fc49883cf8d0c84c26a8dfecb92f8aa",
+   "features": {
+    "AVX512_VNNI": 0,
+    "AVX512_BF16": 0,
+    "AVX512BW_PMADDWD": 0,
+    "FMA": 0,
+    "AVX512_FP16": 0
+   }
+  },
+  "pool2d_avg.so": {
+   "so_sha256": "c759cae3050ffa171aff3127b2f1e8afd0209e61518b5983b527465fac8bfde9",
+   "features": {
+    "AVX512_VNNI": 0,
+    "AVX512_BF16": 0,
+    "AVX512BW_PMADDWD": 0,
+    "FMA": 0,
+    "AVX512_FP16": 0
+   }
+  },
+  "transpose.so": {
+   "so_sha256": "2c28efc7c4d45ec0677a33b99b1ca69211f556c5eb99c4c905b844151c6bc5f9",
+   "features": {
+    "AVX512_VNNI": 0,
+    "AVX512_BF16": 0,
+    "AVX512BW_PMADDWD": 0,
+    "FMA": 0,
+    "AVX512_FP16": 0
+   }
+  },
+  "vnni_int8.so": {
+   "so_sha256": "ef277cd064ede18c789d8df34e3e5335d4b973a9121134f2787ec6897f969399",
+   "features": {
+    "AVX512_VNNI": 0,
+    "AVX512_BF16": 0,
+    "AVX512BW_PMADDWD": 20,
+    "FMA": 0,
+    "AVX512_FP16": 0
+   }
+  }
+ }
+}

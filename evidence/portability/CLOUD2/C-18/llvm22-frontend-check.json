@@ -1,0 +1,712 @@
+{
+ "provenance": {
+  "tools": {
+   "clang-22": {
+    "path": "/opt/llvm22-shim/clang-22",
+    "real": "/opt/llvm-22/bin/clang",
+    "sha256": "9dff149140cff7484c1efd85a5cfe0e3f046edcf71c63b42b5501c4a2ee462ae",
+    "version": "Ubuntu clang version 22.1.8 (++20260714014902+ca7933e47d3a-1~exp1~20260714135019.80)"
+   },
+   "llc-22": {
+    "path": "/opt/llvm22-shim/llc-22",
+    "real": "/opt/llvm-22/bin/llc",
+    "sha256": "57df6e6e9a23e5575d8a12a878025695a7c12029c17b252de7c8aae24e007a37",
+    "version": "Ubuntu LLVM version 22.1.8"
+   },
+   "opt-22": {
+    "path": "/opt/llvm22-shim/opt-22",
+    "real": "/opt/llvm-22/bin/opt",
+    "sha256": "0839c639826ed254370706964abcffbfe901ad40c5bae1593e2772f29b5c97a1",
+    "version": "Ubuntu LLVM version 22.1.8"
+   },
+   "mlir-opt-22": {
+    "path": "/opt/llvm22-shim/mlir-opt-22",
+    "real": "/opt/llvm-22/bin/mlir-opt",
+    "sha256": "9c6e35ed9121b0c1941d67e5c59524b53fcdf5a14ad2d38d5664d6024bb26841",
+    "version": "Ubuntu LLVM version 22.1.8"
+   },
+   "mlir-translate-22": {
+    "path": "/opt/llvm22-shim/mlir-translate-22",
+    "real": "/opt/llvm-22/bin/mlir-translate",
+    "sha256": "3cf2db5d7fd91a643c84afb15f5b20fda5541ae150e725e1b48eb137955aad4f",
+    "version": "Ubuntu LLVM version 22.1.8"
+   },
+   "llvm-objdump-22": {
+    "path": "/opt/llvm22-shim/llvm-objdump-22",
+    "real": "/opt/llvm-22/bin/llvm-objdump",
+    "sha256": "9f12aa8cefc7e8df053b8862b181f7d51926d2f6c1f1a9cc75d5cf54b6592b8a",
+    "version": "Ubuntu LLVM version 22.1.8"
+   }
+  },
+  "packages": [
+   "clang-22 1:22.1.8~++20260714014902+ca7933e47d3a-1~exp1~20260714135019.80",
+   "libllvm22 1:22.1.8~++20260714014902+ca7933e47d3a-1~exp1~20260714135019.80",
+   "libmlir-22 1:22.1.8~++20260714014902+ca7933e47d3a-1~exp1~20260714135019.80",
+   "llvm-22 1:22.1.8~++20260714014902+ca7933e47d3a-1~exp1~20260714135019.80",
+   "mlir-22-tools 1:22.1.8~++20260714014902+ca7933e47d3a-1~exp1~20260714135019.80"
+  ],
+  "source": "apt.llvm.org llvm-toolchain-noble-22"
+ },
+ "execution": "NONE (static build + disassembly)",
+ "rows": {
+  "bf16_gemm.so": {
+   "generator": "bf16_avx512:emit_bf16_gemm_f32_mlir",
+   "params": {},
+   "contract_vector_path": "MANDATORY",
+   "ir_vector_shapes": [
+    "16xbf16",
+    "16xf32"
+   ],
+   "so": "bf16_gemm.so",
+   "so_sha256": "a1ebed611b9677dda31070c0a9ec5a1ff1fae4b435b839d7aaf26a088ed10e37",
+   "symbol_present": true,
+   "machine": {
+    "vector_moves_ymm_zmm": 42,
+    "arith_xmm_packed": 18,
+    "arith_zmm": 64,
+    "scalar_vex": 32,
+    "arith_ymm": 16
+   },
+   "machine_vector": "ZMM_VECTOR_ARITH",
+   "ir_vector_arith": true,
+   "verdict": "CONSISTENT",
+   "build": "OK"
+  },
+  "fp8_e4m3_gemm.so": {
+   "generator": "fp8_avx512:emit_fp8_gemm_f32_mlir",
+   "params": {
+    "fmt": "e4m3"
+   },
+   "contract_vector_path": "MANDATORY",
+   "ir_vector_shapes": [
+    "16xf32"
+   ],
+   "so": "fp8_e4m3_gemm.so",
+   "so_sha256": "480265095f692daf7a2fd24bed6a7ddc0d01aac2af2146b5b584d37fb99fbb74",
+   "symbol_present": true,
+   "machine": {
+    "vector_moves_ymm_zmm": 15,
+    "arith_zmm": 21,
+    "arith_xmm_packed": 7,
+    "scalar_vex": 10
+   },
+   "machine_vector": "ZMM_VECTOR_ARITH",
+   "ir_vector_arith": true,
+   "verdict": "CONSISTENT",
+   "build": "OK"
+  },
+  "fp8_e5m2_gemm.so": {
+   "generator": "fp8_avx512:emit_fp8_gemm_f32_mlir",
+   "params": {
+    "fmt": "e5m2"
+   },
+   "contract_vector_path": "MANDATORY",
+   "ir_vector_shapes": [
+    "16xf32"
+   ],
+   "so": "fp8_e5m2_gemm.so",
+   "so_sha256": "2d34ef7ec2b1cb62a7193c1a2ef9111cd9c3520149a88cbc136638f14db2d601",
+   "symbol_present": true,
+   "machine": {
+    "vector_moves_ymm_zmm": 15,
+    "arith_zmm": 21,
+    "arith_xmm_packed": 7,
+    "scalar_vex": 10
+   },
+   "machine_vector": "ZMM_VECTOR_ARITH",
+   "ir_vector_arith": true,
+   "verdict": "CONSISTENT",
+   "build": "OK"
+  },
+  "batched_mha.so": {
+   "generator": "fused_attention_avx512:emit_batched_mha_fused_attention_f64_mlir",
+   "params": {},
+   "contract_vector_path": "MANDATORY",
+   "ir_vector_shapes": [
+    "8xf64"
+   ],
+   "so": "batched_mha.so",
+   "so_sha256": "871a704627fcfa838e03629051574910e9501f163e7360f52ae168c8de2a390f",
+   "symbol_present": true,
+   "machine": {
+    "arith_xmm_packed": 5,
+    "scalar_vex": 18,
+    "vector_moves_ymm_zmm": 19,
+    "arith_zmm": 4
+   },
+   "machine_vector": "ZMM_VECTOR_ARITH",
+   "ir_vector_arith": true,
+   "verdict": "CONSISTENT",
+   "build": "OK"
+  },
+  "batched_mha_bf16.so": {
+   "generator": "fused_attention_avx512:emit_batched_mha_fused_attention_bf16_mlir",
+   "params": {},
+   "contract_vector_path": "MANDATORY",
+   "ir_vector_shapes": [
+    "16xbf16",
+    "16xf32"
+   ],
+   "so": "batched_mha_bf16.so",
+   "so_sha256": "6a81b51e1917c4c6d62cb12e25310beb54b0c84d2e9ee429bbecc8a4cb540ca1",
+   "symbol_present": true,
+   "machine": {
+    "scalar_vex": 26,
+    "arith_xmm_packed": 4,
+    "arith_zmm": 8,
+    "vector_moves_ymm_zmm": 28
+   },
+   "machine_vector": "ZMM_VECTOR_ARITH",
+   "ir_vector_arith": true,
+   "verdict": "CONSISTENT",
+   "build": "OK"
+  },
+  "fused_attn.so": {
+   "generator": "fused_attention_avx512:emit_fused_self_attention_f64_mlir",
+   "params": {},
+   "contract_vector_path": "MANDATORY",
+   "ir_vector_shapes": [
+    "8xf64"
+   ],
+   "so": "fused_attn.so",
+   "so_sha256": "269c23726bf3bc7ff89af714d973a6d7cb91f3a1f4913b9d4ada07a05761ea3d",
+   "symbol_present": true,
+   "machine": {
+    "arith_xmm_packed": 5,
+    "scalar_vex": 18,
+    "vector_moves_ymm_zmm": 13,
+    "arith_zmm": 4
+   },
+   "machine_vector": "ZMM_VECTOR_ARITH",
+   "ir_vector_arith": true,
+   "verdict": "CONSISTENT",
+   "build": "OK"
+  },
+  "fused_swiglu_f64.so": {
+   "generator": "fused_mlp_avx512:emit_fused_gated_mlp_mlir",
+   "params": {
+    "act_kind": "swiglu",
+    "dtype": "f64"
+   },
+   "contract_vector_path": "MANDATORY",
+   "ir_vector_shapes": [
+    "8xf64"
+   ],
+   "so": "fused_swiglu_f64.so",
+   "so_sha256": "869fbcd3eac16d8b1bd06923f4299e1f6288ab60d6bdaf86b3df980df247d8f9",
+   "symbol_present": true,
+   "machine": {
+    "vector_moves_ymm_zmm": 20,
+    "arith_zmm": 5,
+    "arith_xmm_packed": 1,
+    "scalar_vex": 4
+   },
+   "machine_vector": "ZMM_VECTOR_ARITH",
+   "ir_vector_arith": true,
+   "verdict": "CONSISTENT",
+   "build": "OK"
+  },
+  "fused_geglu_f64.so": {
+   "generator": "fused_mlp_avx512:emit_fused_gated_mlp_mlir",
+   "params": {
+    "act_kind": "geglu",
+    "dtype": "f64"
+   },
+   "contract_vector_path": "MANDATORY",
+   "ir_vector_shapes": [
+    "8xf64"
+   ],
+   "so": "fused_geglu_f64.so",
+   "so_sha256": "95622a70082cc7e6ec9eb94ca9bffcc7151bec5652605c177f8eefeeda3b67fb",
+   "symbol_present": true,
+   "machine": {
+    "vector_moves_ymm_zmm": 18,
+    "arith_zmm": 9,
+    "scalar_vex": 9
+   },
+   "machine_vector": "ZMM_VECTOR_ARITH",
+   "ir_vector_arith": true,
+   "verdict": "CONSISTENT",
+   "build": "OK"
+  },
+  "fused_rmsnorm_f64.so": {
+   "generator": "fused_norm_avx512:emit_fused_norm_mlir",
+   "params": {
+    "norm_kind": "rmsnorm",
+    "dtype": "f64"
+   },
+   "contract_vector_path": "MANDATORY",
+   "ir_vector_shapes": [
+    "8xf64"
+   ],
+   "so": "fused_rmsnorm_f64.so",
+   "so_sha256": "4c98f09836ccc108f5a486792211e861b8dc29f580e38397e4016826516bc394",
+   "symbol_present": true,
+   "machine": {
+    "scalar_vex": 15,
+    "arith_xmm_packed": 2,
+    "vector_moves_ymm_zmm": 10,
+    "arith_zmm": 4
+   },
+   "machine_vector": "ZMM_VECTOR_ARITH",
+   "ir_vector_arith": true,
+   "verdict": "CONSISTENT",
+   "build": "OK"
+  },
+  "fused_layernorm_f64.so": {
+   "generator": "fused_norm_avx512:emit_fused_norm_mlir",
+   "params": {
+    "norm_kind": "layernorm",
+    "dtype": "f64"
+   },
+   "contract_vector_path": "MANDATORY",
+   "ir_vector_shapes": [
+    "8xf64"
+   ],
+   "so": "fused_layernorm_f64.so",
+   "so_sha256": "4b082a821b382e418b15bb219763791b879ba953eedfe0ff01506c58fe740132",
+   "symbol_present": true,
+   "machine": {
+    "scalar_vex": 28,
+    "arith_xmm_packed": 4,
+    "arith_zmm": 8,
+    "vector_moves_ymm_zmm": 19
+   },
+   "machine_vector": "ZMM_VECTOR_ARITH",
+   "ir_vector_arith": true,
+   "verdict": "CONSISTENT",
+   "build": "OK"
+  },
+  "gemm_cb.so": {
+   "generator": "gemm_avx512:emit_cache_blocked_gemm_avx512",
+   "params": {},
+   "contract_vector_path": "MANDATORY",
+   "ir_vector_shapes": [
+    "8xi64"
+   ],
+   "so": "gemm_cb.so",
+   "so_sha256": "9058a11720424ee05ee1631476e498dfe6d88605c25e06a266aad841697e6c59",
+   "symbol_present": true,
+   "machine": {
+    "vector_moves_ymm_zmm": 36,
+    "arith_zmm": 16,
+    "arith_xmm_packed": 14,
+    "arith_ymm": 26
+   },
+   "machine_vector": "ZMM_VECTOR_ARITH",
+   "ir_vector_arith": true,
+   "verdict": "CONSISTENT",
+   "build": "OK"
+  },
+  "gemm_f64.so": {
+   "generator": "gemm_avx512:emit_float_generalized_gemm_avx512",
+   "params": {
+    "dtype": "f64"
+   },
+   "contract_vector_path": "MANDATORY",
+   "ir_vector_shapes": [
+    "8xf64"
+   ],
+   "so": "gemm_f64.so",
+   "so_sha256": "7f9f83680b64fc5723100a6e4758325c1d8bfbbed6b8f8993780e9bf891714c3",
+   "symbol_present": true,
+   "machine": {
+    "vector_moves_ymm_zmm": 46,
+    "arith_zmm": 49,
+    "arith_xmm_packed": 15,
+    "scalar_vex": 48,
+    "arith_ymm": 20
+   },
+   "machine_vector": "ZMM_VECTOR_ARITH",
+   "ir_vector_arith": true,
+   "verdict": "CONSISTENT",
+   "build": "OK"
+  },
+  "gemm_f32.so": {
+   "generator": "gemm_avx512:emit_float_generalized_gemm_avx512",
+   "params": {
+    "dtype": "f32"
+   },
+   "contract_vector_path": "MANDATORY",
+   "ir_vector_shapes": [
+    "16xf32"
+   ],
+   "so": "gemm_f32.so",
+   "so_sha256": "e4975f5f0ab2fd67606188d034cf2080b31fa539bc7b61dc67209203c89b61fb",
+   "symbol_present": true,
+   "machine": {
+    "vector_moves_ymm_zmm": 44,
+    "arith_zmm": 49,
+    "arith_xmm_packed": 19,
+    "scalar_vex": 48,
+    "arith_ymm": 16
+   },
+   "machine_vector": "ZMM_VECTOR_ARITH",
+   "ir_vector_arith": true,
+   "verdict": "CONSISTENT",
+   "build": "OK"
+  },
+  "gemm.so": {
+   "generator": "gemm_avx512:emit_gemm_avx512",
+   "params": {},
+   "contract_vector_path": "MANDATORY",
+   "ir_vector_shapes": [
+    "8xi64"
+   ],
+   "so": "gemm.so",
+   "so_sha256": "42687b1940e58fdb4f3bc1a5f1881e66424c79c81e6647aa13e076d41ffe77ff",
+   "symbol_present": true,
+   "machine": {
+    "vector_moves_ymm_zmm": 57,
+    "arith_zmm": 16,
+    "arith_xmm_packed": 35,
+    "arith_ymm": 65
+   },
+   "machine_vector": "ZMM_VECTOR_ARITH",
+   "ir_vector_arith": true,
+   "verdict": "CONSISTENT",
+   "build": "OK"
+  },
+  "gemm_gen.so": {
+   "generator": "gemm_avx512:emit_generalized_gemm_avx512",
+   "params": {},
+   "contract_vector_path": "MANDATORY",
+   "ir_vector_shapes": [
+    "8xi64"
+   ],
+   "so": "gemm_gen.so",
+   "so_sha256": "a877a24beaa31ffbd175c0074499f881e2583cc85c63037bd70a69c72f241e73",
+   "symbol_present": true,
+   "machine": {
+    "vector_moves_ymm_zmm": 49,
+    "arith_zmm": 24,
+    "arith_xmm_packed": 14,
+    "arith_ymm": 46
+   },
+   "machine_vector": "ZMM_VECTOR_ARITH",
+   "ir_vector_arith": true,
+   "verdict": "CONSISTENT",
+   "build": "OK"
+  },
+  "gemm_packed8x16.so": {
+   "generator": "gemm_avx512:emit_packed_ab_8x16_gemm_f64_avx512",
+   "params": {},
+   "contract_vector_path": "OPTIONAL_GUARDED",
+   "ir_vector_shapes": [
+    "8xf64"
+   ],
+   "so": "gemm_packed8x16.so",
+   "so_sha256": "72e97599b50d97b41f590fcfb3a8208f0d14875b4d55a2aff19faa9c5d634644",
+   "symbol_present": true,
+   "machine": {
+    "vector_moves_ymm_zmm": 182,
+    "arith_zmm": 80,
+    "arith_xmm_packed": 36,
+    "scalar_vex": 48,
+    "arith_ymm": 20
+   },
+   "machine_vector": "ZMM_VECTOR_ARITH",
+   "ir_vector_arith": true,
+   "verdict": "OBSERVED:ZMM_VECTOR_ARITH",
+   "build": "OK"
+  },
+  "gemm_packed.so": {
+   "generator": "gemm_avx512:emit_packed_b_gemm_f64_avx512",
+   "params": {},
+   "contract_vector_path": "MANDATORY",
+   "ir_vector_shapes": [
+    "8xf64"
+   ],
+   "so": "gemm_packed.so",
+   "so_sha256": "c333fd554413e125c4b24550cdd9d1fcef3ad6986f3c674da91fa213b3e3f8a8",
+   "symbol_present": true,
+   "machine": {
+    "vector_moves_ymm_zmm": 86,
+    "arith_zmm": 49,
+    "arith_xmm_packed": 15,
+    "scalar_vex": 48,
+    "arith_ymm": 20
+   },
+   "machine_vector": "ZMM_VECTOR_ARITH",
+   "ir_vector_arith": true,
+   "verdict": "CONSISTENT",
+   "build": "OK"
+  },
+  "hadamard_fwht_f64.so": {
+   "generator": "hadamard_mxfp4_avx512:emit_hadamard_fwht_f64_mlir",
+   "params": {},
+   "contract_vector_path": "COMPILER_DEPENDENT",
+   "ir_vector_shapes": [],
+   "so": "hadamard_fwht_f64.so",
+   "so_sha256": "02061250cc9092fd837bf3eb02fad9e4f5f54f79aea8ee067e5851f9bce7f7a6",
+   "symbol_present": true,
+   "machine": {
+    "scalar_vex": 3,
+    "vector_moves_ymm_zmm": 2
+   },
+   "machine_vector": "VECTOR_DATA_MOVEMENT_ONLY",
+   "ir_vector_arith": false,
+   "verdict": "NOT_VECTORIZED",
+   "build": "OK"
+  },
+  "mxfp4_gemm_f32.so": {
+   "generator": "hadamard_mxfp4_avx512:emit_mxfp4_gemm_f32_mlir",
+   "params": {},
+   "contract_vector_path": "COMPILER_DEPENDENT",
+   "ir_vector_shapes": [],
+   "so": "mxfp4_gemm_f32.so",
+   "so_sha256": "13f94686b26d9c0cd6daab05ed5fa7c45c5357c886cc50d14ae4c89ed8de22af",
+   "symbol_present": true,
+   "machine": {
+    "scalar_vex": 7,
+    "arith_xmm_packed": 1,
+    "vector_moves_ymm_zmm": 6
+   },
+   "machine_vector": "XMM_PACKED_ARITH",
+   "ir_vector_arith": false,
+   "verdict": "VECTORIZED_BY_LLVM:XMM_PACKED_ARITH(1 of 8 arith)",
+   "build": "OK"
+  },
+  "mla_attn.so": {
+   "generator": "mla_absorption_avx512:emit_mla_absorbed_attention_mlir",
+   "params": {},
+   "contract_vector_path": "MANDATORY",
+   "ir_vector_shapes": [
+    "8xf64"
+   ],
+   "so": "mla_attn.so",
+   "so_sha256": "27d7d1fb93b1884361f4ac836c4dc2a984fd625281bf751bdecd7a9575b276b7",
+   "symbol_present": true,
+   "machine": {
+    "arith_xmm_packed": 5,
+    "scalar_vex": 18,
+    "vector_moves_ymm_zmm": 17,
+    "arith_zmm": 4
+   },
+   "machine_vector": "ZMM_VECTOR_ARITH",
+   "ir_vector_arith": true,
+   "verdict": "CONSISTENT",
+   "build": "OK"
+  },
+  "online_flash_gqa_f64.so": {
+   "generator": "online_flash_gqa_avx512:emit_online_flash_gqa_mlir",
+   "params": {
+    "dtype": "f64"
+   },
+   "contract_vector_path": "MANDATORY",
+   "ir_vector_shapes": [
+    "8xf64"
+   ],
+   "so": "online_flash_gqa_f64.so",
+   "so_sha256": "cce8243ef18bbe1b60fcf08b3c12a68973a4a85af26f5b78e285f10aea79ed7c",
+   "symbol_present": true,
+   "machine": {
+    "arith_xmm_packed": 5,
+    "vector_moves_ymm_zmm": 25,
+    "scalar_vex": 22,
+    "arith_zmm": 6
+   },
+   "machine_vector": "ZMM_VECTOR_ARITH",
+   "ir_vector_arith": true,
+   "verdict": "CONSISTENT",
+   "build": "OK"
+  },
+  "paged_kv.so": {
+   "generator": "paged_kv_attention_avx512:emit_paged_kv_gqa_attention_mlir",
+   "params": {},
+   "contract_vector_path": "OPTIONAL_GUARDED",
+   "ir_vector_shapes": [
+    "8xf64"
+   ],
+   "so": "paged_kv.so",
+   "so_sha256": "9fb3ea165fcdfeb7da487af4bd087416bd4cec7b319892e2001b630bb28d9112",
+   "symbol_present": true,
+   "machine": {
+    "arith_xmm_packed": 5,
+    "vector_moves_ymm_zmm": 26,
+    "scalar_vex": 21,
+    "arith_zmm": 6
+   },
+   "machine_vector": "ZMM_VECTOR_ARITH",
+   "ir_vector_arith": true,
+   "verdict": "OBSERVED:ZMM_VECTOR_ARITH",
+   "build": "OK"
+  },
+  "rope_4d_f64.so": {
+   "generator": "rope_avx512:emit_rope_4d_mlir",
+   "params": {
+    "dtype": "f64"
+   },
+   "contract_vector_path": "COMPILER_DEPENDENT",
+   "ir_vector_shapes": [],
+   "so": "rope_4d_f64.so",
+   "so_sha256": "b2b8d41ede965318f1b27883fb4b29a81f73918f87c3891491706e225fae957e",
+   "symbol_present": true,
+   "machine": {
+    "scalar_vex": 6,
+    "vector_moves_ymm_zmm": 10
+   },
+   "machine_vector": "VECTOR_DATA_MOVEMENT_ONLY",
+   "ir_vector_arith": false,
+   "verdict": "NOT_VECTORIZED",
+   "build": "OK"
+  },
+  "tree_attn.so": {
+   "generator": "speculative_tree_attention_avx512:emit_speculative_tree_attention_mlir",
+   "params": {},
+   "contract_vector_path": "OPTIONAL_GUARDED",
+   "ir_vector_shapes": [
+    "8xf64"
+   ],
+   "so": "tree_attn.so",
+   "so_sha256": "86ff5a79f4c979d42992eb85051759124cb4d9644ec5a1619886421e876f4804",
+   "symbol_present": true,
+   "machine": {
+    "scalar_vex": 18,
+    "arith_xmm_packed": 5,
+    "vector_moves_ymm_zmm": 21,
+    "arith_zmm": 4
+   },
+   "machine_vector": "ZMM_VECTOR_ARITH",
+   "ir_vector_arith": true,
+   "verdict": "OBSERVED:ZMM_VECTOR_ARITH",
+   "build": "OK"
+  },
+  "conv2d.so": {
+   "generator": "tensor_kernels_avx512:emit_conv2d_f64_avx512",
+   "params": {},
+   "contract_vector_path": "MANDATORY",
+   "ir_vector_shapes": [
+    "8xf64"
+   ],
+   "so": "conv2d.so",
+   "so_sha256": "be9942dd14e32608fdfab0a8067cce1d0b6fd9b5208fe2cffed5ddf48f39640a",
+   "symbol_present": true,
+   "machine": {
+    "arith_xmm_packed": 5,
+    "vector_moves_ymm_zmm": 27,
+    "arith_zmm": 20,
+    "scalar_vex": 30
+   },
+   "machine_vector": "ZMM_VECTOR_ARITH",
+   "ir_vector_arith": true,
+   "verdict": "CONSISTENT",
+   "build": "OK"
+  },
+  "fused_conv.so": {
+   "generator": "tensor_kernels_avx512:emit_conv2d_bias_relu_f64_avx512",
+   "params": {},
+   "contract_vector_path": "MANDATORY",
+   "ir_vector_shapes": [
+    "8xf64"
+   ],
+   "so": "fused_conv.so",
+   "so_sha256": "e13866930f70715954db6bc55d3a67b2d01afcae09d17efadb403ba889235f5a",
+   "symbol_present": true,
+   "machine": {
+    "vector_moves_ymm_zmm": 110,
+    "arith_xmm_packed": 12,
+    "arith_zmm": 32,
+    "scalar_vex": 45
+   },
+   "machine_vector": "ZMM_VECTOR_ARITH",
+   "ir_vector_arith": true,
+   "verdict": "CONSISTENT",
+   "build": "OK"
+  },
+  "pool2d_max.so": {
+   "generator": "tensor_kernels_avx512:emit_pool2d_f64_avx512",
+   "params": {
+    "mode": "max"
+   },
+   "contract_vector_path": "OPTIONAL_GUARDED",
+   "ir_vector_shapes": [
+    "8xf64"
+   ],
+   "so": "pool2d_max.so",
+   "so_sha256": "0e9b97e36844d29418de6f8b3782c0076fc49883cf8d0c84c26a8dfecb92f8aa",
+   "symbol_present": true,
+   "machine": {
+    "vector_moves_ymm_zmm": 122,
+    "arith_zmm": 18,
+    "arith_ymm": 16,
+    "arith_xmm_packed": 4,
+    "scalar_vex": 22
+   },
+   "machine_vector": "ZMM_VECTOR_ARITH",
+   "ir_vector_arith": true,
+   "verdict": "OBSERVED:ZMM_VECTOR_ARITH",
+   "build": "OK"
+  },
+  "pool2d_avg.so": {
+   "generator": "tensor_kernels_avx512:emit_pool2d_f64_avx512",
+   "params": {
+    "mode": "avg"
+   },
+   "contract_vector_path": "OPTIONAL_GUARDED",
+   "ir_vector_shapes": [
+    "8xf64"
+   ],
+   "so": "pool2d_avg.so",
+   "so_sha256": "c759cae3050ffa171aff3127b2f1e8afd0209e61518b5983b527465fac8bfde9",
+   "symbol_present": true,
+   "machine": {
+    "scalar_vex": 55,
+    "vector_moves_ymm_zmm": 122,
+    "arith_zmm": 94,
+    "arith_ymm": 20
+   },
+   "machine_vector": "ZMM_VECTOR_ARITH",
+   "ir_vector_arith": true,
+   "verdict": "OBSERVED:ZMM_VECTOR_ARITH",
+   "build": "OK"
+  },
+  "transpose.so": {
+   "generator": "tensor_kernels_avx512:emit_transpose_2d_f64_avx512",
+   "params": {},
+   "contract_vector_path": "MANDATORY",
+   "ir_vector_shapes": [
+    "8x8xf64",
+    "8xf64"
+   ],
+   "so": "transpose.so",
+   "so_sha256": "2c28efc7c4d45ec0677a33b99b1ca69211f556c5eb99c4c905b844151c6bc5f9",
+   "symbol_present": true,
+   "machine": {
+    "vector_moves_ymm_zmm": 161
+   },
+   "machine_vector": "VECTOR_DATA_MOVEMENT_ONLY",
+   "ir_vector_arith": false,
+   "verdict": "CONSISTENT",
+   "build": "OK"
+  },
+  "vnni_int8.so": {
+   "generator": "vnni_int8_avx512:emit_int8_vnni_gemm_mlir",
+   "params": {},
+   "contract_vector_path": "MANDATORY",
+   "ir_vector_shapes": [
+    "16xi32",
+    "16xi8"
+   ],
+   "so": "vnni_int8.so",
+   "so_sha256": "ef277cd064ede18c789d8df34e3e5335d4b973a9121134f2787ec6897f969399",
+   "symbol_present": true,
+   "machine": {
+    "arith_xmm_packed": 75,
+    "vector_moves_ymm_zmm": 40,
+    "arith_zmm": 56,
+    "arith_ymm": 32
+   },
+   "machine_vector": "ZMM_VECTOR_ARITH",
+   "ir_vector_arith": true,
+   "verdict": "CONSISTENT",
+   "build": "OK"
+  }
+ },
+ "summary": {
+  "CONSISTENT": 22,
+  "OBSERVED:ZMM_VECTOR_ARITH": 5,
+  "NOT_VECTORIZED": 2,
+  "VECTORIZED_BY_LLVM:XMM_PACKED_ARITH(1 of 8 arith)": 1
+ }
+}

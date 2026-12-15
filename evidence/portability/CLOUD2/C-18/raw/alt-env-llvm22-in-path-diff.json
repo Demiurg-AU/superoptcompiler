@@ -1,0 +1,329 @@
+{
+ "before_counts": {
+  "ERROR": 16,
+  "FAIL": 124,
+  "PASS": 904,
+  "SKIP": 4
+ },
+ "after_counts": {
+  "ERROR": 16,
+  "FAIL": 114,
+  "PASS": 914,
+  "SKIP": 4
+ },
+ "transitions": [
+  {
+   "id": "tests.test_array_v012::test_alias_rejected",
+   "class": "CAUSE_CHANGE",
+   "from": "ERROR",
+   "to": "ERROR",
+   "from_cause": "LLVM22_TOOL_MISSING",
+   "to_cause": "CPU_CONTRACT_TIGERLAKE_ONLY",
+   "registered": false
+  },
+  {
+   "id": "tests.test_array_v012::test_invalid_dtype",
+   "class": "CAUSE_CHANGE",
+   "from": "ERROR",
+   "to": "ERROR",
+   "from_cause": "LLVM22_TOOL_MISSING",
+   "to_cause": "CPU_CONTRACT_TIGERLAKE_ONLY",
+   "registered": false
+  },
+  {
+   "id": "tests.test_array_v012::test_length_mismatch",
+   "class": "CAUSE_CHANGE",
+   "from": "ERROR",
+   "to": "ERROR",
+   "from_cause": "LLVM22_TOOL_MISSING",
+   "to_cause": "CPU_CONTRACT_TIGERLAKE_ONLY",
+   "registered": false
+  },
+  {
+   "id": "tests.test_array_v012::test_native_array[0]",
+   "class": "CAUSE_CHANGE",
+   "from": "ERROR",
+   "to": "ERROR",
+   "from_cause": "LLVM22_TOOL_MISSING",
+   "to_cause": "CPU_CONTRACT_TIGERLAKE_ONLY",
+   "registered": false
+  },
+  {
+   "id": "tests.test_array_v012::test_native_array[17]",
+   "class": "CAUSE_CHANGE",
+   "from": "ERROR",
+   "to": "ERROR",
+   "from_cause": "LLVM22_TOOL_MISSING",
+   "to_cause": "CPU_CONTRACT_TIGERLAKE_ONLY",
+   "registered": false
+  },
+  {
+   "id": "tests.test_array_v012::test_native_array[1]",
+   "class": "CAUSE_CHANGE",
+   "from": "ERROR",
+   "to": "ERROR",
+   "from_cause": "LLVM22_TOOL_MISSING",
+   "to_cause": "CPU_CONTRACT_TIGERLAKE_ONLY",
+   "registered": false
+  },
+  {
+   "id": "tests.test_array_v012::test_native_array[257]",
+   "class": "CAUSE_CHANGE",
+   "from": "ERROR",
+   "to": "ERROR",
+   "from_cause": "LLVM22_TOOL_MISSING",
+   "to_cause": "CPU_CONTRACT_TIGERLAKE_ONLY",
+   "registered": false
+  },
+  {
+   "id": "tests.test_array_v012::test_native_array[4096]",
+   "class": "CAUSE_CHANGE",
+   "from": "ERROR",
+   "to": "ERROR",
+   "from_cause": "LLVM22_TOOL_MISSING",
+   "to_cause": "CPU_CONTRACT_TIGERLAKE_ONLY",
+   "registered": false
+  },
+  {
+   "id": "tests.test_array_v012::test_native_array[7]",
+   "class": "CAUSE_CHANGE",
+   "from": "ERROR",
+   "to": "ERROR",
+   "from_cause": "LLVM22_TOOL_MISSING",
+   "to_cause": "CPU_CONTRACT_TIGERLAKE_ONLY",
+   "registered": false
+  },
+  {
+   "id": "tests.test_array_v012::test_native_array[8]",
+   "class": "CAUSE_CHANGE",
+   "from": "ERROR",
+   "to": "ERROR",
+   "from_cause": "LLVM22_TOOL_MISSING",
+   "to_cause": "CPU_CONTRACT_TIGERLAKE_ONLY",
+   "registered": false
+  },
+  {
+   "id": "tests.test_array_v012::test_noncontiguous_rejected",
+   "class": "CAUSE_CHANGE",
+   "from": "ERROR",
+   "to": "ERROR",
+   "from_cause": "LLVM22_TOOL_MISSING",
+   "to_cause": "CPU_CONTRACT_TIGERLAKE_ONLY",
+   "registered": false
+  },
+  {
+   "id": "tests.test_array_v012::test_readonly_output",
+   "class": "CAUSE_CHANGE",
+   "from": "ERROR",
+   "to": "ERROR",
+   "from_cause": "LLVM22_TOOL_MISSING",
+   "to_cause": "CPU_CONTRACT_TIGERLAKE_ONLY",
+   "registered": false
+  },
+  {
+   "id": "tests.test_avx512_fusion_v024::test_avx512_partition_and_fused_pipeline",
+   "class": "CAUSE_CHANGE",
+   "from": "FAIL",
+   "to": "FAIL",
+   "from_cause": "LLVM22_TOOL_MISSING",
+   "to_cause": "CPU_CONTRACT_TIGERLAKE_ONLY",
+   "registered": false
+  },
+  {
+   "id": "tests.test_core::test_native",
+   "class": "FIX",
+   "from": "FAIL",
+   "to": "PASS",
+   "from_cause": "LLVM22_TOOL_MISSING",
+   "to_cause": null,
+   "registered": false
+  },
+  {
+   "id": "tests.test_gemm_and_c_extractor_v028::test_c_source_extractor_end_to_end",
+   "class": "CAUSE_CHANGE",
+   "from": "FAIL",
+   "to": "FAIL",
+   "from_cause": "LLVM22_TOOL_MISSING",
+   "to_cause": "CPU_CONTRACT_TIGERLAKE_ONLY",
+   "registered": false
+  },
+  {
+   "id": "tests.test_known_bits_v026::test_fused_avx512_pipeline_auto_vpternlog",
+   "class": "CAUSE_CHANGE",
+   "from": "FAIL",
+   "to": "FAIL",
+   "from_cause": "LLVM22_TOOL_MISSING",
+   "to_cause": "CPU_CONTRACT_TIGERLAKE_ONLY",
+   "registered": false
+  },
+  {
+   "id": "tests.test_mlir_v010::test_alive2_lowering",
+   "class": "CAUSE_CHANGE",
+   "from": "FAIL",
+   "to": "FAIL",
+   "from_cause": "LLVM22_TOOL_MISSING",
+   "to_cause": "VERIFIER_ABSTAIN",
+   "registered": false
+  },
+  {
+   "id": "tests.test_mlir_v010::test_real_lowering",
+   "class": "FIX",
+   "from": "FAIL",
+   "to": "PASS",
+   "from_cause": "LLVM22_TOOL_MISSING",
+   "to_cause": null,
+   "registered": false
+  },
+  {
+   "id": "tests.test_multivar_v011::test_native_mlir_contract",
+   "class": "CAUSE_CHANGE",
+   "from": "FAIL",
+   "to": "FAIL",
+   "from_cause": "LLVM22_TOOL_MISSING",
+   "to_cause": "VERIFIER_ABSTAIN",
+   "registered": false
+  },
+  {
+   "id": "tests.test_remediation_v0192.RealFinalIRContract::test_alive2_rejects_wrong_final_ir",
+   "class": "CAUSE_CHANGE",
+   "from": "FAIL",
+   "to": "FAIL",
+   "from_cause": "LLVM22_TOOL_MISSING",
+   "to_cause": "ALIVE2_MISSING",
+   "registered": false
+  },
+  {
+   "id": "tests.test_stage05_universal_kernel::test_cli_toolchain_status_reports_verified_tools_and_capabilities",
+   "class": "FIX",
+   "from": "FAIL",
+   "to": "PASS",
+   "from_cause": "VERIFIER_ABSTAIN",
+   "to_cause": null,
+   "registered": false
+  },
+  {
+   "id": "tests.test_v030_full_audit_integrations::test_cli_optimize_c_with_knownbits_mba_and_mca",
+   "class": "CAUSE_CHANGE",
+   "from": "FAIL",
+   "to": "FAIL",
+   "from_cause": "LLVM22_TOOL_MISSING",
+   "to_cause": "CPU_CONTRACT_TIGERLAKE_ONLY",
+   "registered": false
+  },
+  {
+   "id": "tests.test_v030_full_audit_integrations::test_known_bits_integrated_in_optimize_combined",
+   "class": "FIX",
+   "from": "FAIL",
+   "to": "PASS",
+   "from_cause": "LLVM22_TOOL_MISSING",
+   "to_cause": null,
+   "registered": false
+  },
+  {
+   "id": "tests.test_v039_audit_remediation::test_task02_task03_task04_native_c_abi_clang_ast_and_ir_tv",
+   "class": "CAUSE_CHANGE",
+   "from": "FAIL",
+   "to": "FAIL",
+   "from_cause": "ASSERTION_FAILED",
+   "to_cause": "CPU_CONTRACT_TIGERLAKE_ONLY",
+   "registered": false
+  },
+  {
+   "id": "tests.test_v040_round2_audit::test_r2_task01_clang_ast_64bit_int64_abi",
+   "class": "CAUSE_CHANGE",
+   "from": "FAIL",
+   "to": "FAIL",
+   "from_cause": "ASSERTION_FAILED",
+   "to_cause": "CPU_CONTRACT_TIGERLAKE_ONLY",
+   "registered": false
+  },
+  {
+   "id": "tests.test_v044_gpu_ptx_backend::test_build_verified_nvidia_ptx_kernel_via_llc22",
+   "class": "FIX",
+   "from": "FAIL",
+   "to": "PASS",
+   "from_cause": "LLVM22_TOOL_MISSING",
+   "to_cause": null,
+   "registered": false
+  },
+  {
+   "id": "tests.test_v044_gpu_ptx_backend::test_cli_compile_gpu_ptx_command",
+   "class": "FIX",
+   "from": "FAIL",
+   "to": "PASS",
+   "from_cause": "LLVM22_TOOL_MISSING",
+   "to_cause": null,
+   "registered": false
+  },
+  {
+   "id": "tests.test_v044_gpu_ptx_backend::test_cuda_driver_api_wrapper_generation_and_syntax",
+   "class": "FIX",
+   "from": "FAIL",
+   "to": "PASS",
+   "from_cause": "LLVM22_TOOL_MISSING",
+   "to_cause": null,
+   "registered": false
+  },
+  {
+   "id": "tests.test_v08::test_machine_model",
+   "class": "FIX",
+   "from": "FAIL",
+   "to": "PASS",
+   "from_cause": "LLVM22_TOOL_MISSING",
+   "to_cause": null,
+   "registered": false
+  },
+  {
+   "id": "tests.test_v08::test_machine_selection",
+   "class": "FIX",
+   "from": "FAIL",
+   "to": "PASS",
+   "from_cause": "LLVM22_TOOL_MISSING",
+   "to_cause": null,
+   "registered": false
+  },
+  {
+   "id": "tests.test_v08::test_normalized_constant_cost",
+   "class": "FIX",
+   "from": "FAIL",
+   "to": "PASS",
+   "from_cause": "LLVM22_TOOL_MISSING",
+   "to_cause": null,
+   "registered": false
+  }
+ ],
+ "unregistered": [
+  "tests.test_array_v012::test_alias_rejected",
+  "tests.test_array_v012::test_invalid_dtype",
+  "tests.test_array_v012::test_length_mismatch",
+  "tests.test_array_v012::test_native_array[0]",
+  "tests.test_array_v012::test_native_array[17]",
+  "tests.test_array_v012::test_native_array[1]",
+  "tests.test_array_v012::test_native_array[257]",
+  "tests.test_array_v012::test_native_array[4096]",
+  "tests.test_array_v012::test_native_array[7]",
+  "tests.test_array_v012::test_native_array[8]",
+  "tests.test_array_v012::test_noncontiguous_rejected",
+  "tests.test_array_v012::test_readonly_output",
+  "tests.test_avx512_fusion_v024::test_avx512_partition_and_fused_pipeline",
+  "tests.test_core::test_native",
+  "tests.test_gemm_and_c_extractor_v028::test_c_source_extractor_end_to_end",
+  "tests.test_known_bits_v026::test_fused_avx512_pipeline_auto_vpternlog",
+  "tests.test_mlir_v010::test_alive2_lowering",
+  "tests.test_mlir_v010::test_real_lowering",
+  "tests.test_multivar_v011::test_native_mlir_contract",
+  "tests.test_remediation_v0192.RealFinalIRContract::test_alive2_rejects_wrong_final_ir",
+  "tests.test_stage05_universal_kernel::test_cli_toolchain_status_reports_verified_tools_and_capabilities",
+  "tests.test_v030_full_audit_integrations::test_cli_optimize_c_with_knownbits_mba_and_mca",
+  "tests.test_v030_full_audit_integrations::test_known_bits_integrated_in_optimize_combined",
+  "tests.test_v039_audit_remediation::test_task02_task03_task04_native_c_abi_clang_ast_and_ir_tv",
+  "tests.test_v040_round2_audit::test_r2_task01_clang_ast_64bit_int64_abi",
+  "tests.test_v044_gpu_ptx_backend::test_build_verified_nvidia_ptx_kernel_via_llc22",
+  "tests.test_v044_gpu_ptx_backend::test_cli_compile_gpu_ptx_command",
+  "tests.test_v044_gpu_ptx_backend::test_cuda_driver_api_wrapper_generation_and_syntax",
+  "tests.test_v08::test_machine_model",
+  "tests.test_v08::test_machine_selection",
+  "tests.test_v08::test_normalized_constant_cost"
+ ],
+ "verdict": "FAIL"
+}

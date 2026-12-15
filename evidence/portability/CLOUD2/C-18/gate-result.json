@@ -1,0 +1,75 @@
+{
+ "gate": "C-18 LLVM/MLIR 22 static machine-code check of the 30 frontend contracts",
+ "verdict": "PASS_SCOPED",
+ "toolchain": "LLVM 22.1.8 from apt.llvm.org (provenance with sha256 in llvm22-frontend-check.json); isolated under /opt/llvm-22 + /opt/llvm22-shim; default PATH unchanged",
+ "result": {
+  "built": "30/30, symbol present in every .so",
+  "MANDATORY (23)": "22 CONSISTENT with ZMM arithmetic + transpose CONSISTENT as vector data movement only; 0 CONTRADICTED",
+  "OPTIONAL_GUARDED (5)": "all OBSERVED:ZMM_VECTOR_ARITH",
+  "COMPILER_DEPENDENT (3)": {
+   "rope_4d_f64.so": {
+    "contract": "COMPILER_DEPENDENT",
+    "ir_vector_arith": false,
+    "machine": {
+     "scalar_vex": 6,
+     "vector_moves_ymm_zmm": 10
+    },
+    "verdict": "NOT_VECTORIZED"
+   },
+   "hadamard_fwht_f64.so": {
+    "contract": "COMPILER_DEPENDENT",
+    "ir_vector_arith": false,
+    "machine": {
+     "scalar_vex": 3,
+     "vector_moves_ymm_zmm": 2
+    },
+    "verdict": "NOT_VECTORIZED"
+   },
+   "mxfp4_gemm_f32.so": {
+    "contract": "COMPILER_DEPENDENT",
+    "ir_vector_arith": false,
+    "machine": {
+     "scalar_vex": 7,
+     "arith_xmm_packed": 1,
+     "vector_moves_ymm_zmm": 6
+    },
+    "verdict": "VECTORIZED_BY_LLVM:XMM_PACKED_ARITH(1 of 8 arith)"
+   }
+  }
+ },
+ "isa_features (isa-feature-usage.json)": {
+  "vnni_int8.so": "0 AVX512-VNNI instructions (vpdpbusd/vpdpwssd); int8 products via vpmovsxbw + vpmaddwd (AVX512BW). The 'VNNI' name is not reflected in the machine code",
+  "bf16 kernels": "0 AVX512-BF16 instructions; bf16 is widened and multiplied/added in fp32 (vmulps, vaddps)",
+  "all 30 kernels": "0 FMA instructions: every multiply and add rounds separately (relevant to C-19 accumulation bounds, which assume separate roundings)"
+ },
+ "separation": "IR facts (ir_vector_arith, contract shapes from C-07) and machine facts (machine, machine_vector, isa features) are separate fields; no machine claim is derived from IR",
+ "full_suite_regular_env": {
+  "PASS": 904,
+  "FAIL": 124,
+  "ERROR": 16,
+  "SKIP": 4,
+  "transitions_vs_C-17": "10 NEW, 0 changed",
+  "first_run": "invalid: 7 of the new tests ran against stale bytecode of mutant M4 (same file size, restored within the same second, .pyc not invalidated). Purged __pycache__ and re-ran; raw/first-run-stale-bytecode-diff.json kept. From C-19 on, mutation runs use PYTHONDONTWRITEBYTECODE=1"
+ },
+ "alt_env_llvm22_in_PATH": {
+  "PASS": 914,
+  "FAIL": 114,
+  "ERROR": 16,
+  "SKIP": 4,
+  "transitions_vs_regular": "10 FIX (tool now present), 21 CAUSE_CHANGE LLVM22_TOOL_MISSING -> CPU_CONTRACT_TIGERLAKE_ONLY (or VERIFIER_ABSTAIN / ALIVE2_MISSING): the repository's CPU gate admits only Tiger Lake, this host is a different Xeon with AVX-512, so kernels are built but not run",
+  "run_in": "clean git worktree at c664253 + C-18 files only (an earlier alt run overlapped C-19 edits and was discarded; its transitions were identical)"
+ },
+ "mutation_checks": "4/4 caught",
+ "not_claimed": [
+  "runtime behaviour or numerics of LLVM-22 builds on Tiger Lake",
+  "equivalence with LLVM 18 builds"
+ ],
+ "status_changes": {
+  "30 frontend contracts, machine-code vectorization under LLVM 22": "NOT_TESTED -> VERIFIED_DERIVED (static disassembly, this toolchain build)",
+  "vnni_int8 'uses VNNI'": "implicit in name -> CONTRADICTED for LLVM 22 machine code (vpmaddwd path)"
+ },
+ "open": [
+  "execution of LLVM-22 builds needs a Tiger Lake host (OWNER-NATIVE) or a change of the CPU gate, which is out of scope",
+  "CI job installing LLVM 22 not added (prepared only)"
+ ]
+}
