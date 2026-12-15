@@ -1,0 +1,12 @@
+{
+ "CE-1": {
+  "source": "expf_rel_rig-27bb648d33e12c71.json (libm 5dcc4d25466e29ca)",
+  "accepted_by_load": false
+ },
+ "CE-2": {
+  "true_target_rho": 5.959911354154333e-08,
+  "relabelled_x86_rho": 5.959911324252505e-08,
+  "underestimate": true,
+  "accepted_by_load_target": false
+ }
+}

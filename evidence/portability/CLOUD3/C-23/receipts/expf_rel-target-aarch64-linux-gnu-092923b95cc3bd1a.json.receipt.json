@@ -1,0 +1,33 @@
+{
+ "created_utc": "2026-12-15T15:47:09Z",
+ "domain": [
+  -4.0,
+  0.0
+ ],
+ "environment": {
+  "target": {
+   "cross_gcc": "aarch64-linux-gnu-gcc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+   "libm_a_members": [
+    "libm-2.39.a",
+    "libmvec.a"
+   ],
+   "libm_a_sha256": "da64c4a3788aad9af9d6f9c9c83c815c77bb17a09222dd11820c32fe1e5ff47f",
+   "qemu": "qemu-aarch64 version 8.2.2 (Debian 1:8.2.2+ds-0ubuntu1.20)",
+   "triple": "aarch64-linux-gnu"
+  }
+ },
+ "file": "expf_rel-target-aarch64-linux-gnu-092923b95cc3bd1a.json",
+ "file_sha256": "ecfb07f3d7df3e665a0371d2d04e8a128e926c72b055e815e86ee8b01780fea2",
+ "hmac": "a22395451e3ee5a6af7a427761663e83823371da05b511f2e22afc7df1bbb0cc",
+ "inputs": 1082130434,
+ "method": "run_target",
+ "program_digest": "a82e03378868e813df87535700790f9dbde91c80fad3393bfdb635e618bf94e6",
+ "program_files": [
+  "runtime/numeric_characterization/run_target.py",
+  "runtime/numeric_characterization/expf_rel_target.c"
+ ],
+ "reproduced": {
+  "inputs": 1082130434,
+  "max_rel_error": 5.959911354154333e-08
+ }
+}

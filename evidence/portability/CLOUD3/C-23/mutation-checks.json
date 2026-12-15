@@ -1,0 +1,18 @@
+{
+ "M1 receipt not required": {
+  "caught": true,
+  "summary": "3 failed, 6 passed, 1 deselected in 0.24s"
+ },
+ "M2 HMAC not checked": {
+  "caught": true,
+  "summary": "1 failed, 8 passed, 1 deselected in 0.24s"
+ },
+ "M3 file sha not compared": {
+  "caught": true,
+  "summary": "1 failed, 8 passed, 1 deselected in 0.24s"
+ },
+ "M4 program digest not compared": {
+  "caught": true,
+  "summary": "1 failed, 8 passed, 1 deselected in 0.25s"
+ }
+}

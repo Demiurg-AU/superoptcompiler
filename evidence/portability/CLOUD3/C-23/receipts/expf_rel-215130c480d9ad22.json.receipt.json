@@ -1,0 +1,27 @@
+{
+ "created_utc": "2026-12-15T15:24:34Z",
+ "domain": "every binary32 t in [-4, 0]",
+ "environment": {
+  "host": {
+   "cpu_fma": true,
+   "glibc": "glibc 2.39",
+   "libm_sha256": "9f251faba7797b5ff70da47a84169d1d1d3f31516660f55cf301bb5647222416",
+   "numpy": "2.5.3"
+  }
+ },
+ "file": "expf_rel-215130c480d9ad22.json",
+ "file_sha256": "718a4ff72059af1bac528a62a0e32396f2d5adae5e355127b8f0c4e3fb362d77",
+ "hmac": "7cc35010cf8dd06bc7f3f38018c0d9aa4297c0eaba6e9f88aa4e6bbf8840662c",
+ "inputs": 1082130434,
+ "method": "run.expf_rho",
+ "program_digest": "9797b2f4bd6d57c70c001ea8c0e560e628a1b8a07fe2f29bc2f66779799614a0",
+ "program_files": [
+  "runtime/numeric_characterization/run.py",
+  "runtime/numeric_characterization/expf_rel.c"
+ ],
+ "reproduced": {
+  "at": -0.693085492,
+  "inputs": 1082130434,
+  "max_rel_error": 5.959911324252505e-08
+ }
+}

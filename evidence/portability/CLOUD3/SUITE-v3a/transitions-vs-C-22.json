@@ -1,0 +1,180 @@
+{
+ "before_counts": {
+  "ERROR": 16,
+  "FAIL": 115,
+  "PASS": 1029,
+  "SKIP": 4
+ },
+ "after_counts": {
+  "ERROR": 16,
+  "FAIL": 115,
+  "PASS": 1056,
+  "SKIP": 4
+ },
+ "transitions": [
+  {
+   "id": "tests.test_cloud3_char_provenance::test_committed_receipts_evidence_reproduced_every_used_file",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud3_char_provenance::test_file_edited_after_receipt_is_refused",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud3_char_provenance::test_program_changed_after_receipt_is_refused",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud3_char_provenance::test_receipt_for_another_environment_is_refused",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud3_char_provenance::test_receipt_from_another_host_key_is_refused",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud3_char_provenance::test_relabelled_real_characterization_from_another_environment_is_refused",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud3_char_provenance::test_relabelled_target_characterization_is_refused",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud3_char_provenance::test_reproduction_compares_every_measured_field_by_real_re_execution",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud3_char_provenance::test_reproduction_refuses_files_claiming_another_environment",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud3_char_provenance::test_synthetic_data_is_never_loadable_even_with_a_receipt",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud3_distribution_250::test_240_manifest_unchanged_and_250_is_not_a_release",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud3_distribution_250::test_absent_tools_are_absent_never_pinned",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud3_distribution_250::test_altered_pin_holds_in_exact",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud3_distribution_250::test_exact_verifies_exactly_the_tools_matching_their_pin",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud3_distribution_250::test_fallback_to_the_unversioned_manifest",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud3_distribution_250::test_legacy_inventory_is_exactly_system_tools_and_fails_closed_for_absent",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud3_distribution_250::test_manifest_records_required_items",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud3_distribution_250::test_research_is_not_certifying_with_the_prepared_manifest",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud3_distribution_250::test_versioned_manifest_is_selected_and_reported",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud3_distribution_selector::test_digest_mismatch_is_drift",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud3_distribution_selector::test_every_runtime_consumer_goes_through_the_selector",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud3_distribution_selector::test_inventory_and_digest_checks_unchanged",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud3_distribution_selector::test_old_and_new_circuits_select_the_same_file",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud3_distribution_selector::test_override_must_exist_and_carry_the_version",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud3_distribution_selector::test_repository_manifests",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud3_distribution_selector::test_the_owner_report_cause_reproduces_without_a_versioned_manifest",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud3_distribution_selector::test_versioned_file_with_a_wrong_version_still_fails",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  }
+ ],
+ "unregistered": [],
+ "verdict": "PASS"
+}

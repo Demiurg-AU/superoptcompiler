@@ -1,0 +1,29 @@
+{
+ "created_utc": "2026-12-15T15:19:21Z",
+ "domain": [
+  -64.0,
+  64.0
+ ],
+ "environment": {
+  "host": {
+   "cpu_fma": true,
+   "glibc": "glibc 2.39",
+   "libm_sha256": "9f251faba7797b5ff70da47a84169d1d1d3f31516660f55cf301bb5647222416",
+   "numpy": "2.5.3"
+  }
+ },
+ "file": "expf_rel_wide-215130c480d9ad22.json",
+ "file_sha256": "63b9cd12322f4791d969be1da71ad4f762d6873637d13bc82b05599fe0e8e589",
+ "hmac": "3b3be513b6b1bfc8a714f8ab1d6a2f2f13bad407f52c105199be3330eaff935b",
+ "inputs": 2231369732,
+ "method": "run_wide:expf_rel_wide",
+ "program_digest": "88412d2cf1c377f0318244dbed6dc476127af4537414347c8d2ab1d535455f92",
+ "program_files": [
+  "runtime/numeric_characterization/run_wide.py",
+  "runtime/numeric_characterization/expf_rel.c"
+ ],
+ "reproduced": {
+  "inputs": 2231369732,
+  "max_rel_error": 5.960463944632053e-08
+ }
+}

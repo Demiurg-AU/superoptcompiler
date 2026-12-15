@@ -1,0 +1,34 @@
+{
+ "created_utc": "2026-12-15T15:23:47Z",
+ "domain": [
+  -4.0,
+  0.0
+ ],
+ "environment": {
+  "host": {
+   "cpu_fma": true,
+   "glibc": "glibc 2.39",
+   "libm_sha256": "9f251faba7797b5ff70da47a84169d1d1d3f31516660f55cf301bb5647222416",
+   "numpy": "2.5.3"
+  }
+ },
+ "file": "expf_rel_rig-215130c480d9ad22.json",
+ "file_sha256": "1fc82dcd04e21601ed0e8606cef1a9603a6b79d28a98404359ba8ce809268194",
+ "hmac": "8dcc8c43b9ea100adcfc1dc896a212de78b1e2ac055df1bb622cc19f68d4c068",
+ "inputs": 1082130434,
+ "method": "ranged:glibc_expf32",
+ "program_digest": "5609b84e520317f9c7470f2e15842a73010f07195f3700faef9118216def1a44",
+ "program_files": [
+  "runtime/numeric_characterization/run_rigorous.py",
+  "runtime/numeric_characterization/ranged.py",
+  "verifier/rigorous_exp.c",
+  "verifier/rigorous_exp.py"
+ ],
+ "reproduced": {
+  "at": -0.6930854916572571,
+  "inputs": 1082130434,
+  "max_rel_error": 5.959911376356051e-08,
+  "method": "ranged:glibc_expf32",
+  "shard_digest": "323d4fd200df7a825920c56759d41cffcfb840c58102117ef598f62830969473"
+ }
+}

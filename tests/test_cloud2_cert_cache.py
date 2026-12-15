@@ -181,24 +181,20 @@ def _resign(c: dict) -> dict:
 
 
 @pytest.fixture
-def host_chars(tmp_path, monkeypatch):
-    """Characterizations valid for THIS host. On the cloud host they are the real recomputed files. On a host
-    without its own (e.g. CI runners, other libm) a MECHANISM FIXTURE is used: the cloud files copied into a
-    temporary directory with their conditions set to this host. It exercises the refusal/acceptance logic only;
-    the numbers are not a measurement of that host and nothing outside tmp_path is written."""
-    import shutil
-    if ch.load("expf_rel_rig") is not None:
-        return "REAL"
-    data = tmp_path / "chardata"
-    shutil.copytree(ch.DATA, data)
-    cur, key = ch.machine_conditions(), ch.conditions_key()
-    for f in sorted(ch.DATA.glob("*-215130c480d9ad22.json")):
-        rec = json.loads(f.read_text())
-        rec["conditions"] = dict(rec["conditions"], **{k: cur.get(k) for k in ("glibc", "libm_sha256", "cpu_fma", "numpy")})
-        (data / f.name.replace("215130c480d9ad22", key)).write_text(json.dumps(rec))
-    monkeypatch.setattr(ch, "DATA", data)
-    assert ch.load("expf_rel_rig") is not None
-    return "FIXTURE"
+def host_chars():
+    """REAL when this host has characterizations backed by C-23 reproduction receipts, otherwise NONE.
+    CHAR-PROVENANCE-01: no synthetic or relabelled characterization is ever created here; on a host without its
+    own reproduced measurements the tests check the refusal instead."""
+    return "REAL" if ch.load("expf_rel_rig") is not None else "NONE"
+
+
+def _refused_without_chars(tmp_path, host_chars) -> bool:
+    if host_chars == "REAL":
+        return False
+    from runtime.hw.dispatch import BackendRefused
+    with pytest.raises(BackendRefused):
+        _k(tmp_path / "refused", "softmax", (18,))
+    return True
 
 
 def _proven_softmax(tmp_path):
@@ -208,6 +204,8 @@ def _proven_softmax(tmp_path):
 
 
 def test_old_environment_certificate_is_refused_in_the_new_environment(tmp_path, host_chars):
+    if _refused_without_chars(tmp_path, host_chars):
+        return
     old_math, old_files = _old_env()
     assert old_math != C.math_conditions("softmax")                   # the environments really differ
     k = _proven_softmax(tmp_path)
@@ -222,6 +220,8 @@ def test_old_environment_certificate_is_refused_in_the_new_environment(tmp_path,
 
 
 def test_new_certificate_in_its_environment_is_accepted_only_after_verification(tmp_path, host_chars, monkeypatch):
+    if _refused_without_chars(tmp_path, host_chars):
+        return
     k = _proven_softmax(tmp_path)
     d = Path(k.so_path).parent
     calls = []
@@ -237,9 +237,12 @@ def test_new_certificate_in_its_environment_is_accepted_only_after_verification(
 @pytest.mark.parametrize("damage", ["truncated", "negative_max", "nan_max", "no_conditions"])
 def test_damaged_characterization_is_refused(tmp_path, host_chars, monkeypatch, damage):
     import shutil
+    src = ch.DATA / "expf_rel_rig-215130c480d9ad22.json"           # a real committed measurement
     data = tmp_path / "data"
     shutil.copytree(ch.DATA, data)
     f = data / f"expf_rel_rig-{ch.conditions_key()}.json"
+    if not f.exists():
+        shutil.copy(src, f)
     rec = json.loads(f.read_text())
     if damage == "truncated":
         f.write_text(f.read_text()[: len(f.read_text()) // 2])
@@ -249,6 +252,7 @@ def test_damaged_characterization_is_refused(tmp_path, host_chars, monkeypatch, 
     else:
         rec["max_rel_error"] = -1.0 if damage == "negative_max" else float("nan")
         f.write_text(json.dumps(rec))
+    assert ch._read_valid(f) is None                                   # host-independent: the parser refuses
     monkeypatch.setattr(ch, "DATA", data)
     assert ch.load("expf_rel_rig") is None
     from runtime.hw.dispatch import BackendRefused
@@ -264,6 +268,8 @@ def test_missing_characterization_refuses_certification(tmp_path, monkeypatch):
 
 
 def test_incompatible_certificate_is_never_applied_automatically(tmp_path, host_chars):
+    if _refused_without_chars(tmp_path, host_chars):
+        return
     old_math, _ = _old_env()
     k = _proven_softmax(tmp_path)
     d = Path(k.so_path).parent

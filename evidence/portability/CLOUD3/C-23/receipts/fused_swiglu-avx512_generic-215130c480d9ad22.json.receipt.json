@@ -1,0 +1,29 @@
+{
+ "created_utc": "2026-12-15T15:14:01Z",
+ "domain": "every binary32 in [-2, 2] (+-0 .. +-2)",
+ "environment": {
+  "host": {
+   "cpu_fma": true,
+   "glibc": "glibc 2.39",
+   "libm_sha256": "9f251faba7797b5ff70da47a84169d1d1d3f31516660f55cf301bb5647222416",
+   "numpy": "2.5.3"
+  }
+ },
+ "file": "fused_swiglu-avx512_generic-215130c480d9ad22.json",
+ "file_sha256": "32a997a20d2e9086f8e2c5ce09fd2c3cb5d33b703df77e89913248444321b09a",
+ "hmac": "e1e5940ebc1d07ff2de97b4062beefd0d9ddd9fb959390055af05fddcc60bdfe",
+ "inputs": 2147483650,
+ "method": "run.exhaustive_unary",
+ "program_digest": "497a7ed51261ff75b1923334794c817c225e7c6013e68570f21e361a8e1b0365",
+ "program_files": [
+  "runtime/numeric_characterization/run.py",
+  "runtime/universal_kernel.py"
+ ],
+ "reproduced": {
+  "inputs": 2147483650,
+  "kernel_so_sha256": "9bfecb91025a8d94c666b140a77faaa4542d56fb148de8b771ae9f2f948c56fe",
+  "max_abs_S": 1.7615940570831299,
+  "max_abs_diff_kernel_vs_reference": 2.384185791015625e-07,
+  "max_swiglu_term": 8.96833739716385e-07
+ }
+}

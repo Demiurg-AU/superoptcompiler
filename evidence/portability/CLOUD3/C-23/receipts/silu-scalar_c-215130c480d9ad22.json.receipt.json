@@ -1,0 +1,29 @@
+{
+ "created_utc": "2026-12-15T15:17:45Z",
+ "domain": "every binary32 in [-2, 2] (+-0 .. +-2)",
+ "environment": {
+  "host": {
+   "cpu_fma": true,
+   "glibc": "glibc 2.39",
+   "libm_sha256": "9f251faba7797b5ff70da47a84169d1d1d3f31516660f55cf301bb5647222416",
+   "numpy": "2.5.3"
+  }
+ },
+ "file": "silu-scalar_c-215130c480d9ad22.json",
+ "file_sha256": "c4058a4d489104cda1a04dfddfa8585f892d0f15d20f67fc719be239431fa1e9",
+ "hmac": "7d74d9d0174f0bf8f87745562d9f4f3dfc9162176a0be91ea232c66d57013d7f",
+ "inputs": 2147483650,
+ "method": "run.exhaustive_unary",
+ "program_digest": "497a7ed51261ff75b1923334794c817c225e7c6013e68570f21e361a8e1b0365",
+ "program_files": [
+  "runtime/numeric_characterization/run.py",
+  "runtime/universal_kernel.py"
+ ],
+ "reproduced": {
+  "inputs": 2147483650,
+  "kernel_so_sha256": "abb8e3b61b54c470c9748dcf24eaef3440d5d296ec0f18b2055210ac76ee01bc",
+  "max_abs_S": 1.7615940570831299,
+  "max_abs_diff_kernel_vs_reference": 2.384185791015625e-07,
+  "max_swiglu_term": 8.96833739716385e-07
+ }
+}

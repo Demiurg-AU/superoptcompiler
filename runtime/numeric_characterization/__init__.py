@@ -77,6 +77,9 @@ def load(kind: str, **match) -> dict | None:
     d = _read_valid(f)                       # ENV-RECHAR-01: a damaged file is refused, never half-used
     if d is None:
         return None
+    from runtime.numeric_characterization import provenance   # C-23: measured HERE, by THIS program
+    if not provenance.check(f, d)[0]:
+        return None
     cur = machine_conditions()
     if any(d["conditions"].get(k) != cur.get(k) for k in ("glibc", "libm_sha256", "cpu_fma", "numpy")):
         return None
@@ -132,6 +135,9 @@ def load_target(kind: str, triple: str) -> dict | None:
         return None
     d = _read_valid(f)
     if d is None:
+        return None
+    from runtime.numeric_characterization import provenance   # C-23
+    if not provenance.check(f, d)[0]:
         return None
     if any(d["conditions"].get(k) != cur.get(k) for k in ("triple", "libm_a_sha256", "cross_gcc", "qemu")):
         return None

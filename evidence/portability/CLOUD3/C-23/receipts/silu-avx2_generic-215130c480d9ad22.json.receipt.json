@@ -1,0 +1,29 @@
+{
+ "created_utc": "2026-12-15T15:15:56Z",
+ "domain": "every binary32 in [-2, 2] (+-0 .. +-2)",
+ "environment": {
+  "host": {
+   "cpu_fma": true,
+   "glibc": "glibc 2.39",
+   "libm_sha256": "9f251faba7797b5ff70da47a84169d1d1d3f31516660f55cf301bb5647222416",
+   "numpy": "2.5.3"
+  }
+ },
+ "file": "silu-avx2_generic-215130c480d9ad22.json",
+ "file_sha256": "e588985c3f21ce24aa9fa8675f66029b05cb4f52223c96974da7a19f340b8010",
+ "hmac": "77e376c73d6df3b587a1c8dbd48fc5aa15a6f47148e80a56f8626accc19b7469",
+ "inputs": 2147483650,
+ "method": "run.exhaustive_unary",
+ "program_digest": "497a7ed51261ff75b1923334794c817c225e7c6013e68570f21e361a8e1b0365",
+ "program_files": [
+  "runtime/numeric_characterization/run.py",
+  "runtime/universal_kernel.py"
+ ],
+ "reproduced": {
+  "inputs": 2147483650,
+  "kernel_so_sha256": "ba7534372330914d024f9fc9e3e77c3f25492330d49270fe1f2ea997f887abc4",
+  "max_abs_S": 1.7615940570831299,
+  "max_abs_diff_kernel_vs_reference": 2.384185791015625e-07,
+  "max_swiglu_term": 8.96833739716385e-07
+ }
+}

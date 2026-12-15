@@ -1,0 +1,1 @@
+Full suite over C-23 + C-24 + C-24-A + M-01 (one tree, tests/test_cloud3_smt_validation.py held back until its evidence exists): PASS 1056, FAIL 115, ERROR 16, SKIP 4; 27 NEW, 0 changed, 0 unregistered vs C-22 (7d9dcfc).
