@@ -1,0 +1,13 @@
+{
+ "task": "C-24 DISTRIBUTION 2.5.0 (prepared manifest, not a release)",
+ "preregistered_before": "C-24 code",
+ "contract": {
+  "file": "new DISTRIBUTION-2.5.0.json; DISTRIBUTION.json (2.4.0) byte-identical",
+  "status": "release_status = PREPARED_NOT_RELEASED, production_release = HOLD; produced by scripts/portability/make_distribution_manifest.py on the cloud host and reproducible by re-running it",
+  "content": "per tool: resolved path, sha256 of the resolved file, version banner, origin (dpkg package+version, rustup, PyPI wheel sha256, apt.llvm.org); LLVM/MLIR 22 (isolated /opt/llvm-22 via /opt/llvm22-shim) and default LLVM 18; clang, gcc, cross gcc; rustc/cargo; Lean/lake and alive-tv recorded as ABSENT on this host (not invented); z3 (binary + PyPI wheel), cvc5 (PyPI wheel); qemu; sysroots; host libm (sha + glibc package); Python dependencies; supported architectures with their evidence class",
+  "selection": "the toolchain contract uses DISTRIBUTION-<VERSION>.json when it exists for the running version, else DISTRIBUTION.json; the chosen file is reported",
+  "modes": "EXACT: a tool is VERIFIED only if its digest equals the pin of the selected manifest, otherwise HOLD; COMPAT: identity recorded, FIT required; RESEARCH: certifying=false"},
+ "tests": ["2.4.0 manifest unchanged (sha256)", "selection of the versioned manifest and fallback", "EXACT: every tool whose digest equals its 2.5.0 pin is VERIFIED, every other HOLD (host-independent)", "altered pin -> HOLD", "absent tools are ABSENT in the manifest and ENV_MISSING in the contract, never VERIFIED", "manifest never claims a release"],
+ "mutants": {"M1": "versioned manifest ignored", "M2": "EXACT accepts digest mismatch", "M3": "release_status not checked by the guard test"},
+ "new_tests": ["tests.test_cloud3_distribution_250::"]
+}
