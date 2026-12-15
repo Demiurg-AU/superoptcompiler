@@ -1,0 +1,16 @@
+{
+ "task": "C-23 CHAR-PROVENANCE-01: provenance of characterizations; no PROVEN from relabelled or synthetic data",
+ "preregistered_before": "C-23 code",
+ "hypothesis_to_test": "the loader trusts the self-declared 'conditions' of a characterization file; a real measurement from another environment, with its metadata replaced by this host's, is accepted and can certify PROVEN. Expected: REPRODUCIBLE (production defect), shown by a counterexample before the fix",
+ "counterexamples_planned": ["CE-1: the real old-environment file (libm 5dcc4d25…) relabelled with this host's conditions -> load() accepts, softmax PROVEN builds from a measurement never made under this libm",
+                             "CE-2: the real x86-64 expf_rel measurement (rho 5.959911324e-08) relabelled as the aarch64 target characterization -> load_target accepts a rho BELOW the true aarch64 value 5.959911354e-08 (an unsound premise)"],
+ "fix_contract": {
+  "receipt": "a characterization is usable only with a host-local reproduction receipt: an independent re-execution of the measurement on THIS host (rig exp kinds through the C-21 ranged engine; silu/swiglu/non-rig kinds through the producing functions) whose every measured field equals the file; the receipt binds file sha256, host conditions, program digest (producer + kernel sources + reference), domain and input count, and is authenticated with a host-local key (HMAC-SHA256) kept outside the repository",
+  "synthetic": "files with synthetic=true are never loadable in production; test fixtures that relabel data are removed",
+  "integrity": "file content, receipt content and program digest are all re-checked at every load; any change -> refusal",
+  "scope_limit": "a person with write access to the host key can forge receipts; recorded, outside the threat model of the repository"},
+ "negative_controls": ["copy a real characterization and replace its metadata with another environment's -> refused", "receipt from another host key -> refused", "file edited after receipt -> refused", "program changed after receipt -> refused", "synthetic flag -> refused"],
+ "mutants": {"M1": "receipt not required", "M2": "HMAC not checked", "M3": "file sha not compared", "M4": "program digest not compared"},
+ "expected_transitions": "tests that need PROVEN pass on this host only after the reproduction run writes receipts; on hosts without receipts they assert refusal (no synthetic substitute). Any other transition is registered in an addendum",
+ "new_tests": ["tests.test_cloud3_char_provenance::"]
+}
