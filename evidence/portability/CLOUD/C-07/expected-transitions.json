@@ -1,0 +1,18 @@
+{
+ "task": "C-07 F16 generator contracts for frontend/*_avx512, derived from the emitted MLIR before any execution",
+ "preregistered_before": "C-07 extractor and contracts",
+ "root_cause": "generator_contracts.json covered only fixtures and runtime/universal_kernel libraries; every frontend/*_avx512 library was UNKNOWN, so I_EXPECTATION was NOT_TESTED for all of them. The existing vector_bytes rule counts total elements, which is wrong for multi-dimensional kernels (the vector loop depends on one axis)",
+ "contract_axes": ["element_types", "vector_shapes/vector_bytes", "isa (target flags of the builder pipeline)", "vector_condition (memref ordinal, axis, min lanes) from remui/subi loop splits", "tail (SCALAR_REMAINDER | TRANSFER_BOUNDS | NONE)", "degenerate sizes", "alignment", "numeric mode (fastmath flags, contraction, math ops)", "guards (scf.if)", "ir_sha256 of the emitted IR with default parameters"],
+ "rules": {
+  "vector ops in IR, condition resolved, no scf.if guard": "MANDATORY: REQUIRED iff every condition axis >= min and every descriptor size >= 1, evaluated from the call's memref descriptors; otherwise OPTIONAL",
+  "vector ops but guarded or condition unresolved": "OPTIONAL (never REQUIRED)",
+  "no vector ops in IR": "COMPILER_DEPENDENT (vector ISA not promised despite the _avx512 name)",
+  "symbol check": "a frontend contract applies only when the called symbol is the generator's _mlir_ciface_ symbol",
+  "drift": "re-emitting the IR must reproduce ir_sha256; otherwise the contract is stale (test fails)"
+ },
+ "honest_limits": "the libraries cannot be built in this container (LLVM 22 tools absent): no execution evidence; I_EXPECTATION for them is checked on the owner machine",
+ "mutants": {"M1": "condition evaluated on total elements instead of the axis", "M2": "scalar IR treated as MANDATORY", "M3": "scf.if guard ignored", "M4": "symbol check removed"},
+ "new_tests": ["tests.test_cloud_f16_frontend_contracts::"],
+ "expected_existing_tests": "zero transitions vs C-06",
+ "allowed_transitions": []
+}
