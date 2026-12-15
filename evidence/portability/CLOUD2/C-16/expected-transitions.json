@@ -1,0 +1,20 @@
+{
+ "task": "C-16 independent mathematical re-verification of the implemented bounds and characterizations",
+ "preregistered_before": "C-16 code",
+ "audit_of_premises (before any change)": {
+  "A-expl": "host expf rho (C-03, C-12) is measured against x87 expl; the softmax bound adds A-expl = 2^-40 (expl and numpy float64 exp accuracy): an UNVERIFIED library-accuracy premise under a PROVEN_BOUNDED contract (softmax, composite block)",
+  "numpy float64 exp": "the softmax scalar_reference uses np.exp on float64 arguments that are not binary32 values: its accuracy cannot be enumerated and was assumed (A-expl)",
+  "A-EXP64": "QEMU softmax bound rests on target exp(double) accuracy (recorded PLAUSIBLE_UNVERIFIED) but was labelled PROVEN_GIVEN_TARGET_CHARACTERIZATION",
+  "domain": "run() executes any input; PROVEN bounds hold only on the certification domain (finite, |x| within CERT_DOMAIN); NaN/Inf/out-of-domain inputs were never refused"},
+ "contract": {
+  "rigorous exp": "verifier/rigorous_exp.c: interval enclosure of e^t for any double t in [-700, 700] using round-to-nearest plus outward widening by one ulp per operation (rigorous under IEEE-754 RN), argument reduction with an interval ln2, Taylor degree 20 + remainder. Self-check against mpmath (50 digits) on random and edge arguments",
+  "characterizations": "new kinds measured against the enclosure, exhaustively: expf_rel_rig [-4,0], expf_rel_wide_rig [-64,64] (glibc expf), np_expf32_rel_wide_rig [-64,64] (numpy float32 exp). rho = max over all inputs of max(|v - lo|, |hi - v|)/lo, rounded up. No library-accuracy assumption",
+  "softmax reference": "scalar_reference computes exp through the enclosure midpoint with a verified relative half-width <= 2^-48 per call (refuses otherwise); bounds use 2^-48 instead of A-expl",
+  "derivations": "softmax and the composite block use only the rigorous kinds; without them -> no PROVEN (UNVERIFIED / EMPIRICAL)",
+  "QEMU softmax": "basis BOUND_CONDITIONAL:A-EXP64 (not proven) until a rigorous target characterization exists",
+  "domain guard": "run_certified() refuses NaN, Inf and inputs outside the certified domain (DOMAIN_VIOLATION)",
+  "independent recheck": "bounds re-derived in mpmath interval arithmetic from the written model (separate code), reference outputs checked against 50-digit evaluation, enumeration counts recomputed from bit patterns, subnormal and edge inputs"},
+ "expected_transitions": {"changed tests (registered)": ["tests.test_cloud_cross_platform::test_softmax_needs_a_target_characterization[aarch64_neon]", "tests.test_cloud_cross_platform::test_softmax_needs_a_target_characterization[riscv64_rvv]"], "note": "basis label changes; tests updated, expected PASS"},
+ "mutants": {"M1": "enclosure without outward widening", "M2": "softmax derivation falls back to the expl characterization", "M3": "domain guard removed", "M4": "reference half-width not checked"},
+ "new_tests": ["tests.test_cloud2_independent_math::"]
+}
