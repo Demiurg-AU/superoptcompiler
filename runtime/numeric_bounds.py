@@ -44,11 +44,17 @@ def exp_up(x: Fr) -> Fr:
     return s + abs(x) ** 8                                      # tail <= |x|^8 for |x| <= 1e-3
 
 
-def softmax_bound(n: int, rho_expf: Fr) -> dict:
-    """|K_i - R_i| <= bound for every i, inputs in [-2, 2]^n (t = x_i - max in [-4, 0])."""
+ENC_REF = Fr(1, 2 ** 48)        # C-16: relative half-width of the rigorous exp enclosure used by the softmax reference
+
+
+def softmax_bound(n: int, rho_expf: Fr, rigorous: bool = False) -> dict:
+    """|K_i - R_i| <= bound for every i, inputs in [-2, 2]^n (t = x_i - max in [-4, 0]).
+    rigorous=True (C-16): rho measured against the interval enclosure (no A-expl) and the reference computes exp
+    through the enclosure midpoint (relative error <= ENC_REF, checked per call)."""
     if n == 0:
         return {"bound": Fr(0), "theorem": "empty"}
-    rho = rho_expf + A_EXPL * (1 + rho_expf)                    # true expf error from measured-vs-expl
+    a_ref = ENC_REF if rigorous else A_EXPL
+    rho = rho_expf if rigorous else rho_expf + A_EXPL * (1 + rho_expf)
     th_up = (1 + rho) * exp_up(4 * U) - 1
     th_lo = 1 - (1 - rho) * (1 / exp_up(4 * U))
     th = max(th_up, th_lo)
@@ -56,13 +62,16 @@ def softmax_bound(n: int, rho_expf: Fr) -> dict:
     upper = (1 + th) * (1 + U) / ((1 - th) * (1 - g)) - 1
     lower = 1 - (1 - th) * (1 - U) / ((1 + th) * (1 + g))
     rel_k = max(upper, lower)
-    rel_r64 = (1 + A_EXPL + U64) * (1 + U64) / ((1 - A_EXPL - U64) * (1 - gamma(n, U64))) - 1
+    rel_r64 = (1 + a_ref + U64) * (1 + U64) / ((1 - a_ref - U64) * (1 - gamma(n, U64))) - 1
     bound = rel_k + rel_r64 + U * (1 + rel_r64)                 # E_i <= 1
     return {"bound": bound, "rel_kernel": rel_k, "rel_reference64": rel_r64, "theta": th, "gamma_n_minus_1": g,
             "theorem": "t_i = fl(x_i - m) rel u, |t| <= 4; expf rel rho (exhaustive) ; sum of positives gamma_{n-1}; one division; E_i <= 1",
-            "assumptions": ["IEEE-754 binary32/64, round to nearest, no fast-math", "x in [-2, 2]^n",
-                            "expf of this machine: rel error vs expl measured exhaustively on [-4, 0] (characterization expf_rel)",
-                            "A-expl: expl and numpy float64 exp relative error <= 2^-40"]}
+            "assumptions": ["IEEE-754 binary32/64, round to nearest, no fast-math", "x in [-2, 2]^n"] + (
+                ["expf of this machine: rel error vs the rigorous enclosure, exhaustive on [-4, 0] (expf_rel_rig)",
+                 "reference exp: enclosure midpoint, relative half-width <= 2^-48 checked per call"] if rigorous else
+                ["expf of this machine: rel error vs expl measured exhaustively on [-4, 0] (characterization expf_rel)",
+                 "A-expl: expl and numpy float64 exp relative error <= 2^-40 (UNVERIFIED premise)"]),
+            "unverified_premises": [] if rigorous else ["A-expl"]}
 
 
 def rmsnorm_bound(n: int, bw: Fr = Fr(2), eps: Fr = Fr(1, 10 ** 6)) -> dict:
@@ -182,13 +191,13 @@ SQRT2_UP = Fr(141422, 100000)         # > sqrt(2) = 1.4142135...
 
 def _softmax_rel(n: int, rho: Fr, tmax: Fr) -> tuple[Fr, Fr]:
     """(kernel rel vs exact, reference rel vs exact incl. float32 rounding), inputs with t = x - max in [-tmax, 0]."""
-    rho_t = rho                                                     # measured vs expl (glibc) or float64 exp + A-expl (numpy)
+    rho_t = rho                                                     # C-16: measured against the rigorous enclosure
     th_up = (1 + rho_t) * exp_up(tmax * U) - 1
     th_lo = 1 - (1 - rho_t) * (1 / exp_up(tmax * U))
     th = max(th_up, th_lo)
     g = gamma(max(n - 1, 0)) if n > 1 else Fr(0)
     rel_k = max((1 + th) * (1 + U) / ((1 - th) * (1 - g)) - 1, 1 - (1 - th) * (1 - U) / ((1 + th) * (1 + g)))
-    rel_r64 = (1 + A_EXPL + U64) * (1 + U64) / ((1 - A_EXPL - U64) * (1 - gamma(n, U64))) - 1
+    rel_r64 = (1 + ENC_REF + U64) * (1 + U64) / ((1 - ENC_REF - U64) * (1 - gamma(n, U64))) - 1
     return rel_k, rel_r64 + U * (1 + rel_r64)
 
 
@@ -235,6 +244,7 @@ def composite_block_bound(n: int, rho_expf: Fr, rho_np32: Fr, wb: Fr = Fr(3, 2),
     return {"status": "PROVEN", "bound": E5, "stages": st,
             "theorem": "E_{i+1} <= eps_k(k vs exact) + delta_r(r vs exact) + L_f E_i per stage; gate by the product rule",
             "domain": {"x": [-2, 2], "|w|<=": float(wb), "|c|+|s|<=": float(cs), "|c|,|s|<=": 1, "|up|<=": float(upb)},
-            "assumptions": ["IEEE-754 binary32/64 round to nearest, no fast-math", "glibc expf of this machine (exhaustive on [-64,64])",
-                            "numpy float32 exp of this machine and SIMD dispatch (exhaustive on [-64,64])",
-                            "A-expl: numpy float64 exp rel error <= 2^-40", "sqrt correctly rounded"]}
+            "assumptions": ["IEEE-754 binary32/64 round to nearest, no fast-math",
+                            "glibc expf and numpy float32 exp of this machine: rigorous enclosure, exhaustive on [-64,64] (C-16)",
+                            "softmax reference exp: enclosure midpoint, half-width <= 2^-48 checked per call",
+                            "sqrt correctly rounded (IEEE-754)"], "unverified_premises": []}

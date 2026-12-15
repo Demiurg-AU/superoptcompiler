@@ -19,7 +19,7 @@ jobs:
           curl -sSfL "https://github.com/leanprover/lean4/releases/download/v4.36.0/lean-4.36.0-linux.tar.zst" | tar --zstd -xf - -C "$HOME/.local/lean" --strip-components=1
           echo "$HOME/.local/lean/bin" >> "$GITHUB_PATH"
       - name: Python deps
-        run: pip install pytest z3-solver numpy   # z3 CLI: PORT-02c resolver tests; numpy: PORT-02d witness fixtures (both already deps in ci.yml)
+        run: pip install pytest z3-solver numpy mpmath   # z3 CLI: PORT-02c resolver tests; numpy: PORT-02d witness fixtures (both already deps in ci.yml)
       - name: gdb for the PORT-02d execution witness (I); installed only if the runner image lacks it
         run: command -v gdb || (sudo apt-get update -q && sudo apt-get install -y -q gdb)
       - name: Cross toolchains + qemu-user (C-08; free apt packages, hosted QEMU execution with target libm)
@@ -42,7 +42,7 @@ jobs:
             tests/test_int_f13_memref_safety.py tests/test_port02e_remediation.py \
             tests/test_int_tc01_toolchain.py tests/test_int_numeric_contracts.py \
             tests/test_int_causal_witness.py tests/test_int_rest.py tests/test_int_accept.py \
-            tests/test_cloud_ids.py tests/test_cloud_solver_policy.py tests/test_cloud_numeric_proofs.py tests/test_cloud_f13_hardening.py tests/test_cloud_f11_links.py tests/test_cloud_f10_counterexamples.py tests/test_cloud_f16_frontend_contracts.py tests/test_cloud_cross_platform.py tests/test_cloud_toolchain_tamper.py tests/test_cloud_solver_validation.py tests/test_cloud_rmsnorm_f64acc.py tests/test_cloud_composite_block.py tests/test_cloud_owner_native_03.py tests/test_cloud2_dispatch_safety.py tests/test_cloud2_cert_cache.py
+            tests/test_cloud_ids.py tests/test_cloud_solver_policy.py tests/test_cloud_numeric_proofs.py tests/test_cloud_f13_hardening.py tests/test_cloud_f11_links.py tests/test_cloud_f10_counterexamples.py tests/test_cloud_f16_frontend_contracts.py tests/test_cloud_cross_platform.py tests/test_cloud_toolchain_tamper.py tests/test_cloud_solver_validation.py tests/test_cloud_rmsnorm_f64acc.py tests/test_cloud_composite_block.py tests/test_cloud_owner_native_03.py tests/test_cloud2_dispatch_safety.py tests/test_cloud2_cert_cache.py tests/test_cloud2_independent_math.py
       - name: Test-id stability across pytest versions (C-01 F14-b)
         if: always()
         run: |
@@ -71,7 +71,7 @@ jobs:
           curl -sSfL "https://github.com/leanprover/lean4/releases/download/v4.36.0/lean-4.36.0-linux_aarch64.tar.zst" | tar --zstd -xf - -C "$HOME/.local/lean" --strip-components=1
           echo "$HOME/.local/lean/bin" >> "$GITHUB_PATH"
       - name: Python deps
-        run: pip install pytest z3-solver numpy   # z3 CLI: PORT-02c resolver tests; numpy: PORT-02d witness fixtures (both already deps in ci.yml)
+        run: pip install pytest z3-solver numpy mpmath   # z3 CLI: PORT-02c resolver tests; numpy: PORT-02d witness fixtures (both already deps in ci.yml)
       - name: Native ARM64 discovery (getauxval HWCAP)
         run: |
           python3 -c "from runtime.hw.discovery import discover; from runtime.hw.dispatch import eligible; from runtime.hw.registry import REGISTRY; import json; h=discover(); print(json.dumps({'profile': h.to_json(), 'dispatch': [eligible(k,h,None).to_json() for k in REGISTRY.values()]}, indent=1))" | tee arm64.json

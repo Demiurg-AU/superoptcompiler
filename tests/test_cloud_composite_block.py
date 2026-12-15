@@ -10,8 +10,8 @@ from runtime import numeric_bounds as nb
 from runtime import numeric_characterization as ch
 from runtime.cross_platform import build_certified_transformer_block, composite_block_derivation
 
-G = ch.load("expf_rel_wide")
-M = ch.load("np_expf32_rel_wide")
+G = ch.load("expf_rel_wide_rig")          # C-16: rigorous kinds
+M = ch.load("np_expf32_rel_wide_rig")
 u, u64 = 2.0 ** -24, 2.0 ** -53
 
 
@@ -30,7 +30,7 @@ def _independent(n, rho, rho_np, wb=1.5, upb=1.5):
     th = max((1 + rho) * math.exp(tmax * u) - 1, 1 - (1 - rho) * math.exp(-tmax * u))
     gn = g(n - 1)
     ek3 = max((1 + th) * (1 + u) / ((1 - th) * (1 - gn)) - 1, 1 - (1 - th) * (1 - u) / ((1 + th) * (1 + gn)))
-    A = 2.0 ** -40
+    A = 2.0 ** -48                                  # C-16: reference exp enclosure half-width
     rr = (1 + A + u64) * (1 + u64) / ((1 - A - u64) * (1 - g(n, u64))) - 1
     dr3 = rr + u * (1 + rr)
     E3 = ek3 + dr3 + E2 / 2
@@ -54,7 +54,7 @@ def test_bound_matches_an_independent_recomputation(n):
         return
     assert d["status"] == "PROVEN"
     ind = _independent(n, G["max_rel_error"], M["max_rel_error"])
-    assert abs(d["eps"] - ind) <= 1e-6 * ind, (d["eps"], ind)
+    assert abs(d["eps"] - ind) <= 1e-9 * ind, (d["eps"], ind)
 
 
 def test_domain_limit_gives_unverified():

@@ -74,7 +74,8 @@ def test_softmax_needs_a_target_characterization(tmp_path, target):
         return
     assert rep.execution_status == "QEMU_EXECUTED_MATCH", rep.execution_reason
     d = rep.execution_detail
-    assert d["bound_basis"] == "PROVEN_GIVEN_TARGET_CHARACTERIZATION" and d["max_abs_error"] <= d["bound"]
+    # C-16 (registered): the target bound rests on A-EXP64 (unverified) -> conditional, never PROVEN
+    assert d["bound_basis"] == "BOUND_CONDITIONAL:A-EXP64" and d["max_abs_error"] <= d["bound"]
     assert any("A-EXP64" in a for a in d["assumptions"])
 
 

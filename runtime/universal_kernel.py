@@ -110,7 +110,8 @@ def reference_execute(spec: ComputeKernelSpec, inputs: dict[str, np.ndarray]) ->
         if x.size == 0:
             return np.zeros((0,), dtype=dt)
         x64 = x.astype(np.float64)
-        ex = np.exp(x64 - np.max(x64))
+        from verifier.rigorous_exp import exp_reference          # C-16: verified enclosure, no exp-accuracy premise
+        ex = exp_reference(x64 - np.max(x64))
         return (ex / np.sum(ex)).astype(dt)
     if spec.op == "matmul_2d":
         m, n, k = spec.shape
@@ -171,10 +172,10 @@ def _libm_derivation(spec: "ComputeKernelSpec", profile: str | None) -> dict | N
                 "requires_kernel_sha256": {c["profile"]: c["kernel_so_sha256"] for c in chars},
                 "characterization": [c["conditions"] for c in chars][:1]}
     if spec.op == "softmax":
-        c = ch.load("expf_rel")
+        c = ch.load("expf_rel_rig")                    # C-16: the expl-based characterization carries A-expl
         if c is None:
             return None
-        r = nb.softmax_bound(n, Fr(str(c["max_rel_error"])))
+        r = nb.softmax_bound(n, Fr(float(c["max_rel_error"])), rigorous=True)
         return {"bound": float(r["bound"]) * (1 + 1e-12), "theorem": r["theorem"], "assumptions": r["assumptions"],
                 "rho_expf": c["max_rel_error"], "characterization": [c["conditions"]]}
     if spec.op == "rmsnorm" and float(spec.metadata.get("eps", 1e-6)) == 1e-6:
@@ -310,7 +311,11 @@ class CompiledUniversalKernel:
     certificate: dict | None = None                     # C-15: runtime/certificate.py
 
     def run_certified(self, inputs: dict[str, np.ndarray], hw=None) -> np.ndarray:
-        """C-15: run only under a VALID certificate (every bound item recomputed)."""
+        """C-15: run only under a VALID certificate (every bound item recomputed);
+        C-16: and only on inputs inside the certified domain (a bound proven there says nothing elsewhere)."""
+        ok, why = check_domain(self.spec, inputs)
+        if not ok:
+            raise ValueError(f"DOMAIN_VIOLATION:{why}")
         from runtime.certificate import verify
         v = verify(self, hw)
         if v["status"] != "VALID":
@@ -366,6 +371,21 @@ class CompiledUniversalKernel:
             fn(a.ctypes.data_as(c_ptr), b.ctypes.data_as(c_ptr), out.ctypes.data_as(c_ptr), m, n, k)
             return out
         raise ValueError(f"UNSUPPORTED_COMPUTE_OP:{self.spec.op}")
+
+def check_domain(spec: "ComputeKernelSpec", inputs: dict) -> tuple[bool, str]:
+    """C-16: finite inputs within CERT_DOMAIN (magnitudes) for float kernels; integers are exact everywhere."""
+    if spec.dtype == "uint64":
+        return True, "exact"
+    dm = CERT_DOMAIN["matmul_2d" if spec.op == "matmul_2d" else "rope" if spec.op == "rope" else "elementwise"]
+    for name, arr in inputs.items():
+        a = np.asarray(arr, dtype=np.float64)
+        if a.size and not np.all(np.isfinite(a)):
+            return False, f"{name}:NON_FINITE"
+        lim = dm.get(name)
+        if lim is not None and a.size and float(np.max(np.abs(a))) > lim:
+            return False, f"{name}:|x|>{lim}"
+    return True, "OK"
+
 
 _HOST_E_MACHINE = {"x86_64": 62, "aarch64": 183, "riscv64": 243}
 

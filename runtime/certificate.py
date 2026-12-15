@@ -16,7 +16,7 @@ import tempfile
 from pathlib import Path
 
 CERT_VERSION = "C-15/1"
-_CHAR_KINDS = {"silu": ("silu",), "fused_swiglu": ("fused_swiglu",), "softmax": ("expf_rel",)}
+_CHAR_KINDS = {"silu": ("silu",), "fused_swiglu": ("fused_swiglu",), "softmax": ("expf_rel_rig",)}   # C-16
 
 
 def sha256_bytes(b: bytes) -> str:

@@ -1,0 +1,25 @@
+{
+ "gate": "C-16 independent mathematical re-verification",
+ "verdict": "PASS_SCOPED",
+ "full_suite": {"PASS": 894, "FAIL": 115, "ERROR": 16, "SKIP": 4, "transitions_vs_C-15": "25 NEW, 0 changed in the final run", "unregistered": 0,
+                "first_run": "1 unregistered REGRESSION: test_composite_block_is_unverified_but_runs patched kinds ending in '_wide'; the rigorous kinds end in '_wide_rig'. The patch now matches '_wide' anywhere (raw/first-run-diff.json). Missed in the preregistration"},
+ "premises_removed": {
+  "A-expl (softmax, composite)": "replaced by exhaustive characterizations against a rigorous interval enclosure of e^t (RN + outward widening, Cody-Waite ln2 bracketed against 60-digit ln2, Taylor 20 + remainder). Enclosure checked at 6000+ arguments against mpmath (0 violations, width <= 2.2e-15 relative for |t| <= 64)",
+  "numpy float64 exp in the softmax reference": "reference now uses the enclosure midpoint; relative half-width <= 2^-48 checked on every call (refuses otherwise)"},
+ "characterizations": {"expf_rel_rig [-4,0]": "1,082,130,434 inputs, rho 5.95991138e-8, 471 s",
+                       "expf_rel_wide_rig [-64,64]": "2,231,369,732 inputs, rho 5.96046399e-8, 962 s",
+                       "np_expf32_rel_wide_rig [-64,64]": "2,231,369,730 inputs, rho 2.12640912e-7, 492 s (2 parallel halves)"},
+ "independent_checks": ["enumeration counts recomputed from bit patterns for every characterization (incl. both zeros and subnormals)",
+                        "expl-based and rigorous maxima agree within 2^-40; the worst input recomputed at 50 digits",
+                        "rmsnorm and softmax bounds re-derived in mpmath interval arithmetic (separate code): library >= independent",
+                        "dot / GEMM bounds against Higham gamma_n written independently",
+                        "softmax and rmsnorm references within their claimed error at 50 digits",
+                        "subnormal rmsnorm inputs within the bound; NaN, Inf and out-of-domain inputs refused by run_certified (DOMAIN_VIOLATION)"],
+ "defect_found": "measured maxima entered bounds as Fraction(str(x)): the shortest decimal can lie below the float by half an ulp, so the bound was below the measured maximum by ~1e-16 relative. Now Fraction(x) (exact binary). Test guards it",
+ "status_changes": {"softmax PROVEN": "depended on A-expl (UNVERIFIED) -> premise removed: VERIFIED_DERIVED (machine-conditional)",
+                    "composite block PROVEN": "same",
+                    "QEMU softmax": "label PROVEN_GIVEN_TARGET_CHARACTERIZATION -> BOUND_CONDITIONAL:A-EXP64 (not proven)"},
+ "mutation_checks": {"M1 no outward widening": "caught (2)", "M2 softmax on the expl characterization": "caught", "M3 domain guard removed": "caught", "M4 reference half-width unchecked": "caught"},
+ "limitations": ["rigor rests on IEEE-754 round-to-nearest of the host and on the correctness of rigorous_exp.c (tested, not formally proven)",
+                 "silu/swiglu remain exhaustive |K - R| against the float32 numpy reference: valid for those binaries and that numpy only"]
+}

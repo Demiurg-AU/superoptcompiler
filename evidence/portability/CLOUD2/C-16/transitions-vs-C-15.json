@@ -1,0 +1,168 @@
+{
+ "before_counts": {
+  "ERROR": 16,
+  "FAIL": 115,
+  "PASS": 869,
+  "SKIP": 4
+ },
+ "after_counts": {
+  "ERROR": 16,
+  "FAIL": 115,
+  "PASS": 894,
+  "SKIP": 4
+ },
+ "transitions": [
+  {
+   "id": "tests.test_cloud2_independent_math::test_dot_and_gemm_bounds_match_higham_independently[257]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud2_independent_math::test_dot_and_gemm_bounds_match_higham_independently[3]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud2_independent_math::test_dot_and_gemm_bounds_match_higham_independently[77]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud2_independent_math::test_enclosure_contains_exp_and_is_narrow",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud2_independent_math::test_enumeration_covers_every_binary32[expf_rel-parts2]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud2_independent_math::test_enumeration_covers_every_binary32[expf_rel_rig-parts0]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud2_independent_math::test_enumeration_covers_every_binary32[expf_rel_wide_rig-parts1]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud2_independent_math::test_ln2_brackets_are_correct",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud2_independent_math::test_measured_maxima_enter_the_bounds_as_their_exact_binary_value",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud2_independent_math::test_numpy_wide_enumeration_counts",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud2_independent_math::test_old_expl_bound_declares_its_premise",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud2_independent_math::test_reference_exp_refuses_a_wide_enclosure",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud2_independent_math::test_references_within_their_claimed_error",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud2_independent_math::test_rigorous_and_expl_characterizations_agree",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud2_independent_math::test_rmsnorm_bound_not_below_interval_rederivation[1024]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud2_independent_math::test_rmsnorm_bound_not_below_interval_rederivation[130]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud2_independent_math::test_rmsnorm_bound_not_below_interval_rederivation[18]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud2_independent_math::test_rmsnorm_bound_not_below_interval_rederivation[2]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud2_independent_math::test_rmsnorm_bound_not_below_interval_rederivation[64]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud2_independent_math::test_run_certified_refuses_inputs_outside_the_domain",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud2_independent_math::test_softmax_bound_not_below_interval_rederivation",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud2_independent_math::test_softmax_proof_has_no_unverified_premise",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud2_independent_math::test_softmax_without_rigorous_char_is_not_proven",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud2_independent_math::test_subnormal_inputs_stay_within_bound",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud2_independent_math::test_worst_point_recomputed_at_50_digits",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  }
+ ],
+ "unregistered": [],
+ "verdict": "PASS"
+}

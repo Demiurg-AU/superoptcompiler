@@ -32,11 +32,11 @@ def targets():
     rhos = {}
     host = ch.load("expf_rel")
     if host:
-        rhos["host"] = Fraction(str(host["max_rel_error"]))
+        rhos["host"] = Fraction(float(host["max_rel_error"]))
     for triple in ("aarch64-linux-gnu", "riscv64-linux-gnu"):
         t = ch.load_target("expf_rel", triple)
         if t:
-            rhos[triple] = Fraction(str(t["max_rel_error"]))
+            rhos[triple] = Fraction(float(t["max_rel_error"]))
     for n in (2, 18, 130):
         for who, rho in rhos.items():
             yield (f"runtime.numeric_bounds.z3_check_softmax_factor({n}, rho[{who}])",

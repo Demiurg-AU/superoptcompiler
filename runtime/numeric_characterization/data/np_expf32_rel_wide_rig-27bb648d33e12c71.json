@@ -1,0 +1,61 @@
+{
+ "at": -62.02950668334961,
+ "conditions": {
+  "cpu_fma": true,
+  "glibc": "glibc 2.39",
+  "libm_path": "/usr/lib/x86_64-linux-gnu/libm.so.6",
+  "libm_sha256": "5dcc4d25466e29ca390ed6fabb371c69b65dff6fa4e91c34561057a020d6994a",
+  "numpy": "2.5.3"
+ },
+ "domain": [
+  -64.0,
+  64.0
+ ],
+ "inputs": 2231369730,
+ "kind": "np_expf32_rel_wide_rig",
+ "max_rel_error": 2.1264091200702646e-07,
+ "numpy_simd": {
+  "dispatch": [
+   "X86_V3",
+   "X86_V4",
+   "AVX512_ICL",
+   "AVX512_SPR"
+  ],
+  "features": {
+   "ASIMD": false,
+   "AVX2": true,
+   "AVX512F": true,
+   "AVX512_ICL": true,
+   "AVX512_SKX": true,
+   "AVX512_SPR": true,
+   "FMA3": true,
+   "SVE": false
+  }
+ },
+ "parts": [
+  {
+   "at": 25.994384765625,
+   "inputs": 1115684865,
+   "max_rel_error": 2.119226944222825e-07,
+   "sign": 0
+  },
+  {
+   "at": -62.02950668334961,
+   "inputs": 1115684865,
+   "max_rel_error": 2.1264091200702646e-07,
+   "sign": 2147483648
+  }
+ ],
+ "seconds": 491.5,
+ "tool": {
+  "flags": [
+   "-O2",
+   "-ffp-contract=off",
+   "-fno-fast-math",
+   "-shared",
+   "-fPIC"
+  ],
+  "reference": "interval enclosure: IEEE round-to-nearest + outward widening per operation, Cody-Waite ln2, Taylor 20 + remainder",
+  "rigorous_exp_c_sha256": "c86be6e5f35038ef922f55e17eef3f5041f6637e8b1db01cd2be1888c5a3e37d"
+ }
+}

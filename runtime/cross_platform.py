@@ -213,8 +213,8 @@ def target_bound(spec: ComputeKernelSpec, triple: str) -> dict | None:
         c = ch.load_target("expf_rel", triple)
         if c is None:
             return None
-        r = nb.softmax_bound(n, Fr(str(c["max_rel_error"])))
-        return {"bound": float(r["bound"]) * (1 + 1e-12), "basis": "PROVEN_GIVEN_TARGET_CHARACTERIZATION",
+        r = nb.softmax_bound(n, Fr(float(c["max_rel_error"])))
+        return {"bound": float(r["bound"]) * (1 + 1e-12), "basis": "BOUND_CONDITIONAL:A-EXP64",   # C-16: not proven
                 "theorem": r["theorem"], "rho_expf_target": c["max_rel_error"],
                 "assumptions": ["A-EXP64 (" + c["assumption_A_EXP64"]["status"] + ")"],
                 "characterization_key": ch.target_key(c["conditions"])}
@@ -455,14 +455,14 @@ def composite_block_derivation(dim: int) -> dict:
 
     from runtime import numeric_bounds as nb
     from runtime import numeric_characterization as ch
-    g = ch.load("expf_rel_wide")
-    m = ch.load("np_expf32_rel_wide")
+    g = ch.load("expf_rel_wide_rig")                       # C-16: rigorous enclosures, no A-expl
+    m = ch.load("np_expf32_rel_wide_rig")
     if g is None or m is None:
         return {"status": "UNVERIFIED", "reason": "WIDE_EXP_CHARACTERIZATION_MISSING_FOR_THIS_MACHINE"}
     from runtime.numeric_characterization.run_wide import numpy_simd
     if m.get("numpy_simd") != numpy_simd():
         return {"status": "UNVERIFIED", "reason": "NUMPY_SIMD_DISPATCH_DIFFERS_FROM_CHARACTERIZATION"}
-    r = nb.composite_block_bound(dim, Fr(str(g["max_rel_error"])), Fr(str(m["max_rel_error"])))
+    r = nb.composite_block_bound(dim, Fr(float(g["max_rel_error"])), Fr(float(m["max_rel_error"])))
     out = {"status": r["status"], "reason": r.get("reason"),
            "stages": {k: {kk: float(vv) for kk, vv in v.items()} for k, v in r.get("stages", {}).items()}}
     if r["status"] == "PROVEN":

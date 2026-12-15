@@ -176,7 +176,7 @@ def test_composite_block_is_unverified_but_runs(tmp_path, monkeypatch):
     # "no derivation available" is now explicit (wide exp characterizations absent -> UNVERIFIED).
     from runtime import numeric_characterization as ch
     real = ch.load
-    monkeypatch.setattr(ch, "load", lambda kind, **m: None if kind.endswith("_wide") else real(kind, **m))
+    monkeypatch.setattr(ch, "load", lambda kind, **m: None if "_wide" in kind else real(kind, **m))   # C-16: *_wide_rig too
     block = build_certified_transformer_block(dim=16, out_dir=tmp_path, dtype="float32")
     assert block.composite_contract.mode == "UNVERIFIED"
     cert = block.to_certificate()
