@@ -13,7 +13,37 @@
   "source_commit": "7014a2e1ffb8397d29b4baca82f710adb4a45236",
   "source_rebuild": "ALIVE2_EGRAPH_RUNTIME_FROM_SOURCE_PYTHON_HASH_LOCKED_WHEELS",
   "source_tree": "1b9b05923f7379a70d2a9609d5208a2d8ddcde43",
+  "sysroots": {
+    "aarch64-linux-gnu": {
+      "libm_a_members": [
+        "libm-2.39.a",
+        "libmvec.a"
+      ],
+      "libm_a_sha256": "da64c4a3788aad9af9d6f9c9c83c815c77bb17a09222dd11820c32fe1e5ff47f",
+      "packages": {
+        "libc6-dev-arm64-cross": "2.39-0ubuntu8cross1"
+      },
+      "pinned_by": "C-20"
+    },
+    "riscv64-linux-gnu": {
+      "libm_a_members": [
+        "libm.a"
+      ],
+      "libm_a_sha256": "78ca6a65e34b7cf4c196c3c3d11001af7843534656b5690f55a5fdde3c06bbc8",
+      "packages": {
+        "libc6-dev-riscv64-cross": "2.39-0ubuntu8cross1"
+      },
+      "pinned_by": "C-20"
+    }
+  },
   "system_tools": {
+    "aarch64-linux-gnu-gcc": {
+      "package": "gcc-13-aarch64-linux-gnu",
+      "package_version": "13.3.0-6ubuntu2~24.04.2cross1",
+      "path": "/usr/bin/aarch64-linux-gnu-gcc-13",
+      "pinned_by": "C-20 (cloud host ubuntu 24.04)",
+      "sha256": "a5ef4af6873c34e367622bd1a2c4ddbc089331af5bb04543c7f5b173f4386c31"
+    },
     "clang++-21": {
       "path": "/usr/lib/llvm-21/bin/clang",
       "sha256": "412bbe8c60571a1eb06f48fde89635033621caeb01a9b4ee76d46711bae8e932"
@@ -62,9 +92,57 @@
       "path": "/usr/lib/llvm-22/bin/opt",
       "sha256": "20353e9fbd1286802950c40bd2b73ba508ad277f3669ae3f90af858aa22aeb97"
     },
+    "qemu-aarch64": {
+      "package": "qemu-user",
+      "package_version": "1:8.2.2+ds-0ubuntu1.20",
+      "path": "/usr/bin/qemu-aarch64",
+      "pinned_by": "C-20 (cloud host ubuntu 24.04)",
+      "sha256": "ea6fe6e5b3acfa6569d90f45cf790520dafdedb02e70fcd273aec6b4cdce04c0"
+    },
+    "qemu-riscv64": {
+      "package": "qemu-user",
+      "package_version": "1:8.2.2+ds-0ubuntu1.20",
+      "path": "/usr/bin/qemu-riscv64",
+      "pinned_by": "C-20 (cloud host ubuntu 24.04)",
+      "sha256": "47b25c13fbfa35feae27b2b24fa19500511d05ae5ce05fcba6a67c0242da48b1"
+    },
+    "riscv64-linux-gnu-gcc": {
+      "package": "gcc-13-riscv64-linux-gnu",
+      "package_version": "13.3.0-6ubuntu2~24.04.2cross1",
+      "path": "/usr/bin/riscv64-linux-gnu-gcc-13",
+      "pinned_by": "C-20 (cloud host ubuntu 24.04)",
+      "sha256": "11c86fde01c93b47312d3f4a19989e3a5db54a21fe9a9a390d15b2cc15632f74"
+    },
     "z3": {
       "path": "/usr/bin/z3",
       "sha256": "07892eb6f7874b9842fb1a4de74fb712f15a7c67f005a9abb028fe4ba5041af4"
+    }
+  },
+  "verification_python_deps": {
+    "cvc5": {
+      "sha256": "9cf5a3be3680eca94e52f6d7d20cb8dbfa9046c8e1b060eae47cc51a7b21180f",
+      "version": "1.5.0",
+      "wheel": "cvc5-1.5.0-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl"
+    },
+    "ml_dtypes": {
+      "sha256": "5fb56999e1a03f47af5583af4089e00d04b68f87d4fadd659a5927ecd7687c3d",
+      "version": "0.7.0",
+      "wheel": "ml_dtypes-0.7.0-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl"
+    },
+    "mpmath": {
+      "sha256": "dc4f0ea2304480d4a9a48a94c1020571558ade522b44a6912efac63a586e140f",
+      "version": "1.4.1",
+      "wheel": "mpmath-1.4.1-py3-none-any.whl"
+    },
+    "numpy": {
+      "sha256": "a5fa86b80fd24bcd1aff83ad23be44ea323de3f787be8f8b15d4a65621e25321",
+      "version": "2.5.3",
+      "wheel": "numpy-2.5.3-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl"
+    },
+    "z3-solver": {
+      "sha256": "fd14a8733748c4e5a6f8aa458ab592753436c97ee0900a17bcfd6f618bc7d060",
+      "version": "5.5.0.0",
+      "wheel": "z3_solver-5.5.0.0-py3-none-manylinux_2_27_x86_64.whl"
     }
   },
   "version": "2.4.0"

@@ -1,0 +1,96 @@
+{
+ "before_counts": {
+  "ERROR": 16,
+  "FAIL": 124,
+  "PASS": 940,
+  "SKIP": 4
+ },
+ "after_counts": {
+  "ERROR": 16,
+  "FAIL": 124,
+  "PASS": 953,
+  "SKIP": 4
+ },
+ "transitions": [
+  {
+   "id": "tests.test_cloud2_reproducibility::test_committed_pins_cover_cross_tools_sysroots_and_dependencies",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud2_reproducibility::test_compat_block_with_the_same_derivation_is_proven",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud2_reproducibility::test_cross_path_runs_only_the_contracted_qemu",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud2_reproducibility::test_cross_report_records_the_qemu_identity",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud2_reproducibility::test_exact_holds_on_any_altered_pin_and_compat_records_it[aarch64-linux-gnu-gcc-SHA256_MISMATCH:cross_gcc]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud2_reproducibility::test_exact_holds_on_any_altered_pin_and_compat_records_it[qemu-aarch64-SHA256_MISMATCH:qemu]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud2_reproducibility::test_exact_holds_on_any_altered_pin_and_compat_records_it[sysroot:aarch64-linux-gnu-SYSROOT_MISMATCH]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud2_reproducibility::test_exact_holds_when_the_manifest_is_for_another_version",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud2_reproducibility::test_exact_never_accepts_a_tool_without_pin",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud2_reproducibility::test_exact_with_matching_pins_is_ready",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud2_reproducibility::test_research_block_is_never_proven_even_with_a_proven_derivation",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud2_reproducibility::test_research_cross_report_carries_no_proof_label",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud2_reproducibility::test_unknown_mode_is_refused",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  }
+ ],
+ "unregistered": [],
+ "verdict": "PASS"
+}

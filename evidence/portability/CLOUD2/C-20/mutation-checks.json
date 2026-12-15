@@ -1,0 +1,22 @@
+{
+ "M1 EXACT accepts NO_MANIFEST_ENTRY": {
+  "caught": true,
+  "summary": "1 failed, 12 passed in 10.12s"
+ },
+ "M2 sysroot pin not compared": {
+  "caught": true,
+  "summary": "1 failed, 12 passed in 10.46s"
+ },
+ "M3 composite ignores research layers": {
+  "caught": true,
+  "summary": "1 failed, 12 passed in 11.22s"
+ },
+ "M4 qemu from PATH": {
+  "caught": true,
+  "summary": "1 failed, 12 passed in 10.43s"
+ },
+ "M5 EXACT accepts invalid manifest": {
+  "caught": true,
+  "summary": "1 failed, 12 passed in 10.12s"
+ }
+}

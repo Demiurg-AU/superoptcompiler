@@ -1,1 +1,8 @@
 b1cd6d80260b3fe339cdf58f4a0e1e9713f62a96ae74253b9addced28726a22d  ./expected-transitions.json
+60a37cc411a2445d3fd157a7cd494baf8f00552eb969eb90d76df9fa209dd46d  ./gate-result.json
+c21289164c9b675c99f0f862deda7dfcaf1c9a5192d12cc5b69ea891d32bdf6b  ./mutation-checks.json
+2fc497ac9a6c19e988d0dfd774325dd9bdf02b6cc1c7b791d996d5f14b87a3a1  ./raw/after-snapshot.json
+b3ac5b38ff07d6fe0dd9231fb710de89646d69cd616f3ae9022dfc1e7150f02c  ./raw/allow.json
+646172b64eb9d31b7b7fd9523388af18fc9776c2d60653b77a86c841454a16af  ./raw/host-pins-collected.json
+602f66fdd0852f41cbbe48e463e9294ede6826ce120b4e946d43472915c409d1  ./raw/junit.xml
+37b99adac69733b12e7a78c225046188f48c08cf3a83257de56a4ee02a0ec528  ./transitions-vs-C-19.json

@@ -1,0 +1,53 @@
+{
+ "tools": {
+  "aarch64-linux-gnu-gcc": {
+   "path": "/usr/bin/aarch64-linux-gnu-gcc",
+   "resolved": "/usr/bin/aarch64-linux-gnu-gcc-13",
+   "sha256": "a5ef4af6873c34e367622bd1a2c4ddbc089331af5bb04543c7f5b173f4386c31",
+   "package": "gcc-13-aarch64-linux-gnu",
+   "package_version": "13.3.0-6ubuntu2~24.04.2cross1"
+  },
+  "riscv64-linux-gnu-gcc": {
+   "path": "/usr/bin/riscv64-linux-gnu-gcc",
+   "resolved": "/usr/bin/riscv64-linux-gnu-gcc-13",
+   "sha256": "11c86fde01c93b47312d3f4a19989e3a5db54a21fe9a9a390d15b2cc15632f74",
+   "package": "gcc-13-riscv64-linux-gnu",
+   "package_version": "13.3.0-6ubuntu2~24.04.2cross1"
+  },
+  "qemu-aarch64": {
+   "path": "/usr/bin/qemu-aarch64",
+   "resolved": "/usr/bin/qemu-aarch64",
+   "sha256": "ea6fe6e5b3acfa6569d90f45cf790520dafdedb02e70fcd273aec6b4cdce04c0",
+   "package": "qemu-user",
+   "package_version": "1:8.2.2+ds-0ubuntu1.20"
+  },
+  "qemu-riscv64": {
+   "path": "/usr/bin/qemu-riscv64",
+   "resolved": "/usr/bin/qemu-riscv64",
+   "sha256": "47b25c13fbfa35feae27b2b24fa19500511d05ae5ce05fcba6a67c0242da48b1",
+   "package": "qemu-user",
+   "package_version": "1:8.2.2+ds-0ubuntu1.20"
+  }
+ },
+ "sysroots": {
+  "aarch64-linux-gnu": {
+   "libm_a_sha256": "da64c4a3788aad9af9d6f9c9c83c815c77bb17a09222dd11820c32fe1e5ff47f",
+   "libm_a_members": [
+    "libm-2.39.a",
+    "libmvec.a"
+   ],
+   "packages": {
+    "libc6-dev-arm64-cross": "2.39-0ubuntu8cross1"
+   }
+  },
+  "riscv64-linux-gnu": {
+   "libm_a_sha256": "78ca6a65e34b7cf4c196c3c3d11001af7843534656b5690f55a5fdde3c06bbc8",
+   "libm_a_members": [
+    "libm.a"
+   ],
+   "packages": {
+    "libc6-dev-riscv64-cross": "2.39-0ubuntu8cross1"
+   }
+  }
+ }
+}

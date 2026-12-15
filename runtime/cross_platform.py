@@ -15,6 +15,7 @@ from dataclasses import asdict, dataclass
 import hashlib
 from pathlib import Path
 import re
+import os
 import shutil
 import subprocess
 import tempfile
@@ -284,6 +285,7 @@ class CrossCompileReport:
     execution_reason: str
     toolchain_mode: str = "VERIFIED_COMPATIBILITY"     # S07-F06
     execution_detail: dict | None = None               # S07-F01: error, bound, executable sha256
+    certifying: bool = True                            # C-20: False in RESEARCH mode
 
     def to_dict(self) -> dict[str, Any]:
         return asdict(self)
@@ -339,17 +341,31 @@ def cross_compile_and_verify_isa(
     if not markers:
         raise AssertionError(f"CROSS_TARGET_ISA_NOT_EMITTED:{target}:{spec.op}")
 
-    qemu_name = qemu_bin_override if qemu_bin_override is not None else cfg["qemu_bin"]
-    qemu_path = shutil.which(qemu_name) if qemu_name else None
+    # C-20: only the contracted qemu runs (identity enforced by the mode); an override can only remove it
+    qemu_info = tc["tools"].get(f"qemu:{cfg['triple']}") or {}
+    qemu_path = qemu_info.get("resolved_path") if qemu_info.get("status") == STATUS_VERIFIED else None
+    if qemu_bin_override is not None:
+        ov = shutil.which(qemu_bin_override) if qemu_bin_override else None
+        qemu_path = qemu_path if ov and qemu_path and os.path.realpath(ov) == os.path.realpath(qemu_path) else None
     exec_detail = None
     if not qemu_path:
         exec_status = "ABSTAIN"
-        exec_reason = f"{STATUS_MISSING}:{cfg['qemu_bin'].upper().replace('-', '_')}_MISSING"
+        exec_reason = (f"{STATUS_MISSING}:{cfg['qemu_bin'].upper().replace('-', '_')}_MISSING"
+                       if qemu_info.get("status") in (None, STATUS_MISSING) or qemu_bin_override is not None
+                       else qemu_info.get("reason", "QEMU_NOT_CONTRACTED"))
     else:                                               # S07-F01: execute, never just 'available'
         exec_status, exec_reason, exec_detail = qemu_execute_and_compare(
             spec, target, cfg, clang_info["resolved_path"], qemu_path, out_dir / "qemu")
         if exec_status == "QEMU_EXECUTED_MISMATCH":
             raise AssertionError(f"CROSS_TARGET_EXECUTION_MISMATCH:{target}:{spec.op}:{exec_reason}")
+        if exec_detail is not None:
+            exec_detail = dict(exec_detail, qemu_sha256=qemu_info.get("sha256"), qemu_identity=qemu_info.get("identity"))
+    if tc["mode"] == "RESEARCH":                        # C-20: research output never carries a proof label
+        exec_reason = "RESEARCH_UNCERTIFIED:" + exec_reason.split(":", 1)[-1] if exec_status == "QEMU_EXECUTED_MATCH" \
+            else "RESEARCH_UNCERTIFIED:" + exec_reason
+        if exec_detail and "bound_basis" in exec_detail:
+            exec_detail = {k: v for k, v in exec_detail.items() if k not in ("bound_basis", "theorem")} | \
+                {"bound_basis": "RESEARCH_UNCERTIFIED"}
 
     return CrossCompileReport(
         target=target,
@@ -362,6 +378,7 @@ def cross_compile_and_verify_isa(
         execution_reason=exec_reason,
         toolchain_mode=tc["mode"],
         execution_detail=exec_detail,
+        certifying=tc["mode"] != "RESEARCH",
     )
 
 @dataclass
@@ -432,7 +449,10 @@ def build_certified_transformer_block(
     # C-12: composition theorem E_{i+1} <= eps_k + delta_r + L E_i (runtime/numeric_bounds.composite_block_bound).
     # UNVERIFIED when a premise is missing (dtype, characterization of this machine, exp domain).
     composite_contract, derivation = Contract("UNVERIFIED"), None
-    if dtype == "float32":
+    research = [op for op, r in layers.items() if r.compiled is None or r.compiled.research]
+    if research:                                        # C-20: a research layer is uncertified -> so is the block
+        derivation = {"status": "UNVERIFIED", "reason": "RESEARCH_MODE_LAYERS:" + ",".join(research)}
+    elif dtype == "float32":
         derivation = composite_block_derivation(dim)
         if derivation.get("status") == "PROVEN":
             composite_contract = Contract("PROVEN_BOUNDED", eps_ulp=derivation["eps"], reference="scalar_reference",

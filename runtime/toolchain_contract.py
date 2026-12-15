@@ -311,6 +311,7 @@ def audit_distribution_manifest(root: Path = ROOT) -> dict[str, Any]:
             "manifest_version": mver,
             "system_tools": data.get("system_tools") or {},
             "alive2_sha256": data.get("alive2_sha256"),
+            "sysroots": data.get("sysroots") or {},      # C-20
         }
     return {
         "status": STATUS_VERIFIED,
@@ -319,6 +320,7 @@ def audit_distribution_manifest(root: Path = ROOT) -> dict[str, Any]:
         "manifest_version": mver,
         "system_tools": data.get("system_tools") or {},
         "alive2_sha256": data.get("alive2_sha256"),
+        "sysroots": data.get("sysroots") or {},          # C-20
     }
 
 
@@ -392,8 +394,13 @@ def evaluate_toolchain_contract(
                 identity = "NO_MANIFEST_ENTRY"
             else:
                 identity = "MATCH" if actual_sha == expected_sha else "MISMATCH"
+            if mode == MODE_EXACT and identity == "MATCH" and manifest["status"] != STATUS_VERIFIED:
+                # C-20: a manifest for another version (or corrupt/missing) pins nothing for this build
+                identity = "MANIFEST_NOT_VALID"
             if mode == MODE_EXACT and identity != "MATCH":
-                why = f"TOOLCHAIN_DRIFT:SHA256_MISMATCH:{logical_name}" if identity == "MISMATCH" else f"TOOLCHAIN_DRIFT:NO_MANIFEST_ENTRY:{logical_name}"
+                why = (f"TOOLCHAIN_DRIFT:SHA256_MISMATCH:{logical_name}" if identity == "MISMATCH" else
+                       f"TOOLCHAIN_DRIFT:NO_MANIFEST_ENTRY:{logical_name}" if identity == "NO_MANIFEST_ENTRY" else
+                       f"TOOLCHAIN_DRIFT:MANIFEST_NOT_VALID:{manifest['code']}:{logical_name}")
                 rejected.append({"path": str(resolved), "sha256": actual_sha, "reason": why,
                                  "manifest_expected_sha256": expected_sha, "banner": banner})
                 continue
@@ -461,8 +468,19 @@ def evaluate_toolchain_contract(
         if sysroot is None:
             return {"status": "ABSTAIN", "domain": STATUS_MISSING, "reason": f"ENV_MISSING:SYSROOT_MISSING:{triple}",
                     "tools": cap["tools"]}
+        pin = (manifest.get("sysroots") or {}).get(triple) or {}          # C-20
+        sysroot_identity = ("NO_MANIFEST_ENTRY" if not pin.get("libm_a_sha256") else
+                            "MATCH" if pin["libm_a_sha256"] == sysroot["libm_a_sha256"] else "MISMATCH")
+        if mode == MODE_EXACT and sysroot_identity != "MATCH":
+            return {"status": "HOLD", "domain": STATUS_DRIFT, "tools": cap["tools"],
+                    "reason": f"TOOLCHAIN_DRIFT:SYSROOT_{sysroot_identity}:{triple}",
+                    "sysroot": {"actual": sysroot["libm_a_sha256"], "pinned": pin.get("libm_a_sha256")}}
         return {"status": "READY", "domain": STATUS_VERIFIED, "reason": "OK", "tools": ["clang", *cap["tools"]],
                 "fitness_not_tested": [], "provenance": {
+                    "sysroot_identity": sysroot_identity, "sysroot_pinned_sha256": pin.get("libm_a_sha256"),
+                    "cross_gcc_identity": probes[f"cross_gcc:{triple}"].identity,
+                    "qemu_identity": probes[f"qemu:{triple}"].identity,
+                    "qemu_path": probes[f"qemu:{triple}"].resolved_path,
                     "sysroot_libm_a_sha256": sysroot["libm_a_sha256"], "sysroot_libm_a_members": sysroot["libm_a_members"],
                     "cross_gcc": {"sha256": probes[f"cross_gcc:{triple}"].sha256, "banner": probes[f"cross_gcc:{triple}"].version_banner},
                     "qemu": {"sha256": probes[f"qemu:{triple}"].sha256, "banner": probes[f"qemu:{triple}"].version_banner},

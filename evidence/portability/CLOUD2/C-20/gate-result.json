@@ -1,0 +1,21 @@
+{
+ "gate": "C-20 reproducibility",
+ "verdict": "PASS_SCOPED",
+ "DISTRIBUTION.json": {"added": ["system_tools: aarch64-linux-gnu-gcc (gcc-13-aarch64-linux-gnu 13.3.0-6ubuntu2~24.04.2cross1), riscv64-linux-gnu-gcc (same version), qemu-aarch64 and qemu-riscv64 (qemu-user 1:8.2.2+ds-0ubuntu1.20); sha256 of the resolved files",
+                       "sysroots: aarch64 (libc6-dev-arm64-cross 2.39-0ubuntu8cross1, libm.a = libm-2.39.a + libmvec.a) and riscv64 (libc6-dev-riscv64-cross), libm_a_sha256",
+                       "verification_python_deps: cvc5 1.5.0, ml_dtypes 0.7.0, mpmath 1.4.1, numpy 2.5.3, z3-solver 5.5.0.0 with PyPI wheel sha256; every file of each wheel's RECORD matched the installed files (z3 binary at its installed path)"],
+                      "unchanged": "every pre-existing field (checked byte-for-byte on the parsed values); file diff is insertions only",
+                      "finding": "the committed manifest is version 2.4.0 while the code is 2.5.0 (pre-existing). Not bumped: its other pins (clang-22 at /usr/lib/llvm-22, alive2, baseline) were made for 2.4.0 and are not re-derived here"},
+ "defects_fixed": {"1 qemu identity": "the non-libm cross path ran shutil.which('qemu-…'); now only the contracted qemu (resolved path + sha in the report); an unfit contracted qemu -> ABSTAIN TOOLCHAIN_DRIFT, never PATH",
+                   "2 research composite": "build_certified_transformer_block returned PROVEN_BOUNDED with RESEARCH layers; now UNVERIFIED (RESEARCH_MODE_LAYERS)",
+                   "3 research labels": "cross reports in RESEARCH carried PROVEN_DERIVATION; now RESEARCH_UNCERTIFIED, certifying=false",
+                   "4 sysroot in EXACT": "EXACT now requires the sysroot libm digest to MATCH its pin (HOLD otherwise); COMPAT records sysroot/cross-gcc/qemu identity in provenance",
+                   "5 (found after prereg) invalid manifest in EXACT": "EXACT accepted tools whose digests matched a manifest for another version; now MANIFEST_NOT_VALID -> HOLD. Existing reasons (SHA256_MISMATCH, NO_MANIFEST_ENTRY) are kept where they apply"},
+ "consequence": "with the committed manifest (2.4.0) EXACT_REPRODUCTION HOLDs every tool on every host until a 2.5.0 manifest is produced by the owner; COMPAT unchanged",
+ "tests": "13 new (host-independent: temporary manifest pinned to this host; altered cross-gcc / qemu / sysroot / missing entry / wrong version -> EXACT HOLD, COMPAT READY with MISMATCH recorded; RESEARCH composite with a forced PROVEN derivation -> UNVERIFIED, control in COMPAT -> PROVEN_BOUNDED; cross report labels)",
+ "mutation_checks": "5/5 caught",
+ "full_suite": {"PASS": 953, "FAIL": 124, "ERROR": 16, "SKIP": 4, "transitions_vs_C-19": "13 NEW, 0 changed"},
+ "status_changes": {"EXACT_REPRODUCTION semantics": "PLAUSIBLE_UNVERIFIED (qemu/sysroot/manifest-version unbound) -> VERIFIED_DERIVED (tests + mutants)",
+                    "RESEARCH never certifies": "CONTRADICTED (composite) -> VERIFIED_DERIVED for kernel, composite and cross report"},
+ "open": ["a DISTRIBUTION.json for 2.5.0 (owner decision; affects every EXACT result)", "host libm is not pinned (host-dependent by design; characterizations are keyed by it, ENV-INCIDENT-01)"]
+}
