@@ -257,6 +257,8 @@ def build_verified_fused_norm_avx512(
     src.write_text(emit_fused_norm_mlir(norm_kind=norm_kind, dtype=dtype), encoding="utf-8")
     run([
         "mlir-opt-22", src, "--canonicalize", "--cse",
+        # M-01: glibc has no rsqrt/rsqrtf; expand math.rsqrt into 1/sqrt before the libm conversion
+        "--math-expand-ops=ops=rsqrt",
         "--convert-math-to-libm", "--convert-vector-to-scf", "--convert-scf-to-cf",
         "--convert-vector-to-llvm", "--convert-arith-to-llvm",
         "--finalize-memref-to-llvm", "--convert-func-to-llvm",

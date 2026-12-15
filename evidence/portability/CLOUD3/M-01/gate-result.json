@@ -1,0 +1,14 @@
+{
+ "gate": "M-01 causal checks M of OWNER-NATIVE-02",
+ "verdict": "PARTIAL",
+ "alt_env_results (NATIVE_EXECUTION_NON_TIGERLAKE, alt-env-m-tests-junit.xml)": {
+   "VPTERNLOG native execution, sizes 0,1,7,8,17,257 + truth table": "PASS at Phase III HEAD (already passing before M-01; no change needed)",
+   "Vector MBA (tests/test_vector_p6_v024::test_verified_vector_mba_and_tail_sizes)": "PASS (no change needed)",
+   "Safetensors LLM end-to-end": "FAILED before the fix: OSError undefined symbol rsqrt (fused_norm lowered math.rsqrt to a libm call glibc does not have); PASS after M-01"},
+ "defect": "fused_rmsnorm_f64 and fused_layernorm_f64 kernels had an unresolvable rsqrt (scan of all 30 C-18 kernels: only these two). Fix: --math-expand-ops=ops=rsqrt before --convert-math-to-libm. After: 30/30 kernels without unresolvable symbols",
+ "not_tested": "tests/test_v048_fused_rmsnorm_layernorm CLI test spawns a subprocess where the alternate gate does not apply -> Tiger Lake HOLD here; NOT_TESTED",
+ "owner_mapping": "which of the owner's six M checks failed for which reason needs the owner's logs (auditor); VERSION_MISMATCH (C-24-A) may also stop them on the owner machine",
+ "process_disclosure": "the M-01 preregistration file was written in the same step as the one-line fix and committed with it, not before",
+ "mutation": "expansion removed -> 2 failed, 2 passed in 0.03s",
+ "full_suite": "../SUITE-v3a"
+}

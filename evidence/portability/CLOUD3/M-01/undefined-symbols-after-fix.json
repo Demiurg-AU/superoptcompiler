@@ -1,0 +1,211 @@
+{
+ "batched_mha.so": {
+  "undefined": [
+   "_ITM_deregisterTMCloneTable",
+   "_ITM_registerTMCloneTable",
+   "__cxa_finalize@GLIBC_2.2.5",
+   "__gmon_start__",
+   "exp@GLIBC_2.29"
+  ],
+  "unresolvable": []
+ },
+ "batched_mha_bf16.so": {
+  "undefined": [
+   "_ITM_deregisterTMCloneTable",
+   "_ITM_registerTMCloneTable",
+   "__cxa_finalize@GLIBC_2.2.5",
+   "__gmon_start__",
+   "expf@GLIBC_2.27"
+  ],
+  "unresolvable": []
+ },
+ "bf16_gemm.so": {
+  "undefined": [],
+  "unresolvable": []
+ },
+ "conv2d.so": {
+  "undefined": [],
+  "unresolvable": []
+ },
+ "fp8_e4m3_gemm.so": {
+  "undefined": [
+   "_ITM_deregisterTMCloneTable",
+   "_ITM_registerTMCloneTable",
+   "__cxa_finalize@GLIBC_2.2.5",
+   "__gmon_start__"
+  ],
+  "unresolvable": []
+ },
+ "fp8_e5m2_gemm.so": {
+  "undefined": [
+   "_ITM_deregisterTMCloneTable",
+   "_ITM_registerTMCloneTable",
+   "__cxa_finalize@GLIBC_2.2.5",
+   "__gmon_start__"
+  ],
+  "unresolvable": []
+ },
+ "fused_attn.so": {
+  "undefined": [
+   "_ITM_deregisterTMCloneTable",
+   "_ITM_registerTMCloneTable",
+   "__cxa_finalize@GLIBC_2.2.5",
+   "__gmon_start__",
+   "exp@GLIBC_2.29"
+  ],
+  "unresolvable": []
+ },
+ "fused_conv.so": {
+  "undefined": [],
+  "unresolvable": []
+ },
+ "fused_geglu_f64.so": {
+  "undefined": [
+   "_ITM_deregisterTMCloneTable",
+   "_ITM_registerTMCloneTable",
+   "__cxa_finalize@GLIBC_2.2.5",
+   "__gmon_start__",
+   "tanh@GLIBC_2.2.5"
+  ],
+  "unresolvable": []
+ },
+ "fused_layernorm_f64.so": {
+  "undefined": [
+   "_ITM_deregisterTMCloneTable",
+   "_ITM_registerTMCloneTable",
+   "__cxa_finalize@GLIBC_2.2.5",
+   "__gmon_start__"
+  ],
+  "unresolvable": []
+ },
+ "fused_rmsnorm_f64.so": {
+  "undefined": [
+   "_ITM_deregisterTMCloneTable",
+   "_ITM_registerTMCloneTable",
+   "__cxa_finalize@GLIBC_2.2.5",
+   "__gmon_start__"
+  ],
+  "unresolvable": []
+ },
+ "fused_swiglu_f64.so": {
+  "undefined": [
+   "_ITM_deregisterTMCloneTable",
+   "_ITM_registerTMCloneTable",
+   "__cxa_finalize@GLIBC_2.2.5",
+   "__gmon_start__",
+   "exp@GLIBC_2.29"
+  ],
+  "unresolvable": []
+ },
+ "gemm.so": {
+  "undefined": [],
+  "unresolvable": []
+ },
+ "gemm_cb.so": {
+  "undefined": [],
+  "unresolvable": []
+ },
+ "gemm_f32.so": {
+  "undefined": [],
+  "unresolvable": []
+ },
+ "gemm_f64.so": {
+  "undefined": [],
+  "unresolvable": []
+ },
+ "gemm_gen.so": {
+  "undefined": [],
+  "unresolvable": []
+ },
+ "gemm_packed.so": {
+  "undefined": [],
+  "unresolvable": []
+ },
+ "gemm_packed8x16.so": {
+  "undefined": [],
+  "unresolvable": []
+ },
+ "hadamard_fwht_f64.so": {
+  "undefined": [
+   "_ITM_deregisterTMCloneTable",
+   "_ITM_registerTMCloneTable",
+   "__cxa_finalize@GLIBC_2.2.5",
+   "__gmon_start__"
+  ],
+  "unresolvable": []
+ },
+ "mla_attn.so": {
+  "undefined": [
+   "_ITM_deregisterTMCloneTable",
+   "_ITM_registerTMCloneTable",
+   "__cxa_finalize@GLIBC_2.2.5",
+   "__gmon_start__",
+   "exp@GLIBC_2.29"
+  ],
+  "unresolvable": []
+ },
+ "mxfp4_gemm_f32.so": {
+  "undefined": [
+   "_ITM_deregisterTMCloneTable",
+   "_ITM_registerTMCloneTable",
+   "__cxa_finalize@GLIBC_2.2.5",
+   "__gmon_start__"
+  ],
+  "unresolvable": []
+ },
+ "online_flash_gqa_f64.so": {
+  "undefined": [
+   "_ITM_deregisterTMCloneTable",
+   "_ITM_registerTMCloneTable",
+   "__cxa_finalize@GLIBC_2.2.5",
+   "__gmon_start__",
+   "exp@GLIBC_2.29"
+  ],
+  "unresolvable": []
+ },
+ "paged_kv.so": {
+  "undefined": [
+   "_ITM_deregisterTMCloneTable",
+   "_ITM_registerTMCloneTable",
+   "__cxa_finalize@GLIBC_2.2.5",
+   "__gmon_start__",
+   "exp@GLIBC_2.29"
+  ],
+  "unresolvable": []
+ },
+ "pool2d_avg.so": {
+  "undefined": [],
+  "unresolvable": []
+ },
+ "pool2d_max.so": {
+  "undefined": [],
+  "unresolvable": []
+ },
+ "rope_4d_f64.so": {
+  "undefined": [
+   "_ITM_deregisterTMCloneTable",
+   "_ITM_registerTMCloneTable",
+   "__cxa_finalize@GLIBC_2.2.5",
+   "__gmon_start__"
+  ],
+  "unresolvable": []
+ },
+ "transpose.so": {
+  "undefined": [],
+  "unresolvable": []
+ },
+ "tree_attn.so": {
+  "undefined": [
+   "_ITM_deregisterTMCloneTable",
+   "_ITM_registerTMCloneTable",
+   "__cxa_finalize@GLIBC_2.2.5",
+   "__gmon_start__",
+   "exp@GLIBC_2.29"
+  ],
+  "unresolvable": []
+ },
+ "vnni_int8.so": {
+  "undefined": [],
+  "unresolvable": []
+ }
+}

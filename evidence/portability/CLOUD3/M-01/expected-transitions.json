@@ -1,0 +1,10 @@
+{
+ "task": "M-01: the six failed causal checks M of OWNER-NATIVE-02 (Safetensors LLM, Vector MBA, 4 x VPTERNLOG) — what is fixed already, what is not",
+ "preregistered_before": "M-01 code change",
+ "method": "the tests behind the six checks run on this host in an alternate environment: LLVM 22 shim on PATH and, in the test process only, the Tiger Lake gate replaced by the Tiger Lake flag set minus avx512_vp2intersect (absent here; plugin /tmp/plug/nontigerlake.py copied into evidence). Evidence class NATIVE_EXECUTION_NON_TIGERLAKE. The owner's machine logs are not available to the cloud: the mapping of each M check to the owner's failure stays the auditor's",
+ "pre_findings_disclosed": "before this file: tests/test_vpternlog_v026 native execution (6 sizes), truth table and tests/test_vector_p6_v024::test_verified_vector_mba_and_tail_sizes PASS in that environment at Phase III HEAD; tests/test_v210_safetensors_llm_inference FAILS with OSError undefined symbol rsqrt: frontend/fused_norm_avx512 lowers math.rsqrt with --convert-math-to-libm, glibc has no rsqrt. A scan of all 30 C-18 kernels finds the unresolved rsqrt only in fused_rmsnorm_f64 and fused_layernorm_f64",
+ "fix": "expand math.rsqrt into 1/sqrt (mlir-opt --math-expand-ops=ops=rsqrt) before --convert-math-to-libm in fused_norm; the norm proof (division safety: denominator > 0) is unaffected; no symbol is provided by a shim library",
+ "tests": ["no built kernel of the 30 generators has an undefined symbol outside libc/libm/loader (static, LLVM 22)", "fused rmsnorm/layernorm load and match a float64 reference within the existing test tolerance (alternate environment)", "safetensors end-to-end test passes in the alternate environment"],
+ "negative_control": "without the expansion the scan reports rsqrt",
+ "not_claimed": "OWNER-NATIVE-02 results are not re-judged; Tiger Lake execution remains the owner's"
+}
