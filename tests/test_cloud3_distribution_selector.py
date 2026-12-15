@@ -14,6 +14,14 @@ from runtime.toolchain_contract import audit_distribution_manifest, manifest_pat
 ROOT = Path(__file__).resolve().parents[1]
 
 
+
+@pytest.fixture(autouse=True)
+def _hermetic_manifest_selection(monkeypatch):
+    """C-29: these tests build their own manifest scenarios; an operator-level SUPEROPT_DISTRIBUTION_MANIFEST
+    (OWNER-NATIVE-04 sets one for the machine's own pins) must not override them. Tests of the override set it
+    themselves."""
+    monkeypatch.delenv("SUPEROPT_DISTRIBUTION_MANIFEST", raising=False)
+
 def _write(root: Path, name: str, version: str, tools=None):
     d = {"version": version, "system_tools": tools if tools is not None else {}}
     (root / name).write_text(json.dumps(d))
@@ -56,15 +64,16 @@ def test_versioned_file_with_a_wrong_version_still_fails(tmp_path):
 
 
 def test_override_must_exist_and_carry_the_version(tmp_path, monkeypatch):
+    # C-29: the override applies to this installation (ROOT) only, so it is exercised on ROOT
     monkeypatch.setenv("SUPEROPT_DISTRIBUTION_MANIFEST", str(tmp_path / "missing.json"))
     with pytest.raises(RuntimeError, match="DISTRIBUTION_MANIFEST_OVERRIDE_MISSING"):
-        provenance(tmp_path)
+        provenance(B.ROOT)
     _write(tmp_path, "owner.json", "2.4.0")
     monkeypatch.setenv("SUPEROPT_DISTRIBUTION_MANIFEST", str(tmp_path / "owner.json"))
     with pytest.raises(RuntimeError, match="DISTRIBUTION_VERSION_MISMATCH"):
-        provenance(tmp_path)
+        provenance(B.ROOT)
     _write(tmp_path, "owner.json", VERSION)
-    assert distribution_manifest_path(tmp_path) == tmp_path / "owner.json" == manifest_path_for(tmp_path)
+    assert distribution_manifest_path(B.ROOT) == tmp_path / "owner.json" == manifest_path_for(B.ROOT)
 
 
 def test_inventory_and_digest_checks_unchanged(tmp_path):
@@ -95,3 +104,16 @@ def test_repository_manifests():
     m = json.loads((ROOT / f"DISTRIBUTION-{VERSION}.json").read_text())
     assert m["release_status"] == "PREPARED_NOT_RELEASED" and set(m["system_tools"]) == SYSTEM_TOOLS
     assert provenance(ROOT)["version"] == VERSION
+
+
+def test_override_applies_to_this_installation_only(tmp_path, monkeypatch):
+    """C-29: SUPEROPT_DISTRIBUTION_MANIFEST names the manifest of THIS installation (ROOT); another tree keeps its own."""
+    o = tmp_path / "owner.json"
+    o.write_text((ROOT / "DISTRIBUTION-2.5.0.json").read_text())
+    other = tmp_path / "other"
+    other.mkdir()
+    (other / "DISTRIBUTION.json").write_text("{}")
+    monkeypatch.setenv("SUPEROPT_DISTRIBUTION_MANIFEST", str(o))
+    assert distribution_manifest_path(ROOT) == o
+    assert distribution_manifest_path(B.ROOT) == o
+    assert distribution_manifest_path(other) == other / "DISTRIBUTION.json"

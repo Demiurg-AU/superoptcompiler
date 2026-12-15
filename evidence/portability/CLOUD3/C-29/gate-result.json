@@ -1,0 +1,34 @@
+{
+ "task": "C-29 OWNER-NATIVE-04 (prepared; the owner run itself is NOT_TESTED)",
+ "frozen_list": {
+  "file": "evidence/portability/CLOUD3/ACCEPT/expected-new-test-ids.v4.json",
+  "count": 761,
+  "PASS": 757,
+  "ENV_DEPENDENT": 4,
+  "renamed": 2,
+  "base": "8e463b9"
+ },
+ "procedure": [
+  "evidence/portability/CLOUD3/ACCEPT/OWNER-NATIVE-04.md",
+  "scripts/portability/owner_native_04.sh",
+  "scripts/portability/on04_characterize.py (resumable, receipts, coverage, archive)"
+ ],
+ "old_lists": "v1/v2/v3 files, ON-01/02/03 scripts and criteria unchanged; the v3 guard is NOT disabled: it runs against the test ids of its own checkpoint fca57ee in a temporary worktree (strict, unchanged body)",
+ "guard_changes": [
+  "tests/test_int_accept.py: v3 bound to checkpoint fca57ee; this checkout checked against v4 (same strict rules: every frozen id present, no test added or removed after freezing)",
+  "owner_native_check.py --frozen (default stays v3 for ON-03); with --frozen the CLOUD2/CLOUD3 SHA256SUMS are integrity-checked too",
+  "CI x86 checkout fetch-depth 0 (the v3 worktree needs fca57ee)"
+ ],
+ "hermeticity_fix": {
+  "why": "Step A exports SUPEROPT_DISTRIBUTION_MANIFEST for the whole owner pytest run; in a full alt-env run with the override 22 tests that build their own manifest scenarios failed only because of it (would have been false owner FAILs)",
+  "fix": [
+   "runtime/build_info.distribution_manifest_path: the override applies to this installation's ROOT only (another tree passed as root keeps its own manifest); test_override_applies_to_this_installation_only; the C-24-A override test now exercises ROOT",
+   "autouse delenv fixture in test_cloud3_distribution_250/_selector and test_cloud_toolchain_tamper; test_a12_context_hash removes the override inside its fixture installation"
+  ],
+  "verified": "the 6 affected modules give identical results with and without the override (1 failed = stage04 alive2 ENV both ways)"
+ },
+ "prerequisites_made_visible": "ethos and llvm-mc-22 are provisioned by Step A2; missing -> FAIL, never skip",
+ "mutants": "4/4 caught (mutation-checks.json): dropped frozen id, test added after freeze, v3 bound to the wrong checkout, ON-04 without v4",
+ "deviation": "no separate C-29 expected-transitions file was committed before the code; the order's criteria were used directly",
+ "status": "PREPARED — not executed on the owner machine"
+}

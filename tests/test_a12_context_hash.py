@@ -45,6 +45,11 @@ class ContextHash(unittest.TestCase):
                   patch.dict(os.environ,{'ALIVE':str(self.root/self.assets['alive2_sha256']),
                                          'PATH':str(self.toolroot)})):
             p.start(); self.addCleanup(p.stop)
+        # C-29: the fixture tree is the installation here; an operator-level manifest override (OWNER-NATIVE-04)
+        # must not replace the fixture's own DISTRIBUTION.json
+        saved = os.environ.pop('SUPEROPT_DISTRIBUTION_MANIFEST', None)
+        if saved is not None:
+            self.addCleanup(os.environ.__setitem__, 'SUPEROPT_DISTRIBUTION_MANIFEST', saved)
 
     def write(self, name, data):
         p = self.root/name

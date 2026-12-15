@@ -20,6 +20,14 @@ SHA = re.compile(r"[0-9a-f]{64}")
 DIST240_SHA = "2ce907e6f01bfc573cbe9a4a7341dfa28c06cf2104d8e7fec6e95807be55eb76"
 
 
+
+@pytest.fixture(autouse=True)
+def _hermetic_manifest_selection(monkeypatch):
+    """C-29: these tests build their own manifest scenarios; an operator-level SUPEROPT_DISTRIBUTION_MANIFEST
+    (OWNER-NATIVE-04 sets one for the machine's own pins) must not override them. Tests of the override set it
+    themselves."""
+    monkeypatch.delenv("SUPEROPT_DISTRIBUTION_MANIFEST", raising=False)
+
 def test_240_manifest_unchanged_and_250_is_not_a_release():
     assert hashlib.sha256((ROOT / "DISTRIBUTION.json").read_bytes()).hexdigest() == DIST240_SHA
     assert json.loads((ROOT / "DISTRIBUTION.json").read_text())["version"] == "2.4.0"

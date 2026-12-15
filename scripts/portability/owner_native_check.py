@@ -213,7 +213,17 @@ def main() -> int:
     ap.add_argument("--out-name", default="PORT-01-native-owner")
     ap.add_argument("--skip-base-run", action="store_true",
                     help="only if the base commit cannot be checked out; REGRESSION is then NOT_TESTED")
+    ap.add_argument("--frozen", default=None,
+                    help="OWNER-NATIVE-04+: frozen list of this run (default: the v3 list of OWNER-NATIVE-03, unchanged)")
     a = ap.parse_args()
+    global FROZEN, STAGES
+    if a.frozen:
+        fz = (ROOT / a.frozen).resolve()
+        if EV.resolve() not in fz.parents or not fz.is_file():
+            ap.error("--frozen must name a committed list under evidence/portability")
+        FROZEN = fz
+        # the later stages' evidence is integrity-checked too (OWNER-NATIVE-04: CLOUD2, CLOUD3)
+        STAGES = STAGES + tuple(sorted(str(d.parent.relative_to(EV)) for d in EV.glob("CLOUD[23]/*/SHA256SUMS")))
     if not _NAME.match(a.out_name):                                    # AUD-011
         ap.error("--out-name must be a plain directory name ([A-Za-z0-9._-], no '/', no '..')")
     stamp = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%dT%H%M%SZ")

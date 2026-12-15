@@ -19,6 +19,14 @@ QEMU_A64 = shutil.which("qemu-aarch64")
 GCC_A64 = shutil.which("aarch64-linux-gnu-gcc")
 
 
+
+@pytest.fixture(autouse=True)
+def _hermetic_manifest_selection(monkeypatch):
+    """C-29: these tests build their own manifest scenarios; an operator-level SUPEROPT_DISTRIBUTION_MANIFEST
+    (OWNER-NATIVE-04 sets one for the machine's own pins) must not override them. Tests of the override set it
+    themselves."""
+    monkeypatch.delenv("SUPEROPT_DISTRIBUTION_MANIFEST", raising=False)
+
 def _spec(op="fma", shape=(64,)):
     return ComputeKernelSpec(name=f"c09_{op}", op=op, dtype="float32", shape=shape, contract=C)
 

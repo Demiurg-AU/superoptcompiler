@@ -10,7 +10,11 @@ from scripts.portability import owner_native_check as onc  # noqa: E402
 from scripts.portability.owner_gate import evaluate  # noqa: E402
 
 # C-13: this branch is checked against the v3 list (OWNER-NATIVE-03); v2 stays for 1823105 (unchanged)
-FROZEN = ROOT / "evidence/portability/CLOUD/ACCEPT/expected-new-test-ids.v3.json"
+# C-29: each frozen list is bound to its checkpoint. The list of THIS checkout is v4 (OWNER-NATIVE-04, Phase III);
+# v3 is still checked, against the test ids of its own checkpoint fca57ee (collected in a temporary worktree).
+FROZEN_V3 = ROOT / "evidence/portability/CLOUD/ACCEPT/expected-new-test-ids.v3.json"
+CHECKPOINT_V3 = "fca57ee0bf8942d36c98fdc2ec590b87cbbc1203"
+FROZEN = ROOT / "evidence/portability/CLOUD3/ACCEPT/expected-new-test-ids.v4.json"
 BASE_IDS = ROOT / "evidence/portability/INT-port02e/ACCEPT/test-ids-at-base-8e463b9.txt"
 
 
@@ -31,6 +35,46 @@ def test_expected_status_rules():
     assert unproven_passes["PREREGISTRATION"]["status"] == "FAIL"     # an unregistered change, either way
     old_rule = evaluate(_rep({"t.a::p": "PASS", "t.b::f": "FAIL", "t.c::e": "PASS"}), ids)
     assert old_rule["PREREGISTRATION"]["status"] == "FAIL"           # without the map every new test must PASS
+
+
+def _collected(cwd) -> set:
+    out = subprocess.run([sys.executable, "-m", "pytest", "--collect-only", "-q", "-p", "no:cacheprovider"],
+                         cwd=cwd, capture_output=True, text=True).stdout
+    here = set()
+    for line in out.splitlines():
+        if "::" in line:
+            parts = line.strip().split("::")
+            mod = parts[0][:-3].replace("/", ".")
+            here.add((mod + "." + ".".join(parts[1:-1]) if len(parts) > 2 else mod) + "::" + parts[-1])
+    return here
+
+
+def _check_list(frozen_path, here):
+    d = json.loads(frozen_path.read_text())
+    assert d["count"] == len(d["ids"]) == len(set(d["ids"])) == len(d["expected"])
+    assert set(d["expected"]) == set(d["ids"])
+    assert all(v == "PASS" or v.startswith(("FAIL:", "ENV_DEPENDENT")) for v in d["expected"].values())
+    base = {x.strip() for x in BASE_IDS.read_text().splitlines() if x.strip()}
+    assert set(d["ids"]) <= here, ("frozen new id missing", sorted(set(d["ids"]) - here)[:5])
+    renamed = len(d.get("renamed", []))
+    assert len(here - set(d["ids"])) + renamed == len(base), ("a test was added or removed after freezing",
+                                                              sorted(here - base - set(d["ids"]))[:5])
+
+
+def test_frozen_v3_list_is_consistent_with_its_checkpoint(tmp_path):
+    """C-29: OWNER-NATIVE-03's list, unchanged, against the tests of its own checkpoint (not of this checkout)."""
+    wt = tmp_path / "wt-v3"
+    sha = subprocess.run(["git", "rev-parse", "--verify", CHECKPOINT_V3 + "^{commit}"], cwd=ROOT,
+                         capture_output=True, text=True)
+    assert sha.returncode == 0, "checkpoint fca57ee not in this clone (CI must fetch full history)"
+    r = subprocess.run(["git", "worktree", "add", "--detach", str(wt), sha.stdout.strip()], cwd=ROOT,
+                       capture_output=True, text=True)
+    assert r.returncode == 0, r.stderr
+    try:
+        assert (wt / FROZEN_V3.relative_to(ROOT)).read_bytes() == FROZEN_V3.read_bytes()   # list unchanged since
+        _check_list(FROZEN_V3, _collected(wt))
+    finally:
+        subprocess.run(["git", "worktree", "remove", "--force", str(wt)], cwd=ROOT, capture_output=True)
 
 
 def test_frozen_list_is_consistent_with_this_checkout():
@@ -57,7 +101,10 @@ def test_frozen_list_is_consistent_with_this_checkout():
 
 
 def test_owner_check_uses_the_new_list_and_verifies_integration_evidence():
-    assert onc.FROZEN == FROZEN
+    # C-29: OWNER-NATIVE-03 keeps its default list (v3); OWNER-NATIVE-04 passes the v4 list explicitly
+    assert onc.FROZEN == FROZEN_V3
+    assert "--frozen evidence/portability/CLOUD3/ACCEPT/expected-new-test-ids.v4.json" in \
+        (ROOT / "scripts/portability/owner_native_04.sh").read_text()
     res = onc.verify_committed()
     ints = {k: v for k, v in res.items() if k.startswith("INT-port02e/")}
     assert len(ints) == 7 and all(ints.values()), ints

@@ -23,12 +23,15 @@ def digest(path):
 def distribution_manifest_path(root=ROOT):
     """C-24-A: the ONE selector of the distribution manifest, for every runtime consumer.
 
-    SUPEROPT_DISTRIBUTION_MANIFEST (explicit path, must exist) > DISTRIBUTION-<VERSION>.json > DISTRIBUTION.json.
+    SUPEROPT_DISTRIBUTION_MANIFEST (explicit path, must exist; applies to this installation's ROOT only)
+    > DISTRIBUTION-<VERSION>.json > DISTRIBUTION.json.
     Selecting a file never relaxes a check: its version must still equal VERSION (provenance()) and every digest
     and path is still verified by the consumers."""
     import os
     override = os.environ.get("SUPEROPT_DISTRIBUTION_MANIFEST")
-    if override:
+    # C-29: the override names the manifest of THIS installation (ROOT); a different distribution tree passed as
+    # root (another installation, a test fixture) keeps its own manifest
+    if override and Path(root).resolve() == ROOT.resolve():
         p = Path(override)
         if not p.is_file():
             raise RuntimeError("DISTRIBUTION_MANIFEST_OVERRIDE_MISSING:" + override)

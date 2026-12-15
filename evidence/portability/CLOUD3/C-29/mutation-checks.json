@@ -1,0 +1,22 @@
+[
+ {
+  "mutant": "M1 a frozen id dropped from v4",
+  "result": "1 failed, 3 passed in 2.83s",
+  "caught": true
+ },
+ {
+  "mutant": "M2 a test added after the freeze (real addition must not hide)",
+  "result": "1 failed, 3 passed in 2.81s",
+  "caught": true
+ },
+ {
+  "mutant": "M3 v3 checked against this checkout instead of its checkpoint",
+  "result": "1 failed, 3 passed in 3.36s",
+  "caught": true
+ },
+ {
+  "mutant": "M4 ON-04 script without the v4 list",
+  "result": "1 failed, 3 passed in 3.29s",
+  "caught": true
+ }
+]
