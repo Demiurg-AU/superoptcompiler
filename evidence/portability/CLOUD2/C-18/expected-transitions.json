@@ -1,0 +1,22 @@
+{
+ "task": "C-18 LLVM/MLIR 22 in an isolated cloud environment: static machine-code check of the 30 frontend contracts",
+ "preregistered_before": "C-18 commit of code and evidence",
+ "disclosure": "NOT a clean preregistration. Exploratory runs of scripts/portability/llvm22_frontend_check.py were made BEFORE this file (output /tmp/llvm22chk, summary 22 CONSISTENT / 5 OBSERVED:ZMM / rope+hadamard NOT_VECTORIZED / mxfp4 XMM_PACKED 1 of 8). Three classifier bugs were fixed during those runs (objdump field index; data-movement-only category; arith.constant excluded from IR vector ops). Those runs are evidence of method development, not of the result; the committed result is a fresh run after this file",
+ "environment": {
+  "source": "apt.llvm.org, deb http://apt.llvm.org/noble/ llvm-toolchain-noble-22 main (free); signing key sha256 recorded",
+  "isolation": "installed tree moved to /opt/llvm-22; /usr/bin/*-22 links removed; tools reachable only through /opt/llvm22-shim (LLVM22_BIN). Default PATH keeps clang 18 / llc 18; mlir-opt stays ENV_MISSING for the regular suite",
+  "side_effect": "the install upgraded glibc 8.12 -> 8.13 (ENV-INCIDENT-01, C-17); C-18 results are static and do not depend on libm"},
+ "contract": {
+  "provenance": "sha256, --version and dpkg package version of clang-22, llc-22, opt-22, mlir-opt-22, mlir-translate-22, llvm-objdump-22",
+  "build": "every generator in frontend_contracts.TABLE is built with its own builder; require_cpu is replaced by a no-op inside the script process only (build, no execution)",
+  "classification": "llvm-objdump-22 -d; machine_vector in {ZMM_VECTOR_ARITH, YMM_VECTOR_ARITH, XMM_PACKED_ARITH, VECTOR_DATA_MOVEMENT_ONLY, SCALAR_ONLY}; IR vector arithmetic (excluding arith.constant) recorded separately",
+  "verdicts": "CONSISTENT (contract claims vector, machine code has vector arithmetic or the op is data movement only); CONTRADICTED (contract claims vector, machine code has none); NOT_VECTORIZED (no vector in IR nor machine code); VECTORIZED_BY_LLVM (no IR vector, machine vector arithmetic); OBSERVED (optional guarded contracts)",
+  "separation": "source-IR properties and machine-code properties are separate fields; no machine-code claim is derived from IR",
+  "focus": "rope_4d_f64, hadamard_fwht_f64, mxfp4_gemm_f32 reported individually with instruction counts"},
+ "available_tests": "regular full suite in an alternate environment with /opt/llvm22-shim prepended to PATH (frontend tests that were ENV_MISSING become runnable); compared with the C-17 snapshot. Kernels are executed on this host only where the repository's own CPU gate admits it (host has AVX-512F/BW/DQ/VNNI/BF16/FP16)",
+ "falsification": "any MANDATORY contract that claims vectorization but CONTRADICTED -> C-18 FAIL for that contract (reported, not hidden)",
+ "negative_controls": ["classifier on a scalar-only listing -> SCALAR_ONLY", "classifier on a vmovaps-only zmm listing -> VECTOR_DATA_MOVEMENT_ONLY", "IR containing only arith.constant vector -> no IR vector arithmetic", "contract claiming vector + scalar machine code -> CONTRADICTED"],
+ "mutants": {"M1": "data-movement category removed", "M2": "arith.constant counted as vector arithmetic", "M3": "CONTRADICTED mapped to CONSISTENT", "M4": "objdump field index off by one"},
+ "new_tests": ["tests.test_cloud2_llvm22_static::"],
+ "does_not_claim": ["runtime performance", "numeric correctness of LLVM-22 builds", "that LLVM 18 and 22 produce the same code"]
+}
