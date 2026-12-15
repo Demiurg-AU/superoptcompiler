@@ -1,0 +1,17 @@
+{
+ "task": "C-20 reproducibility: pin cross-GCC, QEMU and sysroots in DISTRIBUTION.json; sysroot/libm/dependency provenance; EXACT_REPRODUCTION / VERIFIED_COMPATIBILITY / RESEARCH semantics",
+ "preregistered_before": "C-20 code",
+ "pre_findings_disclosed": "found by reading the code before this file: (1) cross_platform.cross_compile_and_verify_isa runs the qemu found by shutil.which, not the contracted qemu, so EXACT_REPRODUCTION does not bind the qemu identity on the non-libm path; (2) build_certified_transformer_block can return composite PROVEN_BOUNDED although every layer was built in RESEARCH mode (uncertified); (3) cross reports carry PROVEN_DERIVATION basis labels in RESEARCH mode; (4) EXACT does not compare the sysroot libm with any pin (none exists)",
+ "contract": {
+  "DISTRIBUTION.json": "system_tools gains aarch64-linux-gnu-gcc, riscv64-linux-gnu-gcc, qemu-aarch64, qemu-riscv64 (path, sha256 of the resolved file, dpkg package and version); new 'sysroots' {triple: libm_a_sha256, members, packages}; new 'verification_python_deps' {name: version, wheel sha256 from PyPI}. Existing fields unchanged",
+  "EXACT_REPRODUCTION": "every tool used (incl. cross gcc and qemu) must MATCH its pin; sysroot libm must MATCH its pin; otherwise HOLD (TOOLCHAIN_DRIFT) — never a silent fallback to another tool or mode",
+  "VERIFIED_COMPATIBILITY": "tools must be FIT; identity MISMATCH / NO_MANIFEST_ENTRY and sysroot mismatch are recorded in provenance, not blocking",
+  "RESEARCH": "never a certificate, never PROVEN/PROVEN_BOUNDED/certified=true anywhere (kernel, composite block, cross report); labels say RESEARCH_UNCERTIFIED",
+  "qemu": "the cross path executes only the contracted qemu (resolved path + sha in the report)"},
+ "tests": "host-independent: a temporary DISTRIBUTION.json pinned to this host's actual digests -> MATCH; one altered digest -> EXACT HOLD, COMPAT records MISMATCH; sysroot pin altered -> EXACT HOLD; RESEARCH over kernel, composite (derivation forced PROVEN) and cross report -> no certified label; static check of the committed pins",
+ "expected_transitions_in_existing_tests": "none expected. test_exact_mode_without_manifest_entries_holds_cross_execution keeps passing on hosts whose clang does not match the clang-22 pin (cause changes from NO_MANIFEST_ENTRY to clang MISMATCH). Any other transition is registered as an addendum",
+ "negative_controls": ["altered cross-gcc digest", "altered qemu digest", "altered sysroot digest", "research composite with a PROVEN derivation"],
+ "mutants": {"M1": "EXACT accepts NO_MANIFEST_ENTRY", "M2": "sysroot pin not compared", "M3": "composite ignores research layers", "M4": "qemu from PATH instead of the contract"},
+ "new_tests": ["tests.test_cloud2_reproducibility::"],
+ "not_claimed": ["bit-identical rebuild of the whole distribution", "pins valid on other hosts (EXACT is expected to HOLD there)"]
+}
