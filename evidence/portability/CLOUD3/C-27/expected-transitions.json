@@ -1,0 +1,10 @@
+{
+ "task": "C-27 mixed precision: OPERATORS (BF16, FP8 E4M3/E5M2, MXFP4 project format, INT8; FP16/INT4 have no production operator) against exact references and derived bounds",
+ "preregistered_before": "the committed C-27 evidence run",
+ "disclosure": "NOT a clean preregistration: scripts/portability/mixed_precision_operators.py was written and run once (exploratory, /tmp/c27-ops.json, all PASS) before this file; the committed evidence is a fresh run after it with the same seed",
+ "execution_class": "NATIVE_EXECUTION_NON_TIGERLAKE (LLVM 22 build; Tiger Lake gate replaced in the harness process only by the Tiger Lake flag set minus avx512_vp2intersect)",
+ "checks": {"conversion": "C-19 (exhaustive, unchanged)", "accumulation": "gemm outputs within gamma_{K+1}(|alpha| sum|ab| + |beta c0|) against exact rationals of the decoded operands", "chain": "fp32 -> bf16 -> GEMM within the propagated bound against the fp32-exact product", "nan_inf": "a NaN in one row of A poisons exactly that output row; Inf x 0 -> NaN in that row only", "saturation_outliers": "fp8 per-tensor quantization of a tensor with an outlier: the outlier takes the largest finite code, no NaN; count of values flushed to zero recorded", "int8": "exact int32 equality; worst case at the proven K limit (131071 x 16384)", "mxfp4": "per-tensor fp32 scale = project format; OCP MX conformance NOT claimed (the reference block quantizer of C-19 is the only OCP-MX-shaped code)"},
+ "negative_controls": ["a 1-ulp-of-bound perturbation of one output -> FAIL", "a reference built from truncated (not RNE) bf16 values -> the chain check fails", "NaN in a different row than reported -> FAIL"],
+ "mutants": {"M1": "bound uses gamma_1 instead of gamma_{K+1}", "M2": "decoded operands replaced by the fp32 originals"},
+ "new_tests": ["tests.test_cloud3_mixed_operators::"]
+}
