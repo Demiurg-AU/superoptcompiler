@@ -1,0 +1,21 @@
+{
+ "task": "C-12 composite block RMSNorm -> RoPE -> Softmax -> gate -> SwiGLU: error composition E_{i+1} <= eps_k,i+1 + delta_r,i+1 + L_{i+1} E_i",
+ "preregistered_before": "C-12 code",
+ "requirement": "composite PROVEN_BOUNDED contract with a derived eps (no multiplier) for the block test (dim 16, 130); UNVERIFIED when a premise is missing",
+ "mathematical_model": {
+  "decomposition": "|K_{i+1} - R_{i+1}| <= |k(K_i) - f(K_i)| + |f(K_i) - f(R_i)| + |f(R_i) - r(R_i)| = eps_k(stage, input magnitude) + L_f E_i + delta_r(stage, input magnitude); f exact stage function, k kernel, r reference",
+  "domain": "x in [-2,2], norm weight |w| <= 3/2, |c| + |s| <= sqrt(2)(1+u) and |c|,|s| <= 1 (float32 cos/sin of one angle), |up_proj| <= 3/2; recorded in the certificate",
+  "stages": {
+   "rmsnorm": "C-11 bound with Bw = 3/2 (identical inputs: no L term); H1 = Bw sqrt(n) + E1",
+   "rope": "eps_k = gamma_2 lin, delta_r = (u(1+gamma2_64) + gamma2_64) lin, lin <= (|c|+|s|) H1; L = |c|+|s|",
+   "softmax": "relative: kernel theta from rho(expf glibc) on [-2 H2, 0] and t rounding e^(u 2 H2), sum gamma_{n-1}; reference float64 (A-expl), final float32 rounding; L_inf = max_i 2 p_i (1 - p_i) <= 1/2 (Jacobian row sums, mean value inequality)",
+   "gate": "|K3 K2 - R3 R2| <= P E2 + H2 E3 plus one float32 rounding in each pipeline (reference via float64)",
+   "swiglu": "kernel x/(1+expf(-x)) b in float32: rel from rho(expf glibc) on [-H4, H4]; reference is numpy FLOAT32 (np.exp float32): rel from rho(numpy float32 exp) on [-H4, H4]; |silu(x)| <= |x|; L = (1 + 1/e) |b| (silu' <= 1 + 1/e, proven in the gate result)"},
+  "characterizations": "expf glibc and numpy float32 exp, exhaustive over every binary32 in [-64, 64], keyed by machine conditions (numpy SIMD dispatch recorded); outside [-64,64] or uncharacterized -> UNVERIFIED"},
+ "expected_transitions": {
+  "FIX": ["tests.test_stage07_cross_platform::test_stage07_composed_transformer_block_end_to_end_certified[16]",
+          "tests.test_stage07_cross_platform::test_stage07_composed_transformer_block_end_to_end_certified[130]"],
+  "changed test (registered)": "tests.test_int_numeric_contracts::test_composite_block_is_unverified_but_runs: premise made explicit (no wide characterization -> UNVERIFIED); stays PASS"},
+ "mutants": {"M1": "softmax Lipschitz 1/2 replaced by 1/4", "M2": "reference swiglu treated as float64", "M3": "gate cross term H2 E3 dropped", "M4": "domain check skipped (n beyond the characterized range certified)"},
+ "new_tests": ["tests.test_cloud_composite_block::"]
+}
