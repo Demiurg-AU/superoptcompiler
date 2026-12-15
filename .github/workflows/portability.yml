@@ -42,7 +42,7 @@ jobs:
             tests/test_int_f13_memref_safety.py tests/test_port02e_remediation.py \
             tests/test_int_tc01_toolchain.py tests/test_int_numeric_contracts.py \
             tests/test_int_causal_witness.py tests/test_int_rest.py tests/test_int_accept.py \
-            tests/test_cloud_ids.py tests/test_cloud_solver_policy.py tests/test_cloud_numeric_proofs.py tests/test_cloud_f13_hardening.py tests/test_cloud_f11_links.py tests/test_cloud_f10_counterexamples.py tests/test_cloud_f16_frontend_contracts.py tests/test_cloud_cross_platform.py tests/test_cloud_toolchain_tamper.py tests/test_cloud_solver_validation.py
+            tests/test_cloud_ids.py tests/test_cloud_solver_policy.py tests/test_cloud_numeric_proofs.py tests/test_cloud_f13_hardening.py tests/test_cloud_f11_links.py tests/test_cloud_f10_counterexamples.py tests/test_cloud_f16_frontend_contracts.py tests/test_cloud_cross_platform.py tests/test_cloud_toolchain_tamper.py tests/test_cloud_solver_validation.py tests/test_cloud_rmsnorm_f64acc.py
       - name: Test-id stability across pytest versions (C-01 F14-b)
         if: always()
         run: |

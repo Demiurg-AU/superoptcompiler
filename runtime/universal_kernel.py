@@ -177,7 +177,7 @@ def _libm_derivation(spec: "ComputeKernelSpec", profile: str | None) -> dict | N
         return {"bound": float(r["bound"]) * (1 + 1e-12), "theorem": r["theorem"], "assumptions": r["assumptions"],
                 "rho_expf": c["max_rel_error"], "characterization": [c["conditions"]]}
     if spec.op == "rmsnorm" and float(spec.metadata.get("eps", 1e-6)) == 1e-6:
-        r = nb.rmsnorm_bound(n)
+        r = nb.rmsnorm_f64acc_bound(n)                       # C-11: kernel accumulates in binary64
         return {"bound": float(r["bound"]) * (1 + 1e-12), "theorem": r["theorem"], "assumptions": r["assumptions"]}
     return None
 
@@ -260,6 +260,15 @@ def emit_portable_c_kernel(spec: ComputeKernelSpec, symbol: str = "superopt_uker
         return hdr + f"void {symbol}(const {ct} * restrict a, {ct} * restrict out, size_t n) {{\n    for (size_t i = 0; i < n; ++i) {{ {ct} x = a[i]; out[i] = x / ({one} + {fn_exp}(-x)); }}\n}}\n"
     if spec.op == "fused_swiglu":
         return hdr + f"void {symbol}(const {ct} * restrict a, const {ct} * restrict b, {ct} * restrict out, size_t n) {{\n    for (size_t i = 0; i < n; ++i) {{ {ct} x = a[i]; out[i] = (x / ({one} + {fn_exp}(-x))) * b[i]; }}\n}}\n"
+    if spec.op == "rmsnorm" and spec.dtype == "float32":
+        # C-11: x^2 is exact in binary64; sum, mean, +eps, sqrt and 1/r in binary64; one rounding to float32 per
+        # output. The float32 accumulator lost every square below half an ulp (counterexample in C-11 evidence).
+        eps = repr(float(spec.metadata.get("eps", 1e-6)))
+        return hdr + (f"void {symbol}(const float * restrict a, const float * restrict w, float * restrict out, size_t n) {{\n"
+                      "    if (n == 0) return;\n    double ss = 0.0;\n"
+                      "    for (size_t i = 0; i < n; ++i) { double x = (double)a[i]; ss += x * x; }\n"
+                      f"    double scale = 1.0 / sqrt(ss / (double)n + {eps});\n"
+                      "    for (size_t i = 0; i < n; ++i) { out[i] = (float)(((double)a[i] * scale) * (double)w[i]); }\n}\n")
     if spec.op == "rmsnorm":
         eps = float(spec.metadata.get("eps", 1e-6))
         eps_lit = f"{eps}f" if spec.dtype == "float32" else f"{eps}"

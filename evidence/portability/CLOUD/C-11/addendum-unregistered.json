@@ -1,0 +1,8 @@
+{
+ "finding": "first full run after the kernel change: 2 UNREGISTERED regressions (raw/first-run-diff-with-unregistered.json)",
+ "tests": ["tests.test_int_numeric_contracts::test_dispatch_refuses_proven_rmsnorm_and_accepts_empirical",
+           "tests.test_int_numeric_contracts::test_cli_select_backend_contract_option"],
+ "root_cause": "both tests encode 'PROVEN 1e-5 is refused because the proven rmsnorm bound exceeds it' on instances n=64 / n=130. With the binary64 kernel the proven bound is 1.9e-6 / 2.7e-6, so the refusal premise became false. The preregistration missed these two consequences",
+ "resolution": "the property (refuse PROVEN when the proven bound exceeds the contract; accept EMPIRICAL) is kept; the instance moves to n = 4096 where the proven bound is 1.53e-5 > 1e-5. Both PASS in the final run; the transitions table of the final run shows no change for them",
+ "status": "UNREGISTERED_REGRESSIONS: 2 found -> 0 after the instance change; disclosed, not hidden"
+}

@@ -1,0 +1,11 @@
+{
+ "gate": "C-11 RMSNorm float32 with binary64 accumulation",
+ "verdict": "PASS_SCOPED",
+ "full_suite": {"PASS": 824, "FAIL": 117, "ERROR": 16, "SKIP": 4, "transitions_vs_C-10": "2 FIX (registered) + 21 NEW; 0 unregistered in the final run (2 found in the first run, see addendum)"},
+ "counterexample": "x = [2, 4.8e-4 x (n-1)], w = 2: old kernel error 8.39e-5 (n=130), 2.96e-5 (n=64) on all profiles: the 1e-5 contract was genuinely violated",
+ "new_bound": {"n=64": 1.907e-6, "n=130": 2.718e-6, "n=1024": 7.63e-6, "n=4096": 1.526e-5, "z3": "UNSAT for every n checked"},
+ "fixed": ["test_stage06_transformer_layers_certified_on_avx512[130-rmsnorm]", "test_stage06_auto_dispatch_adapts_to_avx2_only_and_arm64_hardware"],
+ "mutation_checks": {"M1 float accumulation again": "caught (7)", "M2 reference term dropped": "caught (1)", "M3 eps float32 literal": "caught (1)"},
+ "status_changes": {"rmsnorm float32 PROVEN 1e-5 at n <= 1024": "CONTRADICTED (counterexample) -> VERIFIED_DERIVED (new kernel + bound + z3)",
+                    "OWNER-NATIVE": "the kernel source changed: rmsnorm kernel sha256 differs from 1823105; OWNER-NATIVE-03 must use the new list"}
+}

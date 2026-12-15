@@ -207,7 +207,7 @@ def target_bound(spec: ComputeKernelSpec, triple: str) -> dict | None:
     if spec.dtype != "float32":
         return None
     if spec.op == "rmsnorm" and float(spec.metadata.get("eps", 1e-6)) == 1e-6:
-        r = nb.rmsnorm_bound(n)                     # libm-free: needs only correctly rounded sqrt (IEEE-754)
+        r = nb.rmsnorm_f64acc_bound(n)              # libm-free: needs only correctly rounded sqrt (IEEE-754)
         return {"bound": float(r["bound"]) * (1 + 1e-12), "basis": "PROVEN_DERIVATION", "theorem": r["theorem"]}
     if spec.op == "softmax":
         c = ch.load_target("expf_rel", triple)

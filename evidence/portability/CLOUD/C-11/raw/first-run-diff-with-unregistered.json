@@ -1,0 +1,183 @@
+{
+ "before_counts": {
+  "ERROR": 16,
+  "FAIL": 119,
+  "PASS": 801,
+  "SKIP": 4
+ },
+ "after_counts": {
+  "ERROR": 16,
+  "FAIL": 119,
+  "PASS": 822,
+  "SKIP": 4
+ },
+ "transitions": [
+  {
+   "id": "tests.test_cloud_rmsnorm_f64acc::test_bound_includes_the_reference_term",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud_rmsnorm_f64acc::test_bound_is_derived_and_z3_confirms_the_factor[1024]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud_rmsnorm_f64acc::test_bound_is_derived_and_z3_confirms_the_factor[130]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud_rmsnorm_f64acc::test_bound_is_derived_and_z3_confirms_the_factor[18]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud_rmsnorm_f64acc::test_bound_is_derived_and_z3_confirms_the_factor[1]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud_rmsnorm_f64acc::test_bound_is_derived_and_z3_confirms_the_factor[2]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud_rmsnorm_f64acc::test_bound_is_derived_and_z3_confirms_the_factor[64]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud_rmsnorm_f64acc::test_kernel_accumulates_in_binary64_with_reference_eps",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud_rmsnorm_f64acc::test_new_kernel_meets_the_contract_on_the_counterexample[130-avx2_generic]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud_rmsnorm_f64acc::test_new_kernel_meets_the_contract_on_the_counterexample[130-avx512_generic]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud_rmsnorm_f64acc::test_new_kernel_meets_the_contract_on_the_counterexample[130-scalar_c]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud_rmsnorm_f64acc::test_new_kernel_meets_the_contract_on_the_counterexample[64-avx2_generic]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud_rmsnorm_f64acc::test_new_kernel_meets_the_contract_on_the_counterexample[64-avx512_generic]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud_rmsnorm_f64acc::test_new_kernel_meets_the_contract_on_the_counterexample[64-scalar_c]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud_rmsnorm_f64acc::test_old_float32_accumulation_really_violated_1e5[130]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud_rmsnorm_f64acc::test_old_float32_accumulation_really_violated_1e5[64]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud_rmsnorm_f64acc::test_random_inputs_within_bound[130]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud_rmsnorm_f64acc::test_random_inputs_within_bound[18]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud_rmsnorm_f64acc::test_random_inputs_within_bound[2]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud_rmsnorm_f64acc::test_random_inputs_within_bound[64]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud_rmsnorm_f64acc::test_z3_rejects_a_too_small_factor",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_int_numeric_contracts::test_cli_select_backend_contract_option",
+   "class": "REGRESSION",
+   "from": "PASS",
+   "to": "FAIL",
+   "from_cause": null,
+   "to_cause": "ASSERTION_FAILED",
+   "registered": false
+  },
+  {
+   "id": "tests.test_int_numeric_contracts::test_dispatch_refuses_proven_rmsnorm_and_accepts_empirical",
+   "class": "REGRESSION",
+   "from": "PASS",
+   "to": "FAIL",
+   "from_cause": null,
+   "to_cause": "UNCLASSIFIED",
+   "registered": false
+  },
+  {
+   "id": "tests.test_stage06_universal_dispatch::test_stage06_auto_dispatch_adapts_to_avx2_only_and_arm64_hardware",
+   "class": "FIX",
+   "from": "FAIL",
+   "to": "PASS",
+   "from_cause": "UNCLASSIFIED",
+   "to_cause": null,
+   "registered": true
+  },
+  {
+   "id": "tests.test_stage06_universal_dispatch::test_stage06_transformer_layers_certified_on_avx512[130-rmsnorm]",
+   "class": "FIX",
+   "from": "FAIL",
+   "to": "PASS",
+   "from_cause": "UNCLASSIFIED",
+   "to_cause": null,
+   "registered": true
+  }
+ ],
+ "unregistered": [
+  "tests.test_int_numeric_contracts::test_cli_select_backend_contract_option",
+  "tests.test_int_numeric_contracts::test_dispatch_refuses_proven_rmsnorm_and_accepts_empirical"
+ ],
+ "verdict": "FAIL"
+}

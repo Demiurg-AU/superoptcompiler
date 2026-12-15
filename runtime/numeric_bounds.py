@@ -66,6 +66,7 @@ def softmax_bound(n: int, rho_expf: Fr) -> dict:
 
 
 def rmsnorm_bound(n: int, bw: Fr = Fr(2), eps: Fr = Fr(1, 10 ** 6)) -> dict:
+    """Bound of the float32-ACCUMULATING kernel (before C-11). Kept: it documents why that kernel missed 1e-5."""
     if n == 0:
         return {"bound": Fr(0), "theorem": "empty"}
     g = gamma(n)
@@ -119,3 +120,55 @@ def z3_check_softmax_factor(n: int, rho_expf: Fr) -> dict:
     num = (1 + ti) * (1 + d)
     s.add(z3.Or(num > (1 + Q(rel)) * sg, num < (1 - Q(rel)) * sg))
     return deterministic_check(s, f"softmax_factor_n{n}")
+
+
+def rmsnorm_f64acc_bound(n: int, bw: Fr = Fr(2)) -> dict:
+    """C-11: float32 RMSNorm kernel with binary64 accumulation (universal_kernel.emit_portable_c_kernel).
+    Kernel  K_i = fl32(fl64(fl64(x_i c) w_i)), c = fl(1/fl(sqrt(fl(fl(S_k/n) + eps)))), S_k = fl64-sum of exact x_j^2.
+    Exact   E_i = x_i w_i (S/n + eps)^(-1/2), eps = 1e-6 rounded to binary64 in kernel AND reference (same literal).
+    The exact eps value does not enter the relative analysis (eps > 0 is added exactly-then-rounded).
+    |E_i| <= Bw sqrt(n) because x_i^2 <= S. Both kernel and reference: |X - E| <= ((1+u)(1+rho64) - 1)|E|."""
+    if n == 0:
+        return {"bound": Fr(0), "theorem": "empty"}
+    g64 = gamma(max(n - 1, 0), U64) if n > 1 else Fr(0)
+    # a = (S(1+g)/n)(1+d1) + eps, then (1+d2): relative to A = S/n + eps
+    beta_k = (1 + g64) * (1 + U64) ** 2 - 1
+    # c = A^(-1/2) * (1+beta)^(-1/2) * (1+d3)^(-1) * (1+d4)
+    up_k = (1 + U64) ** 3 / (sqrt_down(1 - beta_k) * (1 - U64)) - 1
+    lo_k = 1 - (1 - U64) ** 3 / (sqrt_up(1 + beta_k) * (1 + U64))
+    rho_k = max(up_k, lo_k)                          # includes the two products x*c, *w (2 of the 3 factors)
+    # reference: numpy mean (pairwise/any order: gamma_n in binary64) then the same chain
+    g64r = gamma(n, U64)
+    beta_r = (1 + g64r) * (1 + U64) ** 2 - 1
+    up_r = (1 + U64) ** 3 / (sqrt_down(1 - beta_r) * (1 - U64)) - 1
+    lo_r = 1 - (1 - U64) ** 3 / (sqrt_up(1 + beta_r) * (1 + U64))
+    rho_r = max(up_r, lo_r)
+    emax = bw * sqrt_up(Fr(n))
+    rel_k = (1 + U) * (1 + rho_k) - 1                # final rounding to float32
+    rel_r = (1 + U) * (1 + rho_r) - 1
+    bound = (rel_k + rel_r) * emax + 2 * TINY          # float32 subnormal rounding of tiny outputs (absolute)
+    return {"bound": bound, "rel_kernel": rel_k, "rel_reference": rel_r, "rho64_kernel": rho_k, "beta64_kernel": beta_k,
+            "E_max": emax,
+            "theorem": "x^2 exact in binary64; binary64 sum gamma_{n-1}; /n, +eps, sqrt, 1/r, x*c, *w each one binary64 rounding; one float32 rounding; reference: numpy float64 (gamma_n) same chain; |E_i| <= Bw sqrt(n)",
+            "assumptions": ["IEEE-754 binary32/binary64, round to nearest, no fast-math", "sqrt correctly rounded (IEEE-754)",
+                            "x in [-2, 2]^n (any finite float32 works: squares exact, no overflow for |x| < 2^64)",
+                            "|w| <= Bw", "eps = 1e-6 as the same binary64 literal in kernel and reference"]}
+
+
+def z3_check_rmsnorm_f64acc_factor(n: int) -> dict:
+    """Independent QF_NRA check of the kernel factor: for all d1..d4 in [-u64, u64] (binary64 roundings) and
+    q in [1 - beta, 1 + beta], s > 0, s^2 = q: (1+d2)(1+d3)(1+d4)/(s (1+d1)) lies in [1 - rho, 1 + rho]."""
+    import z3
+    from verifier.solver_policy import deterministic_check, new_solver
+    b = rmsnorm_f64acc_bound(n)
+    beta, rho = b["beta64_kernel"], b["rho64_kernel"]
+    Q = lambda f: z3.Q(f.numerator, f.denominator)
+    s = new_solver()
+    d1, d2, d3, d4, q, r = z3.Reals("d1 d2 d3 d4 q s")
+    for d in (d1, d2, d3, d4):
+        s.add(d >= -Q(U64), d <= Q(U64))
+    s.add(q >= Q(1 - beta), q <= Q(1 + beta), r > 0, r * r == q)
+    num = (1 + d2) * (1 + d3) * (1 + d4)
+    den = r * (1 + d1)
+    s.add(z3.Or(num > (1 + Q(rho)) * den, num < (1 - Q(rho)) * den))
+    return deterministic_check(s, f"rmsnorm_f64acc_factor_n{n}")

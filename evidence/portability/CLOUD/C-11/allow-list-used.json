@@ -1,0 +1,1 @@
+{"transitions":[{"id":"tests.test_stage06_universal_dispatch::test_stage06_transformer_layers_certified_on_avx512[130-rmsnorm]","class":"FIX"},{"id":"tests.test_stage06_universal_dispatch::test_stage06_auto_dispatch_adapts_to_avx2_only_and_arm64_hardware","class":"FIX"}],"new_tests":["tests.test_cloud_rmsnorm_f64acc::"]}

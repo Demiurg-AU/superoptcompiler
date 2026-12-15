@@ -1,1 +1,9 @@
-1681a2224a33f5911d9bf730078b69e3f43b21d5dc03a6a7f4eb2f08a4ea7b65  expected-transitions.json
+9bb4502528549d046618f6724c93fa11461db3697481365813c18d0bf000f4db  ./addendum-unregistered.json
+1afc7000cfda1af6b9570a358b69ad67ce568264b47b9c05af7cd80be5262a63  ./allow-list-used.json
+18ba37617377c6478e087cfd149a6e90040dac0dd655c9bf88c05864aa7e3ea2  ./bounds-table.json
+1681a2224a33f5911d9bf730078b69e3f43b21d5dc03a6a7f4eb2f08a4ea7b65  ./expected-transitions.json
+43923d2da1131afa63496f90ac64fb0cd200e722fb01952a4f69240a0af71119  ./gate-result.json
+9b604c7d4e46161a6da5a08c157b3fef5bba81cdd07d3491b41d1369b2db20ed  ./raw/after-junit.xml
+0a563a95bf2bf275171243eeb5ff812b15350988245cac5e9da259999bdbfb7c  ./raw/after-snapshot.json
+113fecc9c42f47dac0648b45b8b836b20ff4e9e1a112f1bfefbab4cd71507aa4  ./raw/first-run-diff-with-unregistered.json
+f2af6c0af0fd81af1abe9f427719130537f5afd1c486f8b9f8835c47af52aa56  ./transitions-vs-C-10.json

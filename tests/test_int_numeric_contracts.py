@@ -162,9 +162,11 @@ def test_derived_bound_holds_on_domain_edge_inputs(tmp_path, op, dtype, shape):
 # ---- dispatch, composite, cli ----
 
 def test_dispatch_refuses_proven_rmsnorm_and_accepts_empirical(tmp_path):
+    # C-11 (addendum, registered after the run): the binary64-accumulating kernel proves 1e-5 up to n = 1024;
+    # the refusal property is kept on an instance whose proven bound still exceeds the contract (n = 4096: 1.53e-5).
     with pytest.raises(BackendRefused):
-        select_and_build_universal_kernel(_spec("rmsnorm", "float32", (64,)), tmp_path / "p", compile_binary=False)
-    r = select_and_build_universal_kernel(_spec("rmsnorm", "float32", (64,), mode="EMPIRICALLY_BOUNDED"), tmp_path / "e",
+        select_and_build_universal_kernel(_spec("rmsnorm", "float32", (4096,)), tmp_path / "p", compile_binary=False)
+    r = select_and_build_universal_kernel(_spec("rmsnorm", "float32", (4096,), mode="EMPIRICALLY_BOUNDED"), tmp_path / "e",
                                           compile_binary=True)
     assert r.compiled.certified_contract.mode == "EMPIRICALLY_BOUNDED"
 
@@ -184,9 +186,10 @@ def test_composite_block_is_unverified_but_runs(tmp_path):
 
 def test_cli_select_backend_contract_option():
     def run(*extra):
-        # C-03: softmax float32 is now provable on a characterized machine; rmsnorm 130 is not (bound ~9.7e-5)
+        # C-03: softmax float32 is now provable on a characterized machine. C-11: rmsnorm with binary64 accumulation
+        # proves 1e-5 up to n = 1024; n = 4096 (bound 1.53e-5) keeps the refusal case.
         return subprocess.run([sys.executable, "-m", "runtime.cli", "select-backend", "--op", "rmsnorm",
-                               "--dtype", "float32", "--dim", "130", *extra], capture_output=True, text=True)
+                               "--dtype", "float32", "--dim", "4096", *extra], capture_output=True, text=True)
     ok = run()
     assert ok.returncode == 0, ok.stderr
     assert json.loads(ok.stdout)["selected_profile"]
