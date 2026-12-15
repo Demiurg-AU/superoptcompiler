@@ -100,3 +100,13 @@ def test_fallback_records_the_refused_profile(tmp_path, monkeypatch):
     with pytest.raises(ud.BackendRefused):
         select_and_build_universal_kernel(cm.spec("fma", "float32", 33), tmp_path / "f",
                                           forced=first or ud.UNIVERSAL_PREFERENCE[0])
+
+
+def test_arm64_runner_evidence_native_matrix():
+    """Committed artifact of the arm64 CI job (C-28): every cell ran natively on aarch64 and passed."""
+    ev = json.loads((ROOT / "evidence/portability/CLOUD3/C-28/arm64-native-matrix.json").read_text())
+    assert ev["host"] == "aarch64" and len(ev["cells"]) == 5 * 2 * len(cm.SIZES) * 2
+    for c in ev["cells"]:
+        assert c["arch"] == "aarch64" and c["class"] == "NATIVE_EXECUTED" and c["status"] == "PASS", c
+        assert c["elf"]["e_machine"] == 183 and c["max_abs_error"] <= c["bound"]
+    assert {c["where"] for c in ev["cells"]} == {"scalar_c", "neon_generic"}

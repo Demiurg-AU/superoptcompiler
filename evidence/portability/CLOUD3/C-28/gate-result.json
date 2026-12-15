@@ -1,0 +1,12 @@
+{
+ "gate": "C-28 cross-platform execution",
+ "verdict": "PASS_SCOPED",
+ "NATIVE_EXECUTION": {"aarch64 (GitHub ubuntu-24.04-arm runner, run 49608318070)": "280/280 cells PASS: universal kernels scalar_c + neon_generic x 5 ops x float32/float64 x 14 sizes (1..1031 incl. lane edges); ELF e_machine 183; error <= bound in every cell (arm64-native-matrix.json)",
+                      "x86_64 (this host)": "C-22 matrix 420 native cells + C-28 tests (5 ops x 2 dtypes x 8 sizes x 3 profiles)"},
+ "QEMU_EMULATED": "riscv64 (and aarch64 objects on x86) as in C-22",
+ "STATIC_VERIFICATION": "C-18/C-26",
+ "NOT_TESTED": "RISC-V silicon; Tiger Lake",
+ "additional": {"concurrency/cache": "8 processes building the same spec into one directory: one artifact, one digest, all certificates VALID", "rounding/FTZ/DAZ": "refused per thread (C-22); the probe sees the mode change", "state_restore": "FP environment identical before/after certified calls and after a refusal", "safe_refusal": "foreign target -> HOST_ARCH_MISMATCH; forced refused backend -> BackendRefused", "fallback": "injected refusal of the preferred profile is recorded and the next certified profile is used"},
+ "mutation_checks": "M1 caught; M2 SURVIVED first (test compared equal states only) -> test strengthened -> caught; M3 not mutation-tested (reason in mutation-checks.json)",
+ "ci": "Portability x86 jobs: only the known red items (frozen-list guard -> C-29; ubuntu-22.04 gdb 'Couldn't write extended state' on that runner image -> environment, classified in C-30)"
+}

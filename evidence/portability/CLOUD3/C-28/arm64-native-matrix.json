@@ -1,0 +1,5050 @@
+{
+ "host": "aarch64",
+ "seconds": 148.7,
+ "cells": [
+  {
+   "arch": "aarch64",
+   "where": "scalar_c",
+   "op": "elementwise_add",
+   "dtype": "float32",
+   "n": 1,
+   "proof": true,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 0.0,
+   "bound": 1e-05,
+   "certified": "PROVEN_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "neon_generic",
+   "op": "elementwise_add",
+   "dtype": "float32",
+   "n": 1,
+   "proof": true,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 0.0,
+   "bound": 1e-05,
+   "certified": "PROVEN_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "scalar_c",
+   "op": "elementwise_add",
+   "dtype": "float32",
+   "n": 2,
+   "proof": true,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 0.0,
+   "bound": 2e-05,
+   "certified": "PROVEN_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "neon_generic",
+   "op": "elementwise_add",
+   "dtype": "float32",
+   "n": 2,
+   "proof": true,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 0.0,
+   "bound": 2e-05,
+   "certified": "PROVEN_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "scalar_c",
+   "op": "elementwise_add",
+   "dtype": "float32",
+   "n": 3,
+   "proof": true,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 0.0,
+   "bound": 3.0000000000000004e-05,
+   "certified": "PROVEN_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "neon_generic",
+   "op": "elementwise_add",
+   "dtype": "float32",
+   "n": 3,
+   "proof": true,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 0.0,
+   "bound": 3.0000000000000004e-05,
+   "certified": "PROVEN_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "scalar_c",
+   "op": "elementwise_add",
+   "dtype": "float32",
+   "n": 7,
+   "proof": true,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 0.0,
+   "bound": 7.000000000000001e-05,
+   "certified": "PROVEN_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "neon_generic",
+   "op": "elementwise_add",
+   "dtype": "float32",
+   "n": 7,
+   "proof": true,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 0.0,
+   "bound": 7.000000000000001e-05,
+   "certified": "PROVEN_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "scalar_c",
+   "op": "elementwise_add",
+   "dtype": "float32",
+   "n": 8,
+   "proof": true,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 0.0,
+   "bound": 8e-05,
+   "certified": "PROVEN_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "neon_generic",
+   "op": "elementwise_add",
+   "dtype": "float32",
+   "n": 8,
+   "proof": true,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 0.0,
+   "bound": 8e-05,
+   "certified": "PROVEN_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "scalar_c",
+   "op": "elementwise_add",
+   "dtype": "float32",
+   "n": 9,
+   "proof": true,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 0.0,
+   "bound": 9e-05,
+   "certified": "PROVEN_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "neon_generic",
+   "op": "elementwise_add",
+   "dtype": "float32",
+   "n": 9,
+   "proof": true,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 0.0,
+   "bound": 9e-05,
+   "certified": "PROVEN_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "scalar_c",
+   "op": "elementwise_add",
+   "dtype": "float32",
+   "n": 15,
+   "proof": true,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 0.0,
+   "bound": 0.00015000000000000001,
+   "certified": "PROVEN_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "neon_generic",
+   "op": "elementwise_add",
+   "dtype": "float32",
+   "n": 15,
+   "proof": true,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 0.0,
+   "bound": 0.00015000000000000001,
+   "certified": "PROVEN_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "scalar_c",
+   "op": "elementwise_add",
+   "dtype": "float32",
+   "n": 16,
+   "proof": true,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 0.0,
+   "bound": 0.00016,
+   "certified": "PROVEN_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "neon_generic",
+   "op": "elementwise_add",
+   "dtype": "float32",
+   "n": 16,
+   "proof": true,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 0.0,
+   "bound": 0.00016,
+   "certified": "PROVEN_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "scalar_c",
+   "op": "elementwise_add",
+   "dtype": "float32",
+   "n": 17,
+   "proof": true,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 0.0,
+   "bound": 0.00017,
+   "certified": "PROVEN_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "neon_generic",
+   "op": "elementwise_add",
+   "dtype": "float32",
+   "n": 17,
+   "proof": true,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 0.0,
+   "bound": 0.00017,
+   "certified": "PROVEN_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "scalar_c",
+   "op": "elementwise_add",
+   "dtype": "float32",
+   "n": 31,
+   "proof": true,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 0.0,
+   "bound": 0.00031,
+   "certified": "PROVEN_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "neon_generic",
+   "op": "elementwise_add",
+   "dtype": "float32",
+   "n": 31,
+   "proof": true,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 0.0,
+   "bound": 0.00031,
+   "certified": "PROVEN_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "scalar_c",
+   "op": "elementwise_add",
+   "dtype": "float32",
+   "n": 32,
+   "proof": true,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 0.0,
+   "bound": 0.00032,
+   "certified": "PROVEN_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "neon_generic",
+   "op": "elementwise_add",
+   "dtype": "float32",
+   "n": 32,
+   "proof": true,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 0.0,
+   "bound": 0.00032,
+   "certified": "PROVEN_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "scalar_c",
+   "op": "elementwise_add",
+   "dtype": "float32",
+   "n": 33,
+   "proof": true,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 0.0,
+   "bound": 0.00033000000000000005,
+   "certified": "PROVEN_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "neon_generic",
+   "op": "elementwise_add",
+   "dtype": "float32",
+   "n": 33,
+   "proof": true,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 0.0,
+   "bound": 0.00033000000000000005,
+   "certified": "PROVEN_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "scalar_c",
+   "op": "elementwise_add",
+   "dtype": "float32",
+   "n": 130,
+   "proof": true,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 0.0,
+   "bound": 0.0013000000000000002,
+   "certified": "PROVEN_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "neon_generic",
+   "op": "elementwise_add",
+   "dtype": "float32",
+   "n": 130,
+   "proof": true,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 0.0,
+   "bound": 0.0013000000000000002,
+   "certified": "PROVEN_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "scalar_c",
+   "op": "elementwise_add",
+   "dtype": "float32",
+   "n": 1031,
+   "proof": true,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 0.0,
+   "bound": 0.010310000000000001,
+   "certified": "PROVEN_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "neon_generic",
+   "op": "elementwise_add",
+   "dtype": "float32",
+   "n": 1031,
+   "proof": true,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 0.0,
+   "bound": 0.010310000000000001,
+   "certified": "PROVEN_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "scalar_c",
+   "op": "elementwise_add",
+   "dtype": "float64",
+   "n": 1,
+   "proof": true,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 0.0,
+   "bound": 1e-12,
+   "certified": "PROVEN_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "neon_generic",
+   "op": "elementwise_add",
+   "dtype": "float64",
+   "n": 1,
+   "proof": true,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 0.0,
+   "bound": 1e-12,
+   "certified": "PROVEN_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "scalar_c",
+   "op": "elementwise_add",
+   "dtype": "float64",
+   "n": 2,
+   "proof": true,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 0.0,
+   "bound": 2e-12,
+   "certified": "PROVEN_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "neon_generic",
+   "op": "elementwise_add",
+   "dtype": "float64",
+   "n": 2,
+   "proof": true,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 0.0,
+   "bound": 2e-12,
+   "certified": "PROVEN_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "scalar_c",
+   "op": "elementwise_add",
+   "dtype": "float64",
+   "n": 3,
+   "proof": true,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 0.0,
+   "bound": 3e-12,
+   "certified": "PROVEN_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "neon_generic",
+   "op": "elementwise_add",
+   "dtype": "float64",
+   "n": 3,
+   "proof": true,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 0.0,
+   "bound": 3e-12,
+   "certified": "PROVEN_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "scalar_c",
+   "op": "elementwise_add",
+   "dtype": "float64",
+   "n": 7,
+   "proof": true,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 0.0,
+   "bound": 7e-12,
+   "certified": "PROVEN_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "neon_generic",
+   "op": "elementwise_add",
+   "dtype": "float64",
+   "n": 7,
+   "proof": true,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 0.0,
+   "bound": 7e-12,
+   "certified": "PROVEN_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "scalar_c",
+   "op": "elementwise_add",
+   "dtype": "float64",
+   "n": 8,
+   "proof": true,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 0.0,
+   "bound": 8e-12,
+   "certified": "PROVEN_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "neon_generic",
+   "op": "elementwise_add",
+   "dtype": "float64",
+   "n": 8,
+   "proof": true,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 0.0,
+   "bound": 8e-12,
+   "certified": "PROVEN_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "scalar_c",
+   "op": "elementwise_add",
+   "dtype": "float64",
+   "n": 9,
+   "proof": true,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 0.0,
+   "bound": 9e-12,
+   "certified": "PROVEN_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "neon_generic",
+   "op": "elementwise_add",
+   "dtype": "float64",
+   "n": 9,
+   "proof": true,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 0.0,
+   "bound": 9e-12,
+   "certified": "PROVEN_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "scalar_c",
+   "op": "elementwise_add",
+   "dtype": "float64",
+   "n": 15,
+   "proof": true,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 0.0,
+   "bound": 1.5e-11,
+   "certified": "PROVEN_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "neon_generic",
+   "op": "elementwise_add",
+   "dtype": "float64",
+   "n": 15,
+   "proof": true,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 0.0,
+   "bound": 1.5e-11,
+   "certified": "PROVEN_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "scalar_c",
+   "op": "elementwise_add",
+   "dtype": "float64",
+   "n": 16,
+   "proof": true,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 0.0,
+   "bound": 1.6e-11,
+   "certified": "PROVEN_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "neon_generic",
+   "op": "elementwise_add",
+   "dtype": "float64",
+   "n": 16,
+   "proof": true,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 0.0,
+   "bound": 1.6e-11,
+   "certified": "PROVEN_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "scalar_c",
+   "op": "elementwise_add",
+   "dtype": "float64",
+   "n": 17,
+   "proof": true,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 0.0,
+   "bound": 1.7e-11,
+   "certified": "PROVEN_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "neon_generic",
+   "op": "elementwise_add",
+   "dtype": "float64",
+   "n": 17,
+   "proof": true,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 0.0,
+   "bound": 1.7e-11,
+   "certified": "PROVEN_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "scalar_c",
+   "op": "elementwise_add",
+   "dtype": "float64",
+   "n": 31,
+   "proof": true,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 0.0,
+   "bound": 3.0999999999999996e-11,
+   "certified": "PROVEN_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "neon_generic",
+   "op": "elementwise_add",
+   "dtype": "float64",
+   "n": 31,
+   "proof": true,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 0.0,
+   "bound": 3.0999999999999996e-11,
+   "certified": "PROVEN_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "scalar_c",
+   "op": "elementwise_add",
+   "dtype": "float64",
+   "n": 32,
+   "proof": true,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 0.0,
+   "bound": 3.2e-11,
+   "certified": "PROVEN_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "neon_generic",
+   "op": "elementwise_add",
+   "dtype": "float64",
+   "n": 32,
+   "proof": true,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 0.0,
+   "bound": 3.2e-11,
+   "certified": "PROVEN_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "scalar_c",
+   "op": "elementwise_add",
+   "dtype": "float64",
+   "n": 33,
+   "proof": true,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 0.0,
+   "bound": 3.3e-11,
+   "certified": "PROVEN_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "neon_generic",
+   "op": "elementwise_add",
+   "dtype": "float64",
+   "n": 33,
+   "proof": true,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 0.0,
+   "bound": 3.3e-11,
+   "certified": "PROVEN_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "scalar_c",
+   "op": "elementwise_add",
+   "dtype": "float64",
+   "n": 130,
+   "proof": true,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 0.0,
+   "bound": 1.3e-10,
+   "certified": "PROVEN_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "neon_generic",
+   "op": "elementwise_add",
+   "dtype": "float64",
+   "n": 130,
+   "proof": true,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 0.0,
+   "bound": 1.3e-10,
+   "certified": "PROVEN_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "scalar_c",
+   "op": "elementwise_add",
+   "dtype": "float64",
+   "n": 1031,
+   "proof": true,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 0.0,
+   "bound": 1.031e-09,
+   "certified": "PROVEN_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "neon_generic",
+   "op": "elementwise_add",
+   "dtype": "float64",
+   "n": 1031,
+   "proof": true,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 0.0,
+   "bound": 1.031e-09,
+   "certified": "PROVEN_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "scalar_c",
+   "op": "fma",
+   "dtype": "float32",
+   "n": 1,
+   "proof": true,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 0.0,
+   "bound": 1e-05,
+   "certified": "PROVEN_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "neon_generic",
+   "op": "fma",
+   "dtype": "float32",
+   "n": 1,
+   "proof": true,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 0.0,
+   "bound": 1e-05,
+   "certified": "PROVEN_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "scalar_c",
+   "op": "fma",
+   "dtype": "float32",
+   "n": 2,
+   "proof": true,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 0.0,
+   "bound": 2e-05,
+   "certified": "PROVEN_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "neon_generic",
+   "op": "fma",
+   "dtype": "float32",
+   "n": 2,
+   "proof": true,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 0.0,
+   "bound": 2e-05,
+   "certified": "PROVEN_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "scalar_c",
+   "op": "fma",
+   "dtype": "float32",
+   "n": 3,
+   "proof": true,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 0.0,
+   "bound": 3.0000000000000004e-05,
+   "certified": "PROVEN_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "neon_generic",
+   "op": "fma",
+   "dtype": "float32",
+   "n": 3,
+   "proof": true,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 0.0,
+   "bound": 3.0000000000000004e-05,
+   "certified": "PROVEN_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "scalar_c",
+   "op": "fma",
+   "dtype": "float32",
+   "n": 7,
+   "proof": true,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 2.384185791015625e-07,
+   "bound": 7.000000000000001e-05,
+   "certified": "PROVEN_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "neon_generic",
+   "op": "fma",
+   "dtype": "float32",
+   "n": 7,
+   "proof": true,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 2.384185791015625e-07,
+   "bound": 7.000000000000001e-05,
+   "certified": "PROVEN_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "scalar_c",
+   "op": "fma",
+   "dtype": "float32",
+   "n": 8,
+   "proof": true,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 2.384185791015625e-07,
+   "bound": 8e-05,
+   "certified": "PROVEN_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "neon_generic",
+   "op": "fma",
+   "dtype": "float32",
+   "n": 8,
+   "proof": true,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 2.384185791015625e-07,
+   "bound": 8e-05,
+   "certified": "PROVEN_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "scalar_c",
+   "op": "fma",
+   "dtype": "float32",
+   "n": 9,
+   "proof": true,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 1.1920928955078125e-07,
+   "bound": 9e-05,
+   "certified": "PROVEN_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "neon_generic",
+   "op": "fma",
+   "dtype": "float32",
+   "n": 9,
+   "proof": true,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 1.1920928955078125e-07,
+   "bound": 9e-05,
+   "certified": "PROVEN_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "scalar_c",
+   "op": "fma",
+   "dtype": "float32",
+   "n": 15,
+   "proof": true,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 2.384185791015625e-07,
+   "bound": 0.00015000000000000001,
+   "certified": "PROVEN_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "neon_generic",
+   "op": "fma",
+   "dtype": "float32",
+   "n": 15,
+   "proof": true,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 2.384185791015625e-07,
+   "bound": 0.00015000000000000001,
+   "certified": "PROVEN_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "scalar_c",
+   "op": "fma",
+   "dtype": "float32",
+   "n": 16,
+   "proof": true,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 2.384185791015625e-07,
+   "bound": 0.00016,
+   "certified": "PROVEN_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "neon_generic",
+   "op": "fma",
+   "dtype": "float32",
+   "n": 16,
+   "proof": true,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 2.384185791015625e-07,
+   "bound": 0.00016,
+   "certified": "PROVEN_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "scalar_c",
+   "op": "fma",
+   "dtype": "float32",
+   "n": 17,
+   "proof": true,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 2.9802322387695312e-08,
+   "bound": 0.00017,
+   "certified": "PROVEN_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "neon_generic",
+   "op": "fma",
+   "dtype": "float32",
+   "n": 17,
+   "proof": true,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 2.9802322387695312e-08,
+   "bound": 0.00017,
+   "certified": "PROVEN_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "scalar_c",
+   "op": "fma",
+   "dtype": "float32",
+   "n": 31,
+   "proof": true,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 1.1920928955078125e-07,
+   "bound": 0.00031,
+   "certified": "PROVEN_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "neon_generic",
+   "op": "fma",
+   "dtype": "float32",
+   "n": 31,
+   "proof": true,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 1.1920928955078125e-07,
+   "bound": 0.00031,
+   "certified": "PROVEN_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "scalar_c",
+   "op": "fma",
+   "dtype": "float32",
+   "n": 32,
+   "proof": true,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 1.1920928955078125e-07,
+   "bound": 0.00032,
+   "certified": "PROVEN_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "neon_generic",
+   "op": "fma",
+   "dtype": "float32",
+   "n": 32,
+   "proof": true,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 1.1920928955078125e-07,
+   "bound": 0.00032,
+   "certified": "PROVEN_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "scalar_c",
+   "op": "fma",
+   "dtype": "float32",
+   "n": 33,
+   "proof": true,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 1.1920928955078125e-07,
+   "bound": 0.00033000000000000005,
+   "certified": "PROVEN_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "neon_generic",
+   "op": "fma",
+   "dtype": "float32",
+   "n": 33,
+   "proof": true,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 1.1920928955078125e-07,
+   "bound": 0.00033000000000000005,
+   "certified": "PROVEN_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "scalar_c",
+   "op": "fma",
+   "dtype": "float32",
+   "n": 130,
+   "proof": true,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 4.76837158203125e-07,
+   "bound": 0.0013000000000000002,
+   "certified": "PROVEN_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "neon_generic",
+   "op": "fma",
+   "dtype": "float32",
+   "n": 130,
+   "proof": true,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 4.76837158203125e-07,
+   "bound": 0.0013000000000000002,
+   "certified": "PROVEN_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "scalar_c",
+   "op": "fma",
+   "dtype": "float32",
+   "n": 1031,
+   "proof": true,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 4.76837158203125e-07,
+   "bound": 0.010310000000000001,
+   "certified": "PROVEN_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "neon_generic",
+   "op": "fma",
+   "dtype": "float32",
+   "n": 1031,
+   "proof": true,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 4.76837158203125e-07,
+   "bound": 0.010310000000000001,
+   "certified": "PROVEN_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "scalar_c",
+   "op": "fma",
+   "dtype": "float64",
+   "n": 1,
+   "proof": true,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 0.0,
+   "bound": 1e-12,
+   "certified": "PROVEN_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "neon_generic",
+   "op": "fma",
+   "dtype": "float64",
+   "n": 1,
+   "proof": true,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 0.0,
+   "bound": 1e-12,
+   "certified": "PROVEN_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "scalar_c",
+   "op": "fma",
+   "dtype": "float64",
+   "n": 2,
+   "proof": true,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 2.7755575615628914e-17,
+   "bound": 2e-12,
+   "certified": "PROVEN_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "neon_generic",
+   "op": "fma",
+   "dtype": "float64",
+   "n": 2,
+   "proof": true,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 2.7755575615628914e-17,
+   "bound": 2e-12,
+   "certified": "PROVEN_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "scalar_c",
+   "op": "fma",
+   "dtype": "float64",
+   "n": 3,
+   "proof": true,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 2.220446049250313e-16,
+   "bound": 3e-12,
+   "certified": "PROVEN_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "neon_generic",
+   "op": "fma",
+   "dtype": "float64",
+   "n": 3,
+   "proof": true,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 2.220446049250313e-16,
+   "bound": 3e-12,
+   "certified": "PROVEN_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "scalar_c",
+   "op": "fma",
+   "dtype": "float64",
+   "n": 7,
+   "proof": true,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 2.7755575615628914e-17,
+   "bound": 7e-12,
+   "certified": "PROVEN_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "neon_generic",
+   "op": "fma",
+   "dtype": "float64",
+   "n": 7,
+   "proof": true,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 2.7755575615628914e-17,
+   "bound": 7e-12,
+   "certified": "PROVEN_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "scalar_c",
+   "op": "fma",
+   "dtype": "float64",
+   "n": 8,
+   "proof": true,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 5.551115123125783e-17,
+   "bound": 8e-12,
+   "certified": "PROVEN_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "neon_generic",
+   "op": "fma",
+   "dtype": "float64",
+   "n": 8,
+   "proof": true,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 5.551115123125783e-17,
+   "bound": 8e-12,
+   "certified": "PROVEN_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "scalar_c",
+   "op": "fma",
+   "dtype": "float64",
+   "n": 9,
+   "proof": true,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 1.1102230246251565e-16,
+   "bound": 9e-12,
+   "certified": "PROVEN_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "neon_generic",
+   "op": "fma",
+   "dtype": "float64",
+   "n": 9,
+   "proof": true,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 1.1102230246251565e-16,
+   "bound": 9e-12,
+   "certified": "PROVEN_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "scalar_c",
+   "op": "fma",
+   "dtype": "float64",
+   "n": 15,
+   "proof": true,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 2.220446049250313e-16,
+   "bound": 1.5e-11,
+   "certified": "PROVEN_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "neon_generic",
+   "op": "fma",
+   "dtype": "float64",
+   "n": 15,
+   "proof": true,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 2.220446049250313e-16,
+   "bound": 1.5e-11,
+   "certified": "PROVEN_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "scalar_c",
+   "op": "fma",
+   "dtype": "float64",
+   "n": 16,
+   "proof": true,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 4.5102810375396984e-17,
+   "bound": 1.6e-11,
+   "certified": "PROVEN_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "neon_generic",
+   "op": "fma",
+   "dtype": "float64",
+   "n": 16,
+   "proof": true,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 4.5102810375396984e-17,
+   "bound": 1.6e-11,
+   "certified": "PROVEN_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "scalar_c",
+   "op": "fma",
+   "dtype": "float64",
+   "n": 17,
+   "proof": true,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 8.881784197001252e-16,
+   "bound": 1.7e-11,
+   "certified": "PROVEN_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "neon_generic",
+   "op": "fma",
+   "dtype": "float64",
+   "n": 17,
+   "proof": true,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 8.881784197001252e-16,
+   "bound": 1.7e-11,
+   "certified": "PROVEN_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "scalar_c",
+   "op": "fma",
+   "dtype": "float64",
+   "n": 31,
+   "proof": true,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 2.220446049250313e-16,
+   "bound": 3.0999999999999996e-11,
+   "certified": "PROVEN_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "neon_generic",
+   "op": "fma",
+   "dtype": "float64",
+   "n": 31,
+   "proof": true,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 2.220446049250313e-16,
+   "bound": 3.0999999999999996e-11,
+   "certified": "PROVEN_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "scalar_c",
+   "op": "fma",
+   "dtype": "float64",
+   "n": 32,
+   "proof": true,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 8.881784197001252e-16,
+   "bound": 3.2e-11,
+   "certified": "PROVEN_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "neon_generic",
+   "op": "fma",
+   "dtype": "float64",
+   "n": 32,
+   "proof": true,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 8.881784197001252e-16,
+   "bound": 3.2e-11,
+   "certified": "PROVEN_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "scalar_c",
+   "op": "fma",
+   "dtype": "float64",
+   "n": 33,
+   "proof": true,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 8.881784197001252e-16,
+   "bound": 3.3e-11,
+   "certified": "PROVEN_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "neon_generic",
+   "op": "fma",
+   "dtype": "float64",
+   "n": 33,
+   "proof": true,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 8.881784197001252e-16,
+   "bound": 3.3e-11,
+   "certified": "PROVEN_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "scalar_c",
+   "op": "fma",
+   "dtype": "float64",
+   "n": 130,
+   "proof": true,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 8.881784197001252e-16,
+   "bound": 1.3e-10,
+   "certified": "PROVEN_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "neon_generic",
+   "op": "fma",
+   "dtype": "float64",
+   "n": 130,
+   "proof": true,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 8.881784197001252e-16,
+   "bound": 1.3e-10,
+   "certified": "PROVEN_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "scalar_c",
+   "op": "fma",
+   "dtype": "float64",
+   "n": 1031,
+   "proof": true,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 8.881784197001252e-16,
+   "bound": 1.031e-09,
+   "certified": "PROVEN_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "neon_generic",
+   "op": "fma",
+   "dtype": "float64",
+   "n": 1031,
+   "proof": true,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 8.881784197001252e-16,
+   "bound": 1.031e-09,
+   "certified": "PROVEN_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "scalar_c",
+   "op": "dot_product",
+   "dtype": "float32",
+   "n": 1,
+   "proof": true,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 0.0,
+   "bound": 1e-05,
+   "certified": "PROVEN_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "neon_generic",
+   "op": "dot_product",
+   "dtype": "float32",
+   "n": 1,
+   "proof": true,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 0.0,
+   "bound": 1e-05,
+   "certified": "PROVEN_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "scalar_c",
+   "op": "dot_product",
+   "dtype": "float32",
+   "n": 2,
+   "proof": true,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 0.0,
+   "bound": 2e-05,
+   "certified": "PROVEN_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "neon_generic",
+   "op": "dot_product",
+   "dtype": "float32",
+   "n": 2,
+   "proof": true,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 0.0,
+   "bound": 2e-05,
+   "certified": "PROVEN_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "scalar_c",
+   "op": "dot_product",
+   "dtype": "float32",
+   "n": 3,
+   "proof": true,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 2.9802322387695312e-08,
+   "bound": 3.0000000000000004e-05,
+   "certified": "PROVEN_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "neon_generic",
+   "op": "dot_product",
+   "dtype": "float32",
+   "n": 3,
+   "proof": true,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 2.9802322387695312e-08,
+   "bound": 3.0000000000000004e-05,
+   "certified": "PROVEN_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "scalar_c",
+   "op": "dot_product",
+   "dtype": "float32",
+   "n": 7,
+   "proof": true,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 1.4901161193847656e-07,
+   "bound": 7.000000000000001e-05,
+   "certified": "PROVEN_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "neon_generic",
+   "op": "dot_product",
+   "dtype": "float32",
+   "n": 7,
+   "proof": true,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 1.4901161193847656e-07,
+   "bound": 7.000000000000001e-05,
+   "certified": "PROVEN_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "scalar_c",
+   "op": "dot_product",
+   "dtype": "float32",
+   "n": 8,
+   "proof": true,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 0.0,
+   "bound": 8e-05,
+   "certified": "PROVEN_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "neon_generic",
+   "op": "dot_product",
+   "dtype": "float32",
+   "n": 8,
+   "proof": true,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 0.0,
+   "bound": 8e-05,
+   "certified": "PROVEN_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "scalar_c",
+   "op": "dot_product",
+   "dtype": "float32",
+   "n": 9,
+   "proof": true,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 4.76837158203125e-07,
+   "bound": 9e-05,
+   "certified": "PROVEN_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "neon_generic",
+   "op": "dot_product",
+   "dtype": "float32",
+   "n": 9,
+   "proof": true,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 2.384185791015625e-07,
+   "bound": 9e-05,
+   "certified": "PROVEN_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "scalar_c",
+   "op": "dot_product",
+   "dtype": "float32",
+   "n": 15,
+   "proof": true,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 1.6391277313232422e-07,
+   "bound": 0.00015000000000000001,
+   "certified": "PROVEN_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "neon_generic",
+   "op": "dot_product",
+   "dtype": "float32",
+   "n": 15,
+   "proof": true,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 1.6391277313232422e-07,
+   "bound": 0.00015000000000000001,
+   "certified": "PROVEN_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "scalar_c",
+   "op": "dot_product",
+   "dtype": "float32",
+   "n": 16,
+   "proof": true,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 1.1920928955078125e-07,
+   "bound": 0.00016,
+   "certified": "PROVEN_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "neon_generic",
+   "op": "dot_product",
+   "dtype": "float32",
+   "n": 16,
+   "proof": true,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 0.0,
+   "bound": 0.00016,
+   "certified": "PROVEN_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "scalar_c",
+   "op": "dot_product",
+   "dtype": "float32",
+   "n": 17,
+   "proof": true,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 4.76837158203125e-07,
+   "bound": 0.00017,
+   "certified": "PROVEN_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "neon_generic",
+   "op": "dot_product",
+   "dtype": "float32",
+   "n": 17,
+   "proof": true,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 0.0,
+   "bound": 0.00017,
+   "certified": "PROVEN_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "scalar_c",
+   "op": "dot_product",
+   "dtype": "float32",
+   "n": 31,
+   "proof": true,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 4.76837158203125e-07,
+   "bound": 1e-05,
+   "certified": "EMPIRICALLY_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "neon_generic",
+   "op": "dot_product",
+   "dtype": "float32",
+   "n": 31,
+   "proof": true,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 0.0,
+   "bound": 1e-05,
+   "certified": "EMPIRICALLY_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "scalar_c",
+   "op": "dot_product",
+   "dtype": "float32",
+   "n": 32,
+   "proof": true,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 0.0,
+   "bound": 1e-05,
+   "certified": "EMPIRICALLY_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "neon_generic",
+   "op": "dot_product",
+   "dtype": "float32",
+   "n": 32,
+   "proof": true,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 0.0,
+   "bound": 1e-05,
+   "certified": "EMPIRICALLY_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "scalar_c",
+   "op": "dot_product",
+   "dtype": "float32",
+   "n": 33,
+   "proof": true,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 2.384185791015625e-07,
+   "bound": 1e-05,
+   "certified": "EMPIRICALLY_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "neon_generic",
+   "op": "dot_product",
+   "dtype": "float32",
+   "n": 33,
+   "proof": true,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 0.0,
+   "bound": 1e-05,
+   "certified": "EMPIRICALLY_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "scalar_c",
+   "op": "dot_product",
+   "dtype": "float32",
+   "n": 130,
+   "proof": true,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 2.1457672119140625e-06,
+   "bound": 1e-05,
+   "certified": "EMPIRICALLY_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "neon_generic",
+   "op": "dot_product",
+   "dtype": "float32",
+   "n": 130,
+   "proof": true,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 0.0,
+   "bound": 1e-05,
+   "certified": "EMPIRICALLY_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "scalar_c",
+   "op": "dot_product",
+   "dtype": "float32",
+   "n": 1031,
+   "proof": true,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 5.602836608886719e-06,
+   "bound": 1e-05,
+   "certified": "EMPIRICALLY_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "neon_generic",
+   "op": "dot_product",
+   "dtype": "float32",
+   "n": 1031,
+   "proof": true,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 1.1920928955078125e-07,
+   "bound": 1e-05,
+   "certified": "EMPIRICALLY_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "scalar_c",
+   "op": "dot_product",
+   "dtype": "float64",
+   "n": 1,
+   "proof": true,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 0.0,
+   "bound": 1e-12,
+   "certified": "PROVEN_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "neon_generic",
+   "op": "dot_product",
+   "dtype": "float64",
+   "n": 1,
+   "proof": true,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 0.0,
+   "bound": 1e-12,
+   "certified": "PROVEN_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "scalar_c",
+   "op": "dot_product",
+   "dtype": "float64",
+   "n": 2,
+   "proof": true,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 0.0,
+   "bound": 2e-12,
+   "certified": "PROVEN_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "neon_generic",
+   "op": "dot_product",
+   "dtype": "float64",
+   "n": 2,
+   "proof": true,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 0.0,
+   "bound": 2e-12,
+   "certified": "PROVEN_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "scalar_c",
+   "op": "dot_product",
+   "dtype": "float64",
+   "n": 3,
+   "proof": true,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 0.0,
+   "bound": 3e-12,
+   "certified": "PROVEN_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "neon_generic",
+   "op": "dot_product",
+   "dtype": "float64",
+   "n": 3,
+   "proof": true,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 0.0,
+   "bound": 3e-12,
+   "certified": "PROVEN_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "scalar_c",
+   "op": "dot_product",
+   "dtype": "float64",
+   "n": 7,
+   "proof": true,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 5.551115123125783e-17,
+   "bound": 7e-12,
+   "certified": "PROVEN_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "neon_generic",
+   "op": "dot_product",
+   "dtype": "float64",
+   "n": 7,
+   "proof": true,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 5.551115123125783e-17,
+   "bound": 7e-12,
+   "certified": "PROVEN_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "scalar_c",
+   "op": "dot_product",
+   "dtype": "float64",
+   "n": 8,
+   "proof": true,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 0.0,
+   "bound": 8e-12,
+   "certified": "PROVEN_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "neon_generic",
+   "op": "dot_product",
+   "dtype": "float64",
+   "n": 8,
+   "proof": true,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 0.0,
+   "bound": 8e-12,
+   "certified": "PROVEN_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "scalar_c",
+   "op": "dot_product",
+   "dtype": "float64",
+   "n": 9,
+   "proof": true,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 0.0,
+   "bound": 9e-12,
+   "certified": "PROVEN_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "neon_generic",
+   "op": "dot_product",
+   "dtype": "float64",
+   "n": 9,
+   "proof": true,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 0.0,
+   "bound": 9e-12,
+   "certified": "PROVEN_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "scalar_c",
+   "op": "dot_product",
+   "dtype": "float64",
+   "n": 15,
+   "proof": true,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 2.220446049250313e-16,
+   "bound": 1.5e-11,
+   "certified": "PROVEN_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "neon_generic",
+   "op": "dot_product",
+   "dtype": "float64",
+   "n": 15,
+   "proof": true,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 2.220446049250313e-16,
+   "bound": 1.5e-11,
+   "certified": "PROVEN_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "scalar_c",
+   "op": "dot_product",
+   "dtype": "float64",
+   "n": 16,
+   "proof": true,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 4.440892098500626e-16,
+   "bound": 1.6e-11,
+   "certified": "PROVEN_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "neon_generic",
+   "op": "dot_product",
+   "dtype": "float64",
+   "n": 16,
+   "proof": true,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 0.0,
+   "bound": 1.6e-11,
+   "certified": "PROVEN_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "scalar_c",
+   "op": "dot_product",
+   "dtype": "float64",
+   "n": 17,
+   "proof": true,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 0.0,
+   "bound": 1.7e-11,
+   "certified": "PROVEN_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "neon_generic",
+   "op": "dot_product",
+   "dtype": "float64",
+   "n": 17,
+   "proof": true,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 0.0,
+   "bound": 1.7e-11,
+   "certified": "PROVEN_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "scalar_c",
+   "op": "dot_product",
+   "dtype": "float64",
+   "n": 31,
+   "proof": true,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 1.3322676295501878e-15,
+   "bound": 3.0999999999999996e-11,
+   "certified": "PROVEN_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "neon_generic",
+   "op": "dot_product",
+   "dtype": "float64",
+   "n": 31,
+   "proof": true,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 0.0,
+   "bound": 3.0999999999999996e-11,
+   "certified": "PROVEN_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "scalar_c",
+   "op": "dot_product",
+   "dtype": "float64",
+   "n": 32,
+   "proof": true,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 1.7763568394002505e-15,
+   "bound": 3.2e-11,
+   "certified": "PROVEN_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "neon_generic",
+   "op": "dot_product",
+   "dtype": "float64",
+   "n": 32,
+   "proof": true,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 0.0,
+   "bound": 3.2e-11,
+   "certified": "PROVEN_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "scalar_c",
+   "op": "dot_product",
+   "dtype": "float64",
+   "n": 33,
+   "proof": true,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 0.0,
+   "bound": 3.3e-11,
+   "certified": "PROVEN_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "neon_generic",
+   "op": "dot_product",
+   "dtype": "float64",
+   "n": 33,
+   "proof": true,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 0.0,
+   "bound": 3.3e-11,
+   "certified": "PROVEN_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "scalar_c",
+   "op": "dot_product",
+   "dtype": "float64",
+   "n": 130,
+   "proof": true,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 0.0,
+   "bound": 1.3e-10,
+   "certified": "PROVEN_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "neon_generic",
+   "op": "dot_product",
+   "dtype": "float64",
+   "n": 130,
+   "proof": true,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 4.440892098500626e-16,
+   "bound": 1.3e-10,
+   "certified": "PROVEN_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "scalar_c",
+   "op": "dot_product",
+   "dtype": "float64",
+   "n": 1031,
+   "proof": true,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 5.995204332975845e-15,
+   "bound": 1.031e-09,
+   "certified": "PROVEN_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "neon_generic",
+   "op": "dot_product",
+   "dtype": "float64",
+   "n": 1031,
+   "proof": true,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 2.220446049250313e-16,
+   "bound": 1.031e-09,
+   "certified": "PROVEN_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "scalar_c",
+   "op": "rmsnorm",
+   "dtype": "float32",
+   "n": 1,
+   "proof": true,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 0.0,
+   "bound": 1e-05,
+   "certified": "PROVEN_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "neon_generic",
+   "op": "rmsnorm",
+   "dtype": "float32",
+   "n": 1,
+   "proof": true,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 0.0,
+   "bound": 1e-05,
+   "certified": "PROVEN_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "scalar_c",
+   "op": "rmsnorm",
+   "dtype": "float32",
+   "n": 2,
+   "proof": true,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 0.0,
+   "bound": 2e-05,
+   "certified": "PROVEN_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "neon_generic",
+   "op": "rmsnorm",
+   "dtype": "float32",
+   "n": 2,
+   "proof": true,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 0.0,
+   "bound": 2e-05,
+   "certified": "PROVEN_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "scalar_c",
+   "op": "rmsnorm",
+   "dtype": "float32",
+   "n": 3,
+   "proof": true,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 0.0,
+   "bound": 3.0000000000000004e-05,
+   "certified": "PROVEN_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "neon_generic",
+   "op": "rmsnorm",
+   "dtype": "float32",
+   "n": 3,
+   "proof": true,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 0.0,
+   "bound": 3.0000000000000004e-05,
+   "certified": "PROVEN_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "scalar_c",
+   "op": "rmsnorm",
+   "dtype": "float32",
+   "n": 7,
+   "proof": true,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 0.0,
+   "bound": 7.000000000000001e-05,
+   "certified": "PROVEN_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "neon_generic",
+   "op": "rmsnorm",
+   "dtype": "float32",
+   "n": 7,
+   "proof": true,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 0.0,
+   "bound": 7.000000000000001e-05,
+   "certified": "PROVEN_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "scalar_c",
+   "op": "rmsnorm",
+   "dtype": "float32",
+   "n": 8,
+   "proof": true,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 0.0,
+   "bound": 8e-05,
+   "certified": "PROVEN_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "neon_generic",
+   "op": "rmsnorm",
+   "dtype": "float32",
+   "n": 8,
+   "proof": true,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 0.0,
+   "bound": 8e-05,
+   "certified": "PROVEN_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "scalar_c",
+   "op": "rmsnorm",
+   "dtype": "float32",
+   "n": 9,
+   "proof": true,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 0.0,
+   "bound": 9e-05,
+   "certified": "PROVEN_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "neon_generic",
+   "op": "rmsnorm",
+   "dtype": "float32",
+   "n": 9,
+   "proof": true,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 0.0,
+   "bound": 9e-05,
+   "certified": "PROVEN_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "scalar_c",
+   "op": "rmsnorm",
+   "dtype": "float32",
+   "n": 15,
+   "proof": true,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 0.0,
+   "bound": 0.00015000000000000001,
+   "certified": "PROVEN_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "neon_generic",
+   "op": "rmsnorm",
+   "dtype": "float32",
+   "n": 15,
+   "proof": true,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 0.0,
+   "bound": 0.00015000000000000001,
+   "certified": "PROVEN_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "scalar_c",
+   "op": "rmsnorm",
+   "dtype": "float32",
+   "n": 16,
+   "proof": true,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 0.0,
+   "bound": 0.00016,
+   "certified": "PROVEN_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "neon_generic",
+   "op": "rmsnorm",
+   "dtype": "float32",
+   "n": 16,
+   "proof": true,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 0.0,
+   "bound": 0.00016,
+   "certified": "PROVEN_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "scalar_c",
+   "op": "rmsnorm",
+   "dtype": "float32",
+   "n": 17,
+   "proof": true,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 0.0,
+   "bound": 0.00017,
+   "certified": "PROVEN_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "neon_generic",
+   "op": "rmsnorm",
+   "dtype": "float32",
+   "n": 17,
+   "proof": true,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 0.0,
+   "bound": 0.00017,
+   "certified": "PROVEN_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "scalar_c",
+   "op": "rmsnorm",
+   "dtype": "float32",
+   "n": 31,
+   "proof": true,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 0.0,
+   "bound": 0.00031,
+   "certified": "PROVEN_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "neon_generic",
+   "op": "rmsnorm",
+   "dtype": "float32",
+   "n": 31,
+   "proof": true,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 0.0,
+   "bound": 0.00031,
+   "certified": "PROVEN_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "scalar_c",
+   "op": "rmsnorm",
+   "dtype": "float32",
+   "n": 32,
+   "proof": true,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 0.0,
+   "bound": 0.00032,
+   "certified": "PROVEN_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "neon_generic",
+   "op": "rmsnorm",
+   "dtype": "float32",
+   "n": 32,
+   "proof": true,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 0.0,
+   "bound": 0.00032,
+   "certified": "PROVEN_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "scalar_c",
+   "op": "rmsnorm",
+   "dtype": "float32",
+   "n": 33,
+   "proof": true,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 0.0,
+   "bound": 0.00033000000000000005,
+   "certified": "PROVEN_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "neon_generic",
+   "op": "rmsnorm",
+   "dtype": "float32",
+   "n": 33,
+   "proof": true,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 0.0,
+   "bound": 0.00033000000000000005,
+   "certified": "PROVEN_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "scalar_c",
+   "op": "rmsnorm",
+   "dtype": "float32",
+   "n": 130,
+   "proof": true,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 0.0,
+   "bound": 0.0013000000000000002,
+   "certified": "PROVEN_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "neon_generic",
+   "op": "rmsnorm",
+   "dtype": "float32",
+   "n": 130,
+   "proof": true,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 0.0,
+   "bound": 0.0013000000000000002,
+   "certified": "PROVEN_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "scalar_c",
+   "op": "rmsnorm",
+   "dtype": "float32",
+   "n": 1031,
+   "proof": true,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 0.0,
+   "bound": 0.010310000000000001,
+   "certified": "PROVEN_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "neon_generic",
+   "op": "rmsnorm",
+   "dtype": "float32",
+   "n": 1031,
+   "proof": true,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 0.0,
+   "bound": 0.010310000000000001,
+   "certified": "PROVEN_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "scalar_c",
+   "op": "rmsnorm",
+   "dtype": "float64",
+   "n": 1,
+   "proof": false,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 0.0,
+   "bound": 1e-12,
+   "certified": "EMPIRICALLY_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "neon_generic",
+   "op": "rmsnorm",
+   "dtype": "float64",
+   "n": 1,
+   "proof": false,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 0.0,
+   "bound": 1e-12,
+   "certified": "EMPIRICALLY_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "scalar_c",
+   "op": "rmsnorm",
+   "dtype": "float64",
+   "n": 2,
+   "proof": false,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 0.0,
+   "bound": 1e-12,
+   "certified": "EMPIRICALLY_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "neon_generic",
+   "op": "rmsnorm",
+   "dtype": "float64",
+   "n": 2,
+   "proof": false,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 0.0,
+   "bound": 1e-12,
+   "certified": "EMPIRICALLY_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "scalar_c",
+   "op": "rmsnorm",
+   "dtype": "float64",
+   "n": 3,
+   "proof": false,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 0.0,
+   "bound": 1e-12,
+   "certified": "EMPIRICALLY_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "neon_generic",
+   "op": "rmsnorm",
+   "dtype": "float64",
+   "n": 3,
+   "proof": false,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 0.0,
+   "bound": 1e-12,
+   "certified": "EMPIRICALLY_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "scalar_c",
+   "op": "rmsnorm",
+   "dtype": "float64",
+   "n": 7,
+   "proof": false,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 6.661338147750939e-16,
+   "bound": 1e-12,
+   "certified": "EMPIRICALLY_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "neon_generic",
+   "op": "rmsnorm",
+   "dtype": "float64",
+   "n": 7,
+   "proof": false,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 6.661338147750939e-16,
+   "bound": 1e-12,
+   "certified": "EMPIRICALLY_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "scalar_c",
+   "op": "rmsnorm",
+   "dtype": "float64",
+   "n": 8,
+   "proof": false,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 4.440892098500626e-16,
+   "bound": 1e-12,
+   "certified": "EMPIRICALLY_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "neon_generic",
+   "op": "rmsnorm",
+   "dtype": "float64",
+   "n": 8,
+   "proof": false,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 0.0,
+   "bound": 1e-12,
+   "certified": "EMPIRICALLY_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "scalar_c",
+   "op": "rmsnorm",
+   "dtype": "float64",
+   "n": 9,
+   "proof": false,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 8.881784197001252e-16,
+   "bound": 1e-12,
+   "certified": "EMPIRICALLY_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "neon_generic",
+   "op": "rmsnorm",
+   "dtype": "float64",
+   "n": 9,
+   "proof": false,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 0.0,
+   "bound": 1e-12,
+   "certified": "EMPIRICALLY_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "scalar_c",
+   "op": "rmsnorm",
+   "dtype": "float64",
+   "n": 15,
+   "proof": false,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 0.0,
+   "bound": 1e-12,
+   "certified": "EMPIRICALLY_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "neon_generic",
+   "op": "rmsnorm",
+   "dtype": "float64",
+   "n": 15,
+   "proof": false,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 0.0,
+   "bound": 1e-12,
+   "certified": "EMPIRICALLY_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "scalar_c",
+   "op": "rmsnorm",
+   "dtype": "float64",
+   "n": 16,
+   "proof": false,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 0.0,
+   "bound": 1e-12,
+   "certified": "EMPIRICALLY_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "neon_generic",
+   "op": "rmsnorm",
+   "dtype": "float64",
+   "n": 16,
+   "proof": false,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 0.0,
+   "bound": 1e-12,
+   "certified": "EMPIRICALLY_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "scalar_c",
+   "op": "rmsnorm",
+   "dtype": "float64",
+   "n": 17,
+   "proof": false,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 0.0,
+   "bound": 1e-12,
+   "certified": "EMPIRICALLY_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "neon_generic",
+   "op": "rmsnorm",
+   "dtype": "float64",
+   "n": 17,
+   "proof": false,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 0.0,
+   "bound": 1e-12,
+   "certified": "EMPIRICALLY_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "scalar_c",
+   "op": "rmsnorm",
+   "dtype": "float64",
+   "n": 31,
+   "proof": false,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 0.0,
+   "bound": 1e-12,
+   "certified": "EMPIRICALLY_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "neon_generic",
+   "op": "rmsnorm",
+   "dtype": "float64",
+   "n": 31,
+   "proof": false,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 0.0,
+   "bound": 1e-12,
+   "certified": "EMPIRICALLY_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "scalar_c",
+   "op": "rmsnorm",
+   "dtype": "float64",
+   "n": 32,
+   "proof": false,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 4.440892098500626e-16,
+   "bound": 1e-12,
+   "certified": "EMPIRICALLY_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "neon_generic",
+   "op": "rmsnorm",
+   "dtype": "float64",
+   "n": 32,
+   "proof": false,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 4.440892098500626e-16,
+   "bound": 1e-12,
+   "certified": "EMPIRICALLY_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "scalar_c",
+   "op": "rmsnorm",
+   "dtype": "float64",
+   "n": 33,
+   "proof": false,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 0.0,
+   "bound": 1e-12,
+   "certified": "EMPIRICALLY_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "neon_generic",
+   "op": "rmsnorm",
+   "dtype": "float64",
+   "n": 33,
+   "proof": false,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 0.0,
+   "bound": 1e-12,
+   "certified": "EMPIRICALLY_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "scalar_c",
+   "op": "rmsnorm",
+   "dtype": "float64",
+   "n": 130,
+   "proof": false,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 8.881784197001252e-16,
+   "bound": 1e-12,
+   "certified": "EMPIRICALLY_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "neon_generic",
+   "op": "rmsnorm",
+   "dtype": "float64",
+   "n": 130,
+   "proof": false,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 8.881784197001252e-16,
+   "bound": 1e-12,
+   "certified": "EMPIRICALLY_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "scalar_c",
+   "op": "rmsnorm",
+   "dtype": "float64",
+   "n": 1031,
+   "proof": false,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 8.881784197001252e-16,
+   "bound": 1e-12,
+   "certified": "EMPIRICALLY_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "neon_generic",
+   "op": "rmsnorm",
+   "dtype": "float64",
+   "n": 1031,
+   "proof": false,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 8.881784197001252e-16,
+   "bound": 1e-12,
+   "certified": "EMPIRICALLY_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "scalar_c",
+   "op": "softmax",
+   "dtype": "float32",
+   "n": 1,
+   "proof": false,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 0.0,
+   "bound": 1e-05,
+   "certified": "EMPIRICALLY_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "neon_generic",
+   "op": "softmax",
+   "dtype": "float32",
+   "n": 1,
+   "proof": false,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 0.0,
+   "bound": 1e-05,
+   "certified": "EMPIRICALLY_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "scalar_c",
+   "op": "softmax",
+   "dtype": "float32",
+   "n": 2,
+   "proof": false,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 0.0,
+   "bound": 1e-05,
+   "certified": "EMPIRICALLY_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "neon_generic",
+   "op": "softmax",
+   "dtype": "float32",
+   "n": 2,
+   "proof": false,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 0.0,
+   "bound": 1e-05,
+   "certified": "EMPIRICALLY_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "scalar_c",
+   "op": "softmax",
+   "dtype": "float32",
+   "n": 3,
+   "proof": false,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 1.4901161193847656e-08,
+   "bound": 1e-05,
+   "certified": "EMPIRICALLY_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "neon_generic",
+   "op": "softmax",
+   "dtype": "float32",
+   "n": 3,
+   "proof": false,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 1.4901161193847656e-08,
+   "bound": 1e-05,
+   "certified": "EMPIRICALLY_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "scalar_c",
+   "op": "softmax",
+   "dtype": "float32",
+   "n": 7,
+   "proof": false,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 1.4901161193847656e-08,
+   "bound": 1e-05,
+   "certified": "EMPIRICALLY_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "neon_generic",
+   "op": "softmax",
+   "dtype": "float32",
+   "n": 7,
+   "proof": false,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 1.4901161193847656e-08,
+   "bound": 1e-05,
+   "certified": "EMPIRICALLY_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "scalar_c",
+   "op": "softmax",
+   "dtype": "float32",
+   "n": 8,
+   "proof": false,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 2.9802322387695312e-08,
+   "bound": 1e-05,
+   "certified": "EMPIRICALLY_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "neon_generic",
+   "op": "softmax",
+   "dtype": "float32",
+   "n": 8,
+   "proof": false,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 2.9802322387695312e-08,
+   "bound": 1e-05,
+   "certified": "EMPIRICALLY_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "scalar_c",
+   "op": "softmax",
+   "dtype": "float32",
+   "n": 9,
+   "proof": false,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 1.4901161193847656e-08,
+   "bound": 1e-05,
+   "certified": "EMPIRICALLY_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "neon_generic",
+   "op": "softmax",
+   "dtype": "float32",
+   "n": 9,
+   "proof": false,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 1.4901161193847656e-08,
+   "bound": 1e-05,
+   "certified": "EMPIRICALLY_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "scalar_c",
+   "op": "softmax",
+   "dtype": "float32",
+   "n": 15,
+   "proof": false,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 2.9802322387695312e-08,
+   "bound": 1e-05,
+   "certified": "EMPIRICALLY_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "neon_generic",
+   "op": "softmax",
+   "dtype": "float32",
+   "n": 15,
+   "proof": false,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 2.9802322387695312e-08,
+   "bound": 1e-05,
+   "certified": "EMPIRICALLY_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "scalar_c",
+   "op": "softmax",
+   "dtype": "float32",
+   "n": 16,
+   "proof": false,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 1.4901161193847656e-08,
+   "bound": 1e-05,
+   "certified": "EMPIRICALLY_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "neon_generic",
+   "op": "softmax",
+   "dtype": "float32",
+   "n": 16,
+   "proof": false,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 1.4901161193847656e-08,
+   "bound": 1e-05,
+   "certified": "EMPIRICALLY_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "scalar_c",
+   "op": "softmax",
+   "dtype": "float32",
+   "n": 17,
+   "proof": false,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 3.725290298461914e-09,
+   "bound": 1e-05,
+   "certified": "EMPIRICALLY_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "neon_generic",
+   "op": "softmax",
+   "dtype": "float32",
+   "n": 17,
+   "proof": false,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 3.725290298461914e-09,
+   "bound": 1e-05,
+   "certified": "EMPIRICALLY_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "scalar_c",
+   "op": "softmax",
+   "dtype": "float32",
+   "n": 31,
+   "proof": false,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 7.450580596923828e-09,
+   "bound": 1e-05,
+   "certified": "EMPIRICALLY_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "neon_generic",
+   "op": "softmax",
+   "dtype": "float32",
+   "n": 31,
+   "proof": false,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 7.450580596923828e-09,
+   "bound": 1e-05,
+   "certified": "EMPIRICALLY_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "scalar_c",
+   "op": "softmax",
+   "dtype": "float32",
+   "n": 32,
+   "proof": false,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 7.450580596923828e-09,
+   "bound": 1e-05,
+   "certified": "EMPIRICALLY_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "neon_generic",
+   "op": "softmax",
+   "dtype": "float32",
+   "n": 32,
+   "proof": false,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 7.450580596923828e-09,
+   "bound": 1e-05,
+   "certified": "EMPIRICALLY_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "scalar_c",
+   "op": "softmax",
+   "dtype": "float32",
+   "n": 33,
+   "proof": false,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 3.725290298461914e-09,
+   "bound": 1e-05,
+   "certified": "EMPIRICALLY_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "neon_generic",
+   "op": "softmax",
+   "dtype": "float32",
+   "n": 33,
+   "proof": false,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 3.725290298461914e-09,
+   "bound": 1e-05,
+   "certified": "EMPIRICALLY_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "scalar_c",
+   "op": "softmax",
+   "dtype": "float32",
+   "n": 130,
+   "proof": false,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 1.1175870895385742e-08,
+   "bound": 1e-05,
+   "certified": "EMPIRICALLY_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "neon_generic",
+   "op": "softmax",
+   "dtype": "float32",
+   "n": 130,
+   "proof": false,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 1.1175870895385742e-08,
+   "bound": 1e-05,
+   "certified": "EMPIRICALLY_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "scalar_c",
+   "op": "softmax",
+   "dtype": "float32",
+   "n": 1031,
+   "proof": false,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 2.3283064365386963e-09,
+   "bound": 1e-05,
+   "certified": "EMPIRICALLY_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "neon_generic",
+   "op": "softmax",
+   "dtype": "float32",
+   "n": 1031,
+   "proof": false,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 2.3283064365386963e-09,
+   "bound": 1e-05,
+   "certified": "EMPIRICALLY_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "scalar_c",
+   "op": "softmax",
+   "dtype": "float64",
+   "n": 1,
+   "proof": false,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 0.0,
+   "bound": 1e-12,
+   "certified": "EMPIRICALLY_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "neon_generic",
+   "op": "softmax",
+   "dtype": "float64",
+   "n": 1,
+   "proof": false,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 0.0,
+   "bound": 1e-12,
+   "certified": "EMPIRICALLY_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "scalar_c",
+   "op": "softmax",
+   "dtype": "float64",
+   "n": 2,
+   "proof": false,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 5.551115123125783e-17,
+   "bound": 1e-12,
+   "certified": "EMPIRICALLY_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "neon_generic",
+   "op": "softmax",
+   "dtype": "float64",
+   "n": 2,
+   "proof": false,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 5.551115123125783e-17,
+   "bound": 1e-12,
+   "certified": "EMPIRICALLY_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "scalar_c",
+   "op": "softmax",
+   "dtype": "float64",
+   "n": 3,
+   "proof": false,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 5.551115123125783e-17,
+   "bound": 1e-12,
+   "certified": "EMPIRICALLY_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "neon_generic",
+   "op": "softmax",
+   "dtype": "float64",
+   "n": 3,
+   "proof": false,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 5.551115123125783e-17,
+   "bound": 1e-12,
+   "certified": "EMPIRICALLY_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "scalar_c",
+   "op": "softmax",
+   "dtype": "float64",
+   "n": 7,
+   "proof": false,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 2.7755575615628914e-17,
+   "bound": 1e-12,
+   "certified": "EMPIRICALLY_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "neon_generic",
+   "op": "softmax",
+   "dtype": "float64",
+   "n": 7,
+   "proof": false,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 2.7755575615628914e-17,
+   "bound": 1e-12,
+   "certified": "EMPIRICALLY_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "scalar_c",
+   "op": "softmax",
+   "dtype": "float64",
+   "n": 8,
+   "proof": false,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 2.7755575615628914e-17,
+   "bound": 1e-12,
+   "certified": "EMPIRICALLY_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "neon_generic",
+   "op": "softmax",
+   "dtype": "float64",
+   "n": 8,
+   "proof": false,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 2.7755575615628914e-17,
+   "bound": 1e-12,
+   "certified": "EMPIRICALLY_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "scalar_c",
+   "op": "softmax",
+   "dtype": "float64",
+   "n": 9,
+   "proof": false,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 2.7755575615628914e-17,
+   "bound": 1e-12,
+   "certified": "EMPIRICALLY_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "neon_generic",
+   "op": "softmax",
+   "dtype": "float64",
+   "n": 9,
+   "proof": false,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 2.7755575615628914e-17,
+   "bound": 1e-12,
+   "certified": "EMPIRICALLY_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "scalar_c",
+   "op": "softmax",
+   "dtype": "float64",
+   "n": 15,
+   "proof": false,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 1.1102230246251565e-16,
+   "bound": 1e-12,
+   "certified": "EMPIRICALLY_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "neon_generic",
+   "op": "softmax",
+   "dtype": "float64",
+   "n": 15,
+   "proof": false,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 1.1102230246251565e-16,
+   "bound": 1e-12,
+   "certified": "EMPIRICALLY_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "scalar_c",
+   "op": "softmax",
+   "dtype": "float64",
+   "n": 16,
+   "proof": false,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 5.551115123125783e-17,
+   "bound": 1e-12,
+   "certified": "EMPIRICALLY_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "neon_generic",
+   "op": "softmax",
+   "dtype": "float64",
+   "n": 16,
+   "proof": false,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 5.551115123125783e-17,
+   "bound": 1e-12,
+   "certified": "EMPIRICALLY_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "scalar_c",
+   "op": "softmax",
+   "dtype": "float64",
+   "n": 17,
+   "proof": false,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 2.7755575615628914e-17,
+   "bound": 1e-12,
+   "certified": "EMPIRICALLY_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "neon_generic",
+   "op": "softmax",
+   "dtype": "float64",
+   "n": 17,
+   "proof": false,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 2.7755575615628914e-17,
+   "bound": 1e-12,
+   "certified": "EMPIRICALLY_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "scalar_c",
+   "op": "softmax",
+   "dtype": "float64",
+   "n": 31,
+   "proof": false,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 1.3877787807814457e-17,
+   "bound": 1e-12,
+   "certified": "EMPIRICALLY_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "neon_generic",
+   "op": "softmax",
+   "dtype": "float64",
+   "n": 31,
+   "proof": false,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 1.3877787807814457e-17,
+   "bound": 1e-12,
+   "certified": "EMPIRICALLY_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "scalar_c",
+   "op": "softmax",
+   "dtype": "float64",
+   "n": 32,
+   "proof": false,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 4.163336342344337e-17,
+   "bound": 1e-12,
+   "certified": "EMPIRICALLY_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "neon_generic",
+   "op": "softmax",
+   "dtype": "float64",
+   "n": 32,
+   "proof": false,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 4.163336342344337e-17,
+   "bound": 1e-12,
+   "certified": "EMPIRICALLY_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "scalar_c",
+   "op": "softmax",
+   "dtype": "float64",
+   "n": 33,
+   "proof": false,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 2.7755575615628914e-17,
+   "bound": 1e-12,
+   "certified": "EMPIRICALLY_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "neon_generic",
+   "op": "softmax",
+   "dtype": "float64",
+   "n": 33,
+   "proof": false,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 2.7755575615628914e-17,
+   "bound": 1e-12,
+   "certified": "EMPIRICALLY_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "scalar_c",
+   "op": "softmax",
+   "dtype": "float64",
+   "n": 130,
+   "proof": false,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 2.7755575615628914e-17,
+   "bound": 1e-12,
+   "certified": "EMPIRICALLY_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "neon_generic",
+   "op": "softmax",
+   "dtype": "float64",
+   "n": 130,
+   "proof": false,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 2.7755575615628914e-17,
+   "bound": 1e-12,
+   "certified": "EMPIRICALLY_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "scalar_c",
+   "op": "softmax",
+   "dtype": "float64",
+   "n": 1031,
+   "proof": false,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 1.734723475976807e-18,
+   "bound": 1e-12,
+   "certified": "EMPIRICALLY_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "neon_generic",
+   "op": "softmax",
+   "dtype": "float64",
+   "n": 1031,
+   "proof": false,
+   "class": "NATIVE_EXECUTED",
+   "status": "PASS",
+   "max_abs_error": 1.734723475976807e-18,
+   "bound": 1e-12,
+   "certified": "EMPIRICALLY_BOUNDED",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   }
+  }
+ ],
+ "summary": {
+  "scalar_c:NATIVE_EXECUTED:PASS": 140,
+  "neon_generic:NATIVE_EXECUTED:PASS": 140
+ }
+}
