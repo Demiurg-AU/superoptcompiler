@@ -52,7 +52,7 @@ def native_cell(op, dtype, n, profile, work: Path) -> dict:
     from runtime.universal_dispatch import host_can_execute, select_and_build_universal_kernel
     from runtime.hw.discovery import discover
     sp = spec(op, dtype, n)
-    cell = {"arch": "x86_64", "where": profile, "op": op, "dtype": dtype, "n": n,
+    cell = {"arch": platform.machine(), "where": profile, "op": op, "dtype": dtype, "n": n,
             "proof": derive_abs_bound(sp, profile) is not None}
     ok, why = host_can_execute(profile, discover())
     if not ok:
@@ -94,6 +94,28 @@ def cross_cell(op, dtype, n, target, work: Path) -> dict:
                    "isa_markers": rep.isa_markers_found[:3]}
 
 
+def native_profiles() -> tuple[str, ...]:
+    """C-28: the universal profiles that can run natively on this host's architecture."""
+    return {"x86_64": PROFILES, "aarch64": ("scalar_c", "neon_generic")}.get(platform.machine(), ("scalar_c",))
+
+
+def run_native(out: Path, sizes=SIZES, ops=OPS, dtypes=DTYPES) -> dict:
+    """C-28: host-native cells only (the arm64 CI runner uses this)."""
+    t0 = time.time()
+    cells = []
+    with tempfile.TemporaryDirectory() as td:
+        for op in ops:
+            for dt in dtypes:
+                for n in sizes:
+                    for p in native_profiles():
+                        cells.append(native_cell(op, dt, n, p, Path(td) / f"n-{op}-{dt}-{n}-{p}"))
+    from collections import Counter
+    rep = {"host": platform.machine(), "seconds": round(time.time() - t0, 1), "cells": cells,
+           "summary": dict(Counter(f"{c['where']}:{c['class']}:{c.get('status', '-')}" for c in cells))}
+    out.write_text(json.dumps(rep, indent=1, default=str))
+    return rep
+
+
 def run(out: Path, sizes=SIZES, ops=OPS, dtypes=DTYPES, profiles=PROFILES, targets=TARGETS) -> dict:
     t0 = time.time()
     cells = []
@@ -117,5 +139,9 @@ def run(out: Path, sizes=SIZES, ops=OPS, dtypes=DTYPES, profiles=PROFILES, targe
 
 
 if __name__ == "__main__":
+    if len(sys.argv) > 2 and sys.argv[2] == "native":
+        r = run_native(Path(sys.argv[1]))
+        print(json.dumps(r["summary"], indent=1), r["seconds"])
+        sys.exit(0)
     r = run(Path(sys.argv[1]))
     print(json.dumps(r["summary"], indent=1), r["seconds"])

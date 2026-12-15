@@ -1,0 +1,19 @@
+{
+ "M2 restore check compares nothing": {
+  "caught": false,
+  "summary": "1 passed, 14 deselected in 18.28s",
+  "first_round": "SURVIVED (test only compared equal states)"
+ },
+ "M1 native cell labelled QEMU": {
+  "caught": true,
+  "summary": "1 failed, 14 deselected in 6.76s"
+ },
+ "M2 restore check compares nothing (after test fix)": {
+  "caught": true,
+  "summary": "1 failed, 14 deselected in 3.77s"
+ },
+ "M3 non-atomic concurrent write": {
+  "caught": null,
+  "note": "not run: the atomic write (mkstemp + os.replace, C-15) has no single-line non-atomic variant that a 8-process race reliably exposes in a test; covered by C-15 tests; recorded as not mutation-tested"
+ }
+}

@@ -28,6 +28,15 @@ int fp_flush(void) {
   return 0;
 #endif
 }
+unsigned long fp_raw_state(void) {
+#if defined(__x86_64__)
+  unsigned int m; __asm__ volatile("stmxcsr %0" : "=m"(m)); return ((unsigned long)fegetround() << 32) | (m & ~0x3fu);
+#elif defined(__aarch64__)
+  unsigned long f; __asm__ volatile("mrs %0, fpcr" : "=r"(f)); return ((unsigned long)fegetround() << 32) | (f & 0xffffffffu);
+#else
+  return (unsigned long)fegetround() << 32;
+#endif
+}
 int fp_set_mxcsr_bits(unsigned int set, unsigned int clear) {
 #if defined(__x86_64__)
   unsigned int m; __asm__ volatile("stmxcsr %0" : "=m"(m)); m = (m | set) & ~clear;
@@ -57,6 +66,7 @@ def lib():
                 os.replace(Path(td) / "s", side)
         L = ctypes.CDLL(str(so))
         L.fp_set_mxcsr_bits.argtypes = [ctypes.c_uint, ctypes.c_uint]
+        L.fp_raw_state.restype = ctypes.c_ulong
         _lib = L
     return _lib
 
@@ -76,3 +86,9 @@ def check() -> tuple[bool, str]:
     elif f:
         bad.append("FLUSH_TO_ZERO_SET")
     return (not bad), ",".join(bad) or "OK"
+
+
+def raw_state() -> int:
+    """C-28: rounding mode and control bits of the calling thread (x86-64: MXCSR without the sticky exception
+    flags; aarch64: FPCR), to check that a call leaves the caller's environment as it found it."""
+    return int(lib().fp_raw_state())
