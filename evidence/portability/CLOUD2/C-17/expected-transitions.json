@@ -1,0 +1,15 @@
+{
+ "task": "C-17 independent SMT checking (SOLVER-VALIDATION-01 preparation, not acceptance)",
+ "preregistered_before": "C-17 code",
+ "solver": "cvc5 1.5.0 from PyPI (pip, free registry), Python API, run in a separate process per query",
+ "contract": {
+  "SAT": "a z3 model is checked by cvc5: the original assertions plus one equality per model constant must be SAT in cvc5 (SAT_MODEL_CONFIRMED_CROSS_SOLVER); UNSAT there -> SOLVER_MODEL_REJECTED",
+  "UNSAT": "cvc5 solves the same SMT-LIB2 text: unsat -> UNSAT_CROSS_SOLVER; sat -> UNSAT_DISPUTED (with cvc5's model); cvc5 proof produced with its internal proof checker enabled (check-proofs) -> recorded as cvc5_internal_proof_check; an external proof checker is still absent (NOT_TESTED)",
+  "correspondence": "cvc5 parses the exact text whose sha256 is recorded; the number of parsed assertions must equal the z3 assertion count, else QUERY_CORRESPONDENCE_MISMATCH",
+  "comparison": "per query: z3 status, z3 fresh-process recheck, cvc5 status; any disagreement -> DISPUTED, never a verdict",
+  "z3 recheck": "kept but labelled SAME_SOLVER, never counted as an independent proof",
+  "sweep": "all 51 repository queries of C-10 through cvc5"},
+ "negative_controls": ["flipped comparison (> to >=) in the text: correspondence hash differs; cvc5 verdict differs where the meaning changes", "dropped assertion: count mismatch", "false UNSAT claim (bit-vector x+1 > x): cvc5 returns sat and a model that z3 also confirms", "lying z3 model edited: cvc5 rejects it"],
+ "mutants": {"M1": "cvc5 sat on a z3-unsat query not reported as DISPUTED", "M2": "assertion count not compared", "M3": "model equalities not added", "M4": "z3 recheck counted as cross-solver"},
+ "new_tests": ["tests.test_cloud2_smt_independent::"]
+}
