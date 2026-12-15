@@ -1,0 +1,26 @@
+{
+ "task": "C-03 numerical contracts for SiLU, SwiGLU, Softmax, RMSNorm (the 13 registered red tests), f32, abs error vs scalar_reference",
+ "preregistered_before": "C-03 code",
+ "functions": {
+  "silu": "S(x) = x / (1 + e^-x); kernel fl(x / fl(1 + expf(-x))); reference numpy float32 x / (1 + np.exp(-x)); domain x in [-2, 2] (certification sampler)",
+  "fused_swiglu": "S(a) * b; kernel fl(fl(S_k(a)) * b), reference fl(S_r(a) * b) in float32; a in [-2, 2], b in [0.2, 2]",
+  "softmax": "exp(x_i - max x) / sum_j exp(x_j - max x); kernel float32 with glibc expf; reference float64 numpy rounded to float32; x in [-2, 2]^n",
+  "rmsnorm": "x_i w_i / sqrt(mean(x^2) + 1e-6); kernel float32 (FMA allowed in the sum, sqrtf correctly rounded, eps literal rounded to float32); reference float64 rounded to float32; x in [-2, 2], w in [0.2, 2]"
+ },
+ "method": {
+  "silu, swiglu": "PROOF BY EXHAUSTION: every binary32 input in [-2, 2] (about 2^31 values) through the compiled kernel and the reference; per x: D(x) = |S_k(x) - S_r(x)| exactly. silu bound = max D. swiglu bound = max_x [ D(x) Bb + u Bb (|S_k(x)| + |S_r(x)|) [D(x) != 0] ] (|fl(p) - fl(q)| <= u|p| + |p - q| + u|q|; equal S gives equal products). Precondition checked: numpy float32 exp is position independent (same value wherever x sits in an array).",
+  "softmax": "ANALYTIC with one exhaustive constant: rho = max relative error of the machine's expf over every binary32 t in [-4, 0] vs expl (assumption A-expl: expl relative error <= 2^-40, conservative by ~2^20). theta = (1 + rho) e^{4u} - 1; sigma = (1 + theta)(1 + gamma_{n-1}) - 1; kernel rel <= (1 + theta)(1 + u)/(1 - sigma) - 1; |K - E| <= rel (E <= 1); |R - E| <= u (1 + 2^-40) + gamma_n(f64) + 2^-40; bound = sum, evaluated with exact rationals, rounded up",
+  "rmsnorm": "ANALYTIC: beta = (1 + gamma_n)(1 + u)^2 - 1 (sum of squares any order with/without FMA, division by n, eps literal rounding, addition), kernel rel <= (1 + u)^3 / (sqrt(1 - beta)(1 - u)) - 1, |E_i| <= Bw sqrt(n) (x_i^2 <= sum x^2), reference rel <= u + gamma_{n+3}(f64); bound = (kernel rel + reference rel) Bw sqrt(n)",
+  "cross-check": "z3 (deterministic policy, C-02) proves the relative-factor inequalities for all delta_i in [-u, u] (unsat of the negation)",
+  "conditions recorded and checked at certification": "glibc version and libm.so.6 sha256, CPU FMA flag (glibc expf IFUNC variant), numpy version; a certificate is issued from a characterization only when they match the running machine, else EMPIRICALLY_BOUNDED (no PROVEN claim elsewhere)"
+ },
+ "rule": "certificate PROVEN_BOUNDED abs only if the derived bound <= requested eps (1e-5 f32); else the derived bound is stated and the request is refused",
+ "predicted_in_this_container (glibc 2.39, FMA)": {
+  "FIX (FAIL -> PASS) expected": ["silu 131", "swiglu 2, 18, 130", "softmax 2, 18", "rmsnorm 2, 18"],
+  "uncertain before computing": "softmax 130 (analytic estimate ~8.5e-6, close to 1e-5)",
+  "stay FAIL (derived bound > 1e-5)": ["rmsnorm 130 (~9e-5)", "auto_dispatch rmsnorm 64 (~3.5e-5)", "composite block 16, 130 (no composition theorem in C-03)"]
+ },
+ "allowed_transitions": "FIX for the listed ids; any other transition is unregistered",
+ "new_tests": ["tests.test_cloud_numeric_proofs::"],
+ "not_in_C-03": "composition theorem (block), mixed precision beyond the existing bf16/f32 dot verifier, libm on other targets"
+}
