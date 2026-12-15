@@ -1,0 +1,11 @@
+{
+ "task": "C-28 cross-platform execution without the owner's computer",
+ "preregistered_before": "C-28 code",
+ "classes": ["NATIVE_EXECUTION", "QEMU_EMULATED", "STATIC_VERIFICATION", "NOT_TESTED"],
+ "arm64": "the existing ubuntu-24.04-arm CI runner executes the supported kernels natively: universal kernels through select_and_build_universal_kernel with profiles scalar_c and neon_generic (ops elementwise_add, fma, dot_product, rmsnorm, softmax x float32/float64 x sizes 1..1031 incl. lane edges), plus the portable-C path native_execute_and_compare; results are compared with the float64/exact reference within each cell's bound; the job writes arm64-native-matrix.json as an artifact, which is downloaded and committed as evidence",
+ "riscv64": "QEMU_EMULATED (C-22 matrix, unchanged)",
+ "x86_64": "NATIVE_EXECUTION (C-22) — the same test on x86 asserts that an aarch64 target is refused as HOST_ARCH_MISMATCH",
+ "additional": {"concurrency": "N processes build the same spec into the same cache directory at once: all succeed, one content-addressed artifact, identical digests, valid certificates", "concurrent_cache_use": "threads load and run the same verified library concurrently (bit-identical results)", "rounding_mode": "non-nearest rounding in the calling thread -> NUMERIC_MODE_VIOLATION (C-22)", "ftz_daz": "C-22 (x86 MXCSR); on aarch64 FPCR.FZ is read by runtime/fpenv", "state_restore": "the caller's FP environment (fegetround, MXCSR/FPCR) is identical before and after a certified call", "safe_refusal": "foreign ELF, forced incompatible backend, missing characterization -> refusal with reason", "fallback": "when the preferred profile is refused, the next certified one is used and the refusal is recorded; a forced backend never falls back"},
+ "mutants": {"M1": "arm64 cell labelled QEMU when native", "M2": "FP-environment restore check compares nothing", "M3": "concurrent builders share a non-atomic write"},
+ "new_tests": ["tests.test_cloud3_cross_exec::"]
+}
