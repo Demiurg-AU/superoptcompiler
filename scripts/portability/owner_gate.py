@@ -132,8 +132,9 @@ def _pytest_run_ok(run: dict | None) -> tuple[bool, str]:
 
 def evaluate(rep: dict, frozen_new_ids: list[str], allowed_fail_to_pass: list[str] | None = None,
              allowed_cause_change: list[str] | None = None, classification: list[dict] | None = None,
-             expected_new_status: dict | None = None) -> dict:
+             expected_new_status: dict | None = None, renamed: list[dict] | None = None) -> dict:
     allowed = set(allowed_fail_to_pass or [])
+    renamed = list(renamed or [])                  # C-13: [{"base_prefix", "new_id"}] registered renames (F14-b)
     allowed_cc = set(allowed_cause_change or [])
     g: dict[str, dict] = {}
 
@@ -202,12 +203,16 @@ def evaluate(rep: dict, frozen_new_ids: list[str], allowed_fail_to_pass: list[st
         g["PREREGISTRATION"] = {"status": NOT_TESTED, "detail": None}
     else:
         trans = d.get("existing_transitions", [])
+        new_st = d.get("new_tests", {})
         bad, classes = [], {}
         for t in trans:
             c = classify_transition(t.get("from"), t.get("to"), t.get("from_cause"), t.get("to_cause"))
             classes[c] = classes.get(c, 0) + 1
             ok = (c in ("FIX", "ERROR_FIX") and t.get("test") in allowed) or c == "PERSISTENT" \
                 or (c == "CAUSE_CHANGE" and t.get("test") in allowed_cc)
+            if c == "LOST":                        # C-13: a registered rename keeps the base status under the new id
+                ok = any(str(t.get("test", "")).startswith(r["base_prefix"]) and new_st.get(r["new_id"]) == t.get("from")
+                         for r in renamed)
             if not ok:
                 bad.append({**t, "class": c})
         g["REGRESSION"] = {"status": PASS if not bad else FAIL,

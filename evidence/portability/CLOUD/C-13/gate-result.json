@@ -1,0 +1,12 @@
+{
+ "gate": "C-13 OWNER-NATIVE-03 preparation",
+ "verdict": "PASS_SCOPED",
+ "full_suite": {"PASS": 842, "FAIL": 114, "ERROR": 16, "SKIP": 4, "transitions_vs_C-12": "1 FIX (known red frozen-list guard) + 6 NEW, 0 unregistered"},
+ "v3": {"ids": 491, "expected": {"PASS": 487, "ENV_DEPENDENT": 4}, "renamed": 2, "simulated_gate_on_this_run": {"PREREGISTRATION": "PASS", "REGRESSION": "PASS"}},
+ "v2": "INT-port02e/ACCEPT/expected-new-test-ids.v2.json sha256 7c75da02... unchanged (test)",
+ "fixed": {"KNOWN_RED": "test_frozen_list_is_consistent_with_this_checkout PASS against v3 (renames counted)",
+           "RENAME_GATE": "owner_gate.evaluate(renamed=...) accepts a LOST base id only through a registered rename with the same status"},
+ "first_run_finding": "the first C-13 run still failed the frozen-list guard: its count rule did not include the two renamed ids that v3 lists as new; the rule now adds len(renamed) (raw/first-run-diff.json)",
+ "mutation_checks": {"M1 any LOST accepted": "caught (2)", "M2 status not compared": "caught (1)", "M3 FROZEN left at v2": "caught (1)"},
+ "procedure": "ACCEPT/OWNER-NATIVE-03.md + scripts/portability/owner_native_03.sh (HEAD stop, venv, characterizations first, exit code, report path, archive)"
+}

@@ -9,7 +9,8 @@ sys.path.insert(0, str(ROOT))
 from scripts.portability import owner_native_check as onc  # noqa: E402
 from scripts.portability.owner_gate import evaluate  # noqa: E402
 
-FROZEN = ROOT / "evidence/portability/INT-port02e/ACCEPT/expected-new-test-ids.v2.json"
+# C-13: this branch is checked against the v3 list (OWNER-NATIVE-03); v2 stays for 1823105 (unchanged)
+FROZEN = ROOT / "evidence/portability/CLOUD/ACCEPT/expected-new-test-ids.v3.json"
 BASE_IDS = ROOT / "evidence/portability/INT-port02e/ACCEPT/test-ids-at-base-8e463b9.txt"
 
 
@@ -49,8 +50,10 @@ def test_frozen_list_is_consistent_with_this_checkout():
     # new ids must be exact (they are stable under pytest 9.1.1 and 9.2.0); two BASE ids of
     # tests/test_installer_cpu_v0182 render differently across pytest versions (F14-b), so the rest is counted
     assert set(d["ids"]) <= here, ("frozen new id missing", sorted(set(d["ids"]) - here)[:5])
-    assert len(here - set(d["ids"])) == len(base), ("a test was added or removed after freezing",
-                                                    sorted(here - base - set(d["ids"]))[:5])
+    # C-13: v3 lists the two registered renames (F14-b) as new ids; their base ids are counted in `base`
+    renamed = len(d.get("renamed", []))
+    assert len(here - set(d["ids"])) + renamed == len(base), ("a test was added or removed after freezing",
+                                                              sorted(here - base - set(d["ids"]))[:5])
 
 
 def test_owner_check_uses_the_new_list_and_verifies_integration_evidence():
@@ -58,3 +61,5 @@ def test_owner_check_uses_the_new_list_and_verifies_integration_evidence():
     res = onc.verify_committed()
     ints = {k: v for k, v in res.items() if k.startswith("INT-port02e/")}
     assert len(ints) == 7 and all(ints.values()), ints
+    cloud = {k: v for k, v in res.items() if k.startswith("CLOUD/")}
+    assert len(cloud) >= 14 and all(cloud.values()), cloud

@@ -1,0 +1,54 @@
+{
+ "before_counts": {
+  "ERROR": 16,
+  "FAIL": 115,
+  "PASS": 835,
+  "SKIP": 4
+ },
+ "after_counts": {
+  "ERROR": 16,
+  "FAIL": 115,
+  "PASS": 841,
+  "SKIP": 4
+ },
+ "transitions": [
+  {
+   "id": "tests.test_cloud_owner_native_03::test_owner_check_uses_v3_and_passes_renames",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud_owner_native_03::test_procedure_script_stops_on_wrong_sha_and_runs_characterizations_first",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud_owner_native_03::test_registered_rename_with_same_status_is_not_a_regression",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud_owner_native_03::test_rename_with_another_status_is_a_regression",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud_owner_native_03::test_unregistered_lost_test_is_a_regression",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud_owner_native_03::test_v2_list_for_1823105_is_unchanged",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  }
+ ],
+ "unregistered": [],
+ "verdict": "PASS"
+}

@@ -41,10 +41,13 @@ EV = ROOT / "evidence" / "portability"
 BASE_COMMIT = "8e463b9"
 STAGES = ("PORT-00", "PORT-01", "PORT-02", "PORT-02a", "PORT-02b", "PORT-02c", "PORT-02d", "OWNER-CHECK",
           "INT-port02e/INT-01", "INT-port02e/F13", "INT-port02e/TC-01", "INT-port02e/S07-F03-F04",
-          "INT-port02e/CAUSAL-F11-F10-F16", "INT-port02e/REST", "INT-port02e/ACCEPT")
+          "INT-port02e/CAUSAL-F11-F10-F16", "INT-port02e/REST", "INT-port02e/ACCEPT",
+          *(f"CLOUD/C-{i:02d}" for i in range(14)), "CLOUD/ACCEPT")
 # OWNER-NATIVE-02 (INT ACCEPT): frozen list with the preregistered status of every new test;
 # the PORT-02d/OWNER-CHECK list (131 ids) stays in git unchanged
-FROZEN = EV / "INT-port02e" / "ACCEPT" / "expected-new-test-ids.v2.json"
+FROZEN_V2 = EV / "INT-port02e" / "ACCEPT" / "expected-new-test-ids.v2.json"     # OWNER-NATIVE-02 (1823105), unchanged
+# OWNER-NATIVE-03 (C-13): the list frozen at the final cloud commit of integration/cloud-completion
+FROZEN = EV / "CLOUD" / "ACCEPT" / "expected-new-test-ids.v3.json"
 _NAME = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$")
 
 sys.path.insert(0, str(ROOT))
@@ -318,7 +321,8 @@ def finish(run_dir: Path, rep: dict, frozen: list[str]) -> int:
     allowed_cc = pre["allowed_in_owner_gate"]["CAUSE_CHANGE"]["ids"]
     cls = json.loads(CLS02D.read_text())["rows"]
     exp = json.loads(FROZEN.read_text()).get("expected") if FROZEN.exists() else None
-    rep["gate"] = evaluate(rep, frozen, allowed, allowed_cc, cls, expected_new_status=exp)
+    ren = json.loads(FROZEN.read_text()).get("renamed") if FROZEN.exists() else None
+    rep["gate"] = evaluate(rep, frozen, allowed, allowed_cc, cls, expected_new_status=exp, renamed=ren)
     rep["verdict"] = rep["gate"]["OWNER_ACCEPTANCE"]["status"]
     (run_dir / "owner-check.json").write_text(json.dumps(rep, indent=2) + "\n")
     files = sorted(p for p in run_dir.rglob("*") if p.is_file() and p.name != "SHA256SUMS")
