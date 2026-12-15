@@ -1,0 +1,16 @@
+{
+ "task": "C-15 cache and certificate safety",
+ "preregistered_before": "C-15 code",
+ "existing_caches": {"hw-probe": "~/.cache/superopt/hw-probe/probe-<src+flags>: executable reused without any integrity check; a corrupted or replaced probe decides the CPU features (SIGILL risk)",
+                     "kernel build dirs": "content-addressed since C-14, but written in place (a concurrent writer can expose a partial .so to another reader)",
+                     "characterizations": "runtime/numeric_characterization/data: keyed by machine conditions; a certificate does not record which file (and which bytes) a proof used"},
+ "contract": {
+  "certificate": "every CompiledUniversalKernel carries a certificate binding source sha256, LLVM IR sha256 (same flags, -S -emit-llvm), machine code sha256, compile flags, toolchain (clang path/sha256/banner/mode), hardware profile digest + profile requirements, numeric contract, domain (CERT_DOMAIN entry + spec metadata), math-library conditions and the sha256 of every characterization file used; cert_sha256 over its canonical JSON",
+  "verify_certificate": "recomputes every bound item; any difference -> STALE:<field>; host cannot execute the profile -> INCOMPATIBLE_ENVIRONMENT; run_certified() refuses unless VALID",
+  "persisted certificate": "cert.json written atomically next to the library; load_certified_kernel(dir) refuses a corrupted/edited cert (digest), a replaced binary, or a stale certificate",
+  "concurrency": "source, library and certificate are written to unique temporary files and renamed into place",
+  "probe cache": "a sha256 sidecar is written atomically with the probe; mismatch or missing sidecar -> the probe is rebuilt from source in a fresh directory before use (recorded)"},
+ "negative_controls": ["source changed", "IR/flags changed", "binary replaced", "toolchain sha changed", "hardware lacks the profile", "contract changed", "characterization file changed", "math-library conditions changed", "cert.json corrupted", "concurrent builds", "probe binary corrupted"],
+ "mutants": {"M1": "verify skips the source hash", "M2": "cert digest not checked on load", "M3": "probe sidecar ignored", "M4": "characterization file hashes not compared"},
+ "new_tests": ["tests.test_cloud2_cert_cache::"]
+}
