@@ -1,0 +1,20 @@
+{
+ "task": "C-05 F11: numeric assertions in helpers of other files; link between the failing check and the perturbed result",
+ "preregistered_before": "C-05 code",
+ "root_cause": "the INT registry only looked at the last traceback frame inside the TEST file: an assertion in a helper module was invisible (M stayed NOT_TESTED), and nothing tied the failing check to the perturbed buffer (a numeric assert on an unrelated array could produce M=PASS)",
+ "contract": {
+  "site": "the raising site = the deepest traceback frame inside the repository (not site-packages); for np.testing.assert_* that is the calling line",
+  "registry": "numeric_assertions.numeric_lines() for the file of that site, computed from source (pure function of the file; file sha256 and lines recorded in the run directory)",
+  "link": "in perturb mode the plugin wraps numpy comparisons (array_equal, array_equiv, allclose, isclose, testing.assert_*) and records whether an argument shares memory with a perturbed buffer and whether the comparison failed",
+  "M=PASS": "unmutated test PASS and every perturbed role: AssertionError at a registered numeric line (any repo file) AND a failed numeric comparison linked to the perturbed buffer in that run. Otherwise inconclusive -> NOT_TESTED. A copy (astype/copy) of the output is NOT linked (conservative: NOT_TESTED, never PASS)"
+ },
+ "controls": {
+  "assertion inside a helper of another file": "M=PASS (was NOT_TESTED)",
+  "numeric assert on an unrelated array fails after the mutation for another reason": "not PASS",
+  "comparison on a copy of the output": "NOT_TESTED (documented limitation)",
+  "existing fixtures (direct np.array_equal on the output)": "unchanged M verdicts"
+ },
+ "new_tests": ["tests.test_cloud_f11_links::"],
+ "expected_existing_tests": "zero transitions vs C-04",
+ "allowed_transitions": []
+}
