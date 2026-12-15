@@ -320,6 +320,10 @@ class CompiledUniversalKernel:
         v = verify(self, hw)
         if v["status"] != "VALID":
             raise RuntimeError(f"CERTIFICATE_{v['status']}:{','.join(v['mismatch'])}")
+        from runtime import fpenv                        # C-22: the bound's premises hold in THIS thread
+        ok, why = fpenv.check()
+        if not ok:
+            raise RuntimeError(f"NUMERIC_MODE_VIOLATION:{why}")
         return self.run(inputs)
 
     def run(self, inputs: dict[str, np.ndarray]) -> np.ndarray:

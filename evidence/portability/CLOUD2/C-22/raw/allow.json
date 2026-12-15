@@ -1,0 +1,51 @@
+{
+ "transitions": [
+  {
+   "id": "tests.test_stage05_universal_kernel::test_stage05_silu_float32_differential_against_scalar_reference",
+   "class": "FIX"
+  },
+  {
+   "id": "tests.test_stage06_universal_dispatch::test_stage06_transformer_layers_certified_on_avx512[130-fused_swiglu]",
+   "class": "FIX"
+  },
+  {
+   "id": "tests.test_stage06_universal_dispatch::test_stage06_transformer_layers_certified_on_avx512[130-softmax]",
+   "class": "FIX"
+  },
+  {
+   "id": "tests.test_stage06_universal_dispatch::test_stage06_transformer_layers_certified_on_avx512[18-fused_swiglu]",
+   "class": "FIX"
+  },
+  {
+   "id": "tests.test_stage06_universal_dispatch::test_stage06_transformer_layers_certified_on_avx512[18-softmax]",
+   "class": "FIX"
+  },
+  {
+   "id": "tests.test_stage06_universal_dispatch::test_stage06_transformer_layers_certified_on_avx512[2-fused_swiglu]",
+   "class": "FIX"
+  },
+  {
+   "id": "tests.test_stage06_universal_dispatch::test_stage06_transformer_layers_certified_on_avx512[2-softmax]",
+   "class": "FIX"
+  },
+  {
+   "id": "tests.test_stage07_cross_platform::test_stage07_composed_transformer_block_end_to_end_certified[130]",
+   "class": "FIX"
+  },
+  {
+   "id": "tests.test_stage07_cross_platform::test_stage07_composed_transformer_block_end_to_end_certified[16]",
+   "class": "FIX"
+  }
+ ],
+ "new_tests": [
+  "tests.test_cloud2_cross_matrix::",
+  "tests.test_cloud2_cert_cache::test_damaged_characterization_is_refused[nan_max]",
+  "tests.test_cloud2_cert_cache::test_damaged_characterization_is_refused[negative_max]",
+  "tests.test_cloud2_cert_cache::test_damaged_characterization_is_refused[no_conditions]",
+  "tests.test_cloud2_cert_cache::test_damaged_characterization_is_refused[truncated]",
+  "tests.test_cloud2_cert_cache::test_incompatible_certificate_is_never_applied_automatically",
+  "tests.test_cloud2_cert_cache::test_missing_characterization_refuses_certification",
+  "tests.test_cloud2_cert_cache::test_new_certificate_in_its_environment_is_accepted_only_after_verification",
+  "tests.test_cloud2_cert_cache::test_old_environment_certificate_is_refused_in_the_new_environment"
+ ]
+}

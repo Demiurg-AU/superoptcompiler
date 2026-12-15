@@ -1,1 +1,9 @@
+cdd2fa2811b81480e2549a625071df7663e3d98827170f37f9f0e64c0d59a143  ./cross-matrix.json
 bf3d6ab31d35028de75dde3a2795951e3932a9ff1375e4801e38f2a231a3144f  ./expected-transitions.json
+abb2409be406d6648bd48fec32e788da9cf3f7216bfe5307d1aca1278c90726f  ./gate-result.json
+7f40ab449c1d85cff9e361b529eacdb9224964e059122303bfad21c93c0d1f1a  ./mutation-checks.json
+225ec433e6ebf6eb98cc6d8627f52a573b3ce2c02269a0d3a709815dde9a011f  ./raw/after-snapshot.json
+7e0674779efc0b7fac2ed132ba5e7a9ececb7accd4ff42e3b69dfa8799303733  ./raw/allow.json
+bb40a1d6902755e363ad4598dca21c3ce7153a2a81345bfd74f7da3cf6fd3d80  ./raw/first-diff-allowfile-prefix-error.json
+4e355b29bbf73b598bf4b012d84ee7d4db37466d917da0ef088800843a80490a  ./raw/junit.xml
+e03516152a0dd2cbccc9850d67d29459e7ab8b64d3cc9a4184e01fd6f9bd446d  ./transitions-vs-C-21.json

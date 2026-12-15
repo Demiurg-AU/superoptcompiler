@@ -1,0 +1,14 @@
+{
+ "gate": "C-22 extended cross-platform checks",
+ "verdict": "PASS_SCOPED",
+ "matrix (cross-matrix.json, 700 cells, 348 s)": {"x86_64 scalar_c / avx2_generic / avx512_generic": "140 + 140 + 140 NATIVE_EXECUTED, all PASS (5 ops x float32/float64 x 14 sizes incl. 1,2,3,7,8,9,15,16,17,31,32,33,130,1031)",
+   "aarch64_neon / riscv64_rvv": "112 QEMU_EMULATED PASS + 28 STATIC_ISA_ONLY each (rmsnorm float64: TARGET_BOUND_NOT_DERIVED; softmax float64: TARGET_LIBM_UNCHARACTERIZED) — each with its reason",
+   "FAIL": 0, "ABI": "every target object ELF64 little-endian with the right e_machine (183/243); host objects e_machine 62",
+   "proof column": "recorded per cell (derivation exists or not); never merged with the execution class"},
+ "defect_fixed": "run_certified did not check the calling thread's FP environment; bounds assume round-to-nearest and FTZ/DAZ off. runtime/fpenv.py reads fegetround and MXCSR (x86-64) / FPCR.FZ (aarch64); violation -> NUMERIC_MODE_VIOLATION. Checked per thread (a worker thread with FTZ is refused while the main thread runs)",
+ "multithreading": "16 threads x 20 runs per kernel (fma f32, dot f64, rmsnorm f32, n=1031): bit-identical to single-threaded results",
+ "separation": "an emulated run is never offered as native (native_execute_and_compare on x86 for an ARM target -> ABSTAIN HOST_ARCH_MISMATCH); no ARM64/RISC-V silicon was available: their evidence is QEMU_EMULATED only",
+ "mutation_checks": "4/4 caught. Deviation from prereg: M4 'edge size 1 skipped' replaced by 'run_certified skips the environment check' (an edge-size mutant changes only future matrix generation, not tested code); disclosed",
+ "full_suite": {"PASS": 1029, "FAIL": 115, "ERROR": 16, "SKIP": 4, "transitions_vs_C-21": "48 NEW (40 C-22 + 8 ENV-RECHAR-01 negative controls), 9 FIX (ENVIRONMENT tests, registered), 0 unregistered after correcting the allow-file (first diff used partial-name prefixes, which the tool does not support; raw/first-diff-allowfile-prefix-error.json)"},
+ "not_claimed": ["ARM64/RISC-V hardware execution", "execution of AVX-512 Tiger Lake-gated frontend kernels"]
+}
