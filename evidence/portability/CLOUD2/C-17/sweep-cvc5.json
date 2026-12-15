@@ -1,0 +1,1260 @@
+{
+ "targets": 37,
+ "queries": 48,
+ "summary": {
+  "UNSAT_RECHECKED_SAME_SOLVER": 48,
+  "cvc5:UNSAT_CROSS_SOLVER": 36,
+  "cvc5:CVC5_ERROR": 6,
+  "cvc5:CVC5_TIMEOUT": 6
+ },
+ "rows": [
+  {
+   "target": "frontend.batch_invariant_reduction.prove_batch_invariance_tree_isomorphism",
+   "error": null,
+   "queries": 1,
+   "seconds": 0.17,
+   "results": [
+    {
+     "status": "UNSAT_RECHECKED_SAME_SOLVER",
+     "canonical_query_sha256": "ff992546005766a2ffeae3828b2c10324e4aef3da4d47a45274438c52cc164d2",
+     "smt2_sha256": "d1841977442c2b9dda21982612a80c4569173d48e7639a143ce69ca2f325873b",
+     "proof_check": "NOT_TESTED:no independent proof checker",
+     "recheck_same_solver": "unsat",
+     "z3_proof_sha256": "9bf29fa2138a43dc3b868ed9a8d69217abb618b3b06da9aaf60f350c4963ea12",
+     "z3_proof_bound_to": "ff992546005766a2ffeae3828b2c10324e4aef3da4d47a45274438c52cc164d2",
+     "recheck_cross_solver": "NOT_TESTED:cvc5 missing",
+     "cross": {
+      "status": "UNSAT_CROSS_SOLVER",
+      "cvc5": {
+       "status": "unsat",
+       "assertions": 2,
+       "text_sha256": "c8cb1a5ff5f168133bde22c9d711d9e1c66ea1a48bbfe52a2e3b54b96ddcfc1b",
+       "cvc5": "1.5.0",
+       "proof_sha256": "c266840cf072669f5169567078fa3e0cfc9e71382cd80ce5e8860ff50938f119",
+       "cvc5_internal_proof_check": "PASS"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "target": "frontend.bf16_avx512.prove_bf16_to_f32_exact_embedding",
+   "error": null,
+   "queries": 1,
+   "seconds": 0.07,
+   "results": [
+    {
+     "status": "UNSAT_RECHECKED_SAME_SOLVER",
+     "canonical_query_sha256": "7f8b108520269cdb9fb9d42f3540fe44f2d8051a79bed49d94d4c7e598d216f8",
+     "smt2_sha256": "2b406159ecb59fc75cb6de73b2677f044f1986a88443b56326bb724a66239753",
+     "proof_check": "NOT_TESTED:no independent proof checker",
+     "recheck_same_solver": "unsat",
+     "z3_proof_sha256": "4a6b5e4c0b05c7170994fb9d05bd74e37a11430d91df10e225d16e200909e878",
+     "z3_proof_bound_to": "7f8b108520269cdb9fb9d42f3540fe44f2d8051a79bed49d94d4c7e598d216f8",
+     "recheck_cross_solver": "NOT_TESTED:cvc5 missing",
+     "cross": {
+      "status": "UNSAT_CROSS_SOLVER",
+      "cvc5": {
+       "status": "unsat",
+       "assertions": 2,
+       "text_sha256": "a89f1ab8e07dde196f8e8bc0413a27ff3597a6adcedb0d3f1e2e43f011078ea7",
+       "cvc5": "1.5.0",
+       "proof_sha256": "52781bd670e1f418e00bd5f19b9022f5a0a0befc52a515c6111edffec7a7ed7f",
+       "cvc5_internal_proof_check": "PASS"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "target": "frontend.certified_adaptive_sparse_attn.prove_adaptive_block_sparse_and_argmax",
+   "error": null,
+   "queries": 1,
+   "seconds": 0.84,
+   "results": [
+    {
+     "status": "UNSAT_RECHECKED_SAME_SOLVER",
+     "canonical_query_sha256": "b6e6b69522d06ba78d2983d8bec3067faeaeeedc823e74ed25dafcee4f5f1c02",
+     "smt2_sha256": "ec77e350a379832e5dd5dafbc6b4f417b8f92ef455dd9839f2ca4641283cd6c6",
+     "proof_check": "NOT_TESTED:no independent proof checker",
+     "recheck_same_solver": "unsat",
+     "z3_proof_sha256": "78724c2cf58c6a9afd0b8b041fb8ced01b2f996cd6236ea799dd8966941a028f",
+     "z3_proof_bound_to": "b6e6b69522d06ba78d2983d8bec3067faeaeeedc823e74ed25dafcee4f5f1c02",
+     "recheck_cross_solver": "NOT_TESTED:cvc5 missing",
+     "cross": {
+      "status": "UNSAT_CROSS_SOLVER",
+      "cvc5": {
+       "status": "unsat",
+       "assertions": 1,
+       "text_sha256": "f282f2e03f6c4c667dd814863231735b1de70289960f5bf2d23e8fbf2eb323a7",
+       "cvc5": "1.5.0",
+       "proof_sha256": "907d8942ebf8965505142d71677315ee9d38a9d98062799ba0623fe793417140",
+       "cvc5_internal_proof_check": "PASS"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "target": "frontend.fp8_avx512.prove_fp8_dequant_finiteness",
+   "error": null,
+   "queries": 1,
+   "seconds": 0.45,
+   "results": [
+    {
+     "status": "UNSAT_RECHECKED_SAME_SOLVER",
+     "canonical_query_sha256": "4485e94c08ebc282c210bbf1621e5a451e5ac71ce6e3121da95c6283e2489983",
+     "smt2_sha256": "21e40b363fa24ab690e4353acb702281e30052689e224f0b6376af7884d9559e",
+     "proof_check": "NOT_TESTED:no independent proof checker",
+     "recheck_same_solver": "unsat",
+     "z3_proof_sha256": "739e39bd35c27e67852da4446331b72fd3ef39d1edbf4c958cc0d204e5e2ea7f",
+     "z3_proof_bound_to": "4485e94c08ebc282c210bbf1621e5a451e5ac71ce6e3121da95c6283e2489983",
+     "recheck_cross_solver": "NOT_TESTED:cvc5 missing",
+     "cross": {
+      "status": "CVC5_ERROR",
+      "cvc5": {
+       "status": "ERROR",
+       "stderr": "ier/cvc5_worker.py\", line 53, in <module>\n    main()\n    ~~~~^^\n  File \"/home/claude/superoptcompiler/verifier/cvc5_worker.py\", line 27, in main\n    c = p.nextCommand()\n  File \"cvc5.pxi\", line 428, in cvc5.cvc5_python_base.InputParser.nextCommand\nRuntimeError: Symbol '**' not declared as a variable\n"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "target": "frontend.fused_attention_avx512.prove_bf16_safe_softmax_stability",
+   "error": null,
+   "queries": 2,
+   "seconds": 0.21,
+   "results": [
+    {
+     "status": "UNSAT_RECHECKED_SAME_SOLVER",
+     "canonical_query_sha256": "7f8b108520269cdb9fb9d42f3540fe44f2d8051a79bed49d94d4c7e598d216f8",
+     "smt2_sha256": "3ccc041f6170118914345c02a57dac12a83b1cf4979f85f997506932d6e97a2e",
+     "proof_check": "NOT_TESTED:no independent proof checker",
+     "recheck_same_solver": "unsat",
+     "z3_proof_sha256": "4a6b5e4c0b05c7170994fb9d05bd74e37a11430d91df10e225d16e200909e878",
+     "z3_proof_bound_to": "7f8b108520269cdb9fb9d42f3540fe44f2d8051a79bed49d94d4c7e598d216f8",
+     "recheck_cross_solver": "NOT_TESTED:cvc5 missing",
+     "cross": {
+      "status": "UNSAT_CROSS_SOLVER",
+      "cvc5": {
+       "status": "unsat",
+       "assertions": 2,
+       "text_sha256": "d9af8ede7457168cbe94ddbabe6d344d3ecf68f13f834bb510bee02e86c34ff5",
+       "cvc5": "1.5.0",
+       "proof_sha256": "52781bd670e1f418e00bd5f19b9022f5a0a0befc52a515c6111edffec7a7ed7f",
+       "cvc5_internal_proof_check": "PASS"
+      }
+     }
+    },
+    {
+     "status": "UNSAT_RECHECKED_SAME_SOLVER",
+     "canonical_query_sha256": "fb21df788e2f7289e492412883315900fa94909f462c18c6d54a01011689a9c4",
+     "smt2_sha256": "7479bcbf65628240c3edfc76787ac945cf37b229586fad157be80e799fb118ee",
+     "proof_check": "NOT_TESTED:no independent proof checker",
+     "recheck_same_solver": "unsat",
+     "z3_proof_sha256": "64e978e426191c541da0d323ecc99ef99c0ffa00a60db798ead262a718c331af",
+     "z3_proof_bound_to": "fb21df788e2f7289e492412883315900fa94909f462c18c6d54a01011689a9c4",
+     "recheck_cross_solver": "NOT_TESTED:cvc5 missing",
+     "cross": {
+      "status": "UNSAT_CROSS_SOLVER",
+      "cvc5": {
+       "status": "unsat",
+       "assertions": 1,
+       "text_sha256": "2a8e27a9c1d6c75e80f8488de89f3b6c029dc898041b76f8da637652c6643c10",
+       "cvc5": "1.5.0",
+       "proof_sha256": "f79797283aecebeec9935149bbf4a9396df67c2ebcf0cb4f41588bcf78c6c2d0",
+       "cvc5_internal_proof_check": "PASS"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "target": "frontend.fused_attention_avx512.prove_safe_softmax_stability",
+   "error": null,
+   "queries": 1,
+   "seconds": 0.13,
+   "results": [
+    {
+     "status": "UNSAT_RECHECKED_SAME_SOLVER",
+     "canonical_query_sha256": "fb21df788e2f7289e492412883315900fa94909f462c18c6d54a01011689a9c4",
+     "smt2_sha256": "7479bcbf65628240c3edfc76787ac945cf37b229586fad157be80e799fb118ee",
+     "proof_check": "NOT_TESTED:no independent proof checker",
+     "recheck_same_solver": "unsat",
+     "z3_proof_sha256": "64e978e426191c541da0d323ecc99ef99c0ffa00a60db798ead262a718c331af",
+     "z3_proof_bound_to": "fb21df788e2f7289e492412883315900fa94909f462c18c6d54a01011689a9c4",
+     "recheck_cross_solver": "NOT_TESTED:cvc5 missing",
+     "cross": {
+      "status": "UNSAT_CROSS_SOLVER",
+      "cvc5": {
+       "status": "unsat",
+       "assertions": 1,
+       "text_sha256": "2a8e27a9c1d6c75e80f8488de89f3b6c029dc898041b76f8da637652c6643c10",
+       "cvc5": "1.5.0",
+       "proof_sha256": "f79797283aecebeec9935149bbf4a9396df67c2ebcf0cb4f41588bcf78c6c2d0",
+       "cvc5_internal_proof_check": "PASS"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "target": "frontend.fused_mlp_avx512.prove_gated_mlp_stability",
+   "error": null,
+   "queries": 1,
+   "seconds": 0.1,
+   "results": [
+    {
+     "status": "UNSAT_RECHECKED_SAME_SOLVER",
+     "canonical_query_sha256": "257f6e73f5a358fc81aa2451e1f434d1fe83dd8b9eee04407dedd75416bfe182",
+     "smt2_sha256": "a60e59ed195dd1c504a8514d7cb42c77be9deb22bb5f8b47ec2f87c7d0e29c45",
+     "proof_check": "NOT_TESTED:no independent proof checker",
+     "recheck_same_solver": "unsat",
+     "z3_proof_sha256": "766ac94f0228a3cf0198a6e93c8c1b0293bd606abf58a494e28ab3912fb711b3",
+     "z3_proof_bound_to": "257f6e73f5a358fc81aa2451e1f434d1fe83dd8b9eee04407dedd75416bfe182",
+     "recheck_cross_solver": "NOT_TESTED:cvc5 missing",
+     "cross": {
+      "status": "UNSAT_CROSS_SOLVER",
+      "cvc5": {
+       "status": "unsat",
+       "assertions": 2,
+       "text_sha256": "47332d8c27b96026aa3a6c938adaa67c11422447bdce353f31ef070fa1c6e8eb",
+       "cvc5": "1.5.0",
+       "proof_sha256": "f371e5294cc7c125a8c1472a5ac4610f54d8ab128bde940b160e0d4c136c99fa",
+       "cvc5_internal_proof_check": "PASS"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "target": "frontend.fused_norm_avx512.prove_norm_division_safety",
+   "error": null,
+   "queries": 1,
+   "seconds": 0.1,
+   "results": [
+    {
+     "status": "UNSAT_RECHECKED_SAME_SOLVER",
+     "canonical_query_sha256": "bc77264ba17ac78749e28f08c21413228ad040bdb87cab6af5f3292718453f1a",
+     "smt2_sha256": "1581ce8316cf7ba06ff115d62481f1fabc08d037a824e7b99a7c1d60982dbd11",
+     "proof_check": "NOT_TESTED:no independent proof checker",
+     "recheck_same_solver": "unsat",
+     "z3_proof_sha256": "0d20528370b5a726fcde0985903d5fbd1c3a4324dfbec925422abbb14d6f3c4e",
+     "z3_proof_bound_to": "bc77264ba17ac78749e28f08c21413228ad040bdb87cab6af5f3292718453f1a",
+     "recheck_cross_solver": "NOT_TESTED:cvc5 missing",
+     "cross": {
+      "status": "UNSAT_CROSS_SOLVER",
+      "cvc5": {
+       "status": "unsat",
+       "assertions": 2,
+       "text_sha256": "3b1dadb836bfe83c26601a256024f32dd7436d87d895134c295552d8693287f3",
+       "cvc5": "1.5.0",
+       "proof_sha256": "c39cda2fbfe2e8ad71a758ba36bcaf7aa05d165496bc9f74c2fcf765699b9dbb",
+       "cvc5_internal_proof_check": "PASS"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "target": "frontend.gemm_avx512.prove_cache_blocked_gemm",
+   "error": null,
+   "queries": 2,
+   "seconds": 0.15,
+   "results": [
+    {
+     "status": "UNSAT_RECHECKED_SAME_SOLVER",
+     "canonical_query_sha256": "7d4938dde65d8655d9afb8dca8476d8e7cc7b3c639784ef5660a32bd9337aee8",
+     "smt2_sha256": "a6da8b5f10b41c58a3839ad6208dea8919e15b376ed6db46f7de5ba8c2c7734d",
+     "proof_check": "NOT_TESTED:no independent proof checker",
+     "recheck_same_solver": "unsat",
+     "z3_proof_sha256": "639dbcca2d852c14591d5420a6f817f794b086f8afb3d08edb8bb361463a666d",
+     "z3_proof_bound_to": "7d4938dde65d8655d9afb8dca8476d8e7cc7b3c639784ef5660a32bd9337aee8",
+     "recheck_cross_solver": "NOT_TESTED:cvc5 missing",
+     "cross": {
+      "status": "UNSAT_CROSS_SOLVER",
+      "cvc5": {
+       "status": "unsat",
+       "assertions": 1,
+       "text_sha256": "1e6d110b2160f93b1b87c74dbd5478f1e15a6805d573159678abd2ceb387e16b",
+       "cvc5": "1.5.0",
+       "proof_sha256": "ede4d0b36fc8f6900cc9a3aa8975da5432a46d9f439198219f3d0f8bdadf62ff",
+       "cvc5_internal_proof_check": "PASS"
+      }
+     }
+    },
+    {
+     "status": "UNSAT_RECHECKED_SAME_SOLVER",
+     "canonical_query_sha256": "7f6f882ea14aa2236eb59ca6b5b6c2676deb3d38d790468ce819bd3b14fc7e85",
+     "smt2_sha256": "8e70dbd69ec7d98f3b5aa9ae9afd912748bf791199af5e667fbb391c9b5a3288",
+     "proof_check": "NOT_TESTED:no independent proof checker",
+     "recheck_same_solver": "unsat",
+     "z3_proof_sha256": "7308dc996ab582a8858bdfb378264a878fbb9b60e0e5694fcebcfa04e7ebd72b",
+     "z3_proof_bound_to": "7f6f882ea14aa2236eb59ca6b5b6c2676deb3d38d790468ce819bd3b14fc7e85",
+     "recheck_cross_solver": "NOT_TESTED:cvc5 missing",
+     "cross": {
+      "status": "UNSAT_CROSS_SOLVER",
+      "cvc5": {
+       "status": "unsat",
+       "assertions": 1,
+       "text_sha256": "5819efbb5a1941cfb2c6bcf25e582ef4bc522aa010710e42e10c11fc718f9710",
+       "cvc5": "1.5.0",
+       "proof_sha256": "dc0d616d7e87436700e12a836aaaa27fa71c0458ee0ad4d047fa94be702d32a7",
+       "cvc5_internal_proof_check": "PASS"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "target": "frontend.gemm_avx512.prove_float_generalized_gemm",
+   "error": null,
+   "queries": 1,
+   "seconds": 0.07,
+   "results": [
+    {
+     "status": "UNSAT_RECHECKED_SAME_SOLVER",
+     "canonical_query_sha256": "aa7041c8c2a374b71c8ee6bef054da94be94f35caeb4cc5839313c31ea03e012",
+     "smt2_sha256": "aeb564d50775f06553663468091ab8d557aa21b89482ded5badf0b3ecd31ce0b",
+     "proof_check": "NOT_TESTED:no independent proof checker",
+     "recheck_same_solver": "unsat",
+     "z3_proof_sha256": "c475b77bcd8fe29c4cc6f096bf8a20d09cea64e55995219ab7c92dab04ac126c",
+     "z3_proof_bound_to": "aa7041c8c2a374b71c8ee6bef054da94be94f35caeb4cc5839313c31ea03e012",
+     "recheck_cross_solver": "NOT_TESTED:cvc5 missing",
+     "cross": {
+      "status": "CVC5_ERROR",
+      "cvc5": {
+       "status": "ERROR",
+       "stderr": "rker.py\", line 53, in <module>\n    main()\n    ~~~~^^\n  File \"/home/claude/superoptcompiler/verifier/cvc5_worker.py\", line 27, in main\n    c = p.nextCommand()\n  File \"cvc5.pxi\", line 428, in cvc5.cvc5_python_base.InputParser.nextCommand\nRuntimeError: Symbol 'fp.to_ieee_bv' not declared as a variable\n"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "target": "frontend.gemm_avx512.prove_gemm_tiling",
+   "error": null,
+   "queries": 1,
+   "seconds": 0.08,
+   "results": [
+    {
+     "status": "UNSAT_RECHECKED_SAME_SOLVER",
+     "canonical_query_sha256": "7d4938dde65d8655d9afb8dca8476d8e7cc7b3c639784ef5660a32bd9337aee8",
+     "smt2_sha256": "1fe2faeb1221f8b6c5dd2a1eee8b2c793a8a936c8ea37679a152d1445ee8dc36",
+     "proof_check": "NOT_TESTED:no independent proof checker",
+     "recheck_same_solver": "unsat",
+     "z3_proof_sha256": "639dbcca2d852c14591d5420a6f817f794b086f8afb3d08edb8bb361463a666d",
+     "z3_proof_bound_to": "7d4938dde65d8655d9afb8dca8476d8e7cc7b3c639784ef5660a32bd9337aee8",
+     "recheck_cross_solver": "NOT_TESTED:cvc5 missing",
+     "cross": {
+      "status": "UNSAT_CROSS_SOLVER",
+      "cvc5": {
+       "status": "unsat",
+       "assertions": 1,
+       "text_sha256": "f1d59d1b2c907771be4f231d34b7bb97688883252155efc5abb38e0decb9cc15",
+       "cvc5": "1.5.0",
+       "proof_sha256": "ede4d0b36fc8f6900cc9a3aa8975da5432a46d9f439198219f3d0f8bdadf62ff",
+       "cvc5_internal_proof_check": "PASS"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "target": "frontend.gemm_avx512.prove_generalized_gemm",
+   "error": null,
+   "queries": 3,
+   "seconds": 0.23,
+   "results": [
+    {
+     "status": "UNSAT_RECHECKED_SAME_SOLVER",
+     "canonical_query_sha256": "7d4938dde65d8655d9afb8dca8476d8e7cc7b3c639784ef5660a32bd9337aee8",
+     "smt2_sha256": "1fe2faeb1221f8b6c5dd2a1eee8b2c793a8a936c8ea37679a152d1445ee8dc36",
+     "proof_check": "NOT_TESTED:no independent proof checker",
+     "recheck_same_solver": "unsat",
+     "z3_proof_sha256": "639dbcca2d852c14591d5420a6f817f794b086f8afb3d08edb8bb361463a666d",
+     "z3_proof_bound_to": "7d4938dde65d8655d9afb8dca8476d8e7cc7b3c639784ef5660a32bd9337aee8",
+     "recheck_cross_solver": "NOT_TESTED:cvc5 missing",
+     "cross": {
+      "status": "UNSAT_CROSS_SOLVER",
+      "cvc5": {
+       "status": "unsat",
+       "assertions": 1,
+       "text_sha256": "f1d59d1b2c907771be4f231d34b7bb97688883252155efc5abb38e0decb9cc15",
+       "cvc5": "1.5.0",
+       "proof_sha256": "ede4d0b36fc8f6900cc9a3aa8975da5432a46d9f439198219f3d0f8bdadf62ff",
+       "cvc5_internal_proof_check": "PASS"
+      }
+     }
+    },
+    {
+     "status": "UNSAT_RECHECKED_SAME_SOLVER",
+     "canonical_query_sha256": "7f6f882ea14aa2236eb59ca6b5b6c2676deb3d38d790468ce819bd3b14fc7e85",
+     "smt2_sha256": "8e70dbd69ec7d98f3b5aa9ae9afd912748bf791199af5e667fbb391c9b5a3288",
+     "proof_check": "NOT_TESTED:no independent proof checker",
+     "recheck_same_solver": "unsat",
+     "z3_proof_sha256": "7308dc996ab582a8858bdfb378264a878fbb9b60e0e5694fcebcfa04e7ebd72b",
+     "z3_proof_bound_to": "7f6f882ea14aa2236eb59ca6b5b6c2676deb3d38d790468ce819bd3b14fc7e85",
+     "recheck_cross_solver": "NOT_TESTED:cvc5 missing",
+     "cross": {
+      "status": "UNSAT_CROSS_SOLVER",
+      "cvc5": {
+       "status": "unsat",
+       "assertions": 1,
+       "text_sha256": "5819efbb5a1941cfb2c6bcf25e582ef4bc522aa010710e42e10c11fc718f9710",
+       "cvc5": "1.5.0",
+       "proof_sha256": "dc0d616d7e87436700e12a836aaaa27fa71c0458ee0ad4d047fa94be702d32a7",
+       "cvc5_internal_proof_check": "PASS"
+      }
+     }
+    },
+    {
+     "status": "UNSAT_RECHECKED_SAME_SOLVER",
+     "canonical_query_sha256": "4a26b6516858f86b61960a18cf7b979e2b37a8eea6e7dbd9626ff35c9cc9e0e2",
+     "smt2_sha256": "ea3aacbb8a00a0c40dfd767247411ff89f031623c90989af65e90c5512b902ac",
+     "proof_check": "NOT_TESTED:no independent proof checker",
+     "recheck_same_solver": "unsat",
+     "z3_proof_sha256": "932e783a1e9005afcc28553ec7d00fe68eaa622dd4ccffe9377fc8aa6a6e966b",
+     "z3_proof_bound_to": "4a26b6516858f86b61960a18cf7b979e2b37a8eea6e7dbd9626ff35c9cc9e0e2",
+     "recheck_cross_solver": "NOT_TESTED:cvc5 missing",
+     "cross": {
+      "status": "UNSAT_CROSS_SOLVER",
+      "cvc5": {
+       "status": "unsat",
+       "assertions": 1,
+       "text_sha256": "25dce6ccaf5c569f5952a809db0cba368fc9be727b2d2117bb7e9098f4f642b4",
+       "cvc5": "1.5.0",
+       "proof_sha256": "73912946e54810b7250ae15c28507b294928e7ded7bd4754dd93ff87216c4788",
+       "cvc5_internal_proof_check": "PASS"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "target": "frontend.gemm_avx512.prove_panel_packing_bijection",
+   "error": null,
+   "queries": 1,
+   "seconds": 0.08,
+   "results": [
+    {
+     "status": "UNSAT_RECHECKED_SAME_SOLVER",
+     "canonical_query_sha256": "ccbc0d7d6ab54bbe5d63bbab5c1ad27d57756ce11f6d274f0cc0789b9de44682",
+     "smt2_sha256": "a3c462608f3e6ae0657d8f605942e78c20f519712dce7f812819177f84b007e5",
+     "proof_check": "NOT_TESTED:no independent proof checker",
+     "recheck_same_solver": "unsat",
+     "z3_proof_sha256": "f1823c4e204cc8d67dfec5038e81d3872c661f7032f852f6d41f22005d5fa848",
+     "z3_proof_bound_to": "ccbc0d7d6ab54bbe5d63bbab5c1ad27d57756ce11f6d274f0cc0789b9de44682",
+     "recheck_cross_solver": "NOT_TESTED:cvc5 missing",
+     "cross": {
+      "status": "UNSAT_CROSS_SOLVER",
+      "cvc5": {
+       "status": "unsat",
+       "assertions": 3,
+       "text_sha256": "3c5c20e056a2779c7440ab5303780cea9d718c4271deba33be5c25e6ee44bd7e",
+       "cvc5": "1.5.0",
+       "proof_sha256": "ad14e8349e9d181f75957d93bc8312321e2426e19b4108d6f5854a173c1a9ed9",
+       "cvc5_internal_proof_check": "PASS"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "target": "frontend.hadamard_mxfp4_avx512.prove_hadamard_mxfp4_invariants",
+   "error": null,
+   "queries": 1,
+   "seconds": 0.1,
+   "results": [
+    {
+     "status": "UNSAT_RECHECKED_SAME_SOLVER",
+     "canonical_query_sha256": "0818fbae6a5866e60903b776cbbf9020355f79767b5aee292049c2c0bf6dc91c",
+     "smt2_sha256": "cac90b02448f958a229203e7b5e913086642e78f16c40b15171b6a9bf42732e0",
+     "proof_check": "NOT_TESTED:no independent proof checker",
+     "recheck_same_solver": "unsat",
+     "z3_proof_sha256": "f512eb92869ae08087795c83c43e2e15c54c5cd215368532c9f4341372f53021",
+     "z3_proof_bound_to": "0818fbae6a5866e60903b776cbbf9020355f79767b5aee292049c2c0bf6dc91c",
+     "recheck_cross_solver": "NOT_TESTED:cvc5 missing",
+     "cross": {
+      "status": "CVC5_ERROR",
+      "cvc5": {
+       "status": "ERROR",
+       "stderr": "ier/cvc5_worker.py\", line 53, in <module>\n    main()\n    ~~~~^^\n  File \"/home/claude/superoptcompiler/verifier/cvc5_worker.py\", line 27, in main\n    c = p.nextCommand()\n  File \"cvc5.pxi\", line 428, in cvc5.cvc5_python_base.InputParser.nextCommand\nRuntimeError: Symbol '**' not declared as a variable\n"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "target": "frontend.mla_absorption_avx512.prove_mla_weight_absorption",
+   "error": null,
+   "queries": 1,
+   "seconds": 0.16,
+   "results": [
+    {
+     "status": "UNSAT_RECHECKED_SAME_SOLVER",
+     "canonical_query_sha256": "7c57deb3a59b71a308a88bc5ba7389cd4167db4ffd1322f3499de91039e9e01e",
+     "smt2_sha256": "6c040916bd895eaadf7a1c6985fac5e7b289e54b8f4fb3a3df6dd12269c301e4",
+     "proof_check": "NOT_TESTED:no independent proof checker",
+     "recheck_same_solver": "unsat",
+     "z3_proof_sha256": "c8b1c89540872b3d9bf5dfa1e193d9bd0ccd57e88788170aa0d322170b740831",
+     "z3_proof_bound_to": "7c57deb3a59b71a308a88bc5ba7389cd4167db4ffd1322f3499de91039e9e01e",
+     "recheck_cross_solver": "NOT_TESTED:cvc5 missing",
+     "cross": {
+      "status": "UNSAT_CROSS_SOLVER",
+      "cvc5": {
+       "status": "unsat",
+       "assertions": 1,
+       "text_sha256": "fd55d6c1080950a040a9ec9ff888461c440a81dfae3b35734d135b4fb072bd0a",
+       "cvc5": "1.5.0",
+       "proof_sha256": "8af9c99541962bce8cc9d51af328bf22651f9bd193fa5dca992ba2e174c82de0",
+       "cvc5_internal_proof_check": "PASS"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "target": "frontend.online_flash_gqa_avx512.prove_online_flash_gqa_invariants",
+   "error": null,
+   "queries": 1,
+   "seconds": 300.16,
+   "results": [
+    {
+     "status": "UNSAT_RECHECKED_SAME_SOLVER",
+     "canonical_query_sha256": "4b8f127dc49bbd1883ca2a0549ead219365b3cb34b8602f7986dffc0edbb056d",
+     "smt2_sha256": "fd6aac76ecb3b42b676b18dd9d820db53a66244f8af1d932488f1cca2fba2fe9",
+     "proof_check": "NOT_TESTED:no independent proof checker",
+     "recheck_same_solver": "unsat",
+     "z3_proof_sha256": "744789b000617245cd8a4ae3598ae50d011d6ecfe4f20eb3d75df4d55887c925",
+     "z3_proof_bound_to": "4b8f127dc49bbd1883ca2a0549ead219365b3cb34b8602f7986dffc0edbb056d",
+     "recheck_cross_solver": "NOT_TESTED:cvc5 missing",
+     "cross": {
+      "status": "CVC5_TIMEOUT",
+      "cvc5": {
+       "status": "TIMEOUT"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "target": "frontend.paged_kv_attention_avx512.prove_paged_kv_isolation_invariants",
+   "error": null,
+   "queries": 1,
+   "seconds": 0.27,
+   "results": [
+    {
+     "status": "UNSAT_RECHECKED_SAME_SOLVER",
+     "canonical_query_sha256": "5fcde5dc1b9312f04f728976b129e7984892429262bb8a09f7ff887dd7660afd",
+     "smt2_sha256": "701817a135482364b5f9518385d618e4774450d04c520544fd15eff2f618e6be",
+     "proof_check": "NOT_TESTED:no independent proof checker",
+     "recheck_same_solver": "unsat",
+     "z3_proof_sha256": "98a935a04ee3a37a82dec3dda4e307977c51cc6ef9a6336c3ff74647dbc65940",
+     "z3_proof_bound_to": "5fcde5dc1b9312f04f728976b129e7984892429262bb8a09f7ff887dd7660afd",
+     "recheck_cross_solver": "NOT_TESTED:cvc5 missing",
+     "cross": {
+      "status": "UNSAT_CROSS_SOLVER",
+      "cvc5": {
+       "status": "unsat",
+       "assertions": 1,
+       "text_sha256": "4f839ca028dc3aece8361c51bf3faa90ea4be581dc417a736a9fb4efe700dcac",
+       "cvc5": "1.5.0",
+       "proof_sha256": "29d5936aef67ef1151155b719a855b580180139fdfee96669a585d4b56b5f683",
+       "cvc5_internal_proof_check": "PASS"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "target": "frontend.rope_avx512.prove_rope_isometry",
+   "error": null,
+   "queries": 1,
+   "seconds": 0.14,
+   "results": [
+    {
+     "status": "UNSAT_RECHECKED_SAME_SOLVER",
+     "canonical_query_sha256": "82eca3da86223ad8e160b85c99b0a21ac7db2f7f7cfc051b14e26c405720e249",
+     "smt2_sha256": "582783eeafff0c867b62c21459cb0ceb233b07c563a3099028fc6aa26ec4c681",
+     "proof_check": "NOT_TESTED:no independent proof checker",
+     "recheck_same_solver": "unsat",
+     "z3_proof_sha256": "f34d2eb82c74ab183baa486037f0ddcd6f763b1db7f32b6d47a7f2e9f8979721",
+     "z3_proof_bound_to": "82eca3da86223ad8e160b85c99b0a21ac7db2f7f7cfc051b14e26c405720e249",
+     "recheck_cross_solver": "NOT_TESTED:cvc5 missing",
+     "cross": {
+      "status": "UNSAT_CROSS_SOLVER",
+      "cvc5": {
+       "status": "unsat",
+       "assertions": 2,
+       "text_sha256": "c7d89ddab7e08e7470ec867b2a66a6fd1ba2e4d276192bb7d3823a8d6ef84aaf",
+       "cvc5": "1.5.0",
+       "proof_sha256": "27aad84aa4b9372b2467b7a69908f2e7fb04aed235dcdafa820eae27a3376cdd",
+       "cvc5_internal_proof_check": "PASS"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "target": "frontend.speculative_tree_attention_avx512.prove_speculative_tree_mask_symbolic",
+   "error": null,
+   "queries": 1,
+   "seconds": 305.43,
+   "results": [
+    {
+     "status": "UNSAT_RECHECKED_SAME_SOLVER",
+     "canonical_query_sha256": "e010895120098080e67e59a6d3ee77b6050b08f6b5e241e3be02cee586828eb3",
+     "smt2_sha256": "00d62c0caf17f0cef9aaa898044efe82f8a9c6865ee2520d395453522c0de88c",
+     "proof_check": "NOT_TESTED:no independent proof checker",
+     "recheck_same_solver": "unsat",
+     "z3_proof_sha256": "0c28aeb9bfbb7ff5a0dc46ede13bbad9bd4ba375506a233b68a5f99e70d3a0e1",
+     "z3_proof_bound_to": "e010895120098080e67e59a6d3ee77b6050b08f6b5e241e3be02cee586828eb3",
+     "recheck_cross_solver": "NOT_TESTED:cvc5 missing",
+     "cross": {
+      "status": "CVC5_TIMEOUT",
+      "cvc5": {
+       "status": "TIMEOUT"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "target": "frontend.tensor_kernels_avx512.prove_conv2d_bias_relu_f64",
+   "error": null,
+   "queries": 2,
+   "seconds": 0.18,
+   "results": [
+    {
+     "status": "UNSAT_RECHECKED_SAME_SOLVER",
+     "canonical_query_sha256": "7bdcab5ada43df31cc10ca700446c8ad06a455350ce271c6390d49fcceb037e4",
+     "smt2_sha256": "4ec22c0f13efaccf6cc35519633192247d9eac3c60ac755b209ea5a64cf223b9",
+     "proof_check": "NOT_TESTED:no independent proof checker",
+     "recheck_same_solver": "unsat",
+     "z3_proof_sha256": "b355222e7e7b9b61320eee963bcdd6f7e73383402b555db034fd71ff8e9d1a39",
+     "z3_proof_bound_to": "7bdcab5ada43df31cc10ca700446c8ad06a455350ce271c6390d49fcceb037e4",
+     "recheck_cross_solver": "NOT_TESTED:cvc5 missing",
+     "cross": {
+      "status": "CVC5_ERROR",
+      "cvc5": {
+       "status": "ERROR",
+       "stderr": "rker.py\", line 53, in <module>\n    main()\n    ~~~~^^\n  File \"/home/claude/superoptcompiler/verifier/cvc5_worker.py\", line 27, in main\n    c = p.nextCommand()\n  File \"cvc5.pxi\", line 428, in cvc5.cvc5_python_base.InputParser.nextCommand\nRuntimeError: Symbol 'fp.to_ieee_bv' not declared as a variable\n"
+      }
+     }
+    },
+    {
+     "status": "UNSAT_RECHECKED_SAME_SOLVER",
+     "canonical_query_sha256": "a102b950e7c8b72e5c5bdf6c5506b31bc08733bd686891318d06cf7a58c26feb",
+     "smt2_sha256": "7b060bcbbf2610be2cbe1832bb850f069ae09c4832aa7a0009cdef16fb280cd8",
+     "proof_check": "NOT_TESTED:no independent proof checker",
+     "recheck_same_solver": "unsat",
+     "z3_proof_sha256": "c7358f484f7e776bb6d31285f0d4617d9360abafcddf94fdaedcff5490d3173f",
+     "z3_proof_bound_to": "a102b950e7c8b72e5c5bdf6c5506b31bc08733bd686891318d06cf7a58c26feb",
+     "recheck_cross_solver": "NOT_TESTED:cvc5 missing",
+     "cross": {
+      "status": "UNSAT_CROSS_SOLVER",
+      "cvc5": {
+       "status": "unsat",
+       "assertions": 3,
+       "text_sha256": "d2e5095f3d38eb5a4f5bbae80cafcc040b697b8a71da4af1d6879139f8500c91",
+       "cvc5": "1.5.0",
+       "proof_sha256": "b97da94ee7924db6a44523a51d1d6913ace85ff5e15b39af43056b83a6bde8fb",
+       "cvc5_internal_proof_check": "PASS"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "target": "frontend.tensor_kernels_avx512.prove_conv2d_f64",
+   "error": null,
+   "queries": 1,
+   "seconds": 1.36,
+   "results": [
+    {
+     "status": "UNSAT_RECHECKED_SAME_SOLVER",
+     "canonical_query_sha256": "2a5ab9796c05385e302770072fc5b3b54ad967ee37dc79fea0d09fa827cc4e95",
+     "smt2_sha256": "f033de82b35433817e0fe7a98fa2553fafb290789778785a100d6b46b98a0215",
+     "proof_check": "NOT_TESTED:no independent proof checker",
+     "recheck_same_solver": "unsat",
+     "z3_proof_sha256": "20858c21ec28192c49cea6e42edb826da997b0cc2d8d16a0da0d8f13f7a955ef",
+     "z3_proof_bound_to": "2a5ab9796c05385e302770072fc5b3b54ad967ee37dc79fea0d09fa827cc4e95",
+     "recheck_cross_solver": "NOT_TESTED:cvc5 missing",
+     "cross": {
+      "status": "CVC5_ERROR",
+      "cvc5": {
+       "status": "ERROR",
+       "stderr": "rker.py\", line 53, in <module>\n    main()\n    ~~~~^^\n  File \"/home/claude/superoptcompiler/verifier/cvc5_worker.py\", line 27, in main\n    c = p.nextCommand()\n  File \"cvc5.pxi\", line 428, in cvc5.cvc5_python_base.InputParser.nextCommand\nRuntimeError: Symbol 'fp.to_ieee_bv' not declared as a variable\n"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "target": "frontend.tensor_kernels_avx512.prove_pool2d_f64",
+   "error": null,
+   "queries": 2,
+   "seconds": 0.33,
+   "results": [
+    {
+     "status": "UNSAT_RECHECKED_SAME_SOLVER",
+     "canonical_query_sha256": "1549369aac3499233b42ebc26d1d142e692d3dd91f3e4e9e1c3a15056f387ec7",
+     "smt2_sha256": "72f6312f0d4548b43bc2a8ea67f5682c5c54274cba70c9ac8f5197ee70c655e3",
+     "proof_check": "NOT_TESTED:no independent proof checker",
+     "recheck_same_solver": "unsat",
+     "z3_proof_sha256": "875a3092e0a757d3346da41d60d625e63f5b7a75a83cae4968d8d91fdfcfce10",
+     "z3_proof_bound_to": "1549369aac3499233b42ebc26d1d142e692d3dd91f3e4e9e1c3a15056f387ec7",
+     "recheck_cross_solver": "NOT_TESTED:cvc5 missing",
+     "cross": {
+      "status": "CVC5_ERROR",
+      "cvc5": {
+       "status": "ERROR",
+       "stderr": "rker.py\", line 53, in <module>\n    main()\n    ~~~~^^\n  File \"/home/claude/superoptcompiler/verifier/cvc5_worker.py\", line 27, in main\n    c = p.nextCommand()\n  File \"cvc5.pxi\", line 428, in cvc5.cvc5_python_base.InputParser.nextCommand\nRuntimeError: Symbol 'fp.to_ieee_bv' not declared as a variable\n"
+      }
+     }
+    },
+    {
+     "status": "UNSAT_RECHECKED_SAME_SOLVER",
+     "canonical_query_sha256": "ee314dda471986d9f0e8c31f316e21b6b2fdd3c394631fb7020eaf0693d78951",
+     "smt2_sha256": "9dbe5d383a7e54799961076b71a0ad8059047cb399b475fb33cf948d0829c1fa",
+     "proof_check": "NOT_TESTED:no independent proof checker",
+     "recheck_same_solver": "unsat",
+     "z3_proof_sha256": "1679970d0650143160d654939f8c8b7b4b0111416b3ba78dd97695be6dd6fecd",
+     "z3_proof_bound_to": "ee314dda471986d9f0e8c31f316e21b6b2fdd3c394631fb7020eaf0693d78951",
+     "recheck_cross_solver": "NOT_TESTED:cvc5 missing",
+     "cross": {
+      "status": "UNSAT_CROSS_SOLVER",
+      "cvc5": {
+       "status": "unsat",
+       "assertions": 3,
+       "text_sha256": "590bc8be5cf1dad4b11e59d2a2493f3d41ee9ffbc59cd85f178bdca870df64c8",
+       "cvc5": "1.5.0",
+       "proof_sha256": "4292a003b7b5c0fd106964124607c6d7fd2d42e385b5a40e59102b80a94df170",
+       "cvc5_internal_proof_check": "PASS"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "target": "frontend.tensor_kernels_avx512.prove_transpose_2d",
+   "error": null,
+   "queries": 1,
+   "seconds": 0.24,
+   "results": [
+    {
+     "status": "UNSAT_RECHECKED_SAME_SOLVER",
+     "canonical_query_sha256": "b11aa8c6517f9a99a168edeea3174bcd2ca958193fcb0a7b751bcc197c80fc2c",
+     "smt2_sha256": "8ebcf74f45cd550c4f2ee5d6c99aa246b51356bf2ca2cb762e2dca886b490b80",
+     "proof_check": "NOT_TESTED:no independent proof checker",
+     "recheck_same_solver": "unsat",
+     "z3_proof_sha256": "7ac9459d71f3d1a3f4cb7bf426a58dcc66d483df58e885431ccd92d31fb7979d",
+     "z3_proof_bound_to": "b11aa8c6517f9a99a168edeea3174bcd2ca958193fcb0a7b751bcc197c80fc2c",
+     "recheck_cross_solver": "NOT_TESTED:cvc5 missing",
+     "cross": {
+      "status": "UNSAT_CROSS_SOLVER",
+      "cvc5": {
+       "status": "unsat",
+       "assertions": 1,
+       "text_sha256": "f954bf95df990027d756199c44f2e3c034b20028f1aef0053bf35a2c0b3ca226",
+       "cvc5": "1.5.0",
+       "proof_sha256": "ca7522780599585ea67451900e4c0d64da28bd2d885b41194928f8e379d21c8e",
+       "cvc5_internal_proof_check": "PASS"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "target": "frontend.transactional_kv_cache.prove_transactional_cow_kv_invariants",
+   "error": null,
+   "queries": 1,
+   "seconds": 0.18,
+   "results": [
+    {
+     "status": "UNSAT_RECHECKED_SAME_SOLVER",
+     "canonical_query_sha256": "e11aeb140c4093b6b4968a7281959949c45ce02d0eb9802176f6a5a0049416d9",
+     "smt2_sha256": "b1e6186e32b07e377a4f0a9b5dde66e73ea7ac63414a2e58a1e3c5a8e17214bf",
+     "proof_check": "NOT_TESTED:no independent proof checker",
+     "recheck_same_solver": "unsat",
+     "z3_proof_sha256": "82ccbaaca69b0f8c330993301d9ce39679746549d073207a851f1b3f0fc1f22d",
+     "z3_proof_bound_to": "e11aeb140c4093b6b4968a7281959949c45ce02d0eb9802176f6a5a0049416d9",
+     "recheck_cross_solver": "NOT_TESTED:cvc5 missing",
+     "cross": {
+      "status": "UNSAT_CROSS_SOLVER",
+      "cvc5": {
+       "status": "unsat",
+       "assertions": 1,
+       "text_sha256": "512bd55c0249fa2bd4c9b87419af7da927a7982d2372042c77b976dbf9e36c98",
+       "cvc5": "1.5.0",
+       "proof_sha256": "9f95fcd146d263db7898375bb4e7adb24c9a40a8876b63de97a2a78fc86e8fc0",
+       "cvc5_internal_proof_check": "PASS"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "target": "frontend.vector_i32.prove_bounds",
+   "error": null,
+   "queries": 6,
+   "seconds": 0.58,
+   "results": [
+    {
+     "status": "UNSAT_RECHECKED_SAME_SOLVER",
+     "canonical_query_sha256": "f4e5e9091a5d934e44c90020087b7d44f94d870fa538771be5a5080644034a7f",
+     "smt2_sha256": "9708da25c4e561c36a4ab6ff84c0126944606a2d876cf5df35522555fb505a02",
+     "proof_check": "NOT_TESTED:no independent proof checker",
+     "recheck_same_solver": "unsat",
+     "z3_proof_sha256": "4bdcdb5cdad06e2a901c90a90edf8ecc9b1a9484203ed70fbcfcb6c133e2644f",
+     "z3_proof_bound_to": "f4e5e9091a5d934e44c90020087b7d44f94d870fa538771be5a5080644034a7f",
+     "recheck_cross_solver": "NOT_TESTED:cvc5 missing",
+     "cross": {
+      "status": "UNSAT_CROSS_SOLVER",
+      "cvc5": {
+       "status": "unsat",
+       "assertions": 11,
+       "text_sha256": "599199975f72b60b167a67c3869f859eafcc40ea28fd7ee7b6ba64754d8c007d",
+       "cvc5": "1.5.0",
+       "proof_sha256": "5bed3ff6748c2b4839578b0fb4a99c4afe721fe4db531de2ee906c80ca6fb0dd",
+       "cvc5_internal_proof_check": "PASS"
+      }
+     }
+    },
+    {
+     "status": "UNSAT_RECHECKED_SAME_SOLVER",
+     "canonical_query_sha256": "0da52e3d91a7f7172fb01d38742f232e4186c00dba37ec01592e263c39763103",
+     "smt2_sha256": "51ef69e15301fa03148638ae5f316ea9adf89e0dababddc4ca95daf0ada8e53f",
+     "proof_check": "NOT_TESTED:no independent proof checker",
+     "recheck_same_solver": "unsat",
+     "z3_proof_sha256": "395cd46e065149e9cc9da1737e542749383d35dab01f8623c807fd29fafe5f6b",
+     "z3_proof_bound_to": "0da52e3d91a7f7172fb01d38742f232e4186c00dba37ec01592e263c39763103",
+     "recheck_cross_solver": "NOT_TESTED:cvc5 missing",
+     "cross": {
+      "status": "UNSAT_CROSS_SOLVER",
+      "cvc5": {
+       "status": "unsat",
+       "assertions": 9,
+       "text_sha256": "c6469d13e253f82fedab5581804114aed6dd924ed41281f59ff5102f0f0990b7",
+       "cvc5": "1.5.0",
+       "proof_sha256": "ba3a086ac435e399f5ce1f55a9f9e09b0eacdfb0d1389651655f01ef8cb0adf3",
+       "cvc5_internal_proof_check": "PASS"
+      }
+     }
+    },
+    {
+     "status": "UNSAT_RECHECKED_SAME_SOLVER",
+     "canonical_query_sha256": "e5e8b119b089e57cdf9935a54c7dfefd3e6e9b37ed8f8a3effec0f3699e05967",
+     "smt2_sha256": "7306a8c2cd6ac0529484168e8bcc1400a94c241354ebe15371f1da4cb188199a",
+     "proof_check": "NOT_TESTED:no independent proof checker",
+     "recheck_same_solver": "unsat",
+     "z3_proof_sha256": "171b1944ce37d6ef5af1897b3a66af3e800bf406812d641fe7e280c0abe2f700",
+     "z3_proof_bound_to": "e5e8b119b089e57cdf9935a54c7dfefd3e6e9b37ed8f8a3effec0f3699e05967",
+     "recheck_cross_solver": "NOT_TESTED:cvc5 missing",
+     "cross": {
+      "status": "UNSAT_CROSS_SOLVER",
+      "cvc5": {
+       "status": "unsat",
+       "assertions": 9,
+       "text_sha256": "b96b6708e016616c46fecf78a7e7f803b3fd2fe0aa9331dc1609c383674f34fb",
+       "cvc5": "1.5.0",
+       "proof_sha256": "ca0a90f2588e872d44ba6388f329fd9d2afade2ecede9c1c57572dc6683e5c8c",
+       "cvc5_internal_proof_check": "PASS"
+      }
+     }
+    },
+    {
+     "status": "UNSAT_RECHECKED_SAME_SOLVER",
+     "canonical_query_sha256": "2a5970d3c0e31a19c6dbca5d8a5e350438e634a0047a3483ed5ea4adc54474b0",
+     "smt2_sha256": "e461f4e231673672f89f8c4088237c834669c2c1497ef9d63b279fc61cae5fc9",
+     "proof_check": "NOT_TESTED:no independent proof checker",
+     "recheck_same_solver": "unsat",
+     "z3_proof_sha256": "e3813db1dac3a736ca9cb7d487d0d99d3636f23be9583999e46dc66fbd542d07",
+     "z3_proof_bound_to": "2a5970d3c0e31a19c6dbca5d8a5e350438e634a0047a3483ed5ea4adc54474b0",
+     "recheck_cross_solver": "NOT_TESTED:cvc5 missing",
+     "cross": {
+      "status": "UNSAT_CROSS_SOLVER",
+      "cvc5": {
+       "status": "unsat",
+       "assertions": 8,
+       "text_sha256": "22f019dc48e729669395ae8797a0929331d2fae1306fd4fd7449cc0f012f1f6c",
+       "cvc5": "1.5.0",
+       "proof_sha256": "20ccd2b7bcfc74f8814779e3411b1938c686233c3257e946ac416ce842bc8eb5",
+       "cvc5_internal_proof_check": "PASS"
+      }
+     }
+    },
+    {
+     "status": "UNSAT_RECHECKED_SAME_SOLVER",
+     "canonical_query_sha256": "182ad8d5780fc0b90869dea247c7e71e297d3f8e0acf19ec52340c643b946a99",
+     "smt2_sha256": "284e8fd5e5567566d2ab1f5118b9242024212aa38d6d0060fdbdd2c55bc18572",
+     "proof_check": "NOT_TESTED:no independent proof checker",
+     "recheck_same_solver": "unsat",
+     "z3_proof_sha256": "06f841cdec4b4e908076338c8f2e87739af3bfbfc318e7873f2d6c383a2ad18c",
+     "z3_proof_bound_to": "182ad8d5780fc0b90869dea247c7e71e297d3f8e0acf19ec52340c643b946a99",
+     "recheck_cross_solver": "NOT_TESTED:cvc5 missing",
+     "cross": {
+      "status": "UNSAT_CROSS_SOLVER",
+      "cvc5": {
+       "status": "unsat",
+       "assertions": 7,
+       "text_sha256": "1bf7ad5104325bee4b192758f958aae790836371d5406e35fc1a940319d05284",
+       "cvc5": "1.5.0",
+       "proof_sha256": "0bda31f28f8fe6ef347effaf32fcc305a4bc91b245f507a27db886f5ae16c1d8",
+       "cvc5_internal_proof_check": "PASS"
+      }
+     }
+    },
+    {
+     "status": "UNSAT_RECHECKED_SAME_SOLVER",
+     "canonical_query_sha256": "e8d75bbcd5fcdccb99832160b88ccbef220c0d31f329304290a061e859bc1b33",
+     "smt2_sha256": "b89553816dc3fc108cafa18a72cca94d45e030f2b8eac2d56506fb390325d0dd",
+     "proof_check": "NOT_TESTED:no independent proof checker",
+     "recheck_same_solver": "unsat",
+     "z3_proof_sha256": "167a457f69788e423e10a3a4ebd9e1030e2727e583066dd809ed4b87f1c4973d",
+     "z3_proof_bound_to": "e8d75bbcd5fcdccb99832160b88ccbef220c0d31f329304290a061e859bc1b33",
+     "recheck_cross_solver": "NOT_TESTED:cvc5 missing",
+     "cross": {
+      "status": "UNSAT_CROSS_SOLVER",
+      "cvc5": {
+       "status": "unsat",
+       "assertions": 11,
+       "text_sha256": "151f9eeb9ea7eece0b9a0bf33b4503de0009c5f914bb8c4e1b157ae219eab40c",
+       "cvc5": "1.5.0",
+       "proof_sha256": "7436deb2ac60ccc895780bfe97b8ac79c6d2321e18f3462616b423539b9a24eb",
+       "cvc5_internal_proof_check": "PASS"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "target": "frontend.vnni_int8_avx512.prove_int8_vnni_no_overflow",
+   "error": null,
+   "queries": 1,
+   "seconds": 360.83,
+   "results": [
+    {
+     "status": "UNSAT_RECHECKED_SAME_SOLVER",
+     "canonical_query_sha256": "dc899d6b8eeb27c4e97da10a385351a89311fbc4bdf02ced6c120df80ac5d121",
+     "smt2_sha256": "37227292270a68a1f856f5c48157526ac80c4a60d377b925b49208af8a2ffbcf",
+     "proof_check": "NOT_TESTED:no independent proof checker",
+     "recheck_same_solver": "unsat",
+     "z3_proof": "NOT_PRODUCED:ERROR:TimeoutExpired",
+     "recheck_cross_solver": "NOT_TESTED:cvc5 missing",
+     "cross": {
+      "status": "CVC5_TIMEOUT",
+      "cvc5": {
+       "status": "TIMEOUT"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "target": "verifier.ieee754_ulp_verifier.prove_ieee754_dot_product_error_bound",
+   "error": null,
+   "queries": 2,
+   "seconds": 21.96,
+   "results": [
+    {
+     "status": "UNSAT_RECHECKED_SAME_SOLVER",
+     "canonical_query_sha256": "dcdc50c148ccc3d6e6c05b957fd676f8635befe82e7c00f7c4ac3a04d11a81c2",
+     "smt2_sha256": "d0bb69e0fbd0d37cced689bf9c7ca388870c62ce9ae57155541543bc3e898a2d",
+     "proof_check": "NOT_TESTED:no independent proof checker",
+     "recheck_same_solver": "unsat",
+     "z3_proof_sha256": "f1d99192d963d57a77f310ee997828ee043748c6265ed6407256f5c4b17ebedc",
+     "z3_proof_bound_to": "dcdc50c148ccc3d6e6c05b957fd676f8635befe82e7c00f7c4ac3a04d11a81c2",
+     "recheck_cross_solver": "NOT_TESTED:cvc5 missing",
+     "cross": {
+      "status": "UNSAT_CROSS_SOLVER",
+      "cvc5": {
+       "status": "unsat",
+       "assertions": 2,
+       "text_sha256": "edebe2e79ba1c07735887f89507b56fbc970ad2e35431d801c6cd8eb093ac76b",
+       "cvc5": "1.5.0",
+       "proof_sha256": "21c0767c0cee76b4c0cf44e9fdffa4ac1f183b0aa498009d038be7cc888dd636",
+       "cvc5_internal_proof_check": "PASS"
+      }
+     }
+    },
+    {
+     "status": "UNSAT_RECHECKED_SAME_SOLVER",
+     "canonical_query_sha256": "7538e2fac6641df8c408dcebf2205df31c4b9ed494b5e138292c36366eb679e7",
+     "smt2_sha256": "d52880a203e55cb9bb0f3efb9152d8e68afa98806cd579fa6094cb2e4ec11384",
+     "proof_check": "NOT_TESTED:no independent proof checker",
+     "recheck_same_solver": "unsat",
+     "z3_proof_sha256": "de76a611e3d2d7c6b73aa584ad569e60833bf1ca3356cf8305a0042bac96550a",
+     "z3_proof_bound_to": "7538e2fac6641df8c408dcebf2205df31c4b9ed494b5e138292c36366eb679e7",
+     "recheck_cross_solver": "NOT_TESTED:cvc5 missing",
+     "cross": {
+      "status": "UNSAT_CROSS_SOLVER",
+      "cvc5": {
+       "status": "unsat",
+       "assertions": 2,
+       "text_sha256": "d582292c42a5502f98491ed7ebb350b3079025b18fbd5f30d65383e56e960e69",
+       "cvc5": "1.5.0",
+       "proof_sha256": "24200035ab829fecc715ec167ef592ee870a5540e558a88228754a027cc2f482",
+       "cvc5_internal_proof_check": "PASS"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "target": "verifier.nonlinear_taylor_ulp.prove_nonlinear_taylor_error_bound",
+   "error": null,
+   "queries": 0,
+   "seconds": 0.0,
+   "results": []
+  },
+  {
+   "target": "runtime.numeric_bounds.z3_check_softmax_factor(2, rho[aarch64-linux-gnu])",
+   "error": null,
+   "queries": 1,
+   "seconds": 0.16,
+   "results": [
+    {
+     "status": "UNSAT_RECHECKED_SAME_SOLVER",
+     "canonical_query_sha256": "3bb0ed098a53bd490a456f15b7861e1612abb70ee56cc01f099c7d177939a13f",
+     "smt2_sha256": "7431b22a153bce9db286ff783a7dca0e4b8fc51bfd8294136e38f6f10d96c581",
+     "proof_check": "NOT_TESTED:no independent proof checker",
+     "recheck_same_solver": "unsat",
+     "z3_proof_sha256": "03559f3a9ccba8634757484ce11110d4d84e57d7ae5146f46e52cf146fde5538",
+     "z3_proof_bound_to": "3bb0ed098a53bd490a456f15b7861e1612abb70ee56cc01f099c7d177939a13f",
+     "recheck_cross_solver": "NOT_TESTED:cvc5 missing",
+     "cross": {
+      "status": "UNSAT_CROSS_SOLVER",
+      "cvc5": {
+       "status": "unsat",
+       "assertions": 7,
+       "text_sha256": "ecd533c2b1756961c6be95cb9b8b5ff08ff20099a6ebe24a2a9a071b57cb4ba5",
+       "cvc5": "1.5.0",
+       "proof_sha256": "af266402613d6a543aafa782ae84ade81af6578b421767127ddae1b61212fdaf",
+       "cvc5_internal_proof_check": "PASS"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "target": "runtime.numeric_bounds.z3_check_softmax_factor(2, rho[riscv64-linux-gnu])",
+   "error": null,
+   "queries": 1,
+   "seconds": 0.15,
+   "results": [
+    {
+     "status": "UNSAT_RECHECKED_SAME_SOLVER",
+     "canonical_query_sha256": "3bb0ed098a53bd490a456f15b7861e1612abb70ee56cc01f099c7d177939a13f",
+     "smt2_sha256": "7431b22a153bce9db286ff783a7dca0e4b8fc51bfd8294136e38f6f10d96c581",
+     "proof_check": "NOT_TESTED:no independent proof checker",
+     "recheck_same_solver": "unsat",
+     "z3_proof_sha256": "03559f3a9ccba8634757484ce11110d4d84e57d7ae5146f46e52cf146fde5538",
+     "z3_proof_bound_to": "3bb0ed098a53bd490a456f15b7861e1612abb70ee56cc01f099c7d177939a13f",
+     "recheck_cross_solver": "NOT_TESTED:cvc5 missing",
+     "cross": {
+      "status": "UNSAT_CROSS_SOLVER",
+      "cvc5": {
+       "status": "unsat",
+       "assertions": 7,
+       "text_sha256": "ecd533c2b1756961c6be95cb9b8b5ff08ff20099a6ebe24a2a9a071b57cb4ba5",
+       "cvc5": "1.5.0",
+       "proof_sha256": "af266402613d6a543aafa782ae84ade81af6578b421767127ddae1b61212fdaf",
+       "cvc5_internal_proof_check": "PASS"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "target": "runtime.numeric_bounds.z3_check_rmsnorm_factor(2)",
+   "error": null,
+   "queries": 1,
+   "seconds": 300.32,
+   "results": [
+    {
+     "status": "UNSAT_RECHECKED_SAME_SOLVER",
+     "canonical_query_sha256": "bcf8d51ae52b74c09c0079d0d0a07273861d12d3da46b17bab4e6eb9cf0d68df",
+     "smt2_sha256": "dedcaa289655714de397e847857cb3d1c9be7740bed9e985d0dc5f6fc9f77ff6",
+     "proof_check": "NOT_TESTED:no independent proof checker",
+     "recheck_same_solver": "unsat",
+     "z3_proof_sha256": "fd259cc92e675eafd6eaaa646d9306ded53673f7c942608194bef968243117cb",
+     "z3_proof_bound_to": "bcf8d51ae52b74c09c0079d0d0a07273861d12d3da46b17bab4e6eb9cf0d68df",
+     "recheck_cross_solver": "NOT_TESTED:cvc5 missing",
+     "cross": {
+      "status": "CVC5_TIMEOUT",
+      "cvc5": {
+       "status": "TIMEOUT"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "target": "runtime.numeric_bounds.z3_check_softmax_factor(18, rho[aarch64-linux-gnu])",
+   "error": null,
+   "queries": 1,
+   "seconds": 0.16,
+   "results": [
+    {
+     "status": "UNSAT_RECHECKED_SAME_SOLVER",
+     "canonical_query_sha256": "282cb42c3faac6f70c4f73fc783c28ca73cbcab7227c26ccd15e7c216614be6e",
+     "smt2_sha256": "38abefdb74825b8c2f799348e478c48381c4226872db9f323f95dc37b048f209",
+     "proof_check": "NOT_TESTED:no independent proof checker",
+     "recheck_same_solver": "unsat",
+     "z3_proof_sha256": "b4fa8f2783ad5348605f8e2af757f240cc6a188be83244916e2f438ea4c95870",
+     "z3_proof_bound_to": "282cb42c3faac6f70c4f73fc783c28ca73cbcab7227c26ccd15e7c216614be6e",
+     "recheck_cross_solver": "NOT_TESTED:cvc5 missing",
+     "cross": {
+      "status": "UNSAT_CROSS_SOLVER",
+      "cvc5": {
+       "status": "unsat",
+       "assertions": 7,
+       "text_sha256": "a1ba0298c0c43fb975dd7f495450777deb85c2f45f5c8777b5f77ce0fc4df6d2",
+       "cvc5": "1.5.0",
+       "proof_sha256": "5c7f31db591e578dcdb72242705082834e37db18d3cabfc2aa3ed824cc352280",
+       "cvc5_internal_proof_check": "PASS"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "target": "runtime.numeric_bounds.z3_check_softmax_factor(18, rho[riscv64-linux-gnu])",
+   "error": null,
+   "queries": 1,
+   "seconds": 0.15,
+   "results": [
+    {
+     "status": "UNSAT_RECHECKED_SAME_SOLVER",
+     "canonical_query_sha256": "282cb42c3faac6f70c4f73fc783c28ca73cbcab7227c26ccd15e7c216614be6e",
+     "smt2_sha256": "6ea4ddd834c6500a0e37a51548407cdc10143be7dc3b7e7993ffdae9b0bd921b",
+     "proof_check": "NOT_TESTED:no independent proof checker",
+     "recheck_same_solver": "unsat",
+     "z3_proof_sha256": "617ae3d1bdace2bb8becc9ea75268632e347b6d7ae02a6892cf301e2e8e1a8cb",
+     "z3_proof_bound_to": "282cb42c3faac6f70c4f73fc783c28ca73cbcab7227c26ccd15e7c216614be6e",
+     "recheck_cross_solver": "NOT_TESTED:cvc5 missing",
+     "cross": {
+      "status": "UNSAT_CROSS_SOLVER",
+      "cvc5": {
+       "status": "unsat",
+       "assertions": 7,
+       "text_sha256": "27f2e3bbb2acdabd0f7aef3269712c19ee4ee7d933c55d0e6e550cf3fc4ecbf8",
+       "cvc5": "1.5.0",
+       "proof_sha256": "5c7f31db591e578dcdb72242705082834e37db18d3cabfc2aa3ed824cc352280",
+       "cvc5_internal_proof_check": "PASS"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "target": "runtime.numeric_bounds.z3_check_rmsnorm_factor(18)",
+   "error": null,
+   "queries": 1,
+   "seconds": 300.28,
+   "results": [
+    {
+     "status": "UNSAT_RECHECKED_SAME_SOLVER",
+     "canonical_query_sha256": "91e433509c4cbc196e188327ae967cd523387a2c0698e605cb16749fad01d419",
+     "smt2_sha256": "a1dae35398a34b67f7d08888bcde47e52403b2b1e0bed0877563f1e344881eca",
+     "proof_check": "NOT_TESTED:no independent proof checker",
+     "recheck_same_solver": "unsat",
+     "z3_proof_sha256": "528e3b72a6de1ca2eddfbb515569d950812f6e27ce4ea5b54729604947ef9fd8",
+     "z3_proof_bound_to": "91e433509c4cbc196e188327ae967cd523387a2c0698e605cb16749fad01d419",
+     "recheck_cross_solver": "NOT_TESTED:cvc5 missing",
+     "cross": {
+      "status": "CVC5_TIMEOUT",
+      "cvc5": {
+       "status": "TIMEOUT"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "target": "runtime.numeric_bounds.z3_check_softmax_factor(130, rho[aarch64-linux-gnu])",
+   "error": null,
+   "queries": 1,
+   "seconds": 0.16,
+   "results": [
+    {
+     "status": "UNSAT_RECHECKED_SAME_SOLVER",
+     "canonical_query_sha256": "7f5c78e694502fe4a0f4affa47d90bbd99ff710e5788f03788297b8e77c72c72",
+     "smt2_sha256": "1061258165a113a7ad2234e3eaaae38e2f50891446d021ffa2ae4f20efa28b6e",
+     "proof_check": "NOT_TESTED:no independent proof checker",
+     "recheck_same_solver": "unsat",
+     "z3_proof_sha256": "234f2b835cb8269ffe29394d332d020f2ec17a722e10fe2541731f19df70e710",
+     "z3_proof_bound_to": "7f5c78e694502fe4a0f4affa47d90bbd99ff710e5788f03788297b8e77c72c72",
+     "recheck_cross_solver": "NOT_TESTED:cvc5 missing",
+     "cross": {
+      "status": "UNSAT_CROSS_SOLVER",
+      "cvc5": {
+       "status": "unsat",
+       "assertions": 7,
+       "text_sha256": "919e5dbba09cd533fcc5c6b0360db922a3b16694cfeed3cf195ebdc562e71b3a",
+       "cvc5": "1.5.0",
+       "proof_sha256": "affb4cbfb917302799e9b98e5edbb278c330d0dfc249ef8252dff770bcf1c1cb",
+       "cvc5_internal_proof_check": "PASS"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "target": "runtime.numeric_bounds.z3_check_softmax_factor(130, rho[riscv64-linux-gnu])",
+   "error": null,
+   "queries": 1,
+   "seconds": 0.16,
+   "results": [
+    {
+     "status": "UNSAT_RECHECKED_SAME_SOLVER",
+     "canonical_query_sha256": "7f5c78e694502fe4a0f4affa47d90bbd99ff710e5788f03788297b8e77c72c72",
+     "smt2_sha256": "e97961456e9e11f79f5da8e7a2b6449aad9996260e07ce8cb0357713429317d3",
+     "proof_check": "NOT_TESTED:no independent proof checker",
+     "recheck_same_solver": "unsat",
+     "z3_proof_sha256": "802502018b0817968bff89d41492c203a5e79c32fd2f62bd8925856e847f4450",
+     "z3_proof_bound_to": "7f5c78e694502fe4a0f4affa47d90bbd99ff710e5788f03788297b8e77c72c72",
+     "recheck_cross_solver": "NOT_TESTED:cvc5 missing",
+     "cross": {
+      "status": "UNSAT_CROSS_SOLVER",
+      "cvc5": {
+       "status": "unsat",
+       "assertions": 7,
+       "text_sha256": "eccb3f35993c4fbb04b81353e0ebeaad3b6ab57bd03ba960a067781089de728c",
+       "cvc5": "1.5.0",
+       "proof_sha256": "affb4cbfb917302799e9b98e5edbb278c330d0dfc249ef8252dff770bcf1c1cb",
+       "cvc5_internal_proof_check": "PASS"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "target": "runtime.numeric_bounds.z3_check_rmsnorm_factor(130)",
+   "error": null,
+   "queries": 1,
+   "seconds": 300.46,
+   "results": [
+    {
+     "status": "UNSAT_RECHECKED_SAME_SOLVER",
+     "canonical_query_sha256": "f30715456443525d5bc3881875b83bd3b798fae351fb10080df73ba4231e3a0a",
+     "smt2_sha256": "c54884e92daaa6d9a17e2a01bfa2564e48a5c09f2834acd3c4c6dc629d9625fc",
+     "proof_check": "NOT_TESTED:no independent proof checker",
+     "recheck_same_solver": "unsat",
+     "z3_proof_sha256": "89526cc5c7d65984c3040a6e2dad9a6da44b23268a1532376d3a24335683b32f",
+     "z3_proof_bound_to": "f30715456443525d5bc3881875b83bd3b798fae351fb10080df73ba4231e3a0a",
+     "recheck_cross_solver": "NOT_TESTED:cvc5 missing",
+     "cross": {
+      "status": "CVC5_TIMEOUT",
+      "cvc5": {
+       "status": "TIMEOUT"
+      }
+     }
+    }
+   ]
+  }
+ ]
+}
