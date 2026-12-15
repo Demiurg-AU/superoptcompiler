@@ -1,0 +1,26 @@
+{
+ "task": "C-01 F14-b: pytest-version-independent ids for tests/test_installer_cpu_v0182.py",
+ "root_cause": "pytest 9.2.0 replaces a parameter longer than ~100 characters by '<argname><index>' in the id; 9.1.1 renders the string. Two base-test parameters (a 2-processor cpuinfo text, a 2-line manifest) are that long, so their ids differ between versions (CI 9.2.0, owner 9.2.0, container 9.1.1).",
+ "fix": "explicit pytest.param ids equal to the pytest 9.2.0 rendering - the historical ids of OWNER-NATIVE-01 and of the CI runs - so no id changes where 9.2.0 was used; every other parameter keeps its automatic id (stable in both versions)",
+ "id_map_9.1.1_to_stable": {
+  "tests.test_installer_cpu_v0182::test_cpuinfo_reject[processor : 0\\nvendor_id : GenuineIntel\\ncpu family : 6\\nmodel : 141\\nflags : abm adx aes avx avx2 avx512_bitalg avx512_vbmi2 avx512_vnni avx512_vp2intersect avx512_vpopcntdq avx512bw avx512cd avx512dq avx512f avx512ifma avx512vbmi avx512vl bmi1 bmi2 clflushopt clwb cmov cx16 cx8 f16c fma fpu fsgsbase fxsr gfni mmx movbe movdir64b movdiri pclmulqdq pni popcnt rdpid rdrand rdseed sha_ni sse sse2 sse4_1 sse4_2 ssse3 vaes vpclmulqdq xsave xsavec xsaveopt xsaves\\n\\nprocessor : 0\\nvendor_id : GenuineIntel\\ncpu family : 6\\nmodel : 141\\nflags : abm adx aes avx avx2 avx512_bitalg avx512_vbmi2 avx512_vnni avx512_vp2intersect avx512_vpopcntdq avx512bw avx512cd avx512dq avx512f avx512ifma avx512vbmi avx512vl bmi1 bmi2 clflushopt clwb cmov cx16 cx8 f16c fma fpu fsgsbase fxsr gfni mmx movbe movdir64b movdiri pclmulqdq pni popcnt rdpid rdrand rdseed sha_ni sse sse2 sse4_1 sse4_2 ssse3 vaes vpclmulqdq xsave xsavec xsaveopt xsaves\\n-PROCESSOR_ID_INVALID]": "tests.test_installer_cpu_v0182::test_cpuinfo_reject[text3-PROCESSOR_ID_INVALID]",
+  "tests.test_installer_cpu_v0182::test_bad_internal_manifest[0000000000000000000000000000000000000000000000000000000000000000  ./superoptc\\n0000000000000000000000000000000000000000000000000000000000000000  superoptc\\n]": "tests.test_installer_cpu_v0182::test_bad_internal_manifest[manifest2]"
+ },
+ "guard": "tests/test_cloud_ids.py: no collected id has a bracket segment longer than 100 characters (the 9.2.0 rule), no duplicate ids, the two stable ids are present",
+ "expected_transitions_in_this_container (pytest 9.1.1)": "2 LOST (old long ids) + 2 NEW (stable ids, PASS) = registered renames; under pytest 9.2.0: no transition",
+ "new_tests": [
+  "tests.test_cloud_ids::",
+  "tests.test_installer_cpu_v0182::test_cpuinfo_reject[text3-PROCESSOR_ID_INVALID]",
+  "tests.test_installer_cpu_v0182::test_bad_internal_manifest[manifest2]"
+ ],
+ "allowed_transitions": [
+  {
+   "id": "tests.test_installer_cpu_v0182::test_cpuinfo_reject[processor : 0\\nvendor_id : GenuineIntel\\ncpu family : 6\\nmodel : 141\\nflags : abm adx aes avx avx2 avx512_bitalg avx512_vbmi2 avx512_vnni avx512_vp2intersect avx512_vpopcntdq avx512bw avx512cd avx512dq avx512f avx512ifma avx512vbmi avx512vl bmi1 bmi2 clflushopt clwb cmov cx16 cx8 f16c fma fpu fsgsbase fxsr gfni mmx movbe movdir64b movdiri pclmulqdq pni popcnt rdpid rdrand rdseed sha_ni sse sse2 sse4_1 sse4_2 ssse3 vaes vpclmulqdq xsave xsavec xsaveopt xsaves\\n\\nprocessor : 0\\nvendor_id : GenuineIntel\\ncpu family : 6\\nmodel : 141\\nflags : abm adx aes avx avx2 avx512_bitalg avx512_vbmi2 avx512_vnni avx512_vp2intersect avx512_vpopcntdq avx512bw avx512cd avx512dq avx512f avx512ifma avx512vbmi avx512vl bmi1 bmi2 clflushopt clwb cmov cx16 cx8 f16c fma fpu fsgsbase fxsr gfni mmx movbe movdir64b movdiri pclmulqdq pni popcnt rdpid rdrand rdseed sha_ni sse sse2 sse4_1 sse4_2 ssse3 vaes vpclmulqdq xsave xsavec xsaveopt xsaves\\n-PROCESSOR_ID_INVALID]",
+   "class": "LOST"
+  },
+  {
+   "id": "tests.test_installer_cpu_v0182::test_bad_internal_manifest[0000000000000000000000000000000000000000000000000000000000000000  ./superoptc\\n0000000000000000000000000000000000000000000000000000000000000000  superoptc\\n]",
+   "class": "LOST"
+  }
+ ]
+}
