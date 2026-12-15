@@ -67,3 +67,53 @@ def load(kind: str, **match) -> dict | None:
         if d.get(k) != v:
             return None
     return d
+
+
+# ---- C-08: TARGET characterizations (cross sysroot + qemu-user or a native target) ----
+
+def _ld_script_members(p: Path) -> list[Path]:
+    """libm.a may be a GNU ld script (GROUP(...)); hash the archives it names, in order."""
+    head = p.read_bytes()[:4096]
+    if not head.startswith(b"/* GNU ld script") and b"GROUP" not in head[:512]:
+        return [p]
+    import re as _re
+    txt = p.read_text(errors="replace")
+    return [Path(x) for x in _re.findall(r"(/[^\s()]+\.a)", txt)] or [p]
+
+
+def target_conditions(triple: str) -> dict | None:
+    """Conditions a target characterization is valid for; None if the cross toolchain/sysroot is absent."""
+    import shutil
+    import subprocess
+    gcc = shutil.which(f"{triple}-gcc")
+    libm = Path(f"/usr/{triple}/lib/libm.a")
+    if not gcc or not libm.exists():
+        return None
+    h = hashlib.sha256()
+    members = _ld_script_members(libm)
+    for m in members:
+        h.update(m.read_bytes())
+    ver = subprocess.run([gcc, "--version"], capture_output=True, text=True).stdout.splitlines()[:1]
+    qemu = shutil.which(f"qemu-{triple.split('-')[0]}")
+    qv = subprocess.run([qemu, "--version"], capture_output=True, text=True).stdout.splitlines()[:1] if qemu else []
+    return {"triple": triple, "libm_a_sha256": h.hexdigest(), "libm_a_members": [m.name for m in members],
+            "cross_gcc": ver[0] if ver else None, "qemu": qv[0] if qv else None}
+
+
+def target_key(c: dict) -> str:
+    keep = {k: c[k] for k in ("triple", "libm_a_sha256", "cross_gcc", "qemu")}
+    return hashlib.sha256(json.dumps(keep, sort_keys=True).encode()).hexdigest()[:16]
+
+
+def load_target(kind: str, triple: str) -> dict | None:
+    """The TARGET characterization of `kind` for `triple`, valid only for the current cross sysroot + qemu."""
+    cur = target_conditions(triple)
+    if cur is None:
+        return None
+    f = DATA / f"{kind}-target-{triple}-{target_key(cur)}.json"
+    if not f.exists():
+        return None
+    d = json.loads(f.read_text())
+    if any(d["conditions"].get(k) != cur.get(k) for k in ("triple", "libm_a_sha256", "cross_gcc", "qemu")):
+        return None
+    return d

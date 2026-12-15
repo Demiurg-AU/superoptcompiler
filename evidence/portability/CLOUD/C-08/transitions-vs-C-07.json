@@ -1,0 +1,156 @@
+{
+ "before_counts": {
+  "ERROR": 16,
+  "FAIL": 119,
+  "PASS": 756,
+  "SKIP": 4
+ },
+ "after_counts": {
+  "ERROR": 16,
+  "FAIL": 119,
+  "PASS": 779,
+  "SKIP": 4
+ },
+ "transitions": [
+  {
+   "id": "tests.test_cloud_cross_platform::test_host_characterization_never_bounds_a_target_run",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud_cross_platform::test_native_arm64_execution_or_explicit_host_mismatch[dot_product-float64-shape1]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud_cross_platform::test_native_arm64_execution_or_explicit_host_mismatch[fma-float32-shape0]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud_cross_platform::test_native_arm64_execution_or_explicit_host_mismatch[matmul_2d-float64-shape2]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud_cross_platform::test_native_arm64_execution_or_explicit_host_mismatch[rmsnorm-float32-shape4]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud_cross_platform::test_native_arm64_execution_or_explicit_host_mismatch[rope-float32-shape3]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud_cross_platform::test_native_universal_dispatch_on_this_host[dot_product-float64-shape1]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud_cross_platform::test_native_universal_dispatch_on_this_host[fma-float32-shape0]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud_cross_platform::test_native_universal_dispatch_on_this_host[matmul_2d-float64-shape2]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud_cross_platform::test_native_universal_dispatch_on_this_host[rmsnorm-float32-shape4]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud_cross_platform::test_native_universal_dispatch_on_this_host[rope-float32-shape3]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud_cross_platform::test_qemu_result_is_never_labelled_native",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud_cross_platform::test_rmsnorm_executes_under_qemu_with_target_libm[130-aarch64_neon]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud_cross_platform::test_rmsnorm_executes_under_qemu_with_target_libm[130-riscv64_rvv]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud_cross_platform::test_rmsnorm_executes_under_qemu_with_target_libm[18-aarch64_neon]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud_cross_platform::test_rmsnorm_executes_under_qemu_with_target_libm[18-riscv64_rvv]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud_cross_platform::test_rmsnorm_executes_under_qemu_with_target_libm[2-aarch64_neon]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud_cross_platform::test_rmsnorm_executes_under_qemu_with_target_libm[2-riscv64_rvv]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud_cross_platform::test_softmax_needs_a_target_characterization[aarch64_neon]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud_cross_platform::test_softmax_needs_a_target_characterization[riscv64_rvv]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud_cross_platform::test_sysroot_missing_abstains",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud_cross_platform::test_wrong_hosted_result_is_rejected",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud_cross_platform::test_x86_fallback_chain_selects_and_runs",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  }
+ ],
+ "unregistered": [],
+ "verdict": "PASS"
+}

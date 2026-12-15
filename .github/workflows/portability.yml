@@ -22,6 +22,12 @@ jobs:
         run: pip install pytest z3-solver numpy   # z3 CLI: PORT-02c resolver tests; numpy: PORT-02d witness fixtures (both already deps in ci.yml)
       - name: gdb for the PORT-02d execution witness (I); installed only if the runner image lacks it
         run: command -v gdb || (sudo apt-get update -q && sudo apt-get install -y -q gdb)
+      - name: Cross toolchains + qemu-user (C-08; free apt packages, hosted QEMU execution with target libm)
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q qemu-user lld gcc-aarch64-linux-gnu gcc-riscv64-linux-gnu \
+            libc6-dev-arm64-cross libc6-dev-riscv64-cross
+          qemu-aarch64 --version | head -1; qemu-riscv64 --version | head -1
       - name: Record runner CPU (the x86 runner model varies between runs)
         run: |
           python3 -c "from runtime.hw.discovery import discover; import json; print(json.dumps(discover().to_json()))" | tee cpu.json
@@ -36,7 +42,7 @@ jobs:
             tests/test_int_f13_memref_safety.py tests/test_port02e_remediation.py \
             tests/test_int_tc01_toolchain.py tests/test_int_numeric_contracts.py \
             tests/test_int_causal_witness.py tests/test_int_rest.py tests/test_int_accept.py \
-            tests/test_cloud_ids.py tests/test_cloud_solver_policy.py tests/test_cloud_numeric_proofs.py tests/test_cloud_f13_hardening.py tests/test_cloud_f11_links.py tests/test_cloud_f10_counterexamples.py tests/test_cloud_f16_frontend_contracts.py
+            tests/test_cloud_ids.py tests/test_cloud_solver_policy.py tests/test_cloud_numeric_proofs.py tests/test_cloud_f13_hardening.py tests/test_cloud_f11_links.py tests/test_cloud_f10_counterexamples.py tests/test_cloud_f16_frontend_contracts.py tests/test_cloud_cross_platform.py
       - name: Test-id stability across pytest versions (C-01 F14-b)
         if: always()
         run: |
@@ -77,6 +83,13 @@ jobs:
             tests/test_portx_avx10_apx.py tests/test_portx_dispatch_lean_bridge.py tests/test_port_owner_gate.py \
             tests/test_port02c_z3_resolver.py tests/test_port02c_superoptc_diag.py \
             -k "not probe and not native_probe_runs"
+      - name: clang + lld for native ARM64 kernel builds (C-08)
+        run: command -v clang || (sudo apt-get update -q && sudo apt-get install -y -q clang lld)
+      - name: Native ARM64 kernel execution + architecture-independent cloud tests (C-08)
+        run: |
+          PYTHONPATH=. python3 -m pytest -v -rs \
+            tests/test_cloud_cross_platform.py tests/test_cloud_solver_policy.py \
+            tests/test_cloud_f16_frontend_contracts.py tests/test_cloud_ids.py
       - uses: actions/upload-artifact@v4
         with:
           name: portability-arm64

@@ -1,0 +1,1 @@
+a64 172s / rv 170s (2 cores, qemu 8.2.2)

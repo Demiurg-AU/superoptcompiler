@@ -56,7 +56,11 @@ def test_cross_kernel_really_executes_under_qemu_or_abstains(tmp_path, target, o
         assert rep.execution_status == "ABSTAIN" and "ENV_MISSING" in rep.execution_reason
 
 
-def test_libm_op_abstains_instead_of_claiming_execution(tmp_path):
+def test_libm_op_abstains_instead_of_claiming_execution(tmp_path, monkeypatch):
+    # C-08 (registered): the precondition "no target libm" is now explicit; with a target sysroot and a TARGET
+    # characterization softmax executes (tests/test_cloud_cross_platform.py).
+    from runtime import numeric_characterization as ch
+    monkeypatch.setattr(ch, "target_conditions", lambda triple: None)
     rep = cp.cross_compile_and_verify_isa(_spec("softmax", "float32", (64,)), tmp_path, target="aarch64_neon")
     assert rep.execution_status == "ABSTAIN"
 

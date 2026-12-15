@@ -1,0 +1,22 @@
+{
+ "gate": "C-08 cross-platform",
+ "verdict": "PASS_SCOPED",
+ "full_suite": {"PASS": 779, "FAIL": 119, "ERROR": 16, "SKIP": 4, "transitions_vs_C-07": "23 NEW (registered prefix), 0 changed; test_libm_op_abstains precondition made explicit (registered), stays PASS", "unregistered": 0},
+ "results": {
+  "rmsnorm under QEMU (aarch64, riscv64; n = 2, 18, 64, 130)": "16/16 QEMU_EXECUTED_MATCH incl. softmax; was ABSTAIN LIBM_UNAVAILABLE_FREESTANDING. Bound PROVEN_DERIVATION (libm-free: sqrt correctly rounded)",
+  "softmax under QEMU": "QEMU_EXECUTED_MATCH with bound PROVEN_GIVEN_TARGET_CHARACTERIZATION; rho_target = 5.959911354e-08 for both targets",
+  "target expf characterization": {"aarch64-linux-gnu": "1,082,130,434 binary32 in [-4,0], w = 5.95991133e-08 vs target exp(double), 172 s under qemu",
+                                   "riscv64-linux-gnu": "same inputs, same w, 170 s",
+                                   "A-EXP64": "ASSUMPTION, PLAUSIBLE_UNVERIFIED; sampled 1,056,769 inputs vs host long double: max 1.107e-16 <= 2^-52"},
+  "silu / fused_swiglu under QEMU": "still refused at the ISA check (CROSS_TARGET_ISA_NOT_EMITTED: the expf call blocks vectorization); target bound not derived -> would ABSTAIN TARGET_BOUND_NOT_DERIVED",
+  "native ARM64": "native_execute_and_compare + dispatcher (neon_generic) in the ARM64 CI job; on this x86 host asserted as ABSTAIN HOST_ARCH_MISMATCH (not skipped). Native ARM64 evidence = the CI run, not this container",
+  "x86 fallback": "AVX-512 masked -> avx2_generic, AVX2 masked -> scalar_c; both build, run and match within the proven bound"},
+ "ci": {"x86 jobs": "install qemu-user, lld, aarch64/riscv64 cross gcc + libc6-dev (free apt)", "arm64 job": "clang/lld + native kernel execution tests"},
+ "mutation_checks": {"M1 host expf characterization used for target": "caught (3)", "M2 missing sysroot ignored": "caught (1)",
+                     "M3 QEMU labelled NATIVE": "caught (6)", "M4 fallback ignores masked hardware": "caught (1)"},
+ "limitations": ["QEMU results are emulation: QEMU_EXECUTED_*, never native",
+                 "target characterizations are keyed by (triple, libm.a sha256, cross gcc, qemu version): another sysroot or qemu -> ABSTAIN TARGET_LIBM_UNCHARACTERIZED",
+                 "softmax bound rests on A-EXP64 (glibc exp(double) accuracy claim), recorded as an assumption"],
+ "status_changes": {"S07-F01 libm ops under QEMU": "ABSTAIN -> VERIFIED_DERIVED (rmsnorm: proven; softmax: proven given A-EXP64)",
+                    "native ARM64 kernel execution": "NOT_TESTED -> pending CI evidence"}
+}

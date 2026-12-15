@@ -1,0 +1,35 @@
+{
+ "kind": "expf_rel",
+ "triple": "riscv64-linux-gnu",
+ "domain": [
+  -4.0,
+  0.0
+ ],
+ "inputs": 1082130434,
+ "max_rel_error_vs_exp_double": 5.959911331949865e-08,
+ "at": -0.693085492,
+ "max_rel_error": 5.959911354154333e-08,
+ "derivation": "rho = w(1+eps)+eps, eps = 2^-52 (A-EXP64), exact rationals, rounded up",
+ "assumption_A_EXP64": {
+  "statement": "target exp(double) relative error <= 2^-52 on [-4, 0]",
+  "type": "ASSUMPTION",
+  "status": "PLAUSIBLE_UNVERIFIED",
+  "sample_check": {
+   "samples": 1056769,
+   "step": 1024,
+   "max_rel_vs_host_longdouble": 1.1067692091475075e-16,
+   "within_eps": true
+  }
+ },
+ "execution": "QEMU_EMULATED (not native)",
+ "exe_sha256": "441c0347ee1466ee7b2920a19363404b5edc47faff305f035e92a05316125c5e",
+ "conditions": {
+  "triple": "riscv64-linux-gnu",
+  "libm_a_sha256": "78ca6a65e34b7cf4c196c3c3d11001af7843534656b5690f55a5fdde3c06bbc8",
+  "libm_a_members": [
+   "libm.a"
+  ],
+  "cross_gcc": "riscv64-linux-gnu-gcc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+  "qemu": "qemu-riscv64 version 8.2.2 (Debian 1:8.2.2+ds-0ubuntu1.20)"
+ }
+}

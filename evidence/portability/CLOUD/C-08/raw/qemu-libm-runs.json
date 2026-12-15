@@ -1,0 +1,518 @@
+{
+ "aarch64_neon/rmsnorm/2": {
+  "status": "QEMU_EXECUTED_MATCH",
+  "reason": "PROVEN_DERIVATION:0.0<=1.180112016900513e-06",
+  "obj_sha256": "1016f6b3e7861856257b9b7bb39e493723d68ba70f0dcab5e364dda8058689c9",
+  "markers": [
+   "v1.4s, v1.4s, v1.4s",
+   "v2.4s, v2.4s, v2.4s",
+   "v1.4s, v1.4s, v0.s[0]"
+  ],
+  "detail": {
+   "max_abs_error": 0.0,
+   "bound": 1.180112016900513e-06,
+   "bound_basis": "PROVEN_DERIVATION",
+   "elements": 2,
+   "kernel_obj_sha256": "6170b37621aa1dc6a968ce41a573c2779c0c2ee1d6b4dfeab0e57ffb76f2bc8c",
+   "exe_sha256": "1f9bd90ba02bfa086228817ffe37afd28df03fe3824df99a4301569454cfc643",
+   "execution": "QEMU_EMULATED",
+   "link": "hosted static, target sysroot libm",
+   "target_conditions": {
+    "triple": "aarch64-linux-gnu",
+    "libm_a_sha256": "da64c4a3788aad9af9d6f9c9c83c815c77bb17a09222dd11820c32fe1e5ff47f",
+    "libm_a_members": [
+     "libm-2.39.a",
+     "libmvec.a"
+    ],
+    "cross_gcc": "aarch64-linux-gnu-gcc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+    "qemu": "qemu-aarch64 version 8.2.2 (Debian 1:8.2.2+ds-0ubuntu1.20)"
+   },
+   "theorem": "sum of squares gamma_n (any order, FMA allowed), /n, eps literal rounded, +, sqrt correctly rounded, 1/r, two products; |E_i| <= Bw sqrt(n)"
+  }
+ },
+ "aarch64_neon/rmsnorm/18": {
+  "status": "QEMU_EXECUTED_MATCH",
+  "reason": "PROVEN_DERIVATION:2.384185791015625e-07<=7.586444126623089e-06",
+  "obj_sha256": "1016f6b3e7861856257b9b7bb39e493723d68ba70f0dcab5e364dda8058689c9",
+  "markers": [
+   "v1.4s, v1.4s, v1.4s",
+   "v2.4s, v2.4s, v2.4s",
+   "v1.4s, v1.4s, v0.s[0]"
+  ],
+  "detail": {
+   "max_abs_error": 2.384185791015625e-07,
+   "bound": 7.586444126623089e-06,
+   "bound_basis": "PROVEN_DERIVATION",
+   "elements": 18,
+   "kernel_obj_sha256": "6170b37621aa1dc6a968ce41a573c2779c0c2ee1d6b4dfeab0e57ffb76f2bc8c",
+   "exe_sha256": "83db213e4de9b385c70ab1eb97f7473d869ea6cf6336ab331be13144c75ccd24",
+   "execution": "QEMU_EMULATED",
+   "link": "hosted static, target sysroot libm",
+   "target_conditions": {
+    "triple": "aarch64-linux-gnu",
+    "libm_a_sha256": "da64c4a3788aad9af9d6f9c9c83c815c77bb17a09222dd11820c32fe1e5ff47f",
+    "libm_a_members": [
+     "libm-2.39.a",
+     "libmvec.a"
+    ],
+    "cross_gcc": "aarch64-linux-gnu-gcc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+    "qemu": "qemu-aarch64 version 8.2.2 (Debian 1:8.2.2+ds-0ubuntu1.20)"
+   },
+   "theorem": "sum of squares gamma_n (any order, FMA allowed), /n, eps literal rounded, +, sqrt correctly rounded, 1/r, two products; |E_i| <= Bw sqrt(n)"
+  }
+ },
+ "aarch64_neon/rmsnorm/64": {
+  "status": "QEMU_EXECUTED_MATCH",
+  "reason": "PROVEN_DERIVATION:2.384185791015625e-07<=3.623984493006841e-05",
+  "obj_sha256": "1016f6b3e7861856257b9b7bb39e493723d68ba70f0dcab5e364dda8058689c9",
+  "markers": [
+   "v1.4s, v1.4s, v1.4s",
+   "v2.4s, v2.4s, v2.4s",
+   "v1.4s, v1.4s, v0.s[0]"
+  ],
+  "detail": {
+   "max_abs_error": 2.384185791015625e-07,
+   "bound": 3.623984493006841e-05,
+   "bound_basis": "PROVEN_DERIVATION",
+   "elements": 64,
+   "kernel_obj_sha256": "6170b37621aa1dc6a968ce41a573c2779c0c2ee1d6b4dfeab0e57ffb76f2bc8c",
+   "exe_sha256": "121c1655639dc3c23cc07f44dcf9f9da86a0d5db9a5cc069b914faa27ce780fb",
+   "execution": "QEMU_EMULATED",
+   "link": "hosted static, target sysroot libm",
+   "target_conditions": {
+    "triple": "aarch64-linux-gnu",
+    "libm_a_sha256": "da64c4a3788aad9af9d6f9c9c83c815c77bb17a09222dd11820c32fe1e5ff47f",
+    "libm_a_members": [
+     "libm-2.39.a",
+     "libmvec.a"
+    ],
+    "cross_gcc": "aarch64-linux-gnu-gcc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+    "qemu": "qemu-aarch64 version 8.2.2 (Debian 1:8.2.2+ds-0ubuntu1.20)"
+   },
+   "theorem": "sum of squares gamma_n (any order, FMA allowed), /n, eps literal rounded, +, sqrt correctly rounded, 1/r, two products; |E_i| <= Bw sqrt(n)"
+  }
+ },
+ "aarch64_neon/rmsnorm/130": {
+  "status": "QEMU_EXECUTED_MATCH",
+  "reason": "PROVEN_DERIVATION:4.76837158203125e-07<=9.650409334096683e-05",
+  "obj_sha256": "1016f6b3e7861856257b9b7bb39e493723d68ba70f0dcab5e364dda8058689c9",
+  "markers": [
+   "v1.4s, v1.4s, v1.4s",
+   "v2.4s, v2.4s, v2.4s",
+   "v1.4s, v1.4s, v0.s[0]"
+  ],
+  "detail": {
+   "max_abs_error": 4.76837158203125e-07,
+   "bound": 9.650409334096683e-05,
+   "bound_basis": "PROVEN_DERIVATION",
+   "elements": 130,
+   "kernel_obj_sha256": "6170b37621aa1dc6a968ce41a573c2779c0c2ee1d6b4dfeab0e57ffb76f2bc8c",
+   "exe_sha256": "811a5732464ace6252334854bdb8c9179c069cc712685d5f411d27df13a48a78",
+   "execution": "QEMU_EMULATED",
+   "link": "hosted static, target sysroot libm",
+   "target_conditions": {
+    "triple": "aarch64-linux-gnu",
+    "libm_a_sha256": "da64c4a3788aad9af9d6f9c9c83c815c77bb17a09222dd11820c32fe1e5ff47f",
+    "libm_a_members": [
+     "libm-2.39.a",
+     "libmvec.a"
+    ],
+    "cross_gcc": "aarch64-linux-gnu-gcc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+    "qemu": "qemu-aarch64 version 8.2.2 (Debian 1:8.2.2+ds-0ubuntu1.20)"
+   },
+   "theorem": "sum of squares gamma_n (any order, FMA allowed), /n, eps literal rounded, +, sqrt correctly rounded, 1/r, two products; |E_i| <= Bw sqrt(n)"
+  }
+ },
+ "aarch64_neon/softmax/2": {
+  "status": "QEMU_EXECUTED_MATCH",
+  "reason": "PROVEN_GIVEN_TARGET_CHARACTERIZATION:0.0<=7.748533027518562e-07",
+  "obj_sha256": "7cc771cde36a45636e47d64beb6f578607f1082dd7039cc46b29b2e956fd66ba",
+  "markers": [
+   "v1.4s, v1.4s, v0.4s",
+   "v2.4s, v2.4s, v0.4s"
+  ],
+  "detail": {
+   "max_abs_error": 0.0,
+   "bound": 7.748533027518562e-07,
+   "bound_basis": "PROVEN_GIVEN_TARGET_CHARACTERIZATION",
+   "elements": 2,
+   "kernel_obj_sha256": "962d7e57b673af528617bf3b74b47653251a50b325cf2bcd3ef76fb259663af2",
+   "exe_sha256": "8069b989999db6fc7f415006ea89baecfbdce1dd4e49cf0193b2cad00f474ac7",
+   "execution": "QEMU_EMULATED",
+   "link": "hosted static, target sysroot libm",
+   "target_conditions": {
+    "triple": "aarch64-linux-gnu",
+    "libm_a_sha256": "da64c4a3788aad9af9d6f9c9c83c815c77bb17a09222dd11820c32fe1e5ff47f",
+    "libm_a_members": [
+     "libm-2.39.a",
+     "libmvec.a"
+    ],
+    "cross_gcc": "aarch64-linux-gnu-gcc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+    "qemu": "qemu-aarch64 version 8.2.2 (Debian 1:8.2.2+ds-0ubuntu1.20)"
+   },
+   "theorem": "t_i = fl(x_i - m) rel u, |t| <= 4; expf rel rho (exhaustive) ; sum of positives gamma_{n-1}; one division; E_i <= 1",
+   "rho_expf_target": 5.959911354154333e-08,
+   "assumptions": [
+    "A-EXP64 (PLAUSIBLE_UNVERIFIED)"
+   ],
+   "characterization_key": "092923b95cc3bd1a"
+  }
+ },
+ "aarch64_neon/softmax/18": {
+  "status": "QEMU_EXECUTED_MATCH",
+  "reason": "PROVEN_GIVEN_TARGET_CHARACTERIZATION:1.4901161193847656e-08<=1.7285302925730748e-06",
+  "obj_sha256": "7cc771cde36a45636e47d64beb6f578607f1082dd7039cc46b29b2e956fd66ba",
+  "markers": [
+   "v1.4s, v1.4s, v0.4s",
+   "v2.4s, v2.4s, v0.4s"
+  ],
+  "detail": {
+   "max_abs_error": 1.4901161193847656e-08,
+   "bound": 1.7285302925730748e-06,
+   "bound_basis": "PROVEN_GIVEN_TARGET_CHARACTERIZATION",
+   "elements": 18,
+   "kernel_obj_sha256": "962d7e57b673af528617bf3b74b47653251a50b325cf2bcd3ef76fb259663af2",
+   "exe_sha256": "1b624d9af65cf793e67ddfe1ea5b160a3c5e65bbbb21c33e5a803463d34749a8",
+   "execution": "QEMU_EMULATED",
+   "link": "hosted static, target sysroot libm",
+   "target_conditions": {
+    "triple": "aarch64-linux-gnu",
+    "libm_a_sha256": "da64c4a3788aad9af9d6f9c9c83c815c77bb17a09222dd11820c32fe1e5ff47f",
+    "libm_a_members": [
+     "libm-2.39.a",
+     "libmvec.a"
+    ],
+    "cross_gcc": "aarch64-linux-gnu-gcc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+    "qemu": "qemu-aarch64 version 8.2.2 (Debian 1:8.2.2+ds-0ubuntu1.20)"
+   },
+   "theorem": "t_i = fl(x_i - m) rel u, |t| <= 4; expf rel rho (exhaustive) ; sum of positives gamma_{n-1}; one division; E_i <= 1",
+   "rho_expf_target": 5.959911354154333e-08,
+   "assumptions": [
+    "A-EXP64 (PLAUSIBLE_UNVERIFIED)"
+   ],
+   "characterization_key": "092923b95cc3bd1a"
+  }
+ },
+ "aarch64_neon/softmax/64": {
+  "status": "QEMU_EXECUTED_MATCH",
+  "reason": "PROVEN_GIVEN_TARGET_CHARACTERIZATION:7.450580596923828e-09<=4.4703719031968655e-06",
+  "obj_sha256": "7cc771cde36a45636e47d64beb6f578607f1082dd7039cc46b29b2e956fd66ba",
+  "markers": [
+   "v1.4s, v1.4s, v0.4s",
+   "v2.4s, v2.4s, v0.4s"
+  ],
+  "detail": {
+   "max_abs_error": 7.450580596923828e-09,
+   "bound": 4.4703719031968655e-06,
+   "bound_basis": "PROVEN_GIVEN_TARGET_CHARACTERIZATION",
+   "elements": 64,
+   "kernel_obj_sha256": "962d7e57b673af528617bf3b74b47653251a50b325cf2bcd3ef76fb259663af2",
+   "exe_sha256": "a4ab78856b3a05645cfeb765edb798e0bfc8e87d0257c0aa5988e8a3c195a673",
+   "execution": "QEMU_EMULATED",
+   "link": "hosted static, target sysroot libm",
+   "target_conditions": {
+    "triple": "aarch64-linux-gnu",
+    "libm_a_sha256": "da64c4a3788aad9af9d6f9c9c83c815c77bb17a09222dd11820c32fe1e5ff47f",
+    "libm_a_members": [
+     "libm-2.39.a",
+     "libmvec.a"
+    ],
+    "cross_gcc": "aarch64-linux-gnu-gcc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+    "qemu": "qemu-aarch64 version 8.2.2 (Debian 1:8.2.2+ds-0ubuntu1.20)"
+   },
+   "theorem": "t_i = fl(x_i - m) rel u, |t| <= 4; expf rel rho (exhaustive) ; sum of positives gamma_{n-1}; one division; E_i <= 1",
+   "rho_expf_target": 5.959911354154333e-08,
+   "assumptions": [
+    "A-EXP64 (PLAUSIBLE_UNVERIFIED)"
+   ],
+   "characterization_key": "092923b95cc3bd1a"
+  }
+ },
+ "aarch64_neon/softmax/130": {
+  "status": "QEMU_EXECUTED_MATCH",
+  "reason": "PROVEN_GIVEN_TARGET_CHARACTERIZATION:1.1175870895385742e-08<=8.404371086580051e-06",
+  "obj_sha256": "7cc771cde36a45636e47d64beb6f578607f1082dd7039cc46b29b2e956fd66ba",
+  "markers": [
+   "v1.4s, v1.4s, v0.4s",
+   "v2.4s, v2.4s, v0.4s"
+  ],
+  "detail": {
+   "max_abs_error": 1.1175870895385742e-08,
+   "bound": 8.404371086580051e-06,
+   "bound_basis": "PROVEN_GIVEN_TARGET_CHARACTERIZATION",
+   "elements": 130,
+   "kernel_obj_sha256": "962d7e57b673af528617bf3b74b47653251a50b325cf2bcd3ef76fb259663af2",
+   "exe_sha256": "0c7147b78232165dbbc52c13baea75f1b1746b29523057b1df1a8d507445d454",
+   "execution": "QEMU_EMULATED",
+   "link": "hosted static, target sysroot libm",
+   "target_conditions": {
+    "triple": "aarch64-linux-gnu",
+    "libm_a_sha256": "da64c4a3788aad9af9d6f9c9c83c815c77bb17a09222dd11820c32fe1e5ff47f",
+    "libm_a_members": [
+     "libm-2.39.a",
+     "libmvec.a"
+    ],
+    "cross_gcc": "aarch64-linux-gnu-gcc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+    "qemu": "qemu-aarch64 version 8.2.2 (Debian 1:8.2.2+ds-0ubuntu1.20)"
+   },
+   "theorem": "t_i = fl(x_i - m) rel u, |t| <= 4; expf rel rho (exhaustive) ; sum of positives gamma_{n-1}; one division; E_i <= 1",
+   "rho_expf_target": 5.959911354154333e-08,
+   "assumptions": [
+    "A-EXP64 (PLAUSIBLE_UNVERIFIED)"
+   ],
+   "characterization_key": "092923b95cc3bd1a"
+  }
+ },
+ "riscv64_rvv/rmsnorm/2": {
+  "status": "QEMU_EXECUTED_MATCH",
+  "reason": "PROVEN_DERIVATION:0.0<=1.180112016900513e-06",
+  "obj_sha256": "4ea4a75ab13e374b7ddb17413afbee17523ff294263c2cf28b5091fc652cb722",
+  "markers": [
+   "v10, v10, v10",
+   "v8, v10, v8",
+   "v8, v8, fa5"
+  ],
+  "detail": {
+   "max_abs_error": 0.0,
+   "bound": 1.180112016900513e-06,
+   "bound_basis": "PROVEN_DERIVATION",
+   "elements": 2,
+   "kernel_obj_sha256": "97f386cbe44d9182c2bf7ed9cd1559c9d76bdbd706c4c1be0f82b54a29a22941",
+   "exe_sha256": "62aba03c3a5048bd44f9baafda1c368ba507fb12eef26de31654a6640779417f",
+   "execution": "QEMU_EMULATED",
+   "link": "hosted static, target sysroot libm",
+   "target_conditions": {
+    "triple": "riscv64-linux-gnu",
+    "libm_a_sha256": "78ca6a65e34b7cf4c196c3c3d11001af7843534656b5690f55a5fdde3c06bbc8",
+    "libm_a_members": [
+     "libm.a"
+    ],
+    "cross_gcc": "riscv64-linux-gnu-gcc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+    "qemu": "qemu-riscv64 version 8.2.2 (Debian 1:8.2.2+ds-0ubuntu1.20)"
+   },
+   "theorem": "sum of squares gamma_n (any order, FMA allowed), /n, eps literal rounded, +, sqrt correctly rounded, 1/r, two products; |E_i| <= Bw sqrt(n)"
+  }
+ },
+ "riscv64_rvv/rmsnorm/18": {
+  "status": "QEMU_EXECUTED_MATCH",
+  "reason": "PROVEN_DERIVATION:2.384185791015625e-07<=7.586444126623089e-06",
+  "obj_sha256": "4ea4a75ab13e374b7ddb17413afbee17523ff294263c2cf28b5091fc652cb722",
+  "markers": [
+   "v10, v10, v10",
+   "v8, v10, v8",
+   "v8, v8, fa5"
+  ],
+  "detail": {
+   "max_abs_error": 2.384185791015625e-07,
+   "bound": 7.586444126623089e-06,
+   "bound_basis": "PROVEN_DERIVATION",
+   "elements": 18,
+   "kernel_obj_sha256": "97f386cbe44d9182c2bf7ed9cd1559c9d76bdbd706c4c1be0f82b54a29a22941",
+   "exe_sha256": "fba9791c384089fadef888e3110a76b726513ed0781df0f3f82e5dfbcc1d0202",
+   "execution": "QEMU_EMULATED",
+   "link": "hosted static, target sysroot libm",
+   "target_conditions": {
+    "triple": "riscv64-linux-gnu",
+    "libm_a_sha256": "78ca6a65e34b7cf4c196c3c3d11001af7843534656b5690f55a5fdde3c06bbc8",
+    "libm_a_members": [
+     "libm.a"
+    ],
+    "cross_gcc": "riscv64-linux-gnu-gcc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+    "qemu": "qemu-riscv64 version 8.2.2 (Debian 1:8.2.2+ds-0ubuntu1.20)"
+   },
+   "theorem": "sum of squares gamma_n (any order, FMA allowed), /n, eps literal rounded, +, sqrt correctly rounded, 1/r, two products; |E_i| <= Bw sqrt(n)"
+  }
+ },
+ "riscv64_rvv/rmsnorm/64": {
+  "status": "QEMU_EXECUTED_MATCH",
+  "reason": "PROVEN_DERIVATION:2.384185791015625e-07<=3.623984493006841e-05",
+  "obj_sha256": "4ea4a75ab13e374b7ddb17413afbee17523ff294263c2cf28b5091fc652cb722",
+  "markers": [
+   "v10, v10, v10",
+   "v8, v10, v8",
+   "v8, v8, fa5"
+  ],
+  "detail": {
+   "max_abs_error": 2.384185791015625e-07,
+   "bound": 3.623984493006841e-05,
+   "bound_basis": "PROVEN_DERIVATION",
+   "elements": 64,
+   "kernel_obj_sha256": "97f386cbe44d9182c2bf7ed9cd1559c9d76bdbd706c4c1be0f82b54a29a22941",
+   "exe_sha256": "6fb5ee8f7c08cd6cf11c0eeb1a1f853d31d0ff9a178e0cc60f3abb14d156d630",
+   "execution": "QEMU_EMULATED",
+   "link": "hosted static, target sysroot libm",
+   "target_conditions": {
+    "triple": "riscv64-linux-gnu",
+    "libm_a_sha256": "78ca6a65e34b7cf4c196c3c3d11001af7843534656b5690f55a5fdde3c06bbc8",
+    "libm_a_members": [
+     "libm.a"
+    ],
+    "cross_gcc": "riscv64-linux-gnu-gcc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+    "qemu": "qemu-riscv64 version 8.2.2 (Debian 1:8.2.2+ds-0ubuntu1.20)"
+   },
+   "theorem": "sum of squares gamma_n (any order, FMA allowed), /n, eps literal rounded, +, sqrt correctly rounded, 1/r, two products; |E_i| <= Bw sqrt(n)"
+  }
+ },
+ "riscv64_rvv/rmsnorm/130": {
+  "status": "QEMU_EXECUTED_MATCH",
+  "reason": "PROVEN_DERIVATION:4.76837158203125e-07<=9.650409334096683e-05",
+  "obj_sha256": "4ea4a75ab13e374b7ddb17413afbee17523ff294263c2cf28b5091fc652cb722",
+  "markers": [
+   "v10, v10, v10",
+   "v8, v10, v8",
+   "v8, v8, fa5"
+  ],
+  "detail": {
+   "max_abs_error": 4.76837158203125e-07,
+   "bound": 9.650409334096683e-05,
+   "bound_basis": "PROVEN_DERIVATION",
+   "elements": 130,
+   "kernel_obj_sha256": "97f386cbe44d9182c2bf7ed9cd1559c9d76bdbd706c4c1be0f82b54a29a22941",
+   "exe_sha256": "b9feaeca64b6db6dc0961612f264909da9e7ab75076cf8752de1d09075ee2f5c",
+   "execution": "QEMU_EMULATED",
+   "link": "hosted static, target sysroot libm",
+   "target_conditions": {
+    "triple": "riscv64-linux-gnu",
+    "libm_a_sha256": "78ca6a65e34b7cf4c196c3c3d11001af7843534656b5690f55a5fdde3c06bbc8",
+    "libm_a_members": [
+     "libm.a"
+    ],
+    "cross_gcc": "riscv64-linux-gnu-gcc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+    "qemu": "qemu-riscv64 version 8.2.2 (Debian 1:8.2.2+ds-0ubuntu1.20)"
+   },
+   "theorem": "sum of squares gamma_n (any order, FMA allowed), /n, eps literal rounded, +, sqrt correctly rounded, 1/r, two products; |E_i| <= Bw sqrt(n)"
+  }
+ },
+ "riscv64_rvv/softmax/2": {
+  "status": "QEMU_EXECUTED_MATCH",
+  "reason": "PROVEN_GIVEN_TARGET_CHARACTERIZATION:0.0<=7.748533027518562e-07",
+  "obj_sha256": "fe69cdd3f4a974f5b15d7a9a7326a73199ab42cbbb216b69206035da35f3d681",
+  "markers": [
+   "v8, v8, fs0"
+  ],
+  "detail": {
+   "max_abs_error": 0.0,
+   "bound": 7.748533027518562e-07,
+   "bound_basis": "PROVEN_GIVEN_TARGET_CHARACTERIZATION",
+   "elements": 2,
+   "kernel_obj_sha256": "48043c348fbab9fa1a1946816724819c8f4191d2becf8b27e3c8162f82975687",
+   "exe_sha256": "281003cb7b4aa7f32f967c6e2da5b2d413d0855c5a000d5290a66a57840ca082",
+   "execution": "QEMU_EMULATED",
+   "link": "hosted static, target sysroot libm",
+   "target_conditions": {
+    "triple": "riscv64-linux-gnu",
+    "libm_a_sha256": "78ca6a65e34b7cf4c196c3c3d11001af7843534656b5690f55a5fdde3c06bbc8",
+    "libm_a_members": [
+     "libm.a"
+    ],
+    "cross_gcc": "riscv64-linux-gnu-gcc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+    "qemu": "qemu-riscv64 version 8.2.2 (Debian 1:8.2.2+ds-0ubuntu1.20)"
+   },
+   "theorem": "t_i = fl(x_i - m) rel u, |t| <= 4; expf rel rho (exhaustive) ; sum of positives gamma_{n-1}; one division; E_i <= 1",
+   "rho_expf_target": 5.959911354154333e-08,
+   "assumptions": [
+    "A-EXP64 (PLAUSIBLE_UNVERIFIED)"
+   ],
+   "characterization_key": "f9930494b8ba46c5"
+  }
+ },
+ "riscv64_rvv/softmax/18": {
+  "status": "QEMU_EXECUTED_MATCH",
+  "reason": "PROVEN_GIVEN_TARGET_CHARACTERIZATION:1.4901161193847656e-08<=1.7285302925730748e-06",
+  "obj_sha256": "fe69cdd3f4a974f5b15d7a9a7326a73199ab42cbbb216b69206035da35f3d681",
+  "markers": [
+   "v8, v8, fs0"
+  ],
+  "detail": {
+   "max_abs_error": 1.4901161193847656e-08,
+   "bound": 1.7285302925730748e-06,
+   "bound_basis": "PROVEN_GIVEN_TARGET_CHARACTERIZATION",
+   "elements": 18,
+   "kernel_obj_sha256": "48043c348fbab9fa1a1946816724819c8f4191d2becf8b27e3c8162f82975687",
+   "exe_sha256": "9734d1082c8ed947c1dbcd9e31740b12f427f23d4a06faa14326ee629f1f41e4",
+   "execution": "QEMU_EMULATED",
+   "link": "hosted static, target sysroot libm",
+   "target_conditions": {
+    "triple": "riscv64-linux-gnu",
+    "libm_a_sha256": "78ca6a65e34b7cf4c196c3c3d11001af7843534656b5690f55a5fdde3c06bbc8",
+    "libm_a_members": [
+     "libm.a"
+    ],
+    "cross_gcc": "riscv64-linux-gnu-gcc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+    "qemu": "qemu-riscv64 version 8.2.2 (Debian 1:8.2.2+ds-0ubuntu1.20)"
+   },
+   "theorem": "t_i = fl(x_i - m) rel u, |t| <= 4; expf rel rho (exhaustive) ; sum of positives gamma_{n-1}; one division; E_i <= 1",
+   "rho_expf_target": 5.959911354154333e-08,
+   "assumptions": [
+    "A-EXP64 (PLAUSIBLE_UNVERIFIED)"
+   ],
+   "characterization_key": "f9930494b8ba46c5"
+  }
+ },
+ "riscv64_rvv/softmax/64": {
+  "status": "QEMU_EXECUTED_MATCH",
+  "reason": "PROVEN_GIVEN_TARGET_CHARACTERIZATION:7.450580596923828e-09<=4.4703719031968655e-06",
+  "obj_sha256": "fe69cdd3f4a974f5b15d7a9a7326a73199ab42cbbb216b69206035da35f3d681",
+  "markers": [
+   "v8, v8, fs0"
+  ],
+  "detail": {
+   "max_abs_error": 7.450580596923828e-09,
+   "bound": 4.4703719031968655e-06,
+   "bound_basis": "PROVEN_GIVEN_TARGET_CHARACTERIZATION",
+   "elements": 64,
+   "kernel_obj_sha256": "48043c348fbab9fa1a1946816724819c8f4191d2becf8b27e3c8162f82975687",
+   "exe_sha256": "7093581f81f61d8dd46f5031d8486733b8dc800fc100ed49b6262b01a453f6ca",
+   "execution": "QEMU_EMULATED",
+   "link": "hosted static, target sysroot libm",
+   "target_conditions": {
+    "triple": "riscv64-linux-gnu",
+    "libm_a_sha256": "78ca6a65e34b7cf4c196c3c3d11001af7843534656b5690f55a5fdde3c06bbc8",
+    "libm_a_members": [
+     "libm.a"
+    ],
+    "cross_gcc": "riscv64-linux-gnu-gcc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+    "qemu": "qemu-riscv64 version 8.2.2 (Debian 1:8.2.2+ds-0ubuntu1.20)"
+   },
+   "theorem": "t_i = fl(x_i - m) rel u, |t| <= 4; expf rel rho (exhaustive) ; sum of positives gamma_{n-1}; one division; E_i <= 1",
+   "rho_expf_target": 5.959911354154333e-08,
+   "assumptions": [
+    "A-EXP64 (PLAUSIBLE_UNVERIFIED)"
+   ],
+   "characterization_key": "f9930494b8ba46c5"
+  }
+ },
+ "riscv64_rvv/softmax/130": {
+  "status": "QEMU_EXECUTED_MATCH",
+  "reason": "PROVEN_GIVEN_TARGET_CHARACTERIZATION:1.1175870895385742e-08<=8.404371086580051e-06",
+  "obj_sha256": "fe69cdd3f4a974f5b15d7a9a7326a73199ab42cbbb216b69206035da35f3d681",
+  "markers": [
+   "v8, v8, fs0"
+  ],
+  "detail": {
+   "max_abs_error": 1.1175870895385742e-08,
+   "bound": 8.404371086580051e-06,
+   "bound_basis": "PROVEN_GIVEN_TARGET_CHARACTERIZATION",
+   "elements": 130,
+   "kernel_obj_sha256": "48043c348fbab9fa1a1946816724819c8f4191d2becf8b27e3c8162f82975687",
+   "exe_sha256": "fe8b17a101c20d52d09e6e896e2bd0fe9fb5792a4c646b794dfda34773ecd1ca",
+   "execution": "QEMU_EMULATED",
+   "link": "hosted static, target sysroot libm",
+   "target_conditions": {
+    "triple": "riscv64-linux-gnu",
+    "libm_a_sha256": "78ca6a65e34b7cf4c196c3c3d11001af7843534656b5690f55a5fdde3c06bbc8",
+    "libm_a_members": [
+     "libm.a"
+    ],
+    "cross_gcc": "riscv64-linux-gnu-gcc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+    "qemu": "qemu-riscv64 version 8.2.2 (Debian 1:8.2.2+ds-0ubuntu1.20)"
+   },
+   "theorem": "t_i = fl(x_i - m) rel u, |t| <= 4; expf rel rho (exhaustive) ; sum of positives gamma_{n-1}; one division; E_i <= 1",
+   "rho_expf_target": 5.959911354154333e-08,
+   "assumptions": [
+    "A-EXP64 (PLAUSIBLE_UNVERIFIED)"
+   ],
+   "characterization_key": "f9930494b8ba46c5"
+  }
+ }
+}

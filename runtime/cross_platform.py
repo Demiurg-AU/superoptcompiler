@@ -86,17 +86,8 @@ def _c_array(name: str, arr: np.ndarray, ct: str) -> str:
     return f"static {ct} {name}[{max(arr.size, 1)}] = {{{vals}}};\n"
 
 
-def qemu_execute_and_compare(spec: ComputeKernelSpec, target: str, cfg: dict, clang: str, qemu_path: str,
-                             work: Path, seed: int = 707) -> tuple[str, str, dict]:
-    """INT S07-F01: really run the kernel on the target ISA under qemu-user and compare with the host reference."""
-    from runtime.universal_kernel import derive_abs_bound
-    lld = shutil.which("ld.lld")
-    if not lld:
-        return "ABSTAIN", f"{STATUS_MISSING}:LD_LLD_MISSING", {}
-    if spec.op in _LIBM_OPS:
-        return "ABSTAIN", f"{STATUS_MISSING}:LIBM_UNAVAILABLE_FREESTANDING:{spec.op}", {}
-    if spec.dtype not in ("float32", "float64"):
-        return "ABSTAIN", f"NOT_TESTED:DTYPE:{spec.dtype}", {}
+def _inputs_and_call(spec: ComputeKernelSpec, seed: int = 707):
+    """Deterministic inputs (certification domains) and the C call expression for kernel `k`."""
     ct = "float" if spec.dtype == "float32" else "double"
     dt = np.dtype(spec.dtype)
     rng = np.random.default_rng(seed)
@@ -112,8 +103,69 @@ def qemu_execute_and_compare(spec: ComputeKernelSpec, target: str, cfg: dict, cl
     else:
         n = spec.shape[0]
         inputs = {"a": rng.uniform(-2, 2, n).astype(dt), "b": rng.uniform(0.2, 2, n).astype(dt), "c": rng.uniform(-2, 2, n).astype(dt)}
-        args = {"fma": "a, b, c, out", "dot_product": "a, b, out"}.get(spec.op, "a, b, out")
+        args = {"fma": "a, b, c, out", "dot_product": "a, b, out", "softmax": "a, out", "silu": "a, out"}.get(spec.op, "a, b, out")
         n_out, call = (1 if spec.op == "dot_product" else n), f"k({args}, {n});"
+    return ct, dt, inputs, n_out, call
+
+
+def native_execute_and_compare(spec: ComputeKernelSpec, target: str, work: Path, seed: int = 707) -> tuple[str, str, dict]:
+    """C-08: NATIVE execution on a host of the target architecture (no emulator). On any other host:
+    ABSTAIN NOT_TESTED:HOST_ARCH_MISMATCH - never an emulated result presented as native."""
+    import platform
+    from runtime.universal_kernel import derive_abs_bound
+    cfg = CROSS_TARGETS[target]
+    want = _EXEC_TRIPLE_ARCH[cfg["triple"]]
+    host = platform.machine()
+    if host != want:
+        return "ABSTAIN", f"NOT_TESTED:HOST_ARCH_MISMATCH:{host}!={want}", {}
+    if spec.op in ("silu", "fused_swiglu", "softmax") or spec.dtype not in ("float32", "float64"):
+        return "ABSTAIN", f"NOT_TESTED:NATIVE_BOUND_NOT_DERIVED:{spec.op}", {}
+    cc = shutil.which("cc") or shutil.which("gcc")
+    if not cc:
+        return "ABSTAIN", f"{STATUS_MISSING}:CC_MISSING", {}
+    ct, dt, inputs, n_out, call = _inputs_and_call(spec, seed)
+    work.mkdir(parents=True, exist_ok=True)
+    (work / "kern.c").write_text(emit_portable_c_kernel(spec, symbol="k"))
+    sig = re.search(r"void k\([^)]*\)", (work / "kern.c").read_text()).group(0)
+    main = "#include <stdio.h>\n#include <stddef.h>\n#include <stdint.h>\n" + sig + ";\n"
+    for nm in ("a", "b", "c"):
+        main += _c_array(nm, inputs.get(nm, np.zeros(1, dt)), ct)
+    main += f"static {ct} out[{max(n_out, 1)}];\n"
+    main += "int main(void){ " + call + " fwrite(out, sizeof(out), 1, stdout); return 0; }\n"
+    (work / "main.c").write_text(main)
+    exe = work / "native.elf"
+    flags = [f for f in cfg["cflags"] if not f.startswith("-mabi")]
+    r = subprocess.run([cc, *flags, str(work / "main.c"), str(work / "kern.c"), "-o", str(exe), "-lm"], capture_output=True, text=True)
+    if r.returncode != 0:
+        return "ABSTAIN", "NOT_TESTED:BUILD_FAILED:" + (r.stderr.splitlines() or ["?"])[0][:160], {}
+    run = subprocess.run([str(exe)], capture_output=True, timeout=300)
+    if run.returncode != 0:
+        return "NATIVE_EXECUTED_MISMATCH", f"RC:{run.returncode}", {}
+    got = np.frombuffer(run.stdout, dtype=dt)[:n_out]
+    ref = np.asarray(reference_execute(spec, inputs), dtype=np.float64).ravel()[:n_out]
+    err = float(np.max(np.abs(got.astype(np.float64) - ref))) if n_out else 0.0
+    der = derive_abs_bound(spec)
+    if der is None:
+        return "ABSTAIN", f"NOT_TESTED:NO_PROVEN_BOUND:{spec.op}", {"max_abs_error": err}
+    detail = {"max_abs_error": err, "bound": der["bound"], "bound_basis": "PROVEN_DERIVATION", "elements": int(n_out),
+              "exe_sha256": hashlib.sha256(exe.read_bytes()).hexdigest(), "execution": "NATIVE", "host": host}
+    if got.size != n_out or not err <= der["bound"]:
+        return "NATIVE_EXECUTED_MISMATCH", f"MAX_ABS_ERROR:{err}>{der['bound']}", detail
+    return "NATIVE_EXECUTED_MATCH", f"PROVEN_DERIVATION:{err}<={der['bound']}", detail
+
+
+def qemu_execute_and_compare(spec: ComputeKernelSpec, target: str, cfg: dict, clang: str, qemu_path: str,
+                             work: Path, seed: int = 707) -> tuple[str, str, dict]:
+    """INT S07-F01: really run the kernel on the target ISA under qemu-user and compare with the host reference."""
+    from runtime.universal_kernel import derive_abs_bound
+    lld = shutil.which("ld.lld")
+    if not lld:
+        return "ABSTAIN", f"{STATUS_MISSING}:LD_LLD_MISSING", {}
+    if spec.dtype not in ("float32", "float64"):
+        return "ABSTAIN", f"NOT_TESTED:DTYPE:{spec.dtype}", {}
+    ct, dt, inputs, n_out, call = _inputs_and_call(spec, seed)
+    if spec.op in _LIBM_OPS:                         # C-08: hosted static link against the TARGET sysroot libm
+        return _hosted_execute(spec, cfg, clang, qemu_path, work, inputs, n_out, call, dt, ct)
     kern = emit_portable_c_kernel(spec, symbol="k").replace("#include <stdint.h>\n#include <stddef.h>\n", "")
     src = _START + "typedef unsigned long uint64_t;\n" + kern.replace("size_t", "unsigned long")
     for nm in ("a", "b", "c"):
@@ -141,6 +193,76 @@ def qemu_execute_and_compare(spec: ComputeKernelSpec, target: str, cfg: dict, cl
     if got.size != n_out or not err <= bound:
         return "QEMU_EXECUTED_MISMATCH", f"MAX_ABS_ERROR:{err}>{bound}", detail
     return "QEMU_EXECUTED_MATCH", f"{basis}:{err}<={bound}", detail
+
+
+def target_bound(spec: ComputeKernelSpec, triple: str) -> dict | None:
+    """C-08: error bound valid for a run on `triple` (never the host libm characterization)."""
+    from fractions import Fraction as Fr
+
+    from runtime import numeric_bounds as nb
+    from runtime import numeric_characterization as ch
+    n = 1
+    for d in spec.shape:
+        n *= d
+    if spec.dtype != "float32":
+        return None
+    if spec.op == "rmsnorm" and float(spec.metadata.get("eps", 1e-6)) == 1e-6:
+        r = nb.rmsnorm_bound(n)                     # libm-free: needs only correctly rounded sqrt (IEEE-754)
+        return {"bound": float(r["bound"]) * (1 + 1e-12), "basis": "PROVEN_DERIVATION", "theorem": r["theorem"]}
+    if spec.op == "softmax":
+        c = ch.load_target("expf_rel", triple)
+        if c is None:
+            return None
+        r = nb.softmax_bound(n, Fr(str(c["max_rel_error"])))
+        return {"bound": float(r["bound"]) * (1 + 1e-12), "basis": "PROVEN_GIVEN_TARGET_CHARACTERIZATION",
+                "theorem": r["theorem"], "rho_expf_target": c["max_rel_error"],
+                "assumptions": ["A-EXP64 (" + c["assumption_A_EXP64"]["status"] + ")"],
+                "characterization_key": ch.target_key(c["conditions"])}
+    return None
+
+
+def _hosted_execute(spec, cfg, clang, qemu_path, work, inputs, n_out, call, dt, ct):
+    """C-08: the SAME clang kernel object, linked statically with the target sysroot libm, run under qemu-user."""
+    from runtime import numeric_characterization as ch
+    triple = cfg["triple"]
+    cond = ch.target_conditions(triple)
+    if cond is None:
+        return "ABSTAIN", f"{STATUS_MISSING}:SYSROOT_MISSING:{triple}", {}
+    tb = target_bound(spec, triple)
+    if tb is None:
+        why = "TARGET_LIBM_UNCHARACTERIZED" if spec.op == "softmax" else "TARGET_BOUND_NOT_DERIVED"
+        return "ABSTAIN", f"NOT_TESTED:{why}:{spec.op}:{triple}", {"target_conditions": cond}
+    work.mkdir(parents=True, exist_ok=True)
+    (work / "kern.c").write_text(emit_portable_c_kernel(spec, symbol="k"))
+    obj = work / "kern.o"
+    subprocess.run([clang, f"--target={triple}", "-ffreestanding", *cfg["cflags"], "-c", str(work / "kern.c"), "-o", str(obj)],
+                   check=True, capture_output=True, text=True)
+    sig = re.search(r"void k\([^)]*\)", (work / "kern.c").read_text()).group(0)
+    main = "#include <stdio.h>\n#include <stddef.h>\n" + sig + ";\n"          # exact prototype (size_t n)
+    for nm in ("a", "b", "c"):
+        main += _c_array(nm, inputs.get(nm, np.zeros(1, dt)), ct)
+    main += f"static {ct} out[{max(n_out, 1)}];\n"
+    main += "int main(void){ " + call + " fwrite(out, sizeof(out), 1, stdout); return 0; }\n"
+    (work / "main.c").write_text(main)
+    exe = work / "run.elf"
+    cc = subprocess.run([f"{triple}-gcc", "-O0", "-static", str(work / "main.c"), str(obj), "-o", str(exe), "-lm"],
+                        capture_output=True, text=True)
+    if cc.returncode != 0:
+        return "ABSTAIN", "NOT_TESTED:LINK_FAILED:" + (cc.stderr.splitlines() or ["?"])[0][:160], {}
+    r = subprocess.run([qemu_path, str(exe)], capture_output=True, timeout=300)
+    if r.returncode != 0:
+        return "QEMU_EXECUTED_MISMATCH", f"QEMU_RC:{r.returncode}", {}
+    got = np.frombuffer(r.stdout, dtype=dt)[:n_out]
+    ref = np.asarray(reference_execute(spec, inputs), dtype=np.float64).ravel()[:n_out]
+    err = float(np.max(np.abs(got.astype(np.float64) - ref))) if n_out else 0.0
+    detail = {"max_abs_error": err, "bound": tb["bound"], "bound_basis": tb["basis"], "elements": int(n_out),
+              "kernel_obj_sha256": hashlib.sha256(obj.read_bytes()).hexdigest(),
+              "exe_sha256": hashlib.sha256(exe.read_bytes()).hexdigest(), "qemu": qemu_path,
+              "execution": "QEMU_EMULATED", "link": "hosted static, target sysroot libm", "target_conditions": cond,
+              **{k: v for k, v in tb.items() if k not in ("bound", "basis")}}
+    if got.size != n_out or not err <= tb["bound"]:
+        return "QEMU_EXECUTED_MISMATCH", f"MAX_ABS_ERROR:{err}>{tb['bound']}", detail
+    return "QEMU_EXECUTED_MATCH", f"{tb['basis']}:{err}<={tb['bound']}", detail
 
 
 @dataclass(frozen=True)

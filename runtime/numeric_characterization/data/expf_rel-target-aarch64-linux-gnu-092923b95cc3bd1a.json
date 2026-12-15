@@ -1,0 +1,36 @@
+{
+ "kind": "expf_rel",
+ "triple": "aarch64-linux-gnu",
+ "domain": [
+  -4.0,
+  0.0
+ ],
+ "inputs": 1082130434,
+ "max_rel_error_vs_exp_double": 5.959911331949865e-08,
+ "at": -0.693085492,
+ "max_rel_error": 5.959911354154333e-08,
+ "derivation": "rho = w(1+eps)+eps, eps = 2^-52 (A-EXP64), exact rationals, rounded up",
+ "assumption_A_EXP64": {
+  "statement": "target exp(double) relative error <= 2^-52 on [-4, 0]",
+  "type": "ASSUMPTION",
+  "status": "PLAUSIBLE_UNVERIFIED",
+  "sample_check": {
+   "samples": 1056769,
+   "step": 1024,
+   "max_rel_vs_host_longdouble": 1.1067692091475075e-16,
+   "within_eps": true
+  }
+ },
+ "execution": "QEMU_EMULATED (not native)",
+ "exe_sha256": "9e55c8c3aadbfee3b841daf254199c5c929cb09c7d034766177b4fe77be8c75e",
+ "conditions": {
+  "triple": "aarch64-linux-gnu",
+  "libm_a_sha256": "da64c4a3788aad9af9d6f9c9c83c815c77bb17a09222dd11820c32fe1e5ff47f",
+  "libm_a_members": [
+   "libm-2.39.a",
+   "libmvec.a"
+  ],
+  "cross_gcc": "aarch64-linux-gnu-gcc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+  "qemu": "qemu-aarch64 version 8.2.2 (Debian 1:8.2.2+ds-0ubuntu1.20)"
+ }
+}
