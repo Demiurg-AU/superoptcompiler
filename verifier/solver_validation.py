@@ -41,8 +41,9 @@ def capture():
     def check(self, *assumptions):
         r = real(self, *assumptions)
         asserts = list(self.assertions()) + [a for a in assumptions if isinstance(a, z3.ExprRef)]
+        text = _smt2(self, assumptions)
         rec = {"result": str(r), "assertions": asserts, "canonical_query_sha256": _canon(asserts),
-               "smt2": _smt2(self, assumptions)}
+               "smt2": text, "smt2_sha256": hashlib.sha256(text.encode()).hexdigest()}
         if r == z3.sat:
             rec["model"] = self.model()
         records.append(rec)
@@ -121,6 +122,77 @@ def validate_unsat(record: dict, z3_cli: str | None = None, cvc5: str | None = N
     else:
         out["recheck_cross_solver"] = "NOT_TESTED:cvc5 missing"
     return out
+
+
+# ---- C-17: cvc5 as an independent solver (separate process) ----
+
+def _cvc5(smt2: str, extra: list[str] | None = None, proofs: bool = False, timeout: int = 300) -> dict:
+    import sys as _sys
+    try:
+        r = subprocess.run([_sys.executable, "-m", "verifier.cvc5_worker"], input=json.dumps(
+            {"smt2": smt2, "extra": extra or [], "proofs": proofs}), capture_output=True, text=True, timeout=timeout,
+            cwd=str(ROOT))
+    except subprocess.TimeoutExpired:
+        return {"status": "TIMEOUT"}
+    if r.returncode != 0:
+        return {"status": "ERROR", "stderr": r.stderr[-300:]}
+    return json.loads(r.stdout.strip().splitlines()[-1])
+
+
+def cvc5_available() -> bool:
+    try:
+        import cvc5  # noqa: F401
+        return True
+    except ImportError:
+        return False
+
+
+def model_equalities(record: dict) -> tuple[list[str], bool]:
+    """(assert (= c v)) per constant of the z3 model; complete=False if the model has function interpretations."""
+    m = record["model"]
+    eqs, complete = [], True
+    for d in m.decls():
+        if d.arity() != 0:
+            complete = False
+            continue
+        c = z3.Const(d.name(), d.range())
+        eqs.append(f"(assert (= {c.sexpr()} {m[d].sexpr()}))")
+    return eqs, complete
+
+
+def cross_check(record: dict, proofs: bool = True) -> dict:
+    """cvc5 on the exact recorded text; compared with the z3 verdict. Never upgrades a disagreement."""
+    check_binding(record, record["assertions"])
+    out = {"canonical_query_sha256": record["canonical_query_sha256"],
+           "smt2_sha256": hashlib.sha256(record["smt2"].encode()).hexdigest(), "z3": record["result"]}
+    if record.get("smt2_sha256") and out["smt2_sha256"] != record["smt2_sha256"]:
+        return out | {"status": "QUERY_TEXT_TAMPERED"}
+    if not cvc5_available():
+        return out | {"status": "NOT_TESTED:cvc5 missing"}
+    c = _cvc5(record["smt2"], proofs=proofs and record["result"] == "unsat")
+    out["cvc5"] = c
+    if c.get("assertions") is not None and c["assertions"] != len(record["assertions"]):
+        return out | {"status": "QUERY_CORRESPONDENCE_MISMATCH"}
+    if c["status"] not in ("sat", "unsat"):
+        return out | {"status": f"CVC5_{c['status'].upper()}"}
+    if record["result"] == "unsat":
+        out["status"] = "UNSAT_CROSS_SOLVER" if c["status"] == "unsat" else "UNSAT_DISPUTED"
+        out["external_proof_check"] = "NOT_TESTED:no external proof checker"
+        return out
+    if record["result"] == "sat":
+        if c["status"] == "unsat":
+            return out | {"status": "SAT_DISPUTED"}
+        eqs, complete = model_equalities(record)
+        m = _cvc5(record["smt2"], extra=eqs)
+        out["model_check"] = m
+        if m["status"] == "sat":
+            out["status"] = "SAT_MODEL_CONFIRMED_CROSS_SOLVER" if complete else "SAT_MODEL_PARTIALLY_CONFIRMED"
+        elif m["status"] == "unsat":
+            out["status"] = "SOLVER_MODEL_REJECTED"
+        else:
+            out["status"] = f"CVC5_MODEL_{m['status'].upper()}"
+        return out
+    return out | {"status": "NO_VERDICT:" + record["result"]}
 
 
 def validate(records: list[dict], **kw) -> list[dict]:

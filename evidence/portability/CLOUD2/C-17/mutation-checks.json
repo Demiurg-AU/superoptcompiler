@@ -1,0 +1,18 @@
+{
+ "M1 tamper check removed": {
+  "caught": true,
+  "summary": "1 failed, 8 passed in 0.73s"
+ },
+ "M2 assertion-count correspondence removed": {
+  "caught": true,
+  "summary": "1 failed, 8 passed in 0.77s"
+ },
+ "M3 unsat disagreement upgraded": {
+  "caught": true,
+  "summary": "2 failed, 7 passed in 0.79s"
+ },
+ "M4 model not injected into cvc5": {
+  "caught": true,
+  "summary": "1 failed, 8 passed in 0.64s"
+ }
+}

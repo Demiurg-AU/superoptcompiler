@@ -55,9 +55,14 @@ def sweep():
             except Exception as e:   # noqa: BLE001
                 err = f"{type(e).__name__}:{str(e)[:120]}"
         vals = sv.validate(recs)
+        if "--cvc5" in sys.argv:                                  # C-17: independent solver
+            for v, r in zip(vals, recs):
+                c = sv.cross_check(r)
+                v["cross"] = {k: c[k] for k in ("status", "cvc5") if k in c}
         rows.append({"target": name, "error": err, "queries": len(recs), "seconds": round(time.time() - t, 2),
                      "results": [{k: v for k, v in x.items()} for x in vals]})
     summary = Counter(v["status"] for r in rows for v in r["results"])
+    summary.update("cvc5:" + v["cross"]["status"] for r in rows for v in r["results"] if "cross" in v)
     return {"targets": len(rows), "queries": sum(r["queries"] for r in rows), "summary": dict(summary), "rows": rows}
 
 

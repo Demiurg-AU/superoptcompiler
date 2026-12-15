@@ -1,0 +1,153 @@
+{
+ "before_counts": {
+  "ERROR": 16,
+  "FAIL": 115,
+  "PASS": 894,
+  "SKIP": 4
+ },
+ "after_counts": {
+  "ERROR": 16,
+  "FAIL": 124,
+  "PASS": 894,
+  "SKIP": 4
+ },
+ "transitions": [
+  {
+   "id": "tests.test_cloud2_smt_independent::test_dropped_assertion_breaks_correspondence",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud2_smt_independent::test_edited_query_text_is_refused",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud2_smt_independent::test_false_unsat_claim_is_disputed",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud2_smt_independent::test_floating_point_query_agrees",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud2_smt_independent::test_lying_model_is_rejected_by_cvc5",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud2_smt_independent::test_meaning_change_changes_the_verdict",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud2_smt_independent::test_sat_model_confirmed_by_cvc5",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud2_smt_independent::test_unsat_confirmed_by_cvc5_with_internal_proof_check",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud2_smt_independent::test_z3_recheck_is_never_called_cross_solver",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_stage05_universal_kernel::test_stage05_silu_float32_differential_against_scalar_reference",
+   "class": "REGRESSION",
+   "from": "PASS",
+   "to": "FAIL",
+   "from_cause": null,
+   "to_cause": "EXCEPTION:ValueError",
+   "registered": true
+  },
+  {
+   "id": "tests.test_stage06_universal_dispatch::test_stage06_transformer_layers_certified_on_avx512[130-fused_swiglu]",
+   "class": "REGRESSION",
+   "from": "PASS",
+   "to": "FAIL",
+   "from_cause": null,
+   "to_cause": "UNCLASSIFIED",
+   "registered": true
+  },
+  {
+   "id": "tests.test_stage06_universal_dispatch::test_stage06_transformer_layers_certified_on_avx512[130-softmax]",
+   "class": "REGRESSION",
+   "from": "PASS",
+   "to": "FAIL",
+   "from_cause": null,
+   "to_cause": "UNCLASSIFIED",
+   "registered": true
+  },
+  {
+   "id": "tests.test_stage06_universal_dispatch::test_stage06_transformer_layers_certified_on_avx512[18-fused_swiglu]",
+   "class": "REGRESSION",
+   "from": "PASS",
+   "to": "FAIL",
+   "from_cause": null,
+   "to_cause": "UNCLASSIFIED",
+   "registered": true
+  },
+  {
+   "id": "tests.test_stage06_universal_dispatch::test_stage06_transformer_layers_certified_on_avx512[18-softmax]",
+   "class": "REGRESSION",
+   "from": "PASS",
+   "to": "FAIL",
+   "from_cause": null,
+   "to_cause": "UNCLASSIFIED",
+   "registered": true
+  },
+  {
+   "id": "tests.test_stage06_universal_dispatch::test_stage06_transformer_layers_certified_on_avx512[2-fused_swiglu]",
+   "class": "REGRESSION",
+   "from": "PASS",
+   "to": "FAIL",
+   "from_cause": null,
+   "to_cause": "UNCLASSIFIED",
+   "registered": true
+  },
+  {
+   "id": "tests.test_stage06_universal_dispatch::test_stage06_transformer_layers_certified_on_avx512[2-softmax]",
+   "class": "REGRESSION",
+   "from": "PASS",
+   "to": "FAIL",
+   "from_cause": null,
+   "to_cause": "UNCLASSIFIED",
+   "registered": true
+  },
+  {
+   "id": "tests.test_stage07_cross_platform::test_stage07_composed_transformer_block_end_to_end_certified[130]",
+   "class": "REGRESSION",
+   "from": "PASS",
+   "to": "FAIL",
+   "from_cause": null,
+   "to_cause": "EXCEPTION:TypeError",
+   "registered": true
+  },
+  {
+   "id": "tests.test_stage07_cross_platform::test_stage07_composed_transformer_block_end_to_end_certified[16]",
+   "class": "REGRESSION",
+   "from": "PASS",
+   "to": "FAIL",
+   "from_cause": null,
+   "to_cause": "EXCEPTION:TypeError",
+   "registered": true
+  }
+ ],
+ "unregistered": [],
+ "verdict": "PASS"
+}

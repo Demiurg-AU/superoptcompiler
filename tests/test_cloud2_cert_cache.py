@@ -93,6 +93,11 @@ def test_domain_change_makes_it_stale(tmp_path, monkeypatch):
 
 
 def test_math_library_and_characterization_bytes_are_bound(tmp_path, monkeypatch):
+    if ch.load("expf_rel_rig") is None:              # no characterization of this machine: PROVEN is refused
+        from runtime.hw.dispatch import BackendRefused
+        with pytest.raises(BackendRefused):
+            _k(tmp_path, "softmax", (18,))
+        return
     k = _k(tmp_path, "softmax", (18,))
     if not k.certificate["characterization_files"]:
         assert k.derivation is None or k.certificate["math_library"]

@@ -1,0 +1,6 @@
+libc-bin 2.39-0ubuntu8.13
+libc-dev-bin 2.39-0ubuntu8.13
+libc6 2.39-0ubuntu8.13
+libc6-dev 2.39-0ubuntu8.13
+libc6-i386 2.39-0ubuntu8.13
+9f251faba7797b5ff70da47a84169d1d1d3f31516660f55cf301bb5647222416  /lib/x86_64-linux-gnu/libm.so.6

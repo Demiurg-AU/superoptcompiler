@@ -1,0 +1,22 @@
+{
+ "gate": "C-17 independent SMT checking (cvc5)",
+ "verdict": "PASS_SCOPED",
+ "solver": {"name": "cvc5", "version": "1.5.0", "source": "PyPI wheel (Python API, no CLI)", "isolation": "separate subprocess verifier/cvc5_worker.py, timeout 300 s"},
+ "full_suite": {"PASS": 894, "FAIL": 124, "ERROR": 16, "SKIP": 4,
+   "transitions_vs_C-16": "9 NEW (test_cloud2_smt_independent), 9 REGRESSION registered as ENVIRONMENT (see addendum ENV-INCIDENT-01), 0 unregistered",
+   "first_run": "10 unregistered REGRESSIONs (raw/first-run-diff.json). Cause: glibc 2.39-0ubuntu8.12 -> 8.13 pulled in by the LLVM 22 apt install (raw/dpkg-upgrade-log.txt); libm sha changed, machine-conditional characterizations no longer apply, PROVEN derivations refuse (fail-closed). Not caused by C-17 code",
+   "test_changed": "tests/test_cloud2_cert_cache.py::test_math_library_and_characterization_bytes_are_bound: on a machine without a matching softmax characterization it now asserts the refusal (BackendRefused) instead of crashing in setup. On a characterized machine the original assertions run unchanged. Disclosed as a test change in C-17"},
+ "checks": {
+  "SAT": "z3 model values injected as equalities into the original text; cvc5 must answer sat (SAT_MODEL_CONFIRMED_CROSS_SOLVER / PARTIALLY_CONFIRMED when the model does not fix every symbol); a lying model -> SOLVER_MODEL_REJECTED",
+  "UNSAT": "cvc5 decides the same text with produce-proofs + check-proofs; proof sha recorded. Status UNSAT_CROSS_SOLVER; external_proof_check stays NOT_TESTED (no independent proof checker such as Alethe/LFSC checker is run)",
+  "correspondence": "sha256 of the recorded smt2 text compared with capture-time sha (QUERY_TEXT_TAMPERED); assertion count parsed by cvc5 compared with the recorded assertion list (QUERY_CORRESPONDENCE_MISMATCH); canonical query binding checked by check_binding",
+  "divergence": "z3 unsat vs cvc5 sat -> UNSAT_DISPUTED; z3 sat vs cvc5 unsat -> SAT_DISPUTED; never upgraded",
+  "negative_controls": ["lying model", "false unsat claim", "edited query text", "dropped assertion", "meaning change flips the verdict"],
+  "z3_rerun": "test_z3_recheck_is_never_called_cross_solver: a z3 re-run is never labelled cross-solver"},
+ "sweep": "see sweep-cvc5.json (repository queries); if absent, the sweep did not finish in this session: NOT_TESTED",
+ "mutation_checks": "mutation-checks.json: 4/4 caught",
+ "status_changes": {"z3 UNSAT results with cvc5 agreement": "PLAUSIBLE_UNVERIFIED (single solver) -> VERIFIED_DERIVED (two independent solvers agree; cvc5-internal proof check). NOT VERIFIED_PRIMARY: no external proof checker"},
+ "open_obligations": ["SOLVER-VALIDATION-01 formal acceptance remains a separate obligation (unchanged)",
+                      "external proof checking of cvc5 proofs (Alethe/LFSC/Carcara) NOT_TESTED",
+                      "full suite in the original glibc 8.12 environment: blocked, see ENV-INCIDENT-01"]
+}

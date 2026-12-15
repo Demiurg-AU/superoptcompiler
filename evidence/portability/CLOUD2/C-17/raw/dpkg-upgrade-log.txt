@@ -1,0 +1,4 @@
+2026-12-15 13:26:31 upgrade libc6-dbg:amd64 2.39-0ubuntu8.12 2.39-0ubuntu8.13
+2026-12-15 13:26:31 upgrade libc6-dev:amd64 2.39-0ubuntu8.12 2.39-0ubuntu8.13
+2026-12-15 13:26:32 upgrade libc6:amd64 2.39-0ubuntu8.12 2.39-0ubuntu8.13
+2026-12-15 13:26:34 upgrade libc-bin:amd64 2.39-0ubuntu8.12 2.39-0ubuntu8.13
