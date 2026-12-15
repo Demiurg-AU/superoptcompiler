@@ -1,0 +1,11 @@
+{
+ "task": "C-25 SOLVER-VALIDATION-01 continuation (preparation; formal acceptance remains a separate decision)",
+ "preregistered_before": "C-25 code",
+ "groups": {"G1 z3-specific operators": 6, "G2 cvc5 timeouts (300 s)": 6, "G3 softmax queries not run (host characterization)": 3},
+ "step_1_intersections": "every query is identified by canonical_query_sha256; groups are intersected on that key first; each query gets exactly ONE open status in the final register (no double counting). G3 can only be classified after it runs",
+ "translation_rule": "an operator outside SMT-LIB is translated only with a checkable equivalence argument recorded per query: (a) '**' with an integer exponent whose range is bounded by the query's own assertions -> ite chain; equivalence checked by exact enumeration over the bounded range AND the translated query re-solved by z3 with the same verdict; (b) fp.to_ieee_bv -> fresh bit-vector b with (= ((_ to_fp e s) b) x) plus the canonical-NaN constraint of z3; lemma checked in z3 by bit-blasting over all 2^n patterns and stated as an IEEE-754 encoding fact. A translated result is labelled UNSAT_CROSS_SOLVER_VIA_TRANSLATION, never plain UNSAT_CROSS_SOLVER",
+ "timeouts": "re-run with a larger budget (900 s) and documented cvc5 options; TIMEOUT/UNKNOWN stay open, never PASS",
+ "external_checkers": "survey the proof formats cvc5 1.5.0 emits (cpc, alethe, lfsc, dot) and free checkers (ethos for CPC/Eunoia, carcara for Alethe, lfscc for LFSC); install only from free sources; an external check counts only if the checker is a separate program that re-verifies the proof and its result is recorded; cvc5's internal check-proofs is NOT external",
+ "statuses_never_pass": ["TIMEOUT", "UNKNOWN", "UNSUPPORTED", "NOT_TESTED"],
+ "new_tests": ["tests.test_cloud3_smt_validation::"]
+}

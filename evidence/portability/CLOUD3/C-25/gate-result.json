@@ -1,0 +1,211 @@
+{
+ "task": "C-25 SOLVER-VALIDATION-01",
+ "verdict": "PARTIAL — preparation evidence; formal acceptance is a separate owner decision",
+ "intersections": "G1∩G2=G1∩G3=G2∩G3=∅ (canonical_query_sha256); 15 unique queries, each counted once",
+ "open_register_summary": {
+  "UNSAT_CROSS_SOLVER_VIA_TRANSLATION": 6,
+  "TIMEOUT": 5,
+  "UNSAT_CROSS_SOLVER": 3,
+  "ERROR": 1
+ },
+ "open_register_external": {
+  "EXTERNAL_CORRECT": 8,
+  "NOT_TESTED": 7
+ },
+ "rows": {
+  "0818fbae6a58": {
+   "target": "frontend.hadamard_mxfp4_avx512.prove_hadamard_mxfp4_invariants",
+   "groups": [
+    "G1"
+   ],
+   "status": "UNSAT_CROSS_SOLVER_VIA_TRANSLATION",
+   "external": "EXTERNAL_CORRECT"
+  },
+  "1549369aac34": {
+   "target": "frontend.tensor_kernels_avx512.prove_pool2d_f64",
+   "groups": [
+    "G1"
+   ],
+   "status": "UNSAT_CROSS_SOLVER_VIA_TRANSLATION",
+   "external": "EXTERNAL_CORRECT"
+  },
+  "2a5ab9796c05": {
+   "target": "frontend.tensor_kernels_avx512.prove_conv2d_f64",
+   "groups": [
+    "G1"
+   ],
+   "status": "UNSAT_CROSS_SOLVER_VIA_TRANSLATION",
+   "external": "NOT_TESTED",
+   "reason": "CVC5_MEMOUT_WHILE_PRODUCING_PROOF (3 GiB)"
+  },
+  "4485e94c08eb": {
+   "target": "frontend.fp8_avx512.prove_fp8_dequant_finiteness",
+   "groups": [
+    "G1"
+   ],
+   "status": "UNSAT_CROSS_SOLVER_VIA_TRANSLATION",
+   "external": "EXTERNAL_CORRECT"
+  },
+  "4b8f127dc49b": {
+   "target": "frontend.online_flash_gqa_avx512.prove_online_flash_gqa_invariants",
+   "groups": [
+    "G2"
+   ],
+   "status": "TIMEOUT",
+   "external": "NOT_TESTED",
+   "reason": "NO_UNSAT_VERDICT"
+  },
+  "580d93958b33": {
+   "target": "runtime.numeric_bounds.z3_check_softmax_factor(18, rho[host])",
+   "groups": [
+    "G3"
+   ],
+   "status": "UNSAT_CROSS_SOLVER",
+   "external": "EXTERNAL_CORRECT"
+  },
+  "7bdcab5ada43": {
+   "target": "frontend.tensor_kernels_avx512.prove_conv2d_bias_relu_f64",
+   "groups": [
+    "G1"
+   ],
+   "status": "UNSAT_CROSS_SOLVER_VIA_TRANSLATION",
+   "external": "EXTERNAL_CORRECT"
+  },
+  "91e433509c4c": {
+   "target": "runtime.numeric_bounds.z3_check_rmsnorm_factor(18)",
+   "groups": [
+    "G2"
+   ],
+   "status": "TIMEOUT",
+   "external": "NOT_TESTED",
+   "reason": "NO_UNSAT_VERDICT"
+  },
+  "aa7041c8c2a3": {
+   "target": "frontend.gemm_avx512.prove_float_generalized_gemm",
+   "groups": [
+    "G1"
+   ],
+   "status": "UNSAT_CROSS_SOLVER_VIA_TRANSLATION",
+   "external": "EXTERNAL_CORRECT"
+  },
+  "bcf8d51ae52b": {
+   "target": "runtime.numeric_bounds.z3_check_rmsnorm_factor(2)",
+   "groups": [
+    "G2"
+   ],
+   "status": "TIMEOUT",
+   "external": "NOT_TESTED",
+   "reason": "NO_UNSAT_VERDICT"
+  },
+  "dc899d6b8eeb": {
+   "target": "frontend.vnni_int8_avx512.prove_int8_vnni_no_overflow",
+   "groups": [
+    "G2"
+   ],
+   "status": "TIMEOUT",
+   "external": "NOT_TESTED",
+   "reason": "NO_UNSAT_VERDICT"
+  },
+  "e01089512009": {
+   "target": "frontend.speculative_tree_attention_avx512.prove_speculative_tree_mask_symbolic",
+   "groups": [
+    "G2"
+   ],
+   "status": "ERROR",
+   "external": "NOT_TESTED",
+   "reason": "NO_UNSAT_VERDICT"
+  },
+  "f186698d7460": {
+   "target": "runtime.numeric_bounds.z3_check_softmax_factor(130, rho[host])",
+   "groups": [
+    "G3"
+   ],
+   "status": "UNSAT_CROSS_SOLVER",
+   "external": "EXTERNAL_CORRECT"
+  },
+  "f30715456443": {
+   "target": "runtime.numeric_bounds.z3_check_rmsnorm_factor(130)",
+   "groups": [
+    "G2"
+   ],
+   "status": "TIMEOUT",
+   "external": "NOT_TESTED",
+   "reason": "NO_UNSAT_VERDICT"
+  },
+  "fc49cdfecd31": {
+   "target": "runtime.numeric_bounds.z3_check_softmax_factor(2, rho[host])",
+   "groups": [
+    "G3"
+   ],
+   "status": "UNSAT_CROSS_SOLVER",
+   "external": "EXTERNAL_CORRECT"
+  }
+ },
+ "external_check_all_cross_solver_unsat": {
+  "queries": 36,
+  "summary": {
+   "EXTERNAL_CORRECT": 35,
+   "EXTERNAL_INCOMPLETE": 1
+  },
+  "scope": "28 UNSAT_CROSS_SOLVER from the C-17 sweep + 3 softmax (G3) + 5 translated G1 rows",
+  "incomplete": "dcdc50c148cc prove_ieee754_dot_product_error_bound: 44 trusted steps -> EXTERNAL_INCOMPLETE, stays open"
+ },
+ "checker": {
+  "name": "ethos",
+  "source_commit": "74756fb0c4a8be42e0867c4fb718c012172d5507 (tag ethos-0.3.0, pinned by cvc5-1.5.0 contrib/get-ethos-checker)",
+  "signatures": "cvc5-1.5.0 proofs/eo/cpc/Cpc.eo + expert/CpcExpert.eo",
+  "binary_sha256_this_host": "df854f84bbe3b16994a4b3dbcbf770de8c0d2a0b584066153ed5dd75e3708db5",
+  "assumption_binding": "ethos (reference QUERY) — every assume must be an assertion of the query file; 2 definitional rewrites of the reference text recorded per query",
+  "internal_cvc5_check_counted": false
+ },
+ "status_changes": [
+  {
+   "what": "35 external checks first run (raw/external-check-unbound-assumptions.json)",
+   "old": "EXTERNAL_CORRECT",
+   "new": "withdrawn (PLAUSIBLE_UNVERIFIED)",
+   "why": "own falsification attempt: assumptions were only counted, not bound to the query; a valid proof of a DIFFERENT query would pass",
+   "source": "tests negative control test_negative_control_proof_of_a_different_query_is_rejected"
+  },
+  {
+   "what": "same 36 queries with ethos reference mode",
+   "old": "withdrawn",
+   "new": "35 EXTERNAL_CORRECT, 1 EXTERNAL_INCOMPLETE",
+   "why": "reference mode binds assumptions; 3 first failed on reference parsing (+zero, to_fp from BV) -> definitional rewrites -> correct",
+   "source": "external-check.json"
+  },
+  {
+   "what": "conv2d 2a5ab9796c05",
+   "old": "ERROR (register, parallel run)",
+   "new": "UNSAT_CROSS_SOLVER_VIA_TRANSLATION, external NOT_TESTED",
+   "why": "single rerun: MEMOUT with proofs at 3 GiB; without proofs unsat in 1.5 s (5 GiB)",
+   "source": "raw/rerun-*.json"
+  },
+  {
+   "what": "int8_vnni dc899d6b8eeb",
+   "old": "ERROR",
+   "new": "TIMEOUT (open)",
+   "why": "MEMOUT with proofs 3 GiB; TIMEOUT 900 s without proofs",
+   "source": "raw/rerun-*.json"
+  },
+  {
+   "what": "spec_tree e01089512009",
+   "old": "ERROR",
+   "new": "ERROR (open; cause UNDERDETERMINED, probably memory)",
+   "why": "MEMOUT 3 GiB with proofs; cvc5 RuntimeError 'Unknown exception' after 725 s at 5 GiB without proofs",
+   "source": "raw/rerun-*.json"
+  }
+ ],
+ "translation_argument": "relaxation, UNSAT-sound: every model of the original extends to a model of the translation (b := to_ieee_bv(x) satisfies to_fp(b)=x by lemma L, checked UNSAT for 8/24 and 11/53; p := k^e satisfies the implications for e in 0..64). SAT of a translation is inconclusive.",
+ "deviations_disclosed": [
+  "expected-transitions.json was written before the C-25 code but committed only now, together with it",
+  "prereg named an ite chain and a canonical-NaN constraint; the implementation is the weaker relaxation above (UNSAT-sound only); labelled _VIA_TRANSLATION",
+  "the first external-check run did not bind assumptions (found by own falsification attempt, withdrawn above)",
+  "mutation M3 survived the first run (weak test); test strengthened, second run caught all 3"
+ ],
+ "open": [
+  "4 G2 timeouts + int8_vnni TIMEOUT + spec_tree ERROR remain open (never PASS)",
+  "conv2d 2a5a and the dot-product row lack an external check (MEMOUT with proofs / trusted steps)",
+  "formal acceptance of cross-solver evidence: owner decision"
+ ],
+ "statuses_never_pass_respected": true
+}

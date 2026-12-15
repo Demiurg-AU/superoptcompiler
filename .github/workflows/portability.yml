@@ -13,6 +13,8 @@ jobs:
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # C-29: the v3 guard collects the tests of checkpoint fca57ee in a worktree
       - name: Lean 4.36.0
         run: |
           mkdir -p "$HOME/.local/lean"
@@ -28,6 +30,10 @@ jobs:
           sudo apt-get install -y -q qemu-user lld gcc-aarch64-linux-gnu gcc-riscv64-linux-gnu \
             libc6-dev-arm64-cross libc6-dev-riscv64-cross
           qemu-aarch64 --version | head -1; qemu-riscv64 --version | head -1
+      - name: External CPC proof checker ethos (C-25; built from source at the version cvc5 1.5.0 pins)
+        run: |
+          sudo apt-get install -y -q ninja-build cmake
+          sh scripts/portability/build_ethos.sh /tmp/ext
       - name: Record runner CPU (the x86 runner model varies between runs)
         run: |
           python3 -c "from runtime.hw.discovery import discover; import json; print(json.dumps(discover().to_json()))" | tee cpu.json
@@ -42,7 +48,7 @@ jobs:
             tests/test_int_f13_memref_safety.py tests/test_port02e_remediation.py \
             tests/test_int_tc01_toolchain.py tests/test_int_numeric_contracts.py \
             tests/test_int_causal_witness.py tests/test_int_rest.py tests/test_int_accept.py \
-            tests/test_cloud_ids.py tests/test_cloud_solver_policy.py tests/test_cloud_numeric_proofs.py tests/test_cloud_f13_hardening.py tests/test_cloud_f11_links.py tests/test_cloud_f10_counterexamples.py tests/test_cloud_f16_frontend_contracts.py tests/test_cloud_cross_platform.py tests/test_cloud_toolchain_tamper.py tests/test_cloud_solver_validation.py tests/test_cloud_rmsnorm_f64acc.py tests/test_cloud_composite_block.py tests/test_cloud_owner_native_03.py tests/test_cloud2_dispatch_safety.py tests/test_cloud2_cert_cache.py tests/test_cloud2_independent_math.py tests/test_cloud2_smt_independent.py tests/test_cloud2_llvm22_static.py tests/test_cloud2_py310_compat.py tests/test_cloud2_mixed_precision.py tests/test_cloud2_reproducibility.py tests/test_cloud2_ranged_characterization.py tests/test_cloud2_cross_matrix.py tests/test_cloud3_char_provenance.py tests/test_cloud3_distribution_250.py tests/test_cloud3_distribution_selector.py tests/test_cloud3_m01.py tests/test_cloud3_mixed_operators.py tests/test_cloud3_cross_exec.py
+            tests/test_cloud_ids.py tests/test_cloud_solver_policy.py tests/test_cloud_numeric_proofs.py tests/test_cloud_f13_hardening.py tests/test_cloud_f11_links.py tests/test_cloud_f10_counterexamples.py tests/test_cloud_f16_frontend_contracts.py tests/test_cloud_cross_platform.py tests/test_cloud_toolchain_tamper.py tests/test_cloud_solver_validation.py tests/test_cloud_rmsnorm_f64acc.py tests/test_cloud_composite_block.py tests/test_cloud_owner_native_03.py tests/test_cloud2_dispatch_safety.py tests/test_cloud2_cert_cache.py tests/test_cloud2_independent_math.py tests/test_cloud2_smt_independent.py tests/test_cloud2_llvm22_static.py tests/test_cloud2_py310_compat.py tests/test_cloud2_mixed_precision.py tests/test_cloud2_reproducibility.py tests/test_cloud2_ranged_characterization.py tests/test_cloud2_cross_matrix.py tests/test_cloud3_char_provenance.py tests/test_cloud3_distribution_250.py tests/test_cloud3_distribution_selector.py tests/test_cloud3_m01.py tests/test_cloud3_mixed_operators.py tests/test_cloud3_cross_exec.py tests/test_cloud3_smt_validation.py
       - name: Test-id stability across pytest versions (C-01 F14-b)
         if: always()
         run: |

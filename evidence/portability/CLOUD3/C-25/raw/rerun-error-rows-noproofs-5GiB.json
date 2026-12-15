@@ -1,0 +1,29 @@
+{
+ "2a5ab9796c05385e302770072fc5b3b54ad967ee37dc79fea0d09fa827cc4e95": {
+  "how": "translated",
+  "seconds": 1.5,
+  "memory_limit_bytes": 5368709120,
+  "status": "unsat",
+  "rc": null,
+  "stderr_tail": null,
+  "proof_sha256": null
+ },
+ "dc899d6b8eeb27c4e97da10a385351a89311fbc4bdf02ced6c120df80ac5d121": {
+  "how": "original",
+  "seconds": 900.1,
+  "memory_limit_bytes": 5368709120,
+  "status": "TIMEOUT",
+  "rc": null,
+  "stderr_tail": null,
+  "proof_sha256": null
+ },
+ "e010895120098080e67e59a6d3ee77b6050b08f6b5e241e3be02cee586828eb3": {
+  "how": "original",
+  "seconds": 724.6,
+  "memory_limit_bytes": 5368709120,
+  "status": "ERROR",
+  "rc": 1,
+  "stderr_tail": "e/claude/superoptcompiler/verifier/cvc5_worker.py\", line 53, in <module>\n    main()\n    ~~~~^^\n  File \"/home/claude/superoptcompiler/verifier/cvc5_worker.py\", line 33, in main\n    r = s.checkSat()\n  File \"cvc5.pxi\", line 2411, in cvc5.cvc5_python_base.Solver.checkSat\nRuntimeError: Unknown exception\n",
+  "proof_sha256": null
+ }
+}

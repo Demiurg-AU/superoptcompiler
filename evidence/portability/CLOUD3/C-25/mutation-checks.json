@@ -1,0 +1,43 @@
+{
+ "first_run": [
+  {
+   "mutant": "M1 wrong +zero sign in reference rewrite",
+   "file": "verifier/cpc_check.py",
+   "result": "1 failed, 11 passed in 0.58s",
+   "caught": true
+  },
+  {
+   "mutant": "M2 reference line dropped (assumptions unbound)",
+   "file": "verifier/cpc_check.py",
+   "result": "2 failed, 10 passed in 0.67s",
+   "caught": true
+  },
+  {
+   "mutant": "M3 translation side constraint to_fp(b)=E dropped",
+   "file": "verifier/smt_translate.py",
+   "result": "12 passed in 0.69s",
+   "caught": false
+  }
+ ],
+ "note": "M3 SURVIVED the first run: the only to_ieee_bv test shared one fresh symbol on both sides of 'distinct', so it was UNSAT without the side constraint. Added test_translation_keeps_the_value_link_of_to_ieee_bv (UNSAT only through to_fp(b)=x); second run below.",
+ "second_run": [
+  {
+   "mutant": "M1 wrong +zero sign in reference rewrite",
+   "file": "verifier/cpc_check.py",
+   "result": "1 failed, 12 passed in 0.61s",
+   "caught": true
+  },
+  {
+   "mutant": "M2 reference line dropped (assumptions unbound)",
+   "file": "verifier/cpc_check.py",
+   "result": "2 failed, 11 passed in 0.69s",
+   "caught": true
+  },
+  {
+   "mutant": "M3 translation side constraint to_fp(b)=E dropped",
+   "file": "verifier/smt_translate.py",
+   "result": "1 failed, 12 passed in 0.73s",
+   "caught": true
+  }
+ ]
+}

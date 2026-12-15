@@ -1,0 +1,352 @@
+{
+ "what": "C-25: register of the open SMT obligations left by C-17, worked through without double counting.",
+ "intersections": {
+  "G1&G2": [],
+  "G1&G3": [],
+  "G2&G3": []
+ },
+ "missing": [],
+ "counts": {
+  "G1": 6,
+  "G2": 6,
+  "G3": 3
+ },
+ "unique_queries": 15,
+ "summary": {
+  "UNSAT_CROSS_SOLVER_VIA_TRANSLATION": 5,
+  "ERROR": 3,
+  "TIMEOUT": 4,
+  "UNSAT_CROSS_SOLVER": 3
+ },
+ "seconds": 2834.7,
+ "rows": {
+  "0818fbae6a5866e60903b776cbbf9020355f79767b5aee292049c2c0bf6dc91c": {
+   "target": "frontend.hadamard_mxfp4_avx512.prove_hadamard_mxfp4_invariants",
+   "groups": [
+    "G1"
+   ],
+   "z3": "unsat",
+   "translation": {
+    "operators": [
+     "**"
+    ],
+    "fresh_symbols": 1,
+    "side_constraints": 65,
+    "float_sorts": [],
+    "sha256": "2ed4387b02045cf62af765e8db30ba42d30df21abb90bba64f0a4ba178806c22"
+   },
+   "lemma": {},
+   "cvc5": {
+    "status": "unsat",
+    "proof_sha256": "3aa8b57ad472414941b0b187c58a66e31126ae404a9b99de8dcf6a411823ae13",
+    "cvc5_internal_proof_check": "PASS",
+    "assertions": 66
+   },
+   "cvc5_timeout_s": 900,
+   "status": "UNSAT_CROSS_SOLVER_VIA_TRANSLATION",
+   "external_proof_check": "NOT_TESTED"
+  },
+  "1549369aac3499233b42ebc26d1d142e692d3dd91f3e4e9e1c3a15056f387ec7": {
+   "target": "frontend.tensor_kernels_avx512.prove_pool2d_f64",
+   "groups": [
+    "G1"
+   ],
+   "z3": "unsat",
+   "translation": {
+    "operators": [
+     "fp.to_ieee_bv"
+    ],
+    "fresh_symbols": 1,
+    "side_constraints": 1,
+    "float_sorts": [
+     [
+      11,
+      53
+     ]
+    ],
+    "sha256": "66cbaa9965a2e01025887885c9cb0d82fb49a523f6c218853e94ef41c59e3aa9"
+   },
+   "lemma": {
+    "11/53": "unsat"
+   },
+   "cvc5": {
+    "status": "unsat",
+    "proof_sha256": "a3921ff7e5a386b9b51d4f074bc428f1da81702fee25bf648657725bac547a74",
+    "cvc5_internal_proof_check": "PASS",
+    "assertions": 2
+   },
+   "cvc5_timeout_s": 900,
+   "status": "UNSAT_CROSS_SOLVER_VIA_TRANSLATION",
+   "external_proof_check": "NOT_TESTED"
+  },
+  "2a5ab9796c05385e302770072fc5b3b54ad967ee37dc79fea0d09fa827cc4e95": {
+   "target": "frontend.tensor_kernels_avx512.prove_conv2d_f64",
+   "groups": [
+    "G1"
+   ],
+   "z3": "unsat",
+   "translation": {
+    "operators": [
+     "fp.to_ieee_bv"
+    ],
+    "fresh_symbols": 1,
+    "side_constraints": 1,
+    "float_sorts": [
+     [
+      11,
+      53
+     ]
+    ],
+    "sha256": "e37f6d7d67e1fad76d3b65368adc4717dde2b19707aa60e3e2d63e1b11de4ac9"
+   },
+   "lemma": {
+    "11/53": "unsat"
+   },
+   "cvc5": {
+    "status": "ERROR",
+    "proof_sha256": null,
+    "cvc5_internal_proof_check": null,
+    "assertions": null
+   },
+   "cvc5_timeout_s": 900,
+   "status": "ERROR",
+   "external_proof_check": "NOT_TESTED"
+  },
+  "4485e94c08ebc282c210bbf1621e5a451e5ac71ce6e3121da95c6283e2489983": {
+   "target": "frontend.fp8_avx512.prove_fp8_dequant_finiteness",
+   "groups": [
+    "G1"
+   ],
+   "z3": "unsat",
+   "translation": {
+    "operators": [
+     "**"
+    ],
+    "fresh_symbols": 1,
+    "side_constraints": 65,
+    "float_sorts": [],
+    "sha256": "fb05c48f777032c8ac895eeb792f43bc48ec09b22dd0bd546d5c5075ba41879c"
+   },
+   "lemma": {},
+   "cvc5": {
+    "status": "unsat",
+    "proof_sha256": "b3462204bbbd2d69bc92dd2df887a2e63d32f8ea03ca5c25bad21b839db3ec89",
+    "cvc5_internal_proof_check": "PASS",
+    "assertions": 67
+   },
+   "cvc5_timeout_s": 900,
+   "status": "UNSAT_CROSS_SOLVER_VIA_TRANSLATION",
+   "external_proof_check": "NOT_TESTED"
+  },
+  "4b8f127dc49bbd1883ca2a0549ead219365b3cb34b8602f7986dffc0edbb056d": {
+   "target": "frontend.online_flash_gqa_avx512.prove_online_flash_gqa_invariants",
+   "groups": [
+    "G2"
+   ],
+   "z3": "unsat",
+   "cvc5": {
+    "status": "TIMEOUT",
+    "proof_sha256": null,
+    "cvc5_internal_proof_check": null,
+    "assertions": null
+   },
+   "cvc5_timeout_s": 900,
+   "status": "TIMEOUT",
+   "external_proof_check": "NOT_TESTED"
+  },
+  "580d93958b33cc1f73721d339d2ac56c213329e7c8e1f519110d5abd42ae9b8d": {
+   "target": "runtime.numeric_bounds.z3_check_softmax_factor(18, rho[host])",
+   "groups": [
+    "G3"
+   ],
+   "z3": "unsat",
+   "cvc5": {
+    "status": "unsat",
+    "proof_sha256": "e0d72e8b1d77c3d5cf2b7a79af720d78733b078efbadf10455f47f9a96146ea1",
+    "cvc5_internal_proof_check": "PASS",
+    "assertions": 7
+   },
+   "cvc5_timeout_s": 900,
+   "status": "UNSAT_CROSS_SOLVER",
+   "external_proof_check": "NOT_TESTED"
+  },
+  "7bdcab5ada43df31cc10ca700446c8ad06a455350ce271c6390d49fcceb037e4": {
+   "target": "frontend.tensor_kernels_avx512.prove_conv2d_bias_relu_f64",
+   "groups": [
+    "G1"
+   ],
+   "z3": "unsat",
+   "translation": {
+    "operators": [
+     "fp.to_ieee_bv"
+    ],
+    "fresh_symbols": 1,
+    "side_constraints": 1,
+    "float_sorts": [
+     [
+      11,
+      53
+     ]
+    ],
+    "sha256": "c6a590a3a4e48444938bffc6f41321c84fcb8a512161c32d59e7dcabdc663246"
+   },
+   "lemma": {
+    "11/53": "unsat"
+   },
+   "cvc5": {
+    "status": "unsat",
+    "proof_sha256": "e8fe4f2370c045f282ad9bd81c69851744f312d3602f9bcf7fb5d49da1b41758",
+    "cvc5_internal_proof_check": "PASS",
+    "assertions": 2
+   },
+   "cvc5_timeout_s": 900,
+   "status": "UNSAT_CROSS_SOLVER_VIA_TRANSLATION",
+   "external_proof_check": "NOT_TESTED"
+  },
+  "91e433509c4cbc196e188327ae967cd523387a2c0698e605cb16749fad01d419": {
+   "target": "runtime.numeric_bounds.z3_check_rmsnorm_factor(18)",
+   "groups": [
+    "G2"
+   ],
+   "z3": "unsat",
+   "cvc5": {
+    "status": "TIMEOUT",
+    "proof_sha256": null,
+    "cvc5_internal_proof_check": null,
+    "assertions": null
+   },
+   "cvc5_timeout_s": 900,
+   "status": "TIMEOUT",
+   "external_proof_check": "NOT_TESTED"
+  },
+  "aa7041c8c2a374b71c8ee6bef054da94be94f35caeb4cc5839313c31ea03e012": {
+   "target": "frontend.gemm_avx512.prove_float_generalized_gemm",
+   "groups": [
+    "G1"
+   ],
+   "z3": "unsat",
+   "translation": {
+    "operators": [
+     "fp.to_ieee_bv"
+    ],
+    "fresh_symbols": 1,
+    "side_constraints": 1,
+    "float_sorts": [
+     [
+      11,
+      53
+     ]
+    ],
+    "sha256": "917dc1bad3b2552eaca8b9b31553abdc405fd0dcdba6ef51203b386be760b963"
+   },
+   "lemma": {
+    "11/53": "unsat"
+   },
+   "cvc5": {
+    "status": "unsat",
+    "proof_sha256": "2966bb6dc565d81a062feee2c89bd43ebee5616d6c709dd11c432c07ddda9403",
+    "cvc5_internal_proof_check": "PASS",
+    "assertions": 2
+   },
+   "cvc5_timeout_s": 900,
+   "status": "UNSAT_CROSS_SOLVER_VIA_TRANSLATION",
+   "external_proof_check": "NOT_TESTED"
+  },
+  "bcf8d51ae52b74c09c0079d0d0a07273861d12d3da46b17bab4e6eb9cf0d68df": {
+   "target": "runtime.numeric_bounds.z3_check_rmsnorm_factor(2)",
+   "groups": [
+    "G2"
+   ],
+   "z3": "unsat",
+   "cvc5": {
+    "status": "TIMEOUT",
+    "proof_sha256": null,
+    "cvc5_internal_proof_check": null,
+    "assertions": null
+   },
+   "cvc5_timeout_s": 900,
+   "status": "TIMEOUT",
+   "external_proof_check": "NOT_TESTED"
+  },
+  "dc899d6b8eeb27c4e97da10a385351a89311fbc4bdf02ced6c120df80ac5d121": {
+   "target": "frontend.vnni_int8_avx512.prove_int8_vnni_no_overflow",
+   "groups": [
+    "G2"
+   ],
+   "z3": "unsat",
+   "cvc5": {
+    "status": "ERROR",
+    "proof_sha256": null,
+    "cvc5_internal_proof_check": null,
+    "assertions": null
+   },
+   "cvc5_timeout_s": 900,
+   "status": "ERROR",
+   "external_proof_check": "NOT_TESTED"
+  },
+  "e010895120098080e67e59a6d3ee77b6050b08f6b5e241e3be02cee586828eb3": {
+   "target": "frontend.speculative_tree_attention_avx512.prove_speculative_tree_mask_symbolic",
+   "groups": [
+    "G2"
+   ],
+   "z3": "unsat",
+   "cvc5": {
+    "status": "ERROR",
+    "proof_sha256": null,
+    "cvc5_internal_proof_check": null,
+    "assertions": null
+   },
+   "cvc5_timeout_s": 900,
+   "status": "ERROR",
+   "external_proof_check": "NOT_TESTED"
+  },
+  "f186698d746051f2be012610b7bb5fef0b4b037f1b7e4d7e23ea8693cb28e638": {
+   "target": "runtime.numeric_bounds.z3_check_softmax_factor(130, rho[host])",
+   "groups": [
+    "G3"
+   ],
+   "z3": "unsat",
+   "cvc5": {
+    "status": "unsat",
+    "proof_sha256": "c49459aaf609fb5435e28687d015233be0c1b525bda1d74cd0220895c1f83695",
+    "cvc5_internal_proof_check": "PASS",
+    "assertions": 7
+   },
+   "cvc5_timeout_s": 900,
+   "status": "UNSAT_CROSS_SOLVER",
+   "external_proof_check": "NOT_TESTED"
+  },
+  "f30715456443525d5bc3881875b83bd3b798fae351fb10080df73ba4231e3a0a": {
+   "target": "runtime.numeric_bounds.z3_check_rmsnorm_factor(130)",
+   "groups": [
+    "G2"
+   ],
+   "z3": "unsat",
+   "cvc5": {
+    "status": "TIMEOUT",
+    "proof_sha256": null,
+    "cvc5_internal_proof_check": null,
+    "assertions": null
+   },
+   "cvc5_timeout_s": 900,
+   "status": "TIMEOUT",
+   "external_proof_check": "NOT_TESTED"
+  },
+  "fc49cdfecd3114449c76ce82e001ed4e7e8ad6d299c56ec53f650e351b56d7e7": {
+   "target": "runtime.numeric_bounds.z3_check_softmax_factor(2, rho[host])",
+   "groups": [
+    "G3"
+   ],
+   "z3": "unsat",
+   "cvc5": {
+    "status": "unsat",
+    "proof_sha256": "ef417b9b4a866f66cd7184c62d84278e9f2758d980dda605917bc5f9f25a48ba",
+    "cvc5_internal_proof_check": "PASS",
+    "assertions": 7
+   },
+   "cvc5_timeout_s": 900,
+   "status": "UNSAT_CROSS_SOLVER",
+   "external_proof_check": "NOT_TESTED"
+  }
+ }
+}
