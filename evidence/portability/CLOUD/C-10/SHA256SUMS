@@ -1,1 +1,9 @@
-4c425645ee50593ebcda80721d5176a94cc4e8fc70e3d768cd950c1078c6478d  expected-transitions.json
+4c425645ee50593ebcda80721d5176a94cc4e8fc70e3d768cd950c1078c6478d  ./expected-transitions.json
+082974e9c1d978b54c000177742a305e82a3c956eeb46217cf8c27110cce1b47  ./gate-result.json
+5fadeb8ca83a6592a362cc4290d1501116ae74274d6a4cc52ef06c8d6c8a961f  ./raw/after-junit.xml
+64f1337ca5688e4dc4acb8ac4e406993082486ee1d8a12899c1e7e1a32d412f8  ./raw/after-snapshot.json
+2cfb1abbc2070b064a0c282d9982e1f79eb24f73c4d779f6cfabc42c9cdc83d9  ./raw/alt-env-lean-in-path-diff.json
+548e0223d53afb426e80736e50f534474a5964ecc57b819baca8747225a45fff  ./raw/lean-axiom-audit.json
+45c640001e4427e147e9261fa6fad00b6a6b7c8baa185af7d76637463d9ad34e  ./raw/pr031-pr032-inventory.json
+effc3860bb30e0d83570e552d1ded986c228055c14f48b830f0157e406d3075c  ./raw/solver-sweep.json
+ec0220b8a24af71cb9e4a7681f7fe83ec43864f8d33011dcfc6bbe39a3897ad4  ./transitions-vs-C-09.json

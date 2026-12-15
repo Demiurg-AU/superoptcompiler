@@ -1,0 +1,72 @@
+{
+ "before_counts": {
+  "ERROR": 16,
+  "FAIL": 119,
+  "PASS": 792,
+  "SKIP": 4
+ },
+ "after_counts": {
+  "ERROR": 16,
+  "FAIL": 119,
+  "PASS": 801,
+  "SKIP": 4
+ },
+ "transitions": [
+  {
+   "id": "tests.test_cloud_solver_validation::test_lean_proofs_use_standard_axioms_only",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud_solver_validation::test_lying_model_is_rejected",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud_solver_validation::test_pr031_pr032_inventory",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud_solver_validation::test_recheck_disagreement_is_disputed",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud_solver_validation::test_record_is_bound_to_its_exact_query",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud_solver_validation::test_repository_queries_validate",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud_solver_validation::test_sat_model_is_substituted_into_every_assertion",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud_solver_validation::test_unproven_axioms_are_detected",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud_solver_validation::test_unsat_is_rechecked_in_a_fresh_process_and_proof_bound",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  }
+ ],
+ "unregistered": [],
+ "verdict": "PASS"
+}

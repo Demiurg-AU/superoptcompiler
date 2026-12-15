@@ -1,0 +1,15 @@
+{
+ "gate": "C-10 SOLVER-VALIDATION-01 preparation",
+ "verdict": "PREPARED (not an acceptance of SOLVER-VALIDATION-01)",
+ "full_suite": {"PASS": 801, "FAIL": 119, "ERROR": 16, "SKIP": 4, "transitions_vs_C-09": "9 NEW (registered prefix), 0 changed", "unregistered": 0,
+                "alternate_environment": "with /opt/lean/bin in PATH three SKIP tests (lean4_tensor_lower build/typecheck, 2 dispatch Lean bridge) PASS: raw/alt-env-lean-in-path-diff.json. Environment, not code; the snapshot series keeps the original environment"},
+ "sweep": {"targets": "40 (every argument-free prove_* in frontend/ and verifier/, z3 softmax factor checks for host + aarch64 + riscv64 rho, rmsnorm factor checks)",
+           "queries": 51, "result": "51/51 UNSAT, each re-checked UNSAT by a fresh z3 process with another seed; z3 proof produced and hash-bound to the query where it finished within 60 s; 0 SAT queries in the repository's proofs",
+           "cvc5": "absent: UNSAT_CROSS_SOLVER not reachable here (NOT_TESTED)", "proof_check": "NOT_TESTED (no independent checker)"},
+ "lean": {"theorems": 282, "status": "CLEAN: only propext / Classical.choice / Quot.sound", "negative_controls": "sorry, user axiom, native_decide all detected as UNPROVEN_AXIOM", "frozen_sources": "read only; sha256 of every .lean file recorded"},
+ "pr031_pr032": "NOT_PRESENT in the repository (git grep, excluding this stage's own files)",
+ "mutation_checks": {"M1 SAT model not checked": "caught", "M2 binding check removed": "caught", "M3 sorryAx treated as standard": "caught", "M4 recheck disagreement ignored": "caught"},
+ "limitations": ["same-solver re-check is not independent of z3 bugs; independence needs cvc5 or a proof checker (owner/auditor decision)",
+                 "only argument-free prove_* functions are swept; functions needing inputs are covered by their own tests"],
+ "status": "SOLVER-VALIDATION-01: NOT_TESTED -> PREPARED (harness + first sweep); acceptance pending"
+}

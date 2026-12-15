@@ -1,0 +1,837 @@
+{
+ "targets": 40,
+ "queries": 51,
+ "summary": {
+  "UNSAT_RECHECKED_SAME_SOLVER": 51
+ },
+ "rows": [
+  {
+   "target": "frontend.batch_invariant_reduction.prove_batch_invariance_tree_isomorphism",
+   "error": null,
+   "queries": 1,
+   "seconds": 0.12,
+   "results": [
+    {
+     "status": "UNSAT_RECHECKED_SAME_SOLVER",
+     "canonical_query_sha256": "ff992546005766a2ffeae3828b2c10324e4aef3da4d47a45274438c52cc164d2",
+     "smt2_sha256": "d1841977442c2b9dda21982612a80c4569173d48e7639a143ce69ca2f325873b",
+     "proof_check": "NOT_TESTED:no independent proof checker",
+     "recheck_same_solver": "unsat",
+     "z3_proof_sha256": "9bf29fa2138a43dc3b868ed9a8d69217abb618b3b06da9aaf60f350c4963ea12",
+     "z3_proof_bound_to": "ff992546005766a2ffeae3828b2c10324e4aef3da4d47a45274438c52cc164d2",
+     "recheck_cross_solver": "NOT_TESTED:cvc5 missing"
+    }
+   ]
+  },
+  {
+   "target": "frontend.bf16_avx512.prove_bf16_to_f32_exact_embedding",
+   "error": null,
+   "queries": 1,
+   "seconds": 0.02,
+   "results": [
+    {
+     "status": "UNSAT_RECHECKED_SAME_SOLVER",
+     "canonical_query_sha256": "7f8b108520269cdb9fb9d42f3540fe44f2d8051a79bed49d94d4c7e598d216f8",
+     "smt2_sha256": "2b406159ecb59fc75cb6de73b2677f044f1986a88443b56326bb724a66239753",
+     "proof_check": "NOT_TESTED:no independent proof checker",
+     "recheck_same_solver": "unsat",
+     "z3_proof_sha256": "4a6b5e4c0b05c7170994fb9d05bd74e37a11430d91df10e225d16e200909e878",
+     "z3_proof_bound_to": "7f8b108520269cdb9fb9d42f3540fe44f2d8051a79bed49d94d4c7e598d216f8",
+     "recheck_cross_solver": "NOT_TESTED:cvc5 missing"
+    }
+   ]
+  },
+  {
+   "target": "frontend.certified_adaptive_sparse_attn.prove_adaptive_block_sparse_and_argmax",
+   "error": null,
+   "queries": 1,
+   "seconds": 0.26,
+   "results": [
+    {
+     "status": "UNSAT_RECHECKED_SAME_SOLVER",
+     "canonical_query_sha256": "b6e6b69522d06ba78d2983d8bec3067faeaeeedc823e74ed25dafcee4f5f1c02",
+     "smt2_sha256": "26628f96d96a53c305bcae1ec4520031bcf253f4968dcbe1e349d81ad2fb4ea0",
+     "proof_check": "NOT_TESTED:no independent proof checker",
+     "recheck_same_solver": "unsat",
+     "z3_proof_sha256": "78724c2cf58c6a9afd0b8b041fb8ced01b2f996cd6236ea799dd8966941a028f",
+     "z3_proof_bound_to": "b6e6b69522d06ba78d2983d8bec3067faeaeeedc823e74ed25dafcee4f5f1c02",
+     "recheck_cross_solver": "NOT_TESTED:cvc5 missing"
+    }
+   ]
+  },
+  {
+   "target": "frontend.fp8_avx512.prove_fp8_dequant_finiteness",
+   "error": null,
+   "queries": 1,
+   "seconds": 0.35,
+   "results": [
+    {
+     "status": "UNSAT_RECHECKED_SAME_SOLVER",
+     "canonical_query_sha256": "4485e94c08ebc282c210bbf1621e5a451e5ac71ce6e3121da95c6283e2489983",
+     "smt2_sha256": "dab1256909c7275b798713afab6bc097fc0ebdc635509954d611e9432202fec3",
+     "proof_check": "NOT_TESTED:no independent proof checker",
+     "recheck_same_solver": "unsat",
+     "z3_proof_sha256": "739e39bd35c27e67852da4446331b72fd3ef39d1edbf4c958cc0d204e5e2ea7f",
+     "z3_proof_bound_to": "4485e94c08ebc282c210bbf1621e5a451e5ac71ce6e3121da95c6283e2489983",
+     "recheck_cross_solver": "NOT_TESTED:cvc5 missing"
+    }
+   ]
+  },
+  {
+   "target": "frontend.fused_attention_avx512.prove_bf16_safe_softmax_stability",
+   "error": null,
+   "queries": 2,
+   "seconds": 0.05,
+   "results": [
+    {
+     "status": "UNSAT_RECHECKED_SAME_SOLVER",
+     "canonical_query_sha256": "7f8b108520269cdb9fb9d42f3540fe44f2d8051a79bed49d94d4c7e598d216f8",
+     "smt2_sha256": "2ab7636646081f3b2971b27e48b9ace4336f7b774657423ebb39270655732c3a",
+     "proof_check": "NOT_TESTED:no independent proof checker",
+     "recheck_same_solver": "unsat",
+     "z3_proof_sha256": "4a6b5e4c0b05c7170994fb9d05bd74e37a11430d91df10e225d16e200909e878",
+     "z3_proof_bound_to": "7f8b108520269cdb9fb9d42f3540fe44f2d8051a79bed49d94d4c7e598d216f8",
+     "recheck_cross_solver": "NOT_TESTED:cvc5 missing"
+    },
+    {
+     "status": "UNSAT_RECHECKED_SAME_SOLVER",
+     "canonical_query_sha256": "fb21df788e2f7289e492412883315900fa94909f462c18c6d54a01011689a9c4",
+     "smt2_sha256": "674b306f118b5157f88fbe0b6bdd5ad21fc5b475407d573b083c68f026837b19",
+     "proof_check": "NOT_TESTED:no independent proof checker",
+     "recheck_same_solver": "unsat",
+     "z3_proof_sha256": "64e978e426191c541da0d323ecc99ef99c0ffa00a60db798ead262a718c331af",
+     "z3_proof_bound_to": "fb21df788e2f7289e492412883315900fa94909f462c18c6d54a01011689a9c4",
+     "recheck_cross_solver": "NOT_TESTED:cvc5 missing"
+    }
+   ]
+  },
+  {
+   "target": "frontend.fused_attention_avx512.prove_safe_softmax_stability",
+   "error": null,
+   "queries": 1,
+   "seconds": 0.03,
+   "results": [
+    {
+     "status": "UNSAT_RECHECKED_SAME_SOLVER",
+     "canonical_query_sha256": "fb21df788e2f7289e492412883315900fa94909f462c18c6d54a01011689a9c4",
+     "smt2_sha256": "674b306f118b5157f88fbe0b6bdd5ad21fc5b475407d573b083c68f026837b19",
+     "proof_check": "NOT_TESTED:no independent proof checker",
+     "recheck_same_solver": "unsat",
+     "z3_proof_sha256": "64e978e426191c541da0d323ecc99ef99c0ffa00a60db798ead262a718c331af",
+     "z3_proof_bound_to": "fb21df788e2f7289e492412883315900fa94909f462c18c6d54a01011689a9c4",
+     "recheck_cross_solver": "NOT_TESTED:cvc5 missing"
+    }
+   ]
+  },
+  {
+   "target": "frontend.fused_mlp_avx512.prove_gated_mlp_stability",
+   "error": null,
+   "queries": 1,
+   "seconds": 0.02,
+   "results": [
+    {
+     "status": "UNSAT_RECHECKED_SAME_SOLVER",
+     "canonical_query_sha256": "257f6e73f5a358fc81aa2451e1f434d1fe83dd8b9eee04407dedd75416bfe182",
+     "smt2_sha256": "70e5de0d3e274bdf4ec3287c10fb99835790ffd9cfcde97f03d68d6e95cb64c7",
+     "proof_check": "NOT_TESTED:no independent proof checker",
+     "recheck_same_solver": "unsat",
+     "z3_proof_sha256": "766ac94f0228a3cf0198a6e93c8c1b0293bd606abf58a494e28ab3912fb711b3",
+     "z3_proof_bound_to": "257f6e73f5a358fc81aa2451e1f434d1fe83dd8b9eee04407dedd75416bfe182",
+     "recheck_cross_solver": "NOT_TESTED:cvc5 missing"
+    }
+   ]
+  },
+  {
+   "target": "frontend.fused_norm_avx512.prove_norm_division_safety",
+   "error": null,
+   "queries": 1,
+   "seconds": 0.02,
+   "results": [
+    {
+     "status": "UNSAT_RECHECKED_SAME_SOLVER",
+     "canonical_query_sha256": "bc77264ba17ac78749e28f08c21413228ad040bdb87cab6af5f3292718453f1a",
+     "smt2_sha256": "b4c9e2b6fb68ea1669633a56212917200ceec9797c166438efab0cc90823281c",
+     "proof_check": "NOT_TESTED:no independent proof checker",
+     "recheck_same_solver": "unsat",
+     "z3_proof_sha256": "0d20528370b5a726fcde0985903d5fbd1c3a4324dfbec925422abbb14d6f3c4e",
+     "z3_proof_bound_to": "bc77264ba17ac78749e28f08c21413228ad040bdb87cab6af5f3292718453f1a",
+     "recheck_cross_solver": "NOT_TESTED:cvc5 missing"
+    }
+   ]
+  },
+  {
+   "target": "frontend.gemm_avx512.prove_cache_blocked_gemm",
+   "error": null,
+   "queries": 2,
+   "seconds": 0.03,
+   "results": [
+    {
+     "status": "UNSAT_RECHECKED_SAME_SOLVER",
+     "canonical_query_sha256": "7d4938dde65d8655d9afb8dca8476d8e7cc7b3c639784ef5660a32bd9337aee8",
+     "smt2_sha256": "023fedcb0a65ea4e693057b3d1305444f12b641973e7d673770703ca5cb01e30",
+     "proof_check": "NOT_TESTED:no independent proof checker",
+     "recheck_same_solver": "unsat",
+     "z3_proof_sha256": "639dbcca2d852c14591d5420a6f817f794b086f8afb3d08edb8bb361463a666d",
+     "z3_proof_bound_to": "7d4938dde65d8655d9afb8dca8476d8e7cc7b3c639784ef5660a32bd9337aee8",
+     "recheck_cross_solver": "NOT_TESTED:cvc5 missing"
+    },
+    {
+     "status": "UNSAT_RECHECKED_SAME_SOLVER",
+     "canonical_query_sha256": "7f6f882ea14aa2236eb59ca6b5b6c2676deb3d38d790468ce819bd3b14fc7e85",
+     "smt2_sha256": "8e70dbd69ec7d98f3b5aa9ae9afd912748bf791199af5e667fbb391c9b5a3288",
+     "proof_check": "NOT_TESTED:no independent proof checker",
+     "recheck_same_solver": "unsat",
+     "z3_proof_sha256": "7308dc996ab582a8858bdfb378264a878fbb9b60e0e5694fcebcfa04e7ebd72b",
+     "z3_proof_bound_to": "7f6f882ea14aa2236eb59ca6b5b6c2676deb3d38d790468ce819bd3b14fc7e85",
+     "recheck_cross_solver": "NOT_TESTED:cvc5 missing"
+    }
+   ]
+  },
+  {
+   "target": "frontend.gemm_avx512.prove_float_generalized_gemm",
+   "error": null,
+   "queries": 1,
+   "seconds": 0.02,
+   "results": [
+    {
+     "status": "UNSAT_RECHECKED_SAME_SOLVER",
+     "canonical_query_sha256": "aa7041c8c2a374b71c8ee6bef054da94be94f35caeb4cc5839313c31ea03e012",
+     "smt2_sha256": "0b80d720d3ba175c203907082f57b2f058202703778cca1402727a75c11e46fd",
+     "proof_check": "NOT_TESTED:no independent proof checker",
+     "recheck_same_solver": "unsat",
+     "z3_proof_sha256": "c475b77bcd8fe29c4cc6f096bf8a20d09cea64e55995219ab7c92dab04ac126c",
+     "z3_proof_bound_to": "aa7041c8c2a374b71c8ee6bef054da94be94f35caeb4cc5839313c31ea03e012",
+     "recheck_cross_solver": "NOT_TESTED:cvc5 missing"
+    }
+   ]
+  },
+  {
+   "target": "frontend.gemm_avx512.prove_gemm_tiling",
+   "error": null,
+   "queries": 1,
+   "seconds": 0.02,
+   "results": [
+    {
+     "status": "UNSAT_RECHECKED_SAME_SOLVER",
+     "canonical_query_sha256": "7d4938dde65d8655d9afb8dca8476d8e7cc7b3c639784ef5660a32bd9337aee8",
+     "smt2_sha256": "a159a78db5adad66e388d5276c3365fb7be125fea907413b0955eab499909da9",
+     "proof_check": "NOT_TESTED:no independent proof checker",
+     "recheck_same_solver": "unsat",
+     "z3_proof_sha256": "639dbcca2d852c14591d5420a6f817f794b086f8afb3d08edb8bb361463a666d",
+     "z3_proof_bound_to": "7d4938dde65d8655d9afb8dca8476d8e7cc7b3c639784ef5660a32bd9337aee8",
+     "recheck_cross_solver": "NOT_TESTED:cvc5 missing"
+    }
+   ]
+  },
+  {
+   "target": "frontend.gemm_avx512.prove_generalized_gemm",
+   "error": null,
+   "queries": 3,
+   "seconds": 0.05,
+   "results": [
+    {
+     "status": "UNSAT_RECHECKED_SAME_SOLVER",
+     "canonical_query_sha256": "7d4938dde65d8655d9afb8dca8476d8e7cc7b3c639784ef5660a32bd9337aee8",
+     "smt2_sha256": "a159a78db5adad66e388d5276c3365fb7be125fea907413b0955eab499909da9",
+     "proof_check": "NOT_TESTED:no independent proof checker",
+     "recheck_same_solver": "unsat",
+     "z3_proof_sha256": "639dbcca2d852c14591d5420a6f817f794b086f8afb3d08edb8bb361463a666d",
+     "z3_proof_bound_to": "7d4938dde65d8655d9afb8dca8476d8e7cc7b3c639784ef5660a32bd9337aee8",
+     "recheck_cross_solver": "NOT_TESTED:cvc5 missing"
+    },
+    {
+     "status": "UNSAT_RECHECKED_SAME_SOLVER",
+     "canonical_query_sha256": "7f6f882ea14aa2236eb59ca6b5b6c2676deb3d38d790468ce819bd3b14fc7e85",
+     "smt2_sha256": "8e70dbd69ec7d98f3b5aa9ae9afd912748bf791199af5e667fbb391c9b5a3288",
+     "proof_check": "NOT_TESTED:no independent proof checker",
+     "recheck_same_solver": "unsat",
+     "z3_proof_sha256": "7308dc996ab582a8858bdfb378264a878fbb9b60e0e5694fcebcfa04e7ebd72b",
+     "z3_proof_bound_to": "7f6f882ea14aa2236eb59ca6b5b6c2676deb3d38d790468ce819bd3b14fc7e85",
+     "recheck_cross_solver": "NOT_TESTED:cvc5 missing"
+    },
+    {
+     "status": "UNSAT_RECHECKED_SAME_SOLVER",
+     "canonical_query_sha256": "4a26b6516858f86b61960a18cf7b979e2b37a8eea6e7dbd9626ff35c9cc9e0e2",
+     "smt2_sha256": "3cd603cdeebaa8fdaea768969b87cf75f866a18b2a7ed8d821923b06a824d1e8",
+     "proof_check": "NOT_TESTED:no independent proof checker",
+     "recheck_same_solver": "unsat",
+     "z3_proof_sha256": "5b3a7dae8e3ecaff42e59256cb770135193827035c72fce12d1f24387c330698",
+     "z3_proof_bound_to": "4a26b6516858f86b61960a18cf7b979e2b37a8eea6e7dbd9626ff35c9cc9e0e2",
+     "recheck_cross_solver": "NOT_TESTED:cvc5 missing"
+    }
+   ]
+  },
+  {
+   "target": "frontend.gemm_avx512.prove_panel_packing_bijection",
+   "error": null,
+   "queries": 1,
+   "seconds": 0.03,
+   "results": [
+    {
+     "status": "UNSAT_RECHECKED_SAME_SOLVER",
+     "canonical_query_sha256": "ccbc0d7d6ab54bbe5d63bbab5c1ad27d57756ce11f6d274f0cc0789b9de44682",
+     "smt2_sha256": "68ace9fc79987832863ef0b9e3cbe6e1732c367b7859b49010d2e73e76a39b9c",
+     "proof_check": "NOT_TESTED:no independent proof checker",
+     "recheck_same_solver": "unsat",
+     "z3_proof_sha256": "f1823c4e204cc8d67dfec5038e81d3872c661f7032f852f6d41f22005d5fa848",
+     "z3_proof_bound_to": "ccbc0d7d6ab54bbe5d63bbab5c1ad27d57756ce11f6d274f0cc0789b9de44682",
+     "recheck_cross_solver": "NOT_TESTED:cvc5 missing"
+    }
+   ]
+  },
+  {
+   "target": "frontend.hadamard_mxfp4_avx512.prove_hadamard_mxfp4_invariants",
+   "error": null,
+   "queries": 1,
+   "seconds": 0.04,
+   "results": [
+    {
+     "status": "UNSAT_RECHECKED_SAME_SOLVER",
+     "canonical_query_sha256": "0818fbae6a5866e60903b776cbbf9020355f79767b5aee292049c2c0bf6dc91c",
+     "smt2_sha256": "e41e90dcd23cbff3822b4cc95b56714cab23255c37059d44b6c0536c1c8c5216",
+     "proof_check": "NOT_TESTED:no independent proof checker",
+     "recheck_same_solver": "unsat",
+     "z3_proof_sha256": "f512eb92869ae08087795c83c43e2e15c54c5cd215368532c9f4341372f53021",
+     "z3_proof_bound_to": "0818fbae6a5866e60903b776cbbf9020355f79767b5aee292049c2c0bf6dc91c",
+     "recheck_cross_solver": "NOT_TESTED:cvc5 missing"
+    }
+   ]
+  },
+  {
+   "target": "frontend.mla_absorption_avx512.prove_mla_weight_absorption",
+   "error": null,
+   "queries": 1,
+   "seconds": 0.11,
+   "results": [
+    {
+     "status": "UNSAT_RECHECKED_SAME_SOLVER",
+     "canonical_query_sha256": "7c57deb3a59b71a308a88bc5ba7389cd4167db4ffd1322f3499de91039e9e01e",
+     "smt2_sha256": "1695ae59c614ae64acdc9ddeef9e0471d715375d6606a6da446b854b40c17a5e",
+     "proof_check": "NOT_TESTED:no independent proof checker",
+     "recheck_same_solver": "unsat",
+     "z3_proof_sha256": "c8b1c89540872b3d9bf5dfa1e193d9bd0ccd57e88788170aa0d322170b740831",
+     "z3_proof_bound_to": "7c57deb3a59b71a308a88bc5ba7389cd4167db4ffd1322f3499de91039e9e01e",
+     "recheck_cross_solver": "NOT_TESTED:cvc5 missing"
+    }
+   ]
+  },
+  {
+   "target": "frontend.online_flash_gqa_avx512.prove_online_flash_gqa_invariants",
+   "error": null,
+   "queries": 1,
+   "seconds": 0.08,
+   "results": [
+    {
+     "status": "UNSAT_RECHECKED_SAME_SOLVER",
+     "canonical_query_sha256": "4b8f127dc49bbd1883ca2a0549ead219365b3cb34b8602f7986dffc0edbb056d",
+     "smt2_sha256": "1cb14dffe45d9a18c2ab05f6421de919c8c34f07d7a5753135a288d917573418",
+     "proof_check": "NOT_TESTED:no independent proof checker",
+     "recheck_same_solver": "unsat",
+     "z3_proof_sha256": "744789b000617245cd8a4ae3598ae50d011d6ecfe4f20eb3d75df4d55887c925",
+     "z3_proof_bound_to": "4b8f127dc49bbd1883ca2a0549ead219365b3cb34b8602f7986dffc0edbb056d",
+     "recheck_cross_solver": "NOT_TESTED:cvc5 missing"
+    }
+   ]
+  },
+  {
+   "target": "frontend.paged_kv_attention_avx512.prove_paged_kv_isolation_invariants",
+   "error": null,
+   "queries": 1,
+   "seconds": 0.07,
+   "results": [
+    {
+     "status": "UNSAT_RECHECKED_SAME_SOLVER",
+     "canonical_query_sha256": "5fcde5dc1b9312f04f728976b129e7984892429262bb8a09f7ff887dd7660afd",
+     "smt2_sha256": "80aa2ab7969c8be08ab6db0aede28747ed0a47355313e3bf7e65fd8199f9625b",
+     "proof_check": "NOT_TESTED:no independent proof checker",
+     "recheck_same_solver": "unsat",
+     "z3_proof_sha256": "98a935a04ee3a37a82dec3dda4e307977c51cc6ef9a6336c3ff74647dbc65940",
+     "z3_proof_bound_to": "5fcde5dc1b9312f04f728976b129e7984892429262bb8a09f7ff887dd7660afd",
+     "recheck_cross_solver": "NOT_TESTED:cvc5 missing"
+    }
+   ]
+  },
+  {
+   "target": "frontend.rope_avx512.prove_rope_isometry",
+   "error": null,
+   "queries": 1,
+   "seconds": 0.04,
+   "results": [
+    {
+     "status": "UNSAT_RECHECKED_SAME_SOLVER",
+     "canonical_query_sha256": "82eca3da86223ad8e160b85c99b0a21ac7db2f7f7cfc051b14e26c405720e249",
+     "smt2_sha256": "eac62cd89405513c02fae925768b09a822794d33f044809b114307960a92cf70",
+     "proof_check": "NOT_TESTED:no independent proof checker",
+     "recheck_same_solver": "unsat",
+     "z3_proof_sha256": "f34d2eb82c74ab183baa486037f0ddcd6f763b1db7f32b6d47a7f2e9f8979721",
+     "z3_proof_bound_to": "82eca3da86223ad8e160b85c99b0a21ac7db2f7f7cfc051b14e26c405720e249",
+     "recheck_cross_solver": "NOT_TESTED:cvc5 missing"
+    }
+   ]
+  },
+  {
+   "target": "frontend.speculative_tree_attention_avx512.prove_speculative_tree_mask_symbolic",
+   "error": null,
+   "queries": 1,
+   "seconds": 4.6,
+   "results": [
+    {
+     "status": "UNSAT_RECHECKED_SAME_SOLVER",
+     "canonical_query_sha256": "e010895120098080e67e59a6d3ee77b6050b08f6b5e241e3be02cee586828eb3",
+     "smt2_sha256": "a87e70ab449099281b23a5bd0f3cf235bc8b42bfd6310db465d0056c422d50f8",
+     "proof_check": "NOT_TESTED:no independent proof checker",
+     "recheck_same_solver": "unsat",
+     "z3_proof_sha256": "0c28aeb9bfbb7ff5a0dc46ede13bbad9bd4ba375506a233b68a5f99e70d3a0e1",
+     "z3_proof_bound_to": "e010895120098080e67e59a6d3ee77b6050b08f6b5e241e3be02cee586828eb3",
+     "recheck_cross_solver": "NOT_TESTED:cvc5 missing"
+    }
+   ]
+  },
+  {
+   "target": "frontend.tensor_kernels_avx512.prove_conv2d_bias_relu_f64",
+   "error": null,
+   "queries": 2,
+   "seconds": 0.05,
+   "results": [
+    {
+     "status": "UNSAT_RECHECKED_SAME_SOLVER",
+     "canonical_query_sha256": "7bdcab5ada43df31cc10ca700446c8ad06a455350ce271c6390d49fcceb037e4",
+     "smt2_sha256": "3636e8745089f25a48ef8442888ad90ac34a313f3cf2c097e6166219259342ff",
+     "proof_check": "NOT_TESTED:no independent proof checker",
+     "recheck_same_solver": "unsat",
+     "z3_proof_sha256": "87854b360ca6d7a4416e4f94c7ddde5b2957c59e419c722875f68b206e1551f3",
+     "z3_proof_bound_to": "7bdcab5ada43df31cc10ca700446c8ad06a455350ce271c6390d49fcceb037e4",
+     "recheck_cross_solver": "NOT_TESTED:cvc5 missing"
+    },
+    {
+     "status": "UNSAT_RECHECKED_SAME_SOLVER",
+     "canonical_query_sha256": "a102b950e7c8b72e5c5bdf6c5506b31bc08733bd686891318d06cf7a58c26feb",
+     "smt2_sha256": "e55cf571e7a210895e05eb3761fc2ddc49e68c95e049f3b1dc5972a0f7cc32b9",
+     "proof_check": "NOT_TESTED:no independent proof checker",
+     "recheck_same_solver": "unsat",
+     "z3_proof_sha256": "c7358f484f7e776bb6d31285f0d4617d9360abafcddf94fdaedcff5490d3173f",
+     "z3_proof_bound_to": "a102b950e7c8b72e5c5bdf6c5506b31bc08733bd686891318d06cf7a58c26feb",
+     "recheck_cross_solver": "NOT_TESTED:cvc5 missing"
+    }
+   ]
+  },
+  {
+   "target": "frontend.tensor_kernels_avx512.prove_conv2d_f64",
+   "error": null,
+   "queries": 1,
+   "seconds": 1.08,
+   "results": [
+    {
+     "status": "UNSAT_RECHECKED_SAME_SOLVER",
+     "canonical_query_sha256": "2a5ab9796c05385e302770072fc5b3b54ad967ee37dc79fea0d09fa827cc4e95",
+     "smt2_sha256": "7e68cac121f4c54a13e76ef3cf66ba555b666184575fc7808d02be3bdb3e1a23",
+     "proof_check": "NOT_TESTED:no independent proof checker",
+     "recheck_same_solver": "unsat",
+     "z3_proof_sha256": "20858c21ec28192c49cea6e42edb826da997b0cc2d8d16a0da0d8f13f7a955ef",
+     "z3_proof_bound_to": "2a5ab9796c05385e302770072fc5b3b54ad967ee37dc79fea0d09fa827cc4e95",
+     "recheck_cross_solver": "NOT_TESTED:cvc5 missing"
+    }
+   ]
+  },
+  {
+   "target": "frontend.tensor_kernels_avx512.prove_pool2d_f64",
+   "error": null,
+   "queries": 2,
+   "seconds": 0.09,
+   "results": [
+    {
+     "status": "UNSAT_RECHECKED_SAME_SOLVER",
+     "canonical_query_sha256": "1549369aac3499233b42ebc26d1d142e692d3dd91f3e4e9e1c3a15056f387ec7",
+     "smt2_sha256": "ccfdd0262ed8e73bf641814fbc9713f1cf7a7c695d8da2b16d6bd922ea13dcaf",
+     "proof_check": "NOT_TESTED:no independent proof checker",
+     "recheck_same_solver": "unsat",
+     "z3_proof_sha256": "875a3092e0a757d3346da41d60d625e63f5b7a75a83cae4968d8d91fdfcfce10",
+     "z3_proof_bound_to": "1549369aac3499233b42ebc26d1d142e692d3dd91f3e4e9e1c3a15056f387ec7",
+     "recheck_cross_solver": "NOT_TESTED:cvc5 missing"
+    },
+    {
+     "status": "UNSAT_RECHECKED_SAME_SOLVER",
+     "canonical_query_sha256": "ee314dda471986d9f0e8c31f316e21b6b2fdd3c394631fb7020eaf0693d78951",
+     "smt2_sha256": "a7c19f409bf329bad72f8ef3c415752c9a807168c965c5b686437c21248f101c",
+     "proof_check": "NOT_TESTED:no independent proof checker",
+     "recheck_same_solver": "unsat",
+     "z3_proof_sha256": "1679970d0650143160d654939f8c8b7b4b0111416b3ba78dd97695be6dd6fecd",
+     "z3_proof_bound_to": "ee314dda471986d9f0e8c31f316e21b6b2fdd3c394631fb7020eaf0693d78951",
+     "recheck_cross_solver": "NOT_TESTED:cvc5 missing"
+    }
+   ]
+  },
+  {
+   "target": "frontend.tensor_kernels_avx512.prove_transpose_2d",
+   "error": null,
+   "queries": 1,
+   "seconds": 0.06,
+   "results": [
+    {
+     "status": "UNSAT_RECHECKED_SAME_SOLVER",
+     "canonical_query_sha256": "b11aa8c6517f9a99a168edeea3174bcd2ca958193fcb0a7b751bcc197c80fc2c",
+     "smt2_sha256": "c97d9c277192ae302d9aa78740590146017816e1aa1c005575d486e9a9ee2b96",
+     "proof_check": "NOT_TESTED:no independent proof checker",
+     "recheck_same_solver": "unsat",
+     "z3_proof_sha256": "7ac9459d71f3d1a3f4cb7bf426a58dcc66d483df58e885431ccd92d31fb7979d",
+     "z3_proof_bound_to": "b11aa8c6517f9a99a168edeea3174bcd2ca958193fcb0a7b751bcc197c80fc2c",
+     "recheck_cross_solver": "NOT_TESTED:cvc5 missing"
+    }
+   ]
+  },
+  {
+   "target": "frontend.transactional_kv_cache.prove_transactional_cow_kv_invariants",
+   "error": null,
+   "queries": 1,
+   "seconds": 0.1,
+   "results": [
+    {
+     "status": "UNSAT_RECHECKED_SAME_SOLVER",
+     "canonical_query_sha256": "e11aeb140c4093b6b4968a7281959949c45ce02d0eb9802176f6a5a0049416d9",
+     "smt2_sha256": "fa4baad6908cf0f6c58e5bfd2abc4b85a59dc561f5ac1619e5cb7cfa2bc0db78",
+     "proof_check": "NOT_TESTED:no independent proof checker",
+     "recheck_same_solver": "unsat",
+     "z3_proof_sha256": "82ccbaaca69b0f8c330993301d9ce39679746549d073207a851f1b3f0fc1f22d",
+     "z3_proof_bound_to": "e11aeb140c4093b6b4968a7281959949c45ce02d0eb9802176f6a5a0049416d9",
+     "recheck_cross_solver": "NOT_TESTED:cvc5 missing"
+    }
+   ]
+  },
+  {
+   "target": "frontend.vector_i32.prove_bounds",
+   "error": null,
+   "queries": 6,
+   "seconds": 0.15,
+   "results": [
+    {
+     "status": "UNSAT_RECHECKED_SAME_SOLVER",
+     "canonical_query_sha256": "f4e5e9091a5d934e44c90020087b7d44f94d870fa538771be5a5080644034a7f",
+     "smt2_sha256": "70c6cecabffcebf3e1e788e1ee6eab1eabef69c98c6d567caaf405c5f7fb331c",
+     "proof_check": "NOT_TESTED:no independent proof checker",
+     "recheck_same_solver": "unsat",
+     "z3_proof_sha256": "4bdcdb5cdad06e2a901c90a90edf8ecc9b1a9484203ed70fbcfcb6c133e2644f",
+     "z3_proof_bound_to": "f4e5e9091a5d934e44c90020087b7d44f94d870fa538771be5a5080644034a7f",
+     "recheck_cross_solver": "NOT_TESTED:cvc5 missing"
+    },
+    {
+     "status": "UNSAT_RECHECKED_SAME_SOLVER",
+     "canonical_query_sha256": "0da52e3d91a7f7172fb01d38742f232e4186c00dba37ec01592e263c39763103",
+     "smt2_sha256": "3471bc5c17c2e4fbee006f26a11dd6eefe2ea751907145f264eb43eeb00bf78f",
+     "proof_check": "NOT_TESTED:no independent proof checker",
+     "recheck_same_solver": "unsat",
+     "z3_proof_sha256": "395cd46e065149e9cc9da1737e542749383d35dab01f8623c807fd29fafe5f6b",
+     "z3_proof_bound_to": "0da52e3d91a7f7172fb01d38742f232e4186c00dba37ec01592e263c39763103",
+     "recheck_cross_solver": "NOT_TESTED:cvc5 missing"
+    },
+    {
+     "status": "UNSAT_RECHECKED_SAME_SOLVER",
+     "canonical_query_sha256": "e5e8b119b089e57cdf9935a54c7dfefd3e6e9b37ed8f8a3effec0f3699e05967",
+     "smt2_sha256": "6112a9f9e73a3b9220241d616b9a98a00c0ecad74d18a32912ae6c177e21ed0c",
+     "proof_check": "NOT_TESTED:no independent proof checker",
+     "recheck_same_solver": "unsat",
+     "z3_proof_sha256": "171b1944ce37d6ef5af1897b3a66af3e800bf406812d641fe7e280c0abe2f700",
+     "z3_proof_bound_to": "e5e8b119b089e57cdf9935a54c7dfefd3e6e9b37ed8f8a3effec0f3699e05967",
+     "recheck_cross_solver": "NOT_TESTED:cvc5 missing"
+    },
+    {
+     "status": "UNSAT_RECHECKED_SAME_SOLVER",
+     "canonical_query_sha256": "2a5970d3c0e31a19c6dbca5d8a5e350438e634a0047a3483ed5ea4adc54474b0",
+     "smt2_sha256": "21f52ee6e6ba0a67509c48a3e7ab2c02aeea21e93be133df856011017e45ab76",
+     "proof_check": "NOT_TESTED:no independent proof checker",
+     "recheck_same_solver": "unsat",
+     "z3_proof_sha256": "e3813db1dac3a736ca9cb7d487d0d99d3636f23be9583999e46dc66fbd542d07",
+     "z3_proof_bound_to": "2a5970d3c0e31a19c6dbca5d8a5e350438e634a0047a3483ed5ea4adc54474b0",
+     "recheck_cross_solver": "NOT_TESTED:cvc5 missing"
+    },
+    {
+     "status": "UNSAT_RECHECKED_SAME_SOLVER",
+     "canonical_query_sha256": "182ad8d5780fc0b90869dea247c7e71e297d3f8e0acf19ec52340c643b946a99",
+     "smt2_sha256": "284e8fd5e5567566d2ab1f5118b9242024212aa38d6d0060fdbdd2c55bc18572",
+     "proof_check": "NOT_TESTED:no independent proof checker",
+     "recheck_same_solver": "unsat",
+     "z3_proof_sha256": "06f841cdec4b4e908076338c8f2e87739af3bfbfc318e7873f2d6c383a2ad18c",
+     "z3_proof_bound_to": "182ad8d5780fc0b90869dea247c7e71e297d3f8e0acf19ec52340c643b946a99",
+     "recheck_cross_solver": "NOT_TESTED:cvc5 missing"
+    },
+    {
+     "status": "UNSAT_RECHECKED_SAME_SOLVER",
+     "canonical_query_sha256": "e8d75bbcd5fcdccb99832160b88ccbef220c0d31f329304290a061e859bc1b33",
+     "smt2_sha256": "c24163afe6e9d56b27207ff239def8b4375541b19c5fff36821de340b72b5f13",
+     "proof_check": "NOT_TESTED:no independent proof checker",
+     "recheck_same_solver": "unsat",
+     "z3_proof_sha256": "167a457f69788e423e10a3a4ebd9e1030e2727e583066dd809ed4b87f1c4973d",
+     "z3_proof_bound_to": "e8d75bbcd5fcdccb99832160b88ccbef220c0d31f329304290a061e859bc1b33",
+     "recheck_cross_solver": "NOT_TESTED:cvc5 missing"
+    }
+   ]
+  },
+  {
+   "target": "frontend.vnni_int8_avx512.prove_int8_vnni_no_overflow",
+   "error": null,
+   "queries": 1,
+   "seconds": 60.54,
+   "results": [
+    {
+     "status": "UNSAT_RECHECKED_SAME_SOLVER",
+     "canonical_query_sha256": "dc899d6b8eeb27c4e97da10a385351a89311fbc4bdf02ced6c120df80ac5d121",
+     "smt2_sha256": "bc8c69f26862ff459508d3ae2d0b075f0fe014ab81840519d20261340e4c6ada",
+     "proof_check": "NOT_TESTED:no independent proof checker",
+     "recheck_same_solver": "unsat",
+     "z3_proof": "NOT_PRODUCED:ERROR:TimeoutExpired",
+     "recheck_cross_solver": "NOT_TESTED:cvc5 missing"
+    }
+   ]
+  },
+  {
+   "target": "verifier.ieee754_ulp_verifier.prove_ieee754_dot_product_error_bound",
+   "error": null,
+   "queries": 2,
+   "seconds": 6.28,
+   "results": [
+    {
+     "status": "UNSAT_RECHECKED_SAME_SOLVER",
+     "canonical_query_sha256": "dcdc50c148ccc3d6e6c05b957fd676f8635befe82e7c00f7c4ac3a04d11a81c2",
+     "smt2_sha256": "71b923b625683e020f6e34df526e1dbda542a555ea8fcc8be30235a356861521",
+     "proof_check": "NOT_TESTED:no independent proof checker",
+     "recheck_same_solver": "unsat",
+     "z3_proof_sha256": "f1d99192d963d57a77f310ee997828ee043748c6265ed6407256f5c4b17ebedc",
+     "z3_proof_bound_to": "dcdc50c148ccc3d6e6c05b957fd676f8635befe82e7c00f7c4ac3a04d11a81c2",
+     "recheck_cross_solver": "NOT_TESTED:cvc5 missing"
+    },
+    {
+     "status": "UNSAT_RECHECKED_SAME_SOLVER",
+     "canonical_query_sha256": "7538e2fac6641df8c408dcebf2205df31c4b9ed494b5e138292c36366eb679e7",
+     "smt2_sha256": "e2733b7d44e8350646c5b1d96052359a4374b2177a4a9c1dedb27b63751c65e4",
+     "proof_check": "NOT_TESTED:no independent proof checker",
+     "recheck_same_solver": "unsat",
+     "z3_proof_sha256": "de76a611e3d2d7c6b73aa584ad569e60833bf1ca3356cf8305a0042bac96550a",
+     "z3_proof_bound_to": "7538e2fac6641df8c408dcebf2205df31c4b9ed494b5e138292c36366eb679e7",
+     "recheck_cross_solver": "NOT_TESTED:cvc5 missing"
+    }
+   ]
+  },
+  {
+   "target": "verifier.nonlinear_taylor_ulp.prove_nonlinear_taylor_error_bound",
+   "error": null,
+   "queries": 0,
+   "seconds": 0.0,
+   "results": []
+  },
+  {
+   "target": "runtime.numeric_bounds.z3_check_softmax_factor(2, rho[host])",
+   "error": null,
+   "queries": 1,
+   "seconds": 0.07,
+   "results": [
+    {
+     "status": "UNSAT_RECHECKED_SAME_SOLVER",
+     "canonical_query_sha256": "2bc72af3d7356fc91a4a19fef6dc6a47bc240380ecbcfdc2bf5708cbab5b4043",
+     "smt2_sha256": "f0621482150973c53be5f36363e8003388b029ca7228d50814583befd7c6b483",
+     "proof_check": "NOT_TESTED:no independent proof checker",
+     "recheck_same_solver": "unsat",
+     "z3_proof_sha256": "23b19ba97a0fac5820d9f3325335360b932ea98892e07831b36d5ddfd09a0ca4",
+     "z3_proof_bound_to": "2bc72af3d7356fc91a4a19fef6dc6a47bc240380ecbcfdc2bf5708cbab5b4043",
+     "recheck_cross_solver": "NOT_TESTED:cvc5 missing"
+    }
+   ]
+  },
+  {
+   "target": "runtime.numeric_bounds.z3_check_softmax_factor(2, rho[aarch64-linux-gnu])",
+   "error": null,
+   "queries": 1,
+   "seconds": 0.06,
+   "results": [
+    {
+     "status": "UNSAT_RECHECKED_SAME_SOLVER",
+     "canonical_query_sha256": "162a5fb23a6e8a173d6ac20a30aaad6cc8c1442023847f6444f75e7e38845435",
+     "smt2_sha256": "bcf92ebe1478a5748d2864fdb4a07974ca25bc0e097eeb21d30a8b916027e714",
+     "proof_check": "NOT_TESTED:no independent proof checker",
+     "recheck_same_solver": "unsat",
+     "z3_proof_sha256": "8846a9308b4aa140bacc0458da9c7720ffe24b0e7a9c3a8e64eafa86c26e40ba",
+     "z3_proof_bound_to": "162a5fb23a6e8a173d6ac20a30aaad6cc8c1442023847f6444f75e7e38845435",
+     "recheck_cross_solver": "NOT_TESTED:cvc5 missing"
+    }
+   ]
+  },
+  {
+   "target": "runtime.numeric_bounds.z3_check_softmax_factor(2, rho[riscv64-linux-gnu])",
+   "error": null,
+   "queries": 1,
+   "seconds": 0.06,
+   "results": [
+    {
+     "status": "UNSAT_RECHECKED_SAME_SOLVER",
+     "canonical_query_sha256": "162a5fb23a6e8a173d6ac20a30aaad6cc8c1442023847f6444f75e7e38845435",
+     "smt2_sha256": "bcf92ebe1478a5748d2864fdb4a07974ca25bc0e097eeb21d30a8b916027e714",
+     "proof_check": "NOT_TESTED:no independent proof checker",
+     "recheck_same_solver": "unsat",
+     "z3_proof_sha256": "8846a9308b4aa140bacc0458da9c7720ffe24b0e7a9c3a8e64eafa86c26e40ba",
+     "z3_proof_bound_to": "162a5fb23a6e8a173d6ac20a30aaad6cc8c1442023847f6444f75e7e38845435",
+     "recheck_cross_solver": "NOT_TESTED:cvc5 missing"
+    }
+   ]
+  },
+  {
+   "target": "runtime.numeric_bounds.z3_check_rmsnorm_factor(2)",
+   "error": null,
+   "queries": 1,
+   "seconds": 0.21,
+   "results": [
+    {
+     "status": "UNSAT_RECHECKED_SAME_SOLVER",
+     "canonical_query_sha256": "bcf8d51ae52b74c09c0079d0d0a07273861d12d3da46b17bab4e6eb9cf0d68df",
+     "smt2_sha256": "7906b1060f8809c1c6144df1406ee17c66bb766230b5a3871da0cf6bcae31aa0",
+     "proof_check": "NOT_TESTED:no independent proof checker",
+     "recheck_same_solver": "unsat",
+     "z3_proof_sha256": "fd259cc92e675eafd6eaaa646d9306ded53673f7c942608194bef968243117cb",
+     "z3_proof_bound_to": "bcf8d51ae52b74c09c0079d0d0a07273861d12d3da46b17bab4e6eb9cf0d68df",
+     "recheck_cross_solver": "NOT_TESTED:cvc5 missing"
+    }
+   ]
+  },
+  {
+   "target": "runtime.numeric_bounds.z3_check_softmax_factor(18, rho[host])",
+   "error": null,
+   "queries": 1,
+   "seconds": 0.07,
+   "results": [
+    {
+     "status": "UNSAT_RECHECKED_SAME_SOLVER",
+     "canonical_query_sha256": "ca36d846468656e6c00eaa6d15011a0ddbe4a1b2bf437d26a0baf8374eed2f10",
+     "smt2_sha256": "502a1549e50754aa4b1c50c33b08b77c22d41261416d573a2dd8b1c2e18f24e5",
+     "proof_check": "NOT_TESTED:no independent proof checker",
+     "recheck_same_solver": "unsat",
+     "z3_proof_sha256": "f29e60611556d2394fb6c3d24a02766985712663a412abecf7376b4c8a622626",
+     "z3_proof_bound_to": "ca36d846468656e6c00eaa6d15011a0ddbe4a1b2bf437d26a0baf8374eed2f10",
+     "recheck_cross_solver": "NOT_TESTED:cvc5 missing"
+    }
+   ]
+  },
+  {
+   "target": "runtime.numeric_bounds.z3_check_softmax_factor(18, rho[aarch64-linux-gnu])",
+   "error": null,
+   "queries": 1,
+   "seconds": 0.07,
+   "results": [
+    {
+     "status": "UNSAT_RECHECKED_SAME_SOLVER",
+     "canonical_query_sha256": "ff9400309ce56da7fb20d1e63d9521d089ba80b7d770dee3eb9742ad992fc2d3",
+     "smt2_sha256": "ab33838959eeabedcf816aaadfdd1145fe9f99bf80c4cf3f753db76e0de8ae3e",
+     "proof_check": "NOT_TESTED:no independent proof checker",
+     "recheck_same_solver": "unsat",
+     "z3_proof_sha256": "fd37b98ed39bd4b662d212c5ccd372425ef2a1fdbb41b386aec383fe470d4ba5",
+     "z3_proof_bound_to": "ff9400309ce56da7fb20d1e63d9521d089ba80b7d770dee3eb9742ad992fc2d3",
+     "recheck_cross_solver": "NOT_TESTED:cvc5 missing"
+    }
+   ]
+  },
+  {
+   "target": "runtime.numeric_bounds.z3_check_softmax_factor(18, rho[riscv64-linux-gnu])",
+   "error": null,
+   "queries": 1,
+   "seconds": 0.07,
+   "results": [
+    {
+     "status": "UNSAT_RECHECKED_SAME_SOLVER",
+     "canonical_query_sha256": "ff9400309ce56da7fb20d1e63d9521d089ba80b7d770dee3eb9742ad992fc2d3",
+     "smt2_sha256": "ab33838959eeabedcf816aaadfdd1145fe9f99bf80c4cf3f753db76e0de8ae3e",
+     "proof_check": "NOT_TESTED:no independent proof checker",
+     "recheck_same_solver": "unsat",
+     "z3_proof_sha256": "fd37b98ed39bd4b662d212c5ccd372425ef2a1fdbb41b386aec383fe470d4ba5",
+     "z3_proof_bound_to": "ff9400309ce56da7fb20d1e63d9521d089ba80b7d770dee3eb9742ad992fc2d3",
+     "recheck_cross_solver": "NOT_TESTED:cvc5 missing"
+    }
+   ]
+  },
+  {
+   "target": "runtime.numeric_bounds.z3_check_rmsnorm_factor(18)",
+   "error": null,
+   "queries": 1,
+   "seconds": 0.18,
+   "results": [
+    {
+     "status": "UNSAT_RECHECKED_SAME_SOLVER",
+     "canonical_query_sha256": "91e433509c4cbc196e188327ae967cd523387a2c0698e605cb16749fad01d419",
+     "smt2_sha256": "1dc44f1fe64f39d0e2613e7ead8414814f41102e5151f18790dfa83b912a30cc",
+     "proof_check": "NOT_TESTED:no independent proof checker",
+     "recheck_same_solver": "unsat",
+     "z3_proof_sha256": "528e3b72a6de1ca2eddfbb515569d950812f6e27ce4ea5b54729604947ef9fd8",
+     "z3_proof_bound_to": "91e433509c4cbc196e188327ae967cd523387a2c0698e605cb16749fad01d419",
+     "recheck_cross_solver": "NOT_TESTED:cvc5 missing"
+    }
+   ]
+  },
+  {
+   "target": "runtime.numeric_bounds.z3_check_softmax_factor(130, rho[host])",
+   "error": null,
+   "queries": 1,
+   "seconds": 0.06,
+   "results": [
+    {
+     "status": "UNSAT_RECHECKED_SAME_SOLVER",
+     "canonical_query_sha256": "42e82f2264afc1eb322a0ea3874f02bdd086e3e5e7e688fa02e4a6c89a676b8a",
+     "smt2_sha256": "9f21dbb0468d4e46c73de47e358de568faa660160e2bb984482e93eef1a4b23e",
+     "proof_check": "NOT_TESTED:no independent proof checker",
+     "recheck_same_solver": "unsat",
+     "z3_proof_sha256": "3c15324c69a76d6d60242e2ee660c86018b4154c1978beef2630c779d3c33873",
+     "z3_proof_bound_to": "42e82f2264afc1eb322a0ea3874f02bdd086e3e5e7e688fa02e4a6c89a676b8a",
+     "recheck_cross_solver": "NOT_TESTED:cvc5 missing"
+    }
+   ]
+  },
+  {
+   "target": "runtime.numeric_bounds.z3_check_softmax_factor(130, rho[aarch64-linux-gnu])",
+   "error": null,
+   "queries": 1,
+   "seconds": 0.06,
+   "results": [
+    {
+     "status": "UNSAT_RECHECKED_SAME_SOLVER",
+     "canonical_query_sha256": "f310944111e95a4d585133ae2378b0c25367e0923cb94f66be8b66f6d1d8a637",
+     "smt2_sha256": "afa2a98c11ecc0bab25e288a697cc3f3d4e1f8daf8619343278f517001e815cd",
+     "proof_check": "NOT_TESTED:no independent proof checker",
+     "recheck_same_solver": "unsat",
+     "z3_proof_sha256": "33f230e665c9a9cdbf809c7bdea9ddcdb7c648645767584320026f7de90af61b",
+     "z3_proof_bound_to": "f310944111e95a4d585133ae2378b0c25367e0923cb94f66be8b66f6d1d8a637",
+     "recheck_cross_solver": "NOT_TESTED:cvc5 missing"
+    }
+   ]
+  },
+  {
+   "target": "runtime.numeric_bounds.z3_check_softmax_factor(130, rho[riscv64-linux-gnu])",
+   "error": null,
+   "queries": 1,
+   "seconds": 0.06,
+   "results": [
+    {
+     "status": "UNSAT_RECHECKED_SAME_SOLVER",
+     "canonical_query_sha256": "f310944111e95a4d585133ae2378b0c25367e0923cb94f66be8b66f6d1d8a637",
+     "smt2_sha256": "afa2a98c11ecc0bab25e288a697cc3f3d4e1f8daf8619343278f517001e815cd",
+     "proof_check": "NOT_TESTED:no independent proof checker",
+     "recheck_same_solver": "unsat",
+     "z3_proof_sha256": "33f230e665c9a9cdbf809c7bdea9ddcdb7c648645767584320026f7de90af61b",
+     "z3_proof_bound_to": "f310944111e95a4d585133ae2378b0c25367e0923cb94f66be8b66f6d1d8a637",
+     "recheck_cross_solver": "NOT_TESTED:cvc5 missing"
+    }
+   ]
+  },
+  {
+   "target": "runtime.numeric_bounds.z3_check_rmsnorm_factor(130)",
+   "error": null,
+   "queries": 1,
+   "seconds": 0.34,
+   "results": [
+    {
+     "status": "UNSAT_RECHECKED_SAME_SOLVER",
+     "canonical_query_sha256": "f30715456443525d5bc3881875b83bd3b798fae351fb10080df73ba4231e3a0a",
+     "smt2_sha256": "0b548b026792bea6117ccb15e8c39d38b593ce2059e4062dbfb58e2eca8dd2c6",
+     "proof_check": "NOT_TESTED:no independent proof checker",
+     "recheck_same_solver": "unsat",
+     "z3_proof_sha256": "89526cc5c7d65984c3040a6e2dad9a6da44b23268a1532376d3a24335683b32f",
+     "z3_proof_bound_to": "f30715456443525d5bc3881875b83bd3b798fae351fb10080df73ba4231e3a0a",
+     "recheck_cross_solver": "NOT_TESTED:cvc5 missing"
+    }
+   ]
+  }
+ ]
+}

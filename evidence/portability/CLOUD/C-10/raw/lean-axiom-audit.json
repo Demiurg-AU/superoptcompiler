@@ -1,0 +1,1670 @@
+{
+ "status": "CLEAN",
+ "theorems": 282,
+ "unproven": {},
+ "per_theorem": {
+  "SuperOpt.fuseOps.eq_4": {
+   "module": "SuperOpt.TensorLower",
+   "axioms": [
+    "propext"
+   ],
+   "unproven": []
+  },
+  "SuperOpt.instDecidableEqHighExpr.decEq._proof_7": {
+   "module": "SuperOpt.TensorLower",
+   "axioms": [],
+   "unproven": []
+  },
+  "SuperOpt.Dispatch.boundRank._sparseCasesOn_1.else_eq": {
+   "module": "SuperOpt.DispatchContract",
+   "axioms": [
+    "propext"
+   ],
+   "unproven": []
+  },
+  "SuperOpt.instDecidableEqRewriteErrorEdge.decEq._proof_2": {
+   "module": "SuperOpt.LipschitzErrorComposition",
+   "axioms": [],
+   "unproven": []
+  },
+  "SuperOpt.HighExpr.fused_matmul_silu.inj": {
+   "module": "SuperOpt.TensorLower",
+   "axioms": [],
+   "unproven": []
+  },
+  "SuperOpt.evalHigh.eq_2": {
+   "module": "SuperOpt.TensorLower",
+   "axioms": [],
+   "unproven": []
+  },
+  "SuperOpt.HighExpr.fused_rmsnorm_matmul.inj": {
+   "module": "SuperOpt.TensorLower",
+   "axioms": [],
+   "unproven": []
+  },
+  "SuperOpt.Dispatch.Mode.backend.sizeOf_spec": {
+   "module": "SuperOpt.DispatchContract",
+   "axioms": [],
+   "unproven": []
+  },
+  "SuperOpt.evalHigh.eq_3": {
+   "module": "SuperOpt.TensorLower",
+   "axioms": [],
+   "unproven": []
+  },
+  "SuperOpt.instDecidableEqHighExpr.decEq._proof_29": {
+   "module": "SuperOpt.TensorLower",
+   "axioms": [],
+   "unproven": []
+  },
+  "SuperOpt.instDecidableEqHighExpr.decEq._proof_5": {
+   "module": "SuperOpt.TensorLower",
+   "axioms": [],
+   "unproven": []
+  },
+  "SuperOpt.instDecidableEqHighExpr.decEq._proof_20": {
+   "module": "SuperOpt.TensorLower",
+   "axioms": [],
+   "unproven": []
+  },
+  "SuperOpt.instDecidableEqLowInst.decEq._proof_29": {
+   "module": "SuperOpt.TensorLower",
+   "axioms": [],
+   "unproven": []
+  },
+  "SuperOpt.lowerExpr.eq_7": {
+   "module": "SuperOpt.TensorLower",
+   "axioms": [],
+   "unproven": []
+  },
+  "SuperOpt.RewriteErrorEdge.mk.injEq": {
+   "module": "SuperOpt.LipschitzErrorComposition",
+   "axioms": [
+    "propext"
+   ],
+   "unproven": []
+  },
+  "SuperOpt.instDecidableEqHighExpr.decEq._proof_10": {
+   "module": "SuperOpt.TensorLower",
+   "axioms": [],
+   "unproven": []
+  },
+  "SuperOpt.instDecidableEqLowInst.decEq._proof_23": {
+   "module": "SuperOpt.TensorLower",
+   "axioms": [],
+   "unproven": []
+  },
+  "_private.SuperOpt.DispatchContract.0.SuperOpt.Dispatch.mem_of_sub._simp_1_1": {
+   "module": "SuperOpt.DispatchContract",
+   "axioms": [
+    "propext",
+    "Quot.sound"
+   ],
+   "unproven": []
+  },
+  "SuperOpt.evalHigh.eq_7": {
+   "module": "SuperOpt.TensorLower",
+   "axioms": [],
+   "unproven": []
+  },
+  "SuperOpt.instDecidableEqHighExpr.decEq._proof_46": {
+   "module": "SuperOpt.TensorLower",
+   "axioms": [],
+   "unproven": []
+  },
+  "SuperOpt.instDecidableEqHighExpr.decEq._proof_41": {
+   "module": "SuperOpt.TensorLower",
+   "axioms": [],
+   "unproven": []
+  },
+  "SuperOpt.instDecidableEqHighExpr.decEq._proof_43": {
+   "module": "SuperOpt.TensorLower",
+   "axioms": [],
+   "unproven": []
+  },
+  "SuperOpt.Dispatch.Mode.proven.sizeOf_spec": {
+   "module": "SuperOpt.DispatchContract",
+   "axioms": [],
+   "unproven": []
+  },
+  "SuperOpt.Dispatch.Contract.mk.sizeOf_spec": {
+   "module": "SuperOpt.DispatchContract",
+   "axioms": [],
+   "unproven": []
+  },
+  "_private.SuperOpt.TensorLower.0.SuperOpt.execLow.match_1.eq_4": {
+   "module": "SuperOpt.TensorLower",
+   "axioms": [
+    "propext"
+   ],
+   "unproven": []
+  },
+  "SuperOpt.Dispatch.select.eq_2": {
+   "module": "SuperOpt.DispatchContract",
+   "axioms": [],
+   "unproven": []
+  },
+  "SuperOpt.Dispatch.forced_sound": {
+   "module": "SuperOpt.DispatchContract",
+   "axioms": [
+    "propext"
+   ],
+   "unproven": []
+  },
+  "SuperOpt.instDecidableEqHighExpr.decEq._proof_44": {
+   "module": "SuperOpt.TensorLower",
+   "axioms": [],
+   "unproven": []
+  },
+  "SuperOpt.HighExpr.add.inj": {
+   "module": "SuperOpt.TensorLower",
+   "axioms": [],
+   "unproven": []
+  },
+  "SuperOpt.F2Memory.dotF2_zero_left": {
+   "module": "SuperOpt.F2Memory",
+   "axioms": [
+    "propext"
+   ],
+   "unproven": []
+  },
+  "SuperOpt.instDecidableEqHighExpr.decEq._proof_11": {
+   "module": "SuperOpt.TensorLower",
+   "axioms": [],
+   "unproven": []
+  },
+  "SuperOpt.evalHigh.eq_1": {
+   "module": "SuperOpt.TensorLower",
+   "axioms": [],
+   "unproven": []
+  },
+  "SuperOpt.Dispatch.Mode.unverified.sizeOf_spec": {
+   "module": "SuperOpt.DispatchContract",
+   "axioms": [],
+   "unproven": []
+  },
+  "SuperOpt.instDecidableEqHighExpr.decEq._proof_55": {
+   "module": "SuperOpt.TensorLower",
+   "axioms": [],
+   "unproven": []
+  },
+  "_private.SuperOpt.TensorLower.0.SuperOpt.execLow.match_1.eq_5": {
+   "module": "SuperOpt.TensorLower",
+   "axioms": [
+    "propext"
+   ],
+   "unproven": []
+  },
+  "SuperOpt.Dispatch.instDecidableEqMode._proof_1": {
+   "module": "SuperOpt.DispatchContract",
+   "axioms": [],
+   "unproven": []
+  },
+  "SuperOpt.F2Memory.F2LinearLayout.mk.inj": {
+   "module": "SuperOpt.F2Memory",
+   "axioms": [],
+   "unproven": []
+  },
+  "SuperOpt.F2Memory.mulVec_vecAdd": {
+   "module": "SuperOpt.F2Memory",
+   "axioms": [
+    "propext",
+    "Quot.sound"
+   ],
+   "unproven": []
+  },
+  "SuperOpt.TensorOps.mk.inj": {
+   "module": "SuperOpt.TensorLower",
+   "axioms": [],
+   "unproven": []
+  },
+  "SuperOpt.Dispatch.Mode.estimated.sizeOf_spec": {
+   "module": "SuperOpt.DispatchContract",
+   "axioms": [],
+   "unproven": []
+  },
+  "SuperOpt.instDecidableEqHighExpr.decEq._proof_27": {
+   "module": "SuperOpt.TensorLower",
+   "axioms": [],
+   "unproven": []
+  },
+  "SuperOpt.instDecidableEqHighExpr.decEq._proof_49": {
+   "module": "SuperOpt.TensorLower",
+   "axioms": [],
+   "unproven": []
+  },
+  "SuperOpt.instDecidableEqHighExpr.decEq._proof_24": {
+   "module": "SuperOpt.TensorLower",
+   "axioms": [],
+   "unproven": []
+  },
+  "SuperOpt.HighExpr.fused_rmsnorm_matmul.injEq": {
+   "module": "SuperOpt.TensorLower",
+   "axioms": [
+    "propext"
+   ],
+   "unproven": []
+  },
+  "SuperOpt.instDecidableEqLowInst.decEq._proof_20": {
+   "module": "SuperOpt.TensorLower",
+   "axioms": [],
+   "unproven": []
+  },
+  "SuperOpt.Dispatch.Kernel.mk.sizeOf_spec": {
+   "module": "SuperOpt.DispatchContract",
+   "axioms": [],
+   "unproven": []
+  },
+  "SuperOpt.evalHigh.eq_6": {
+   "module": "SuperOpt.TensorLower",
+   "axioms": [],
+   "unproven": []
+  },
+  "SuperOpt.F2Memory.consF2._proof_2": {
+   "module": "SuperOpt.F2Memory",
+   "axioms": [
+    "propext",
+    "Quot.sound"
+   ],
+   "unproven": []
+  },
+  "SuperOpt.instDecidableEqHighExpr.decEq._proof_16": {
+   "module": "SuperOpt.TensorLower",
+   "axioms": [],
+   "unproven": []
+  },
+  "SuperOpt.composeTwoEdges.eq_1": {
+   "module": "SuperOpt.LipschitzErrorComposition",
+   "axioms": [],
+   "unproven": []
+  },
+  "SuperOpt.Dispatch.elig_mono._simp_1_2": {
+   "module": "SuperOpt.DispatchContract",
+   "axioms": [
+    "propext",
+    "Quot.sound"
+   ],
+   "unproven": []
+  },
+  "SuperOpt.fuseOps.eq_5": {
+   "module": "SuperOpt.TensorLower",
+   "axioms": [
+    "propext"
+   ],
+   "unproven": []
+  },
+  "SuperOpt.instDecidableEqLowInst.decEq._proof_13": {
+   "module": "SuperOpt.TensorLower",
+   "axioms": [],
+   "unproven": []
+  },
+  "SuperOpt.instDecidableEqHighExpr.decEq._proof_19": {
+   "module": "SuperOpt.TensorLower",
+   "axioms": [],
+   "unproven": []
+  },
+  "SuperOpt.fuseOps_sound": {
+   "module": "SuperOpt.TensorLower",
+   "axioms": [
+    "propext"
+   ],
+   "unproven": []
+  },
+  "SuperOpt.HighExpr.matmul.inj": {
+   "module": "SuperOpt.TensorLower",
+   "axioms": [],
+   "unproven": []
+  },
+  "SuperOpt.instDecidableEqLowInst.decEq._proof_18": {
+   "module": "SuperOpt.TensorLower",
+   "axioms": [],
+   "unproven": []
+  },
+  "SuperOpt.evalHigh.eq_5": {
+   "module": "SuperOpt.TensorLower",
+   "axioms": [],
+   "unproven": []
+  },
+  "SuperOpt.instDecidableEqHighExpr.decEq._proof_13": {
+   "module": "SuperOpt.TensorLower",
+   "axioms": [],
+   "unproven": []
+  },
+  "SuperOpt.instDecidableEqRewriteErrorEdge.decEq._proof_3": {
+   "module": "SuperOpt.LipschitzErrorComposition",
+   "axioms": [],
+   "unproven": []
+  },
+  "SuperOpt.instDecidableEqHighExpr.decEq._proof_60": {
+   "module": "SuperOpt.TensorLower",
+   "axioms": [],
+   "unproven": []
+  },
+  "SuperOpt.instDecidableEqHighExpr.decEq._proof_1": {
+   "module": "SuperOpt.TensorLower",
+   "axioms": [],
+   "unproven": []
+  },
+  "SuperOpt.instDecidableEqHighExpr.decEq._proof_3": {
+   "module": "SuperOpt.TensorLower",
+   "axioms": [],
+   "unproven": []
+  },
+  "SuperOpt.instDecidableEqHighExpr.decEq._proof_17": {
+   "module": "SuperOpt.TensorLower",
+   "axioms": [],
+   "unproven": []
+  },
+  "SuperOpt.Dispatch.Contract.mk.injEq": {
+   "module": "SuperOpt.DispatchContract",
+   "axioms": [
+    "propext"
+   ],
+   "unproven": []
+  },
+  "SuperOpt.fuseOps._sparseCasesOn_1.else_eq": {
+   "module": "SuperOpt.TensorLower",
+   "axioms": [
+    "propext"
+   ],
+   "unproven": []
+  },
+  "SuperOpt.instDecidableEqHighExpr.decEq._proof_37": {
+   "module": "SuperOpt.TensorLower",
+   "axioms": [],
+   "unproven": []
+  },
+  "SuperOpt.instDecidableEqLowInst.decEq._proof_5": {
+   "module": "SuperOpt.TensorLower",
+   "axioms": [],
+   "unproven": []
+  },
+  "_private.SuperOpt.DispatchContract.0.SuperOpt.Dispatch.mem_of_sub._simp_1_2": {
+   "module": "SuperOpt.DispatchContract",
+   "axioms": [
+    "propext"
+   ],
+   "unproven": []
+  },
+  "SuperOpt.F2SubByteRMW.SubByteAccessOp.mk.sizeOf_spec": {
+   "module": "SuperOpt.F2SubByteRMW",
+   "axioms": [],
+   "unproven": []
+  },
+  "_private.SuperOpt.DispatchContract.0.SuperOpt.Dispatch.sub_trans": {
+   "module": "SuperOpt.DispatchContract",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "unproven": []
+  },
+  "SuperOpt.instDecidableEqHighExpr.decEq._proof_56": {
+   "module": "SuperOpt.TensorLower",
+   "axioms": [],
+   "unproven": []
+  },
+  "SuperOpt.LowInst.pushVar.injEq": {
+   "module": "SuperOpt.TensorLower",
+   "axioms": [
+    "propext"
+   ],
+   "unproven": []
+  },
+  "SuperOpt.instDecidableEqHighExpr.decEq._proof_22": {
+   "module": "SuperOpt.TensorLower",
+   "axioms": [],
+   "unproven": []
+  },
+  "SuperOpt.Dispatch.Mode.ofNat_ctorIdx": {
+   "module": "SuperOpt.DispatchContract",
+   "axioms": [],
+   "unproven": []
+  },
+  "SuperOpt.instDecidableEqHighExpr.decEq._proof_25": {
+   "module": "SuperOpt.TensorLower",
+   "axioms": [],
+   "unproven": []
+  },
+  "SuperOpt.fuseOps.eq_2": {
+   "module": "SuperOpt.TensorLower",
+   "axioms": [
+    "propext"
+   ],
+   "unproven": []
+  },
+  "SuperOpt.F2Memory.consF2._proof_1": {
+   "module": "SuperOpt.F2Memory",
+   "axioms": [
+    "propext",
+    "Quot.sound"
+   ],
+   "unproven": []
+  },
+  "SuperOpt.instDecidableEqHighExpr.decEq._proof_30": {
+   "module": "SuperOpt.TensorLower",
+   "axioms": [],
+   "unproven": []
+  },
+  "SuperOpt.execLow.eq_def": {
+   "module": "SuperOpt.TensorLower",
+   "axioms": [
+    "propext"
+   ],
+   "unproven": []
+  },
+  "_private.SuperOpt.TensorLower.0.SuperOpt.fuseOps.match_4.eq_1": {
+   "module": "SuperOpt.TensorLower",
+   "axioms": [
+    "propext"
+   ],
+   "unproven": []
+  },
+  "SuperOpt.instDecidableEqLowInst.decEq._proof_39": {
+   "module": "SuperOpt.TensorLower",
+   "axioms": [],
+   "unproven": []
+  },
+  "SuperOpt.HighExpr.brecOn.eq": {
+   "module": "SuperOpt.TensorLower",
+   "axioms": [],
+   "unproven": []
+  },
+  "SuperOpt.Dispatch.Contract.mk.inj": {
+   "module": "SuperOpt.DispatchContract",
+   "axioms": [],
+   "unproven": []
+  },
+  "SuperOpt.Dispatch.instDecidableEqMode._proof_2": {
+   "module": "SuperOpt.DispatchContract",
+   "axioms": [],
+   "unproven": []
+  },
+  "SuperOpt.instDecidableEqHighExpr.decEq._proof_61": {
+   "module": "SuperOpt.TensorLower",
+   "axioms": [],
+   "unproven": []
+  },
+  "_private.SuperOpt.TensorLower.0.SuperOpt.fuseOps.match_1.eq_2": {
+   "module": "SuperOpt.TensorLower",
+   "axioms": [
+    "propext"
+   ],
+   "unproven": []
+  },
+  "SuperOpt.Dispatch.select_first": {
+   "module": "SuperOpt.DispatchContract",
+   "axioms": [
+    "propext",
+    "Quot.sound"
+   ],
+   "unproven": []
+  },
+  "SuperOpt.RewriteErrorEdge.mk.sizeOf_spec": {
+   "module": "SuperOpt.LipschitzErrorComposition",
+   "axioms": [],
+   "unproven": []
+  },
+  "SuperOpt.instDecidableEqHighExpr.decEq._proof_9": {
+   "module": "SuperOpt.TensorLower",
+   "axioms": [],
+   "unproven": []
+  },
+  "_private.SuperOpt.DispatchContract.0.SuperOpt.Dispatch.mem_of_sub": {
+   "module": "SuperOpt.DispatchContract",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "unproven": []
+  },
+  "SuperOpt.instDecidableEqLowInst.decEq._proof_41": {
+   "module": "SuperOpt.TensorLower",
+   "axioms": [],
+   "unproven": []
+  },
+  "SuperOpt.instDecidableEqLowInst.decEq._proof_9": {
+   "module": "SuperOpt.TensorLower",
+   "axioms": [],
+   "unproven": []
+  },
+  "SuperOpt.Dispatch.instDecidableEqContract.decEq._proof_5": {
+   "module": "SuperOpt.DispatchContract",
+   "axioms": [],
+   "unproven": []
+  },
+  "SuperOpt.LowInst.pushVar.sizeOf_spec": {
+   "module": "SuperOpt.TensorLower",
+   "axioms": [],
+   "unproven": []
+  },
+  "SuperOpt.instDecidableEqLowInst.decEq._proof_37": {
+   "module": "SuperOpt.TensorLower",
+   "axioms": [],
+   "unproven": []
+  },
+  "SuperOpt.instDecidableEqHighExpr.decEq._proof_28": {
+   "module": "SuperOpt.TensorLower",
+   "axioms": [],
+   "unproven": []
+  },
+  "_private.SuperOpt.DispatchContract.0.SuperOpt.Dispatch.boundRank.match_1.eq_3": {
+   "module": "SuperOpt.DispatchContract",
+   "axioms": [
+    "propext"
+   ],
+   "unproven": []
+  },
+  "SuperOpt.instDecidableEqHighExpr.decEq._proof_34": {
+   "module": "SuperOpt.TensorLower",
+   "axioms": [],
+   "unproven": []
+  },
+  "SuperOpt.F2Memory.vecEqb_iff_eq": {
+   "module": "SuperOpt.F2Memory",
+   "axioms": [
+    "propext",
+    "Quot.sound"
+   ],
+   "unproven": []
+  },
+  "SuperOpt.execLow.eq_6": {
+   "module": "SuperOpt.TensorLower",
+   "axioms": [
+    "propext"
+   ],
+   "unproven": []
+  },
+  "SuperOpt.HighExpr.add.injEq": {
+   "module": "SuperOpt.TensorLower",
+   "axioms": [
+    "propext"
+   ],
+   "unproven": []
+  },
+  "SuperOpt.F2Memory.dotF2_scale_left": {
+   "module": "SuperOpt.F2Memory",
+   "axioms": [
+    "propext"
+   ],
+   "unproven": []
+  },
+  "SuperOpt.execLow.eq_9": {
+   "module": "SuperOpt.TensorLower",
+   "axioms": [
+    "propext"
+   ],
+   "unproven": []
+  },
+  "SuperOpt.instDecidableEqLowInst.decEq._proof_16": {
+   "module": "SuperOpt.TensorLower",
+   "axioms": [],
+   "unproven": []
+  },
+  "SuperOpt.instDecidableEqLowInst.decEq._proof_11": {
+   "module": "SuperOpt.TensorLower",
+   "axioms": [],
+   "unproven": []
+  },
+  "SuperOpt.nat_abs_sub_triangle._proof_1_1": {
+   "module": "SuperOpt.LipschitzErrorComposition",
+   "axioms": [
+    "propext",
+    "Quot.sound"
+   ],
+   "unproven": []
+  },
+  "SuperOpt.Dispatch.Mode.unresolved.sizeOf_spec": {
+   "module": "SuperOpt.DispatchContract",
+   "axioms": [],
+   "unproven": []
+  },
+  "SuperOpt.instDecidableEqLowInst.decEq._proof_32": {
+   "module": "SuperOpt.TensorLower",
+   "axioms": [],
+   "unproven": []
+  },
+  "_private.SuperOpt.DispatchContract.0.SuperOpt.Dispatch.boundRank.match_1.eq_1": {
+   "module": "SuperOpt.DispatchContract",
+   "axioms": [
+    "propext"
+   ],
+   "unproven": []
+  },
+  "SuperOpt.HighExpr.rmsnorm.injEq": {
+   "module": "SuperOpt.TensorLower",
+   "axioms": [
+    "propext"
+   ],
+   "unproven": []
+  },
+  "SuperOpt.instDecidableEqHighExpr.decEq._proof_14": {
+   "module": "SuperOpt.TensorLower",
+   "axioms": [],
+   "unproven": []
+  },
+  "SuperOpt.lipschitz_error_composition_sound": {
+   "module": "SuperOpt.LipschitzErrorComposition",
+   "axioms": [
+    "propext",
+    "Quot.sound"
+   ],
+   "unproven": []
+  },
+  "SuperOpt.instDecidableEqHighExpr.decEq._proof_51": {
+   "module": "SuperOpt.TensorLower",
+   "axioms": [],
+   "unproven": []
+  },
+  "SuperOpt.F2Memory.checkAlgebraicCriterion_sound": {
+   "module": "SuperOpt.F2Memory",
+   "axioms": [
+    "propext",
+    "Quot.sound"
+   ],
+   "unproven": []
+  },
+  "SuperOpt.instDecidableEqHighExpr.decEq._proof_40": {
+   "module": "SuperOpt.TensorLower",
+   "axioms": [],
+   "unproven": []
+  },
+  "SuperOpt.instDecidableEqHighExpr.decEq._proof_31": {
+   "module": "SuperOpt.TensorLower",
+   "axioms": [],
+   "unproven": []
+  },
+  "SuperOpt.instDecidableEqLowInst.decEq._proof_14": {
+   "module": "SuperOpt.TensorLower",
+   "axioms": [],
+   "unproven": []
+  },
+  "SuperOpt.RewriteErrorEdge.mk.inj": {
+   "module": "SuperOpt.LipschitzErrorComposition",
+   "axioms": [],
+   "unproven": []
+  },
+  "SuperOpt.instDecidableEqLowInst.decEq._proof_42": {
+   "module": "SuperOpt.TensorLower",
+   "axioms": [],
+   "unproven": []
+  },
+  "SuperOpt.LowInst.lRmsnorm.sizeOf_spec": {
+   "module": "SuperOpt.TensorLower",
+   "axioms": [],
+   "unproven": []
+  },
+  "SuperOpt.F2Memory.wordAddr_decomp": {
+   "module": "SuperOpt.F2Memory",
+   "axioms": [
+    "propext",
+    "Quot.sound"
+   ],
+   "unproven": []
+  },
+  "SuperOpt.F2Memory.dotF2_add_right": {
+   "module": "SuperOpt.F2Memory",
+   "axioms": [
+    "propext"
+   ],
+   "unproven": []
+  },
+  "SuperOpt.fuseOps.eq_6": {
+   "module": "SuperOpt.TensorLower",
+   "axioms": [
+    "propext"
+   ],
+   "unproven": []
+  },
+  "SuperOpt.Dispatch.sat_refl": {
+   "module": "SuperOpt.DispatchContract",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "unproven": []
+  },
+  "SuperOpt.lowerExpr.eq_3": {
+   "module": "SuperOpt.TensorLower",
+   "axioms": [],
+   "unproven": []
+  },
+  "SuperOpt.execLow.eq_8": {
+   "module": "SuperOpt.TensorLower",
+   "axioms": [
+    "propext"
+   ],
+   "unproven": []
+  },
+  "SuperOpt.F2SubByteRMW.algebraic_criterion_implies_no_subbyte_rmw_hazard": {
+   "module": "SuperOpt.F2SubByteRMW",
+   "axioms": [
+    "propext",
+    "Quot.sound"
+   ],
+   "unproven": []
+  },
+  "SuperOpt.instDecidableEqLowInst.decEq._proof_22": {
+   "module": "SuperOpt.TensorLower",
+   "axioms": [],
+   "unproven": []
+  },
+  "SuperOpt.instDecidableEqLowInst.decEq._proof_44": {
+   "module": "SuperOpt.TensorLower",
+   "axioms": [],
+   "unproven": []
+  },
+  "SuperOpt.Dispatch.instDecidableEqContract.decEq._proof_3": {
+   "module": "SuperOpt.DispatchContract",
+   "axioms": [],
+   "unproven": []
+  },
+  "SuperOpt.HighExpr.silu.injEq": {
+   "module": "SuperOpt.TensorLower",
+   "axioms": [
+    "propext"
+   ],
+   "unproven": []
+  },
+  "SuperOpt.Dispatch.select_eligible": {
+   "module": "SuperOpt.DispatchContract",
+   "axioms": [
+    "propext"
+   ],
+   "unproven": []
+  },
+  "SuperOpt.F2Memory.consF2_zero": {
+   "module": "SuperOpt.F2Memory",
+   "axioms": [
+    "propext",
+    "Quot.sound"
+   ],
+   "unproven": []
+  },
+  "SuperOpt.F2SubByteRMW.SubByteAccessOp.mk.injEq": {
+   "module": "SuperOpt.F2SubByteRMW",
+   "axioms": [
+    "propext"
+   ],
+   "unproven": []
+  },
+  "SuperOpt.instDecidableEqLowInst.decEq._proof_27": {
+   "module": "SuperOpt.TensorLower",
+   "axioms": [],
+   "unproven": []
+  },
+  "SuperOpt.instDecidableEqHighExpr.decEq._proof_38": {
+   "module": "SuperOpt.TensorLower",
+   "axioms": [],
+   "unproven": []
+  },
+  "SuperOpt.Dispatch.boundRank.eq_2": {
+   "module": "SuperOpt.DispatchContract",
+   "axioms": [
+    "propext"
+   ],
+   "unproven": []
+  },
+  "SuperOpt.instDecidableEqHighExpr.decEq._proof_35": {
+   "module": "SuperOpt.TensorLower",
+   "axioms": [],
+   "unproven": []
+  },
+  "SuperOpt.HighExpr.fused_matmul_silu.sizeOf_spec": {
+   "module": "SuperOpt.TensorLower",
+   "axioms": [],
+   "unproven": []
+  },
+  "_private.SuperOpt.TensorLower.0.SuperOpt.execLow.match_1.eq_9": {
+   "module": "SuperOpt.TensorLower",
+   "axioms": [
+    "propext"
+   ],
+   "unproven": []
+  },
+  "SuperOpt.HighExpr.silu.inj": {
+   "module": "SuperOpt.TensorLower",
+   "axioms": [],
+   "unproven": []
+  },
+  "SuperOpt.fuseOps._sparseCasesOn_4.else_eq": {
+   "module": "SuperOpt.TensorLower",
+   "axioms": [
+    "propext"
+   ],
+   "unproven": []
+  },
+  "SuperOpt.instDecidableEqLowInst.decEq._proof_40": {
+   "module": "SuperOpt.TensorLower",
+   "axioms": [],
+   "unproven": []
+  },
+  "SuperOpt.fuseOps.eq_3": {
+   "module": "SuperOpt.TensorLower",
+   "axioms": [
+    "propext"
+   ],
+   "unproven": []
+  },
+  "SuperOpt.HighExpr.var.inj": {
+   "module": "SuperOpt.TensorLower",
+   "axioms": [],
+   "unproven": []
+  },
+  "SuperOpt.Dispatch.Kernel.mk.injEq": {
+   "module": "SuperOpt.DispatchContract",
+   "axioms": [
+    "propext"
+   ],
+   "unproven": []
+  },
+  "SuperOpt.TensorOps.mk.sizeOf_spec": {
+   "module": "SuperOpt.TensorLower",
+   "axioms": [],
+   "unproven": []
+  },
+  "SuperOpt.instDecidableEqLowInst.decEq._proof_1": {
+   "module": "SuperOpt.TensorLower",
+   "axioms": [],
+   "unproven": []
+  },
+  "SuperOpt.instDecidableEqLowInst.decEq._proof_4": {
+   "module": "SuperOpt.TensorLower",
+   "axioms": [],
+   "unproven": []
+  },
+  "SuperOpt.instDecidableEqLowInst.decEq._proof_2": {
+   "module": "SuperOpt.TensorLower",
+   "axioms": [],
+   "unproven": []
+  },
+  "_private.SuperOpt.DispatchContract.0.SuperOpt.Dispatch.sub_trans._simp_1_2": {
+   "module": "SuperOpt.DispatchContract",
+   "axioms": [
+    "propext"
+   ],
+   "unproven": []
+  },
+  "SuperOpt.lowerExpr.eq_5": {
+   "module": "SuperOpt.TensorLower",
+   "axioms": [],
+   "unproven": []
+  },
+  "_private.SuperOpt.TensorLower.0.SuperOpt.execLow.match_1.eq_8": {
+   "module": "SuperOpt.TensorLower",
+   "axioms": [
+    "propext"
+   ],
+   "unproven": []
+  },
+  "SuperOpt.LowInst.lMatmul.sizeOf_spec": {
+   "module": "SuperOpt.TensorLower",
+   "axioms": [],
+   "unproven": []
+  },
+  "SuperOpt.instDecidableEqHighExpr.decEq._proof_53": {
+   "module": "SuperOpt.TensorLower",
+   "axioms": [],
+   "unproven": []
+  },
+  "SuperOpt.instDecidableEqHighExpr.decEq._proof_23": {
+   "module": "SuperOpt.TensorLower",
+   "axioms": [],
+   "unproven": []
+  },
+  "SuperOpt.instDecidableEqRewriteErrorEdge.decEq._proof_1": {
+   "module": "SuperOpt.LipschitzErrorComposition",
+   "axioms": [],
+   "unproven": []
+  },
+  "SuperOpt.HighExpr.matmul.injEq": {
+   "module": "SuperOpt.TensorLower",
+   "axioms": [
+    "propext"
+   ],
+   "unproven": []
+  },
+  "SuperOpt.instDecidableEqHighExpr.decEq._proof_12": {
+   "module": "SuperOpt.TensorLower",
+   "axioms": [],
+   "unproven": []
+  },
+  "SuperOpt.lowerExpr.eq_6": {
+   "module": "SuperOpt.TensorLower",
+   "axioms": [],
+   "unproven": []
+  },
+  "SuperOpt.instDecidableEqLowInst.decEq._proof_34": {
+   "module": "SuperOpt.TensorLower",
+   "axioms": [],
+   "unproven": []
+  },
+  "SuperOpt.F2Memory.F2LinearLayout.mk.sizeOf_spec": {
+   "module": "SuperOpt.F2Memory",
+   "axioms": [],
+   "unproven": []
+  },
+  "SuperOpt.Dispatch.Kernel.mk.inj": {
+   "module": "SuperOpt.DispatchContract",
+   "axioms": [],
+   "unproven": []
+  },
+  "_private.SuperOpt.DispatchContract.0.SuperOpt.Dispatch.sub_trans._simp_1_1": {
+   "module": "SuperOpt.DispatchContract",
+   "axioms": [
+    "propext",
+    "Quot.sound"
+   ],
+   "unproven": []
+  },
+  "SuperOpt.Dispatch.boundRank.eq_3": {
+   "module": "SuperOpt.DispatchContract",
+   "axioms": [
+    "propext"
+   ],
+   "unproven": []
+  },
+  "SuperOpt.instDecidableEqLowInst.decEq._proof_24": {
+   "module": "SuperOpt.TensorLower",
+   "axioms": [],
+   "unproven": []
+  },
+  "SuperOpt.F2Memory.dotF2_zero_right": {
+   "module": "SuperOpt.F2Memory",
+   "axioms": [
+    "propext"
+   ],
+   "unproven": []
+  },
+  "SuperOpt.instDecidableEqLowInst.decEq._proof_7": {
+   "module": "SuperOpt.TensorLower",
+   "axioms": [],
+   "unproven": []
+  },
+  "SuperOpt.HighExpr.rmsnorm.inj": {
+   "module": "SuperOpt.TensorLower",
+   "axioms": [],
+   "unproven": []
+  },
+  "SuperOpt.instDecidableEqHighExpr.decEq._proof_33": {
+   "module": "SuperOpt.TensorLower",
+   "axioms": [],
+   "unproven": []
+  },
+  "SuperOpt.instDecidableEqHighExpr.decEq._proof_36": {
+   "module": "SuperOpt.TensorLower",
+   "axioms": [],
+   "unproven": []
+  },
+  "SuperOpt.instDecidableEqHighExpr.decEq._proof_48": {
+   "module": "SuperOpt.TensorLower",
+   "axioms": [],
+   "unproven": []
+  },
+  "SuperOpt.instDecidableEqLowInst.decEq._proof_6": {
+   "module": "SuperOpt.TensorLower",
+   "axioms": [],
+   "unproven": []
+  },
+  "SuperOpt.instDecidableEqLowInst.decEq._proof_38": {
+   "module": "SuperOpt.TensorLower",
+   "axioms": [],
+   "unproven": []
+  },
+  "SuperOpt.HighExpr.matmul.sizeOf_spec": {
+   "module": "SuperOpt.TensorLower",
+   "axioms": [],
+   "unproven": []
+  },
+  "SuperOpt.instDecidableEqLowInst.decEq._proof_25": {
+   "module": "SuperOpt.TensorLower",
+   "axioms": [],
+   "unproven": []
+  },
+  "SuperOpt.lowerExpr.eq_1": {
+   "module": "SuperOpt.TensorLower",
+   "axioms": [],
+   "unproven": []
+  },
+  "SuperOpt.lipschitz_amplification_strictly_exceeds_additive._proof_1_2": {
+   "module": "SuperOpt.LipschitzErrorComposition",
+   "axioms": [
+    "propext",
+    "Quot.sound"
+   ],
+   "unproven": []
+  },
+  "SuperOpt.HighExpr.var.injEq": {
+   "module": "SuperOpt.TensorLower",
+   "axioms": [
+    "propext"
+   ],
+   "unproven": []
+  },
+  "SuperOpt.Dispatch.isBounded.eq_1": {
+   "module": "SuperOpt.DispatchContract",
+   "axioms": [],
+   "unproven": []
+  },
+  "SuperOpt.nat_abs_sub_triangle": {
+   "module": "SuperOpt.LipschitzErrorComposition",
+   "axioms": [
+    "propext",
+    "Quot.sound"
+   ],
+   "unproven": []
+  },
+  "SuperOpt.Dispatch.sat_refl._simp_1_6": {
+   "module": "SuperOpt.DispatchContract",
+   "axioms": [
+    "propext",
+    "Quot.sound"
+   ],
+   "unproven": []
+  },
+  "SuperOpt.Dispatch.elig.eq_1": {
+   "module": "SuperOpt.DispatchContract",
+   "axioms": [
+    "propext"
+   ],
+   "unproven": []
+  },
+  "_private.SuperOpt.TensorLower.0.SuperOpt.execLow.match_1.eq_1": {
+   "module": "SuperOpt.TensorLower",
+   "axioms": [
+    "propext"
+   ],
+   "unproven": []
+  },
+  "SuperOpt.Dispatch.boundRank.eq_1": {
+   "module": "SuperOpt.DispatchContract",
+   "axioms": [
+    "propext"
+   ],
+   "unproven": []
+  },
+  "SuperOpt.instDecidableEqHighExpr.decEq._proof_45": {
+   "module": "SuperOpt.TensorLower",
+   "axioms": [],
+   "unproven": []
+  },
+  "SuperOpt.HighExpr.rmsnorm.sizeOf_spec": {
+   "module": "SuperOpt.TensorLower",
+   "axioms": [],
+   "unproven": []
+  },
+  "SuperOpt.Dispatch.instDecidableEqContract.decEq._proof_2": {
+   "module": "SuperOpt.DispatchContract",
+   "axioms": [],
+   "unproven": []
+  },
+  "SuperOpt.Dispatch.select.eq_1": {
+   "module": "SuperOpt.DispatchContract",
+   "axioms": [],
+   "unproven": []
+  },
+  "SuperOpt.instDecidableEqLowInst.decEq._proof_3": {
+   "module": "SuperOpt.TensorLower",
+   "axioms": [],
+   "unproven": []
+  },
+  "SuperOpt.F2Memory.f2_algebraic_criterion_iff_rmw_free": {
+   "module": "SuperOpt.F2Memory",
+   "axioms": [
+    "propext",
+    "Quot.sound"
+   ],
+   "unproven": []
+  },
+  "SuperOpt.HighExpr.silu.sizeOf_spec": {
+   "module": "SuperOpt.TensorLower",
+   "axioms": [],
+   "unproven": []
+  },
+  "SuperOpt.instDecidableEqHighExpr.decEq._proof_42": {
+   "module": "SuperOpt.TensorLower",
+   "axioms": [],
+   "unproven": []
+  },
+  "SuperOpt.instDecidableEqLowInst.decEq._proof_26": {
+   "module": "SuperOpt.TensorLower",
+   "axioms": [],
+   "unproven": []
+  },
+  "SuperOpt.execLow.eq_2": {
+   "module": "SuperOpt.TensorLower",
+   "axioms": [
+    "propext"
+   ],
+   "unproven": []
+  },
+  "SuperOpt.LowInst.lAdd.sizeOf_spec": {
+   "module": "SuperOpt.TensorLower",
+   "axioms": [],
+   "unproven": []
+  },
+  "_private.SuperOpt.TensorLower.0.SuperOpt.execLow_append.match_1.eq_2": {
+   "module": "SuperOpt.TensorLower",
+   "axioms": [],
+   "unproven": []
+  },
+  "SuperOpt.Dispatch.elig_mono._simp_1_3": {
+   "module": "SuperOpt.DispatchContract",
+   "axioms": [
+    "propext"
+   ],
+   "unproven": []
+  },
+  "SuperOpt.LowInst.lFusedMatmulSilu.sizeOf_spec": {
+   "module": "SuperOpt.TensorLower",
+   "axioms": [],
+   "unproven": []
+  },
+  "SuperOpt.instDecidableEqHighExpr.decEq._proof_57": {
+   "module": "SuperOpt.TensorLower",
+   "axioms": [],
+   "unproven": []
+  },
+  "SuperOpt.F2Memory.matMul_mulVec": {
+   "module": "SuperOpt.F2Memory",
+   "axioms": [
+    "propext",
+    "Quot.sound"
+   ],
+   "unproven": []
+  },
+  "SuperOpt.instDecidableEqLowInst.decEq._proof_10": {
+   "module": "SuperOpt.TensorLower",
+   "axioms": [],
+   "unproven": []
+  },
+  "SuperOpt.lowerExpr_correct": {
+   "module": "SuperOpt.TensorLower",
+   "axioms": [
+    "propext"
+   ],
+   "unproven": []
+  },
+  "SuperOpt.lowerExpr.eq_2": {
+   "module": "SuperOpt.TensorLower",
+   "axioms": [],
+   "unproven": []
+  },
+  "SuperOpt.instDecidableEqLowInst.decEq._proof_21": {
+   "module": "SuperOpt.TensorLower",
+   "axioms": [],
+   "unproven": []
+  },
+  "SuperOpt.Dispatch.sat_trans._proof_1_6": {
+   "module": "SuperOpt.DispatchContract",
+   "axioms": [
+    "propext",
+    "Quot.sound"
+   ],
+   "unproven": []
+  },
+  "SuperOpt.HighExpr.var.sizeOf_spec": {
+   "module": "SuperOpt.TensorLower",
+   "axioms": [],
+   "unproven": []
+  },
+  "SuperOpt.Dispatch.elig_mono": {
+   "module": "SuperOpt.DispatchContract",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "unproven": []
+  },
+  "SuperOpt.instDecidableEqLowInst.decEq._proof_8": {
+   "module": "SuperOpt.TensorLower",
+   "axioms": [],
+   "unproven": []
+  },
+  "SuperOpt.instDecidableEqLowInst.decEq._proof_33": {
+   "module": "SuperOpt.TensorLower",
+   "axioms": [],
+   "unproven": []
+  },
+  "SuperOpt.F2SubByteRMW.SubByteAccessOp.mk.inj": {
+   "module": "SuperOpt.F2SubByteRMW",
+   "axioms": [],
+   "unproven": []
+  },
+  "SuperOpt.F2Memory.dotF2._proof_1": {
+   "module": "SuperOpt.F2Memory",
+   "axioms": [
+    "propext"
+   ],
+   "unproven": []
+  },
+  "SuperOpt.Dispatch.Mode.cross.sizeOf_spec": {
+   "module": "SuperOpt.DispatchContract",
+   "axioms": [],
+   "unproven": []
+  },
+  "SuperOpt.instDecidableEqLowInst.decEq._proof_12": {
+   "module": "SuperOpt.TensorLower",
+   "axioms": [],
+   "unproven": []
+  },
+  "SuperOpt.instDecidableEqLowInst.decEq._proof_17": {
+   "module": "SuperOpt.TensorLower",
+   "axioms": [],
+   "unproven": []
+  },
+  "SuperOpt.lipschitz_error_composition_sound._proof_1_3": {
+   "module": "SuperOpt.LipschitzErrorComposition",
+   "axioms": [
+    "propext",
+    "Quot.sound"
+   ],
+   "unproven": []
+  },
+  "SuperOpt.lowerExpr.eq_4": {
+   "module": "SuperOpt.TensorLower",
+   "axioms": [],
+   "unproven": []
+  },
+  "SuperOpt.lower_correct": {
+   "module": "SuperOpt.TensorLower",
+   "axioms": [
+    "propext"
+   ],
+   "unproven": []
+  },
+  "SuperOpt.execLow.eq_1": {
+   "module": "SuperOpt.TensorLower",
+   "axioms": [
+    "propext"
+   ],
+   "unproven": []
+  },
+  "SuperOpt.instDecidableEqHighExpr.decEq._proof_6": {
+   "module": "SuperOpt.TensorLower",
+   "axioms": [],
+   "unproven": []
+  },
+  "SuperOpt.HighExpr.add.sizeOf_spec": {
+   "module": "SuperOpt.TensorLower",
+   "axioms": [],
+   "unproven": []
+  },
+  "SuperOpt.instDecidableEqHighExpr.decEq._proof_26": {
+   "module": "SuperOpt.TensorLower",
+   "axioms": [],
+   "unproven": []
+  },
+  "SuperOpt.instDecidableEqHighExpr.decEq._proof_8": {
+   "module": "SuperOpt.TensorLower",
+   "axioms": [],
+   "unproven": []
+  },
+  "_private.SuperOpt.TensorLower.0.SuperOpt.execLow.match_1.eq_6": {
+   "module": "SuperOpt.TensorLower",
+   "axioms": [
+    "propext"
+   ],
+   "unproven": []
+  },
+  "SuperOpt.F2Memory.dotF2_add_left": {
+   "module": "SuperOpt.F2Memory",
+   "axioms": [
+    "propext"
+   ],
+   "unproven": []
+  },
+  "SuperOpt.instDecidableEqHighExpr.decEq._proof_62": {
+   "module": "SuperOpt.TensorLower",
+   "axioms": [],
+   "unproven": []
+  },
+  "SuperOpt.F2Memory.F2LinearLayout.mk.injEq": {
+   "module": "SuperOpt.F2Memory",
+   "axioms": [
+    "propext"
+   ],
+   "unproven": []
+  },
+  "SuperOpt.execLow_append": {
+   "module": "SuperOpt.TensorLower",
+   "axioms": [
+    "propext"
+   ],
+   "unproven": []
+  },
+  "_private.SuperOpt.TensorLower.0.SuperOpt.execLow.match_1.eq_2": {
+   "module": "SuperOpt.TensorLower",
+   "axioms": [
+    "propext"
+   ],
+   "unproven": []
+  },
+  "SuperOpt.instDecidableEqLowInst.decEq._proof_28": {
+   "module": "SuperOpt.TensorLower",
+   "axioms": [],
+   "unproven": []
+  },
+  "SuperOpt.evalHigh.eq_4": {
+   "module": "SuperOpt.TensorLower",
+   "axioms": [],
+   "unproven": []
+  },
+  "SuperOpt.HighExpr.fused_rmsnorm_matmul.sizeOf_spec": {
+   "module": "SuperOpt.TensorLower",
+   "axioms": [],
+   "unproven": []
+  },
+  "SuperOpt.instDecidableEqHighExpr.decEq._proof_18": {
+   "module": "SuperOpt.TensorLower",
+   "axioms": [],
+   "unproven": []
+  },
+  "SuperOpt.LowInst.lFusedRmsnormMatmul.sizeOf_spec": {
+   "module": "SuperOpt.TensorLower",
+   "axioms": [],
+   "unproven": []
+  },
+  "SuperOpt.F2Memory.dotF2_matMul": {
+   "module": "SuperOpt.F2Memory",
+   "axioms": [
+    "propext"
+   ],
+   "unproven": []
+  },
+  "SuperOpt.instDecidableEqLowInst.decEq._proof_30": {
+   "module": "SuperOpt.TensorLower",
+   "axioms": [],
+   "unproven": []
+  },
+  "SuperOpt.TensorOps.mk.injEq": {
+   "module": "SuperOpt.TensorLower",
+   "axioms": [
+    "propext"
+   ],
+   "unproven": []
+  },
+  "SuperOpt.instDecidableEqHighExpr.decEq._proof_32": {
+   "module": "SuperOpt.TensorLower",
+   "axioms": [],
+   "unproven": []
+  },
+  "SuperOpt.instDecidableEqHighExpr.decEq._proof_58": {
+   "module": "SuperOpt.TensorLower",
+   "axioms": [],
+   "unproven": []
+  },
+  "SuperOpt.F2Memory.forallF2Vec_iff": {
+   "module": "SuperOpt.F2Memory",
+   "axioms": [
+    "propext",
+    "Quot.sound"
+   ],
+   "unproven": []
+  },
+  "SuperOpt.instDecidableEqLowInst.decEq._proof_19": {
+   "module": "SuperOpt.TensorLower",
+   "axioms": [],
+   "unproven": []
+  },
+  "SuperOpt.instDecidableEqHighExpr.decEq._proof_2": {
+   "module": "SuperOpt.TensorLower",
+   "axioms": [],
+   "unproven": []
+  },
+  "SuperOpt.fuseOps.eq_7": {
+   "module": "SuperOpt.TensorLower",
+   "axioms": [
+    "propext"
+   ],
+   "unproven": []
+  },
+  "_private.SuperOpt.TensorLower.0.SuperOpt.fuseOps.match_4.eq_2": {
+   "module": "SuperOpt.TensorLower",
+   "axioms": [
+    "propext"
+   ],
+   "unproven": []
+  },
+  "SuperOpt.execLow._sparseCasesOn_1.else_eq": {
+   "module": "SuperOpt.TensorLower",
+   "axioms": [
+    "propext"
+   ],
+   "unproven": []
+  },
+  "SuperOpt.Dispatch.instDecidableEqContract.decEq._proof_4": {
+   "module": "SuperOpt.DispatchContract",
+   "axioms": [],
+   "unproven": []
+  },
+  "SuperOpt.execLow.eq_3": {
+   "module": "SuperOpt.TensorLower",
+   "axioms": [
+    "propext"
+   ],
+   "unproven": []
+  },
+  "SuperOpt.Dispatch.select_none": {
+   "module": "SuperOpt.DispatchContract",
+   "axioms": [
+    "propext"
+   ],
+   "unproven": []
+  },
+  "SuperOpt.instDecidableEqHighExpr.decEq._proof_21": {
+   "module": "SuperOpt.TensorLower",
+   "axioms": [],
+   "unproven": []
+  },
+  "SuperOpt.instDecidableEqLowInst.decEq._proof_31": {
+   "module": "SuperOpt.TensorLower",
+   "axioms": [],
+   "unproven": []
+  },
+  "SuperOpt.execLow.eq_5": {
+   "module": "SuperOpt.TensorLower",
+   "axioms": [
+    "propext"
+   ],
+   "unproven": []
+  },
+  "SuperOpt.lipschitz_error_composition_sound._proof_1_1": {
+   "module": "SuperOpt.LipschitzErrorComposition",
+   "axioms": [
+    "propext",
+    "Quot.sound"
+   ],
+   "unproven": []
+  },
+  "SuperOpt.instDecidableEqHighExpr.decEq._proof_39": {
+   "module": "SuperOpt.TensorLower",
+   "axioms": [],
+   "unproven": []
+  },
+  "SuperOpt.Dispatch.instDecidableEqContract.decEq._proof_1": {
+   "module": "SuperOpt.DispatchContract",
+   "axioms": [],
+   "unproven": []
+  },
+  "SuperOpt.instDecidableEqHighExpr.decEq._proof_52": {
+   "module": "SuperOpt.TensorLower",
+   "axioms": [],
+   "unproven": []
+  },
+  "SuperOpt.Dispatch.sat.eq_1": {
+   "module": "SuperOpt.DispatchContract",
+   "axioms": [
+    "propext"
+   ],
+   "unproven": []
+  },
+  "_private.SuperOpt.TensorLower.0.SuperOpt.fuseOps.match_1.eq_1": {
+   "module": "SuperOpt.TensorLower",
+   "axioms": [
+    "propext"
+   ],
+   "unproven": []
+  },
+  "_private.SuperOpt.DispatchContract.0.SuperOpt.Dispatch.boundRank.match_1.eq_2": {
+   "module": "SuperOpt.DispatchContract",
+   "axioms": [
+    "propext"
+   ],
+   "unproven": []
+  },
+  "SuperOpt.F2Memory.consF2_succ": {
+   "module": "SuperOpt.F2Memory",
+   "axioms": [
+    "propext",
+    "Quot.sound"
+   ],
+   "unproven": []
+  },
+  "SuperOpt.instDecidableEqHighExpr.decEq._proof_54": {
+   "module": "SuperOpt.TensorLower",
+   "axioms": [],
+   "unproven": []
+  },
+  "SuperOpt.fuseOps.eq_1": {
+   "module": "SuperOpt.TensorLower",
+   "axioms": [
+    "propext"
+   ],
+   "unproven": []
+  },
+  "SuperOpt.LowInst.lSilu.sizeOf_spec": {
+   "module": "SuperOpt.TensorLower",
+   "axioms": [],
+   "unproven": []
+  },
+  "SuperOpt.Dispatch.sat_trans": {
+   "module": "SuperOpt.DispatchContract",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "unproven": []
+  },
+  "SuperOpt.lipschitz_amplification_strictly_exceeds_additive": {
+   "module": "SuperOpt.LipschitzErrorComposition",
+   "axioms": [
+    "propext",
+    "Quot.sound"
+   ],
+   "unproven": []
+  },
+  "SuperOpt.F2SubByteRMW.checkPairRMWSafe_sound": {
+   "module": "SuperOpt.F2SubByteRMW",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "unproven": []
+  },
+  "SuperOpt.instDecidableEqHighExpr.decEq._proof_15": {
+   "module": "SuperOpt.TensorLower",
+   "axioms": [],
+   "unproven": []
+  },
+  "_private.SuperOpt.TensorLower.0.SuperOpt.execLow.match_1.eq_3": {
+   "module": "SuperOpt.TensorLower",
+   "axioms": [
+    "propext"
+   ],
+   "unproven": []
+  },
+  "SuperOpt.HighExpr.fused_matmul_silu.injEq": {
+   "module": "SuperOpt.TensorLower",
+   "axioms": [
+    "propext"
+   ],
+   "unproven": []
+  },
+  "SuperOpt.instDecidableEqHighExpr.decEq._proof_59": {
+   "module": "SuperOpt.TensorLower",
+   "axioms": [],
+   "unproven": []
+  },
+  "SuperOpt.LowInst.pushVar.inj": {
+   "module": "SuperOpt.TensorLower",
+   "axioms": [],
+   "unproven": []
+  },
+  "SuperOpt.instDecidableEqLowInst.decEq._proof_15": {
+   "module": "SuperOpt.TensorLower",
+   "axioms": [],
+   "unproven": []
+  },
+  "SuperOpt.instDecidableEqLowInst.decEq._proof_36": {
+   "module": "SuperOpt.TensorLower",
+   "axioms": [],
+   "unproven": []
+  },
+  "SuperOpt.instDecidableEqLowInst.decEq._proof_35": {
+   "module": "SuperOpt.TensorLower",
+   "axioms": [],
+   "unproven": []
+  },
+  "SuperOpt.instDecidableEqHighExpr.decEq._proof_4": {
+   "module": "SuperOpt.TensorLower",
+   "axioms": [],
+   "unproven": []
+  },
+  "SuperOpt.instDecidableEqLowInst.decEq._proof_43": {
+   "module": "SuperOpt.TensorLower",
+   "axioms": [],
+   "unproven": []
+  },
+  "_private.SuperOpt.TensorLower.0.SuperOpt.execLow.match_1.eq_7": {
+   "module": "SuperOpt.TensorLower",
+   "axioms": [
+    "propext"
+   ],
+   "unproven": []
+  },
+  "SuperOpt.execLow.eq_7": {
+   "module": "SuperOpt.TensorLower",
+   "axioms": [
+    "propext"
+   ],
+   "unproven": []
+  },
+  "_private.SuperOpt.TensorLower.0.SuperOpt.execLow_append.match_1.eq_1": {
+   "module": "SuperOpt.TensorLower",
+   "axioms": [],
+   "unproven": []
+  },
+  "SuperOpt.instDecidableEqHighExpr.decEq._proof_50": {
+   "module": "SuperOpt.TensorLower",
+   "axioms": [],
+   "unproven": []
+  },
+  "SuperOpt.execLow.eq_4": {
+   "module": "SuperOpt.TensorLower",
+   "axioms": [
+    "propext"
+   ],
+   "unproven": []
+  },
+  "SuperOpt.instDecidableEqHighExpr.decEq._proof_47": {
+   "module": "SuperOpt.TensorLower",
+   "axioms": [],
+   "unproven": []
+  }
+ },
+ "lean_sources_sha256": {
+  "lean/SuperOpt/DispatchContract.lean": "c1eff3cdd3f525c86ead0d11876f5a1e2b33aa62aa441f753bca839db7ee1cca",
+  "lean/SuperOpt/F2Memory.lean": "ddc0182dd3d4455d659bd34a8701e0867e8355a8c8e47331c1566bf503d7897a",
+  "lean/SuperOpt/F2SubByteRMW.lean": "5663a1ebf6ba9a2ed013262c61ab0e60207fb95b0369cbc6cb7933a907e3e2a2",
+  "lean/SuperOpt/LipschitzErrorComposition.lean": "0b7e3321c93814987ed2c89e9bd8216028a331c34ba99e1c9a17368b030ae433",
+  "lean/SuperOpt/TensorLower.lean": "4437751a67b59320de277647025294de15842093fe819cac66632bacb9c22a1f",
+  "lean/SuperOpt.lean": "bacbdf4bf6bc2fa81cbc3e69444bd97514cbc3b4b14c2ee91f7c461fc4fa8f12"
+ }
+}
