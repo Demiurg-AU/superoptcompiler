@@ -1,0 +1,16 @@
+{
+ "task": "C-24-A (P0) DISTRIBUTION_VERSION_MISMATCH in the old circuit (owner report for OWNER-NATIVE-02 at 1823105)",
+ "preregistered_before": "C-24-A code",
+ "root_cause_as_reported": "runtime/build_info.py:26 provenance() -> verify_system_tools() -> runtime/compiler.py:96 compile_program() -> refusal before kernel execution",
+ "cloud_observation": "in the cloud the same tests stop earlier at the Tiger Lake CPU gate (95 x CPU_CONTRACT_TIGERLAKE_ONLY in the C-22 snapshot), which is why the version mismatch was not visible here",
+ "consumers_to_check": ["runtime/build_info.py provenance/verify_assets/verify_system_tools", "runtime/compiler.py:95 existence check", "runtime/scalar_session.py hashed paths", "runtime/toolchain_contract.py audit_distribution_manifest (C-24)", "packaging/install-superoptc.sh (release packaging)", "scripts/build_assets_v0183.py (writer)", "scripts/accept_v017.py (historical)"],
+ "fix_contract": {
+  "one_selector": "runtime/build_info.distribution_manifest_path(root): SUPEROPT_DISTRIBUTION_MANIFEST (explicit, must exist) > DISTRIBUTION-<VERSION>.json > DISTRIBUTION.json; used by every runtime consumer; toolchain_contract delegates to it",
+  "kept": "version check (selected manifest version must equal VERSION, else DISTRIBUTION_VERSION_MISMATCH), inventory check, sha256/path identity checks — all unchanged; no string replacement of a version anywhere",
+  "manifest_2_5_0": "gains the old-circuit inventory (SYSTEM_TOOLS with path+sha256 where present on the measuring host, explicit ABSENT records otherwise) and asset digests where the assets exist; absent -> fail closed (TOOLCHAIN_DRIFT), never a silent pass",
+  "owner_machine": "the cloud cannot pin the owner's binaries: on the owner machine the cloud-measured 2.5.0 manifest yields TOOLCHAIN_DRIFT (correct), not VERSION_MISMATCH; OWNER-NATIVE-04 (C-29) generates the owner manifest with the same generator, records its diff against 2.4.0 pins, and points SUPEROPT_DISTRIBUTION_MANIFEST at it"},
+ "historical": "OWNER-NATIVE-02 checkpoint 1823105 and its evidence are not changed",
+ "tests": ["every runtime consumer resolves through the selector (static and behavioural)", "versioned manifest wins; wrong version still raises DISTRIBUTION_VERSION_MISMATCH", "override path must exist and carry the right version", "sha/path drift still raises TOOLCHAIN_DRIFT", "absent tool -> MISSING_OR_INVALID", "2.4.0 manifest bytes unchanged"],
+ "mutants": {"M1": "build_info reads DISTRIBUTION.json directly", "M2": "version check removed", "M3": "override accepted without version check", "M4": "compiler.py existence check bypasses the selector"},
+ "new_tests": ["tests.test_cloud3_distribution_selector::"]
+}
