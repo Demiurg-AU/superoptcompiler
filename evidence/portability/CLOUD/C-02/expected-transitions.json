@@ -1,0 +1,25 @@
+{
+ "task": "C-02 FLAKE-01: deterministic SMT verdicts in verifier/ieee754_ulp_verifier.py and the isolated z3 path of verifier/independent_smt_checker.py",
+ "root_cause": "wall-clock limits (s.set(timeout=4000/3000), subprocess timeout=6) and 'check() != unsat -> FAIL'. A slow moment returns unknown, which was reported as FAIL. Observed once: test_v160 bf16 run took 4.448 s (the QF_FP check hit its 4 s limit; typical 0.14 s, rlimit ~0.75 M units).",
+ "model": "z3 rlimit is a deterministic resource counter: the same query, z3 version and parameters give the same verdict independent of load. Fixed seeds (smt.random_seed=0, sat.random_seed=0).",
+ "contract": {
+  "statuses": "SAT | UNSAT | UNKNOWN | RESOURCE_LIMIT | TIMEOUT | ENVIRONMENT_ERROR",
+  "mapping in the ieee754 verifier": "UNSAT -> proof step holds; SAT -> FAIL (counterexample model recorded); UNKNOWN/RESOURCE_LIMIT/TIMEOUT/ENVIRONMENT_ERROR -> ABSTAIN with reason. Never PASS from anything but UNSAT.",
+  "limits": "rlimit 50,000,000 per check (~65x the measured need), a wall-clock safety limit of 120 s reported as TIMEOUT (environment, not a verdict)",
+  "retry": "only RESOURCE_LIMIT, once, with rlimit x4; recorded; never on SAT or UNSAT",
+  "record": "per check: name, status, rlimit used/limit, params, z3 version, sha256 of the SMT-LIB2 query",
+  "independent checker": "isolated z3 subprocess uses the same rlimit/seeds; errors distinguish FAILED (sat), UNKNOWN, TIMEOUT; API unchanged (still raises RuntimeError unless unsat)"
+ },
+ "new_tests": ["tests.test_cloud_solver_policy::"],
+ "expected_new": {
+  "two identical runs": "identical status and rlimit used",
+  "true bound": "UNSAT -> PASS",
+  "false bound (claim below the true worst case)": "SAT -> FAIL with model",
+  "rlimit far too small": "RESOURCE_LIMIT -> retried once -> ABSTAIN, never PASS or FAIL",
+  "solver exception": "ENVIRONMENT_ERROR -> ABSTAIN",
+  "query hash": "stable across runs"
+ },
+ "expected_existing_tests": "zero transitions vs C-01 (test_v160 stays PASS, now deterministically); known red: tests.test_int_accept::test_frozen_list_is_consistent_with_this_checkout (C-01 addendum)",
+ "allowed_transitions": [],
+ "out_of_scope_recorded": "integer_width.py, loop_contract.py, known_bits.py, nonlinear_taylor_ulp.py, parallel_gemm.py also use wall-clock timeouts; there 'unknown' means 'rewrite not accepted' (conservative); converting them changes which rewrites are found -> separate task"
+}
