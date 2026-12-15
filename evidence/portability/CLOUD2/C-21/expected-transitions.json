@@ -1,0 +1,18 @@
+{
+ "task": "C-21 characterization optimization: deterministic range splitting, parallel shards, saved partial results, resume, per-range independent checks, full-coverage control, conservative merge",
+ "preregistered_before": "C-21 code",
+ "scope": "new module runtime/numeric_characterization/ranged.py and a CLI; existing run*.py scripts, owner_native_check.py and owner_native_03.sh are NOT changed",
+ "contract": {
+  "split": "domain = list of float32 bit-pattern intervals; shards are fixed-size consecutive bit ranges in a fixed order; shard id and spec sha256 derived from (kind, interval, shard size, tool digest)",
+  "parallel": "shards run in a process pool; result independent of worker count and completion order",
+  "partial": "each shard result is written atomically to <work>/<spec>/<shard>.json as soon as it finishes",
+  "resume": "a later run skips shards whose file is valid for the same spec; a file with another spec, a wrong count or unreadable JSON is recomputed, never trusted",
+  "per_shard_check": "count == hi - lo + 1 computed independently of the kernel; the shard's worst point is recomputed at 50 digits (mpmath) and must reproduce the reported error within 2^-40 relative; the shard file sha256 enters the merge record",
+  "coverage": "shard intervals sorted must tile the domain exactly: no gap, no overlap, first = domain start, last = domain end; merged count = sum of interval lengths",
+  "merge": "rho = max of shard maxima (exact, conservative), inputs = sum; any missing or invalid shard -> INCOMPLETE and no characterization is produced",
+  "no_sampling": "a run cannot produce a result for fewer inputs than the domain; there is no sampling mode"},
+ "cross_check": "the ranged numpy float32 exp over [-64,64] must reproduce the committed np_expf32_rel_wide_rig result (inputs 2,231,369,730, rho 2.1264091200702646e-07) exactly; numpy's exp does not use libm, so ENV-INCIDENT-01 does not apply to it (checked by equality, not assumed)",
+ "tests": ["interrupt after k shards (exception in a shard) -> partial files present -> resume -> identical merged result to an uninterrupted run", "worker count 1 vs 2 -> identical", "tampered shard file (count, spec, max) -> recomputed or INCOMPLETE", "gap / overlap in a hand-made shard set -> coverage FAIL", "merge conservativeness: merged rho >= every shard rho and equals the max"],
+ "mutants": {"M1": "merge takes the last shard instead of the max", "M2": "coverage check skipped", "M3": "resume trusts a file with another spec", "M4": "shard count not checked (sampling would pass)"},
+ "new_tests": ["tests.test_cloud2_ranged_characterization::"]
+}
