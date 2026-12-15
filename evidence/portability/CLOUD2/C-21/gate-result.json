@@ -1,0 +1,12 @@
+{
+ "gate": "C-21 characterization optimization",
+ "verdict": "PASS_SCOPED",
+ "implementation": "runtime/numeric_characterization/ranged.py (new). run.py, run_wide.py, run_rigorous.py, owner_native_check.py and owner_native_03.sh unchanged",
+ "cross_check": {"ranged numpy float32 exp, every binary32 in [-64,64]": "534 shards of 2^22, 2 workers: COMPLETE, inputs 2,231,369,730, rho 2.1264091200702646e-07 at -62.02950668334961 — identical to the C-16 single-run characterization np_expf32_rel_wide_rig (same count, same maximum, same argmax)",
+                 "per-shard independent recheck": "534/534 worst points recomputed at 50 digits with mpmath: reported - true in [3.3e-16, 9.7e-16] (>= 0, <= 2^-40) (per-shard-recheck-64.json)"},
+ "properties_tested": ["worker count 1 vs 2 identical", "interruption -> partial files, merge INCOMPLETE (no result), resume recomputes only missing shards, result identical to an uninterrupted run", "tampered shard (count, spec, argmax, garbage) -> INCOMPLETE then recomputed", "forged smaller maximum exposed by the independent recheck", "merge = exact maximum wherever it lies", "coverage: gap, overlap, edge gap, stray shard; a plan whose gap and overlap cancel in the count -> COVERAGE_FAIL", "both kinds (numpy, glibc expf) complete"],
+ "mutation_checks": {"first_round": "M1 (merge takes last shard) and M2 (coverage check skipped) SURVIVED: the tests then only checked coverage() directly and a max that happened to be in the last shard", "action": "added test_merge_takes_the_maximum_wherever_it_lies and test_merge_refuses_a_plan_whose_gap_and_overlap_cancel_in_the_count", "final": "4/4 caught (mutation-checks.json)"},
+ "no_sampling": "there is no sampling path; a merged result requires every shard of the plan and the exact input count",
+ "full_suite": {"PASS": 972, "FAIL": 124, "ERROR": 16, "SKIP": 4, "transitions_vs_C-20": "19 NEW, 0 changed"},
+ "not_done": "existing characterizations are not regenerated with the ranged engine (ENV-INCIDENT-01 decision pending with the owner)"
+}

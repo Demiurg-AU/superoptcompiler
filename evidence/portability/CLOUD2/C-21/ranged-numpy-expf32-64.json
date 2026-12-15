@@ -1,0 +1,27 @@
+{
+ "status": "COMPLETE",
+ "kind": "numpy_expf32",
+ "spec": {
+  "kind": "numpy_expf32",
+  "domain": [
+   [
+    0,
+    1115684864
+   ],
+   [
+    2147483648,
+    3263168512
+   ]
+  ],
+  "shard_log2": 22,
+  "tool": "f5fc2a10e67c7cbd983add53d224841113c45b64a7049c60dda2f59f5e46b56b"
+ },
+ "spec_id": "c5301be67271fd57",
+ "shards": 534,
+ "inputs": 2231369730,
+ "max_rel_error": 2.1264091200702646e-07,
+ "at": -62.02950668334961,
+ "worst_shard": "c2400000",
+ "shard_digest": "1c3be99e8773cc34c1f6cc1d1d79965e9e31484330779c2a922fe41335c41562",
+ "recomputed_shards": 534
+}

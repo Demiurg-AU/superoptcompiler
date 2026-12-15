@@ -1,0 +1,18 @@
+{
+ "M1 merge takes last shard": {
+  "caught": true,
+  "summary": "1 failed, 17 passed, 1 deselected in 3.28s"
+ },
+ "M2 coverage check skipped": {
+  "caught": true,
+  "summary": "1 failed, 17 passed, 1 deselected in 2.94s"
+ },
+ "M3 resume trusts other spec": {
+  "caught": true,
+  "summary": "1 failed, 17 passed, 1 deselected in 3.15s"
+ },
+ "M4 shard count not checked": {
+  "caught": true,
+  "summary": "1 failed, 17 passed, 1 deselected in 3.18s"
+ }
+}

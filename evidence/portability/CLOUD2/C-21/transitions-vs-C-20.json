@@ -1,0 +1,132 @@
+{
+ "before_counts": {
+  "ERROR": 16,
+  "FAIL": 124,
+  "PASS": 953,
+  "SKIP": 4
+ },
+ "after_counts": {
+  "ERROR": 16,
+  "FAIL": 124,
+  "PASS": 972,
+  "SKIP": 4
+ },
+ "transitions": [
+  {
+   "id": "tests.test_cloud2_ranged_characterization::test_complete_run_covers_every_input[glibc_expf32]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud2_ranged_characterization::test_complete_run_covers_every_input[numpy_expf32]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud2_ranged_characterization::test_coverage_detects_gaps_overlaps_and_strays[shards0-GAP]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud2_ranged_characterization::test_coverage_detects_gaps_overlaps_and_strays[shards1-OVERLAP]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud2_ranged_characterization::test_coverage_detects_gaps_overlaps_and_strays[shards2-GAP_AT_EDGE]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud2_ranged_characterization::test_coverage_detects_gaps_overlaps_and_strays[shards3-GAP_AT_EDGE]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud2_ranged_characterization::test_coverage_detects_gaps_overlaps_and_strays[shards4-OUTSIDE]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud2_ranged_characterization::test_every_shard_worst_point_rechecked_independently",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud2_ranged_characterization::test_full_domain_reproduces_the_committed_monolithic_numpy_result",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud2_ranged_characterization::test_interrupted_run_leaves_partials_and_resume_matches_uninterrupted",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud2_ranged_characterization::test_lowered_maximum_in_a_shard_cannot_lower_the_merge_below_the_recheck",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud2_ranged_characterization::test_merge_is_the_exact_maximum",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud2_ranged_characterization::test_merge_refuses_a_plan_whose_gap_and_overlap_cancel_in_the_count",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud2_ranged_characterization::test_merge_takes_the_maximum_wherever_it_lies",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud2_ranged_characterization::test_result_does_not_depend_on_worker_count",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud2_ranged_characterization::test_tampered_shard_is_not_trusted[at_bits]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud2_ranged_characterization::test_tampered_shard_is_not_trusted[garbage]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud2_ranged_characterization::test_tampered_shard_is_not_trusted[inputs]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud2_ranged_characterization::test_tampered_shard_is_not_trusted[spec_id]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  }
+ ],
+ "unregistered": [],
+ "verdict": "PASS"
+}
