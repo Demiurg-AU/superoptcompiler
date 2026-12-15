@@ -1,0 +1,18 @@
+{
+ "task": "C-11 RMSNorm float32: accumulate the sum of squares and the scale in float64; rigorous bound for the new kernel",
+ "preregistered_before": "C-11 code",
+ "requirement": "PROVEN_BOUNDED abs 1e-5 vs scalar_reference for rmsnorm float32 at n = 64 and n = 130 (tests stage06 [130-rmsnorm], auto_dispatch rmsnorm_64)",
+ "root_cause": "COUNTEREXAMPLE (measured before any change): x = [2, 4.8e-4 x (n-1)], w = 2: every square added to acc = 4 is below half an ulp and is lost. Kernel error 8.39e-5 at n=130 (bound 9.65e-5), 2.96e-5 at n=64 (bound 3.62e-5) on scalar_c, avx2 and avx512 alike. The 1e-5 contract is NOT met by the float32-accumulating kernel; the reds are correct. Not a bound artifact",
+ "mathematical_model": "x_i float32 => x_i^2 exact in binary64 (48 significant bits). S_k = fl64 sum: |S_k - S| <= gamma64_{n-1} S. m = fl(S_k/n), a = fl(m + eps) (eps = 1e-6 as binary64, identical to the reference), r = fl(sqrt a), c = fl(1/r): c = (S/n+eps)^(-1/2)(1+theta). y = fl32(fl64(fl64(x c) w)). Reference: numpy float64 mean (gamma64_n), 1/sqrt, two products, one rounding to float32. |K-R| <= |K-E| + |R-E| <= 2 sqrt(n) Bw ((1+u)(1+rho64) - 1), rho64 from the binary64 chain (exact rationals, sqrt with directed margins)",
+ "contract": {"kernel": "float32 rmsnorm only; float64 rmsnorm unchanged", "bound": "numeric_bounds.rmsnorm_f64acc_bound(n, bw); z3 QF_NRA cross-check of the per-element factor", "eps literal": "binary64 1e-06 (was float32 1e-06f: mismatch with the reference eps)"},
+ "expected_transitions": {
+  "FIX": ["tests.test_stage06_universal_dispatch::test_stage06_transformer_layers_certified_on_avx512[130-rmsnorm]",
+          "tests.test_stage06_universal_dispatch::test_stage06_auto_dispatch_adapts_to_avx2_only_and_arm64_hardware"],
+  "no other transition": true},
+ "negative_control": "the counterexample input must give error <= bound with the new kernel and > 1e-5 with the old kernel source (kept in the test as a string)",
+ "mutants": {"M1": "accumulate in float again", "M2": "bound without the reference term", "M3": "eps literal back to float32"},
+ "new_tests": ["tests.test_cloud_rmsnorm_f64acc::"],
+ "allowed_transitions": [
+  {"test": "tests.test_stage06_universal_dispatch::test_stage06_transformer_layers_certified_on_avx512[130-rmsnorm]", "from": "FAIL", "to": "PASS"},
+  {"test": "tests.test_stage06_universal_dispatch::test_stage06_auto_dispatch_adapts_to_avx2_only_and_arm64_hardware", "from": "FAIL", "to": "PASS"}]
+}
