@@ -91,8 +91,8 @@ def compile_program(
     try:
 
         report["cpu_contract"] = require_cpu()
-        from runtime.build_info import ROOT, verify_system_tools
-        if (ROOT / "DISTRIBUTION.json").exists():
+        from runtime.build_info import ROOT, distribution_manifest_path, verify_system_tools
+        if distribution_manifest_path(ROOT).exists():                    # C-24-A: same selector
             report["toolchain_contract"] = verify_system_tools(ROOT)
         save()
 

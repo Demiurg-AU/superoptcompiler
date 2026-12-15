@@ -20,8 +20,25 @@ def digest(path):
     return h.hexdigest()
 
 
+def distribution_manifest_path(root=ROOT):
+    """C-24-A: the ONE selector of the distribution manifest, for every runtime consumer.
+
+    SUPEROPT_DISTRIBUTION_MANIFEST (explicit path, must exist) > DISTRIBUTION-<VERSION>.json > DISTRIBUTION.json.
+    Selecting a file never relaxes a check: its version must still equal VERSION (provenance()) and every digest
+    and path is still verified by the consumers."""
+    import os
+    override = os.environ.get("SUPEROPT_DISTRIBUTION_MANIFEST")
+    if override:
+        p = Path(override)
+        if not p.is_file():
+            raise RuntimeError("DISTRIBUTION_MANIFEST_OVERRIDE_MISSING:" + override)
+        return p
+    versioned = Path(root) / f"DISTRIBUTION-{VERSION}.json"
+    return versioned if versioned.is_file() else Path(root) / "DISTRIBUTION.json"
+
+
 def provenance(root=ROOT):
-    data = json.loads((root / "DISTRIBUTION.json").read_text())
+    data = json.loads(distribution_manifest_path(root).read_text())
     if data.get("version") != VERSION:
         raise RuntimeError("DISTRIBUTION_VERSION_MISMATCH")
     return data

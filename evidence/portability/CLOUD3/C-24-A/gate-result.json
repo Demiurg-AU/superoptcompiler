@@ -1,0 +1,11 @@
+{
+ "gate": "C-24-A (P0) DISTRIBUTION_VERSION_MISMATCH",
+ "verdict": "PASS_SCOPED",
+ "consumers": {"runtime/build_info.provenance": "selector (fixed)", "runtime/build_info.verify_assets / verify_system_tools": "via provenance", "runtime/compiler.py:95": "selector (fixed)", "runtime/scalar_session.py:63": "selector (fixed)", "runtime/toolchain_contract.manifest_path_for": "delegates to the selector", "packaging/install-superoptc.sh": "release packaging reads DISTRIBUTION.json of a built distribution: NOT changed (no release in Phase III); recorded", "scripts/build_assets_v0183.py": "writer of the 0.18.3 distribution: historical, NOT changed", "scripts/accept_v017.py": "historical acceptance: NOT changed"},
+ "kept": "version check, inventory equality, sha256 and path identity — unchanged; a test reproduces the owner's cause (only a 2.4.0 manifest -> DISTRIBUTION_VERSION_MISMATCH)",
+ "effect": "with DISTRIBUTION-2.5.0.json the old circuit passes provenance() and reaches verify_system_tools; on this host it refuses with TOOLCHAIN_DRIFT:MISSING_OR_INVALID:clang++-21 (absent here); on the owner's machine it will refuse with TOOLCHAIN_DRIFT until a manifest measured there is used (OWNER-NATIVE-04 step, override SUPEROPT_DISTRIBUTION_MANIFEST)",
+ "found_on_the_way": "C-20 (Phase II) inserted cross-tool keys into DISTRIBUTION.json system_tools; for the old circuit that would have been TOOLCHAIN_DRIFT:INVALID_INVENTORY even with a matching version. 2.5.0 keeps the strict old inventory in system_tools and puts new-contract pins in contract_tools; contradictory duplicates are dropped (never VERIFIED)",
+ "owner_report_classes": {"25 RuntimeError DISTRIBUTION_VERSION_MISMATCH + 4 setup errors": "cause addressed by the selector + versioned manifest; outcome on the owner machine NOT_TESTED (expected next stop TOOLCHAIN_DRIFT until the owner manifest exists)", "2 expected-cause mismatches, 10 SAFE_REFUSAL, 2 TypeError (missing error bound)": "not reproducible without the owner's logs; listed for C-30 classification", "historical evidence": "unchanged"},
+ "mutation_checks": "4/4 caught",
+ "full_suite": "../SUITE-v3a"
+}

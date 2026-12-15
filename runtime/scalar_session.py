@@ -60,7 +60,8 @@ def _context(workers=4, *, scheduling="unified"):
                 (p.suffix == '.py' or '.so' in p.name))
     if not any('.so' in p.name for p in zp):
         raise RuntimeError('SESSION_Z3_LIBRARY_NOT_FOUND')
-    paths = files + zp + [ROOT/'DISTRIBUTION.json', Path(sys.executable)]
+    from runtime.build_info import distribution_manifest_path   # C-24-A
+    paths = files + zp + [distribution_manifest_path(ROOT), Path(sys.executable)]
     other = [(path, None, None, None) for path in paths]
     if scheduling == "phased":
         _checked_map(_hash_request, assets, workers)

@@ -1,0 +1,18 @@
+{
+ "M1 build_info reads DISTRIBUTION.json directly": {
+  "caught": true,
+  "summary": "6 failed, 2 passed in 0.15s"
+ },
+ "M2 version check removed": {
+  "caught": true,
+  "summary": "3 failed, 5 passed in 0.07s"
+ },
+ "M3 override accepted when missing": {
+  "caught": true,
+  "summary": "1 failed, 7 passed in 0.09s"
+ },
+ "M4 compiler bypasses selector": {
+  "caught": true,
+  "summary": "1 failed, 7 passed in 0.08s"
+ }
+}

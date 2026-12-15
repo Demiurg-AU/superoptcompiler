@@ -282,8 +282,36 @@ def _fitness(family: str, name: str, exe: Path, helpers: dict) -> dict:
     return {"status": FIT_NOT_TESTED, "purpose": "identity_and_version_only", "checks": {}}
 
 
+def manifest_path_for(root: Path = ROOT) -> Path:
+    """C-24-A: delegates to the one selector in runtime.build_info (old and new circuits agree)."""
+    from runtime.build_info import distribution_manifest_path
+    return distribution_manifest_path(root)
+
+
+def _merged_tools(data: dict) -> dict:
+    """C-24-A: legacy inventory (system_tools, exactly build_info.SYSTEM_TOOLS in a 2.5.0 manifest) plus the new
+    contract's pins (contract_tools). A name present in both with different digests is a manifest defect: the
+    entry is dropped, so the tool can never be VERIFIED in EXACT from a contradictory manifest."""
+    a = {k: v for k, v in (data.get("system_tools") or {}).items() if isinstance(v, dict) and v.get("sha256")}
+    b = {k: v for k, v in (data.get("contract_tools") or {}).items() if isinstance(v, dict) and v.get("sha256")}
+    out = dict(a)
+    for k, v in b.items():
+        if k in out and out[k]["sha256"] != v["sha256"]:
+            out.pop(k)
+            continue
+        out[k] = v
+    return out
+
+
+def _release_status(root: Path) -> str:
+    try:
+        return json.loads(manifest_path_for(root).read_text()).get("release_status") or "UNSPECIFIED"
+    except (OSError, ValueError):
+        return "UNREADABLE"
+
+
 def audit_distribution_manifest(root: Path = ROOT) -> dict[str, Any]:
-    manifest_path = root / "DISTRIBUTION.json"
+    manifest_path = manifest_path_for(root)
     if not manifest_path.is_file():
         return {
             "status": STATUS_MISSING,
@@ -309,7 +337,7 @@ def audit_distribution_manifest(root: Path = ROOT) -> dict[str, Any]:
             "code": f"TOOLCHAIN_DRIFT:DISTRIBUTION_VERSION_MISMATCH:{mver}!={VERSION}",
             "expected_version": VERSION,
             "manifest_version": mver,
-            "system_tools": data.get("system_tools") or {},
+            "system_tools": _merged_tools(data),
             "alive2_sha256": data.get("alive2_sha256"),
             "sysroots": data.get("sysroots") or {},      # C-20
         }
@@ -318,7 +346,7 @@ def audit_distribution_manifest(root: Path = ROOT) -> dict[str, Any]:
         "code": "OK",
         "expected_version": VERSION,
         "manifest_version": mver,
-        "system_tools": data.get("system_tools") or {},
+        "system_tools": _merged_tools(data),
         "alive2_sha256": data.get("alive2_sha256"),
         "sysroots": data.get("sysroots") or {},          # C-20
     }
@@ -510,6 +538,8 @@ def evaluate_toolchain_contract(
             "code": manifest["code"],
             "expected_version": manifest["expected_version"],
             "manifest_version": manifest["manifest_version"],
+            "manifest_file": manifest_path_for(root).name,                       # C-24
+            "release_status": _release_status(root),
         },
         "tools": {k: v.to_dict() for k, v in probes.items()},
         "capabilities": capabilities,

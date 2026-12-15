@@ -1,1 +1,3 @@
 92781691532cab5515e215c30477927d9f6bbd7818b3554293d59efc984e9628  ./expected-transitions.json
+be86e2b87914e16e6bd3be0f5d13e36f38c6e319f34b7dc2d01b66a93cf170f9  ./gate-result.json
+0cba49284d2d70cda71af0a8fcf361bfda79d53b284179b3f7ae9fd4600e683b  ./mutation-checks.json
