@@ -1,0 +1,16 @@
+{
+ "task": "C-13 OWNER-NATIVE-03 preparation: frozen v3 list of new test ids with expected owner statuses at the final cloud commit; owner_native_check points to v3; registered renames; procedure",
+ "preregistered_before": "C-13 code",
+ "root_causes": {
+  "KNOWN_RED": "tests.test_int_accept::test_frozen_list_is_consistent_with_this_checkout fails since C-01 (v2 was frozen for 1823105)",
+  "RENAME_GATE": "C-01 gave two parametrized base tests explicit ids (F14-b). The owner gate classifies a base id missing on the branch as LOST, which is never allowed: OWNER-NATIVE-03 would fail REGRESSION on a registered rename"},
+ "contract": {
+  "v3 list": "evidence/portability/CLOUD/ACCEPT/expected-new-test-ids.v3.json: ids = collected at this commit minus the base ids of 8e463b9; expected status per id (PASS, ENV_DEPENDENT, ...), renames listed",
+  "v2": "INT-port02e/ACCEPT files unchanged (sha256 checked by a test)",
+  "renames": "a LOST base test is allowed only if it matches a registered rename (base id prefix -> new id), the new id is present on the branch and has the base status",
+  "owner_native_check": "FROZEN -> v3; STAGES include every CLOUD stage; v2 file still verified by its SHA256SUMS",
+  "procedure": "OWNER-NATIVE-03.md + scripts/portability/owner_native_03.sh: exact SHA stop, venv, characterizations of the owner machine BEFORE the check, exit code and report path"},
+ "expected_transitions": {"FIX": ["tests.test_int_accept::test_frozen_list_is_consistent_with_this_checkout"]},
+ "mutants": {"M1": "rename rule accepts any LOST test", "M2": "rename accepted with a different status", "M3": "FROZEN left at v2"},
+ "new_tests": ["tests.test_cloud_owner_native_03::"]
+}
