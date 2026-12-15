@@ -1,0 +1,7 @@
+{
+ "finding": "CI ubuntu-22.04 (clang 14): 4 C-08 tests failed with CROSS_TARGET_ISA_NOT_EMITTED:riscv64_rvv (clang 14 emits no RVV arithmetic). ubuntu-24.04 (clang 18): only the registered known red. arm64 (native): 52 passed incl. NATIVE_EXECUTED_MATCH for fma/dot/matmul/rope/rmsnorm and neon_generic dispatch",
+ "ci_run": "49494819439 (head f5f61c7)",
+ "root_cause": "the new tests did not apply the existing S07-F02 rule of tests/test_int_rest.py: a refusal is accepted only from clang < 18",
+ "fix": "tests/test_cloud_cross_platform.py::_cross applies the same rule; no runtime change",
+ "status": "C-08 CI: CONTRADICTED (clang 14) -> fixed in the next commit; native ARM64 execution: VERIFIED_PRIMARY in CI run 49494819439 job arm64"
+}

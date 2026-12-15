@@ -22,6 +22,23 @@ def _spec(op, dtype="float32", shape=(64,)):
     return ComputeKernelSpec(name=f"c08_{op}", op=op, dtype=dtype, shape=shape, contract=C)
 
 
+def _clang_major() -> int:
+    import re
+    from runtime.toolchain_contract import evaluate_toolchain_contract
+    m = re.search(r"clang version (\d+)", evaluate_toolchain_contract()["tools"]["clang"].get("version_banner") or "")
+    return int(m.group(1)) if m else 0
+
+
+def _cross(spec, path, target):
+    """S07-F02 refusal is accepted only from a clang older than the verified one (clang 14 emits no RVV
+    arithmetic; same rule as tests/test_int_rest.py). Returns None for an accepted refusal."""
+    try:
+        return cp.cross_compile_and_verify_isa(spec, path, target=target)
+    except AssertionError as e:
+        assert "CROSS_TARGET_ISA_NOT_EMITTED" in str(e) and _clang_major() < 18, (str(e), _clang_major())
+        return None
+
+
 def _have(target):
     cfg = cp.CROSS_TARGETS[target]
     return bool(shutil.which(cfg["qemu_bin"]) and shutil.which("ld.lld") and ch.target_conditions(cfg["triple"]))
@@ -30,7 +47,9 @@ def _have(target):
 @pytest.mark.parametrize("target", TARGETS)
 @pytest.mark.parametrize("n", [2, 18, 130])
 def test_rmsnorm_executes_under_qemu_with_target_libm(tmp_path, target, n):
-    rep = cp.cross_compile_and_verify_isa(_spec("rmsnorm", shape=(n,)), tmp_path, target=target)
+    rep = _cross(_spec("rmsnorm", shape=(n,)), tmp_path, target)
+    if rep is None:
+        return
     if not _have(target):
         assert rep.execution_status == "ABSTAIN" and "ENV_MISSING" in rep.execution_reason, rep.execution_reason
         return
@@ -43,7 +62,9 @@ def test_rmsnorm_executes_under_qemu_with_target_libm(tmp_path, target, n):
 
 @pytest.mark.parametrize("target", TARGETS)
 def test_softmax_needs_a_target_characterization(tmp_path, target):
-    rep = cp.cross_compile_and_verify_isa(_spec("softmax"), tmp_path, target=target)
+    rep = _cross(_spec("softmax"), tmp_path, target)
+    if rep is None:
+        return
     triple = cp.CROSS_TARGETS[target]["triple"]
     if not _have(target):
         assert rep.execution_status == "ABSTAIN"

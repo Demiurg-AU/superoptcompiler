@@ -1,3 +1,4 @@
+c22d6c7426216303d902d6e5533816627b6f7d807ee26196b4ab70ccde43cba4  ./addendum-ci-clang14.json
 ecfb07f3d7df3e665a0371d2d04e8a128e926c72b055e815e86ee8b01780fea2  ./characterizations/expf_rel-target-aarch64-linux-gnu-092923b95cc3bd1a.json
 be3513208c2928d5c5f3ed5084c51e0937d1568edc2acc6c2c9ae13f5c018931  ./characterizations/expf_rel-target-riscv64-linux-gnu-f9930494b8ba46c5.json
 134491c4671249a3c6ea744aee07ff7ea51f3200706a55450e4b9ad82f5447c6  ./expected-transitions.json
