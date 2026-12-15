@@ -1,0 +1,96 @@
+{
+ "before_counts": {
+  "ERROR": 16,
+  "FAIL": 119,
+  "PASS": 779,
+  "SKIP": 4
+ },
+ "after_counts": {
+  "ERROR": 16,
+  "FAIL": 119,
+  "PASS": 792,
+  "SKIP": 4
+ },
+ "transitions": [
+  {
+   "id": "tests.test_cloud_toolchain_tamper::test_corrupted_manifest_is_drift",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud_toolchain_tamper::test_cross_gcc_that_cannot_link_libm_is_unfit",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud_toolchain_tamper::test_cross_tools_are_in_the_contract_with_identity_and_fitness",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud_toolchain_tamper::test_exact_mode_without_manifest_entries_holds_cross_execution",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud_toolchain_tamper::test_hosted_path_obeys_the_capability",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud_toolchain_tamper::test_hosted_run_records_tool_provenance",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud_toolchain_tamper::test_incompatible_manifest_version_is_drift",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud_toolchain_tamper::test_missing_manifest_is_env_missing",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud_toolchain_tamper::test_qemu_that_runs_nothing_is_unfit",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud_toolchain_tamper::test_ready_capability_records_sysroot_and_qemu_provenance",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud_toolchain_tamper::test_swapped_valid_library_is_refused",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud_toolchain_tamper::test_sysroot_missing_is_visible_in_the_contract",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud_toolchain_tamper::test_tampered_library_is_never_executed",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  }
+ ],
+ "unregistered": [],
+ "verdict": "PASS"
+}

@@ -1,1 +1,6 @@
-cab7cffcbeee1d295f30449511578f4ee5dc103edfcfbfa2179ea4385bc5360c  expected-transitions.json
+cab7cffcbeee1d295f30449511578f4ee5dc103edfcfbfa2179ea4385bc5360c  ./expected-transitions.json
+95259943b4d161ca736250112e7c669059247d33d50bae73dc271a6e416fdd31  ./gate-result.json
+e58e76da6237c27029fb2bf47d5151c71199bd15eb4e548b9962790995a339ab  ./raw/after-junit.xml
+37e6bdf95b94c0aebd5d155e175ca6c3b7acd1921feb5f4b3efbc3d8fc9907c1  ./raw/after-snapshot.json
+e3b5880fa3b3dcd2fe4dcdf40779213cf1f7b0a8491d9018d5b0e8a57a3bb398  ./raw/cross-tool-contract.json
+0c614e9bd923b03ff4ffe4f993fffc078aabcc116f8c44101b1c6b69cf43cc60  ./transitions-vs-C-08.json

@@ -254,6 +254,25 @@ def _fitness(family: str, name: str, exe: Path, helpers: dict) -> dict:
             checks["accepts_valid_proof"] = "PASS" if rg == 0 else f"FAIL:{rg}"
             checks["rejects_invalid_proof"] = "PASS" if rb not in (0, -1) else f"FAIL:{rb}"
             return {"status": FIT if all(v == "PASS" for v in checks.values()) else UNFIT, "purpose": "proof_checking", "checks": checks}
+        if family == "cross_gcc":                  # C-09: hosted static link against the target sysroot libm
+            triple = name.split(":", 1)[1]
+            (t / "p.c").write_text(_C_PROBE)
+            rc, _, err = _run_probe_cmd([str(exe), "-O1", "-static", str(t / "p.c"), "-o", str(t / "p"), "-lm"], timeout=120)
+            got = _elf_machine(t / "p") if rc == 0 else None
+            checks["static_libm_link"] = ("PASS" if got == _ELF_MACHINE[triple] else
+                                          f"FAIL:{rc}:{got}:{(err.splitlines() or [''])[0][:120]}")
+            return {"status": FIT if checks["static_libm_link"] == "PASS" else UNFIT, "purpose": "cross_hosted_link", "checks": checks}
+        if family == "qemu":                       # C-09: run a known target program, exact output
+            triple = name.split(":", 1)[1]
+            gcc = helpers.get(f"cross_gcc:{triple}")
+            if not gcc:
+                return {"status": FIT_NOT_TESTED, "purpose": "user_mode_emulation",
+                        "checks": {"run_known_program": "NOT_TESTED:no fit cross gcc"}}
+            (t / "p.c").write_text(_C_PROBE)
+            _run_probe_cmd([gcc, "-O1", "-static", str(t / "p.c"), "-o", str(t / "p"), "-lm"], timeout=120)
+            rc, out, _ = _run_probe_cmd([str(exe), str(t / "p")], timeout=120)
+            checks["run_known_program"] = "PASS" if rc == 0 and out.strip() == "42 1.414214" else f"FAIL:{rc}:{out[:40]}"
+            return {"status": FIT if checks["run_known_program"] == "PASS" else UNFIT, "purpose": "user_mode_emulation", "checks": checks}
         if name == "rustc":
             (t / "m.rs").write_text('fn main(){ println!("{}", 6 * 7); }\n')
             rc, _, err = _run_probe_cmd([str(exe), str(t / "m.rs"), "-o", str(t / "m")], timeout=120)
@@ -333,6 +352,11 @@ def evaluate_toolchain_contract(
         ("lake", "lean4", ("lake",), "SUPEROPT_LAKE"),
         ("rustc", "rust_cargo", ("rustc",), "SUPEROPT_RUSTC"),
         ("cargo", "rust_cargo", ("cargo",), "SUPEROPT_CARGO"),
+        # C-09: tools of the hosted cross-execution path (C-08) are contracted like every other tool
+        ("cross_gcc:aarch64-linux-gnu", "cross_gcc", ("aarch64-linux-gnu-gcc",), "SUPEROPT_CROSS_GCC_AARCH64"),
+        ("cross_gcc:riscv64-linux-gnu", "cross_gcc", ("riscv64-linux-gnu-gcc",), "SUPEROPT_CROSS_GCC_RISCV64"),
+        ("qemu:aarch64-linux-gnu", "qemu", ("qemu-aarch64",), "SUPEROPT_QEMU_AARCH64"),
+        ("qemu:riscv64-linux-gnu", "qemu", ("qemu-riscv64",), "SUPEROPT_QEMU_RISCV64"),
     ]
 
     probes: dict[str, ToolProbeResult] = {}
@@ -342,7 +366,7 @@ def evaluate_toolchain_contract(
         if not cands:
             probes[logical_name] = ToolProbeResult(
                 name=logical_name, family=family, status=STATUS_MISSING,
-                reason=f"ENV_MISSING:{logical_name.upper().replace('-', '_')}_MISSING")
+                reason=f"ENV_MISSING:{logical_name.upper().replace('-', '_').replace(':', '_')}_MISSING")
             continue
         rejected: list[dict] = []
         chosen: ToolProbeResult | None = None
@@ -398,6 +422,8 @@ def evaluate_toolchain_contract(
         probes[logical_name] = chosen
         if logical_name == "clang" and chosen.status == STATUS_VERIFIED:
             helpers["clang"] = chosen.resolved_path
+        if family == "cross_gcc" and chosen.status == STATUS_VERIFIED:
+            helpers[logical_name] = chosen.resolved_path
 
     def _cap(required_tools: tuple[str, ...]) -> dict[str, Any]:
         missing = [t for t in required_tools if probes[t].status == STATUS_MISSING]
@@ -419,7 +445,32 @@ def evaluate_toolchain_contract(
             return {"status": "READY", "domain": STATUS_VERIFIED, "reason": "OK", "tools": ["clang"], "fitness_not_tested": []}
         return {"status": "ABSTAIN", "domain": STATUS_MISSING, "reason": f"ENV_MISSING:CROSS_TARGET_UNSUPPORTED:{triple}:{chk}", "tools": ["clang"]}
 
+    def _cross_exec(triple: str) -> dict[str, Any]:
+        """C-09: hosted execution of a cross object (C-08): clang cross object + cross gcc + qemu + sysroot libm."""
+        obj = _cross(triple)
+        if obj["status"] != "READY":
+            return obj | {"purpose": f"cross_execute:{triple}"}
+        cap = _cap((f"cross_gcc:{triple}", f"qemu:{triple}"))
+        if cap["status"] != "READY":
+            return cap
+        if cap.get("fitness_not_tested"):
+            return {"status": "ABSTAIN", "domain": STATUS_MISSING, "tools": cap["tools"],
+                    "reason": f"ENV_MISSING:FITNESS_NOT_TESTED:{','.join(cap['fitness_not_tested'])}"}
+        from runtime.numeric_characterization import target_conditions
+        sysroot = target_conditions(triple)
+        if sysroot is None:
+            return {"status": "ABSTAIN", "domain": STATUS_MISSING, "reason": f"ENV_MISSING:SYSROOT_MISSING:{triple}",
+                    "tools": cap["tools"]}
+        return {"status": "READY", "domain": STATUS_VERIFIED, "reason": "OK", "tools": ["clang", *cap["tools"]],
+                "fitness_not_tested": [], "provenance": {
+                    "sysroot_libm_a_sha256": sysroot["libm_a_sha256"], "sysroot_libm_a_members": sysroot["libm_a_members"],
+                    "cross_gcc": {"sha256": probes[f"cross_gcc:{triple}"].sha256, "banner": probes[f"cross_gcc:{triple}"].version_banner},
+                    "qemu": {"sha256": probes[f"qemu:{triple}"].sha256, "banner": probes[f"qemu:{triple}"].version_banner},
+                    "execution": "QEMU_EMULATED"}}
+
     capabilities = {
+        "cross_execute_aarch64": _cross_exec("aarch64-linux-gnu"),
+        "cross_execute_riscv64": _cross_exec("riscv64-linux-gnu"),
         "cross_compile_aarch64": _cross("aarch64-linux-gnu"),
         "cross_compile_riscv64": _cross("riscv64-linux-gnu"),
         "smt_z3_verification": _cap(("z3",)),

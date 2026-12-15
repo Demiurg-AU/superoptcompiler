@@ -228,6 +228,12 @@ def _hosted_execute(spec, cfg, clang, qemu_path, work, inputs, n_out, call, dt, 
     cond = ch.target_conditions(triple)
     if cond is None:
         return "ABSTAIN", f"{STATUS_MISSING}:SYSROOT_MISSING:{triple}", {}
+    tc = evaluate_toolchain_contract(mode=toolchain_mode())          # C-09: only contracted tools are used
+    cap = tc["capabilities"][f"cross_execute_{_EXEC_TRIPLE_ARCH[triple]}"]
+    if cap["status"] != "READY":
+        return "ABSTAIN", cap["reason"], {"capability": cap}
+    gcc = tc["tools"][f"cross_gcc:{triple}"]["resolved_path"]
+    qemu_path = tc["tools"][f"qemu:{triple}"]["resolved_path"]
     tb = target_bound(spec, triple)
     if tb is None:
         why = "TARGET_LIBM_UNCHARACTERIZED" if spec.op == "softmax" else "TARGET_BOUND_NOT_DERIVED"
@@ -245,7 +251,7 @@ def _hosted_execute(spec, cfg, clang, qemu_path, work, inputs, n_out, call, dt, 
     main += "int main(void){ " + call + " fwrite(out, sizeof(out), 1, stdout); return 0; }\n"
     (work / "main.c").write_text(main)
     exe = work / "run.elf"
-    cc = subprocess.run([f"{triple}-gcc", "-O0", "-static", str(work / "main.c"), str(obj), "-o", str(exe), "-lm"],
+    cc = subprocess.run([gcc, "-O0", "-static", str(work / "main.c"), str(obj), "-o", str(exe), "-lm"],
                         capture_output=True, text=True)
     if cc.returncode != 0:
         return "ABSTAIN", "NOT_TESTED:LINK_FAILED:" + (cc.stderr.splitlines() or ["?"])[0][:160], {}
@@ -259,6 +265,7 @@ def _hosted_execute(spec, cfg, clang, qemu_path, work, inputs, n_out, call, dt, 
               "kernel_obj_sha256": hashlib.sha256(obj.read_bytes()).hexdigest(),
               "exe_sha256": hashlib.sha256(exe.read_bytes()).hexdigest(), "qemu": qemu_path,
               "execution": "QEMU_EMULATED", "link": "hosted static, target sysroot libm", "target_conditions": cond,
+              "tool_provenance": cap["provenance"],
               **{k: v for k, v in tb.items() if k not in ("bound", "basis")}}
     if got.size != n_out or not err <= tb["bound"]:
         return "QEMU_EXECUTED_MISMATCH", f"MAX_ABS_ERROR:{err}>{tb['bound']}", detail

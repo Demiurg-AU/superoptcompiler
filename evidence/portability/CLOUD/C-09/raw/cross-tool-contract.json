@@ -1,0 +1,115 @@
+{
+ "tools": {
+  "cross_gcc:aarch64-linux-gnu": {
+   "status": "VERIFIED",
+   "reason": "OK",
+   "sha256": "a5ef4af6873c34e367622bd1a2c4ddbc089331af5bb04543c7f5b173f4386c31",
+   "version_banner": "aarch64-linux-gnu-gcc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+   "identity": "NO_MANIFEST_ENTRY",
+   "fitness": {
+    "status": "FIT",
+    "purpose": "cross_hosted_link",
+    "checks": {
+     "static_libm_link": "PASS"
+    }
+   }
+  },
+  "cross_gcc:riscv64-linux-gnu": {
+   "status": "VERIFIED",
+   "reason": "OK",
+   "sha256": "11c86fde01c93b47312d3f4a19989e3a5db54a21fe9a9a390d15b2cc15632f74",
+   "version_banner": "riscv64-linux-gnu-gcc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+   "identity": "NO_MANIFEST_ENTRY",
+   "fitness": {
+    "status": "FIT",
+    "purpose": "cross_hosted_link",
+    "checks": {
+     "static_libm_link": "PASS"
+    }
+   }
+  },
+  "qemu:aarch64-linux-gnu": {
+   "status": "VERIFIED",
+   "reason": "OK",
+   "sha256": "ea6fe6e5b3acfa6569d90f45cf790520dafdedb02e70fcd273aec6b4cdce04c0",
+   "version_banner": "qemu-aarch64 version 8.2.2 (Debian 1:8.2.2+ds-0ubuntu1.20)",
+   "identity": "NO_MANIFEST_ENTRY",
+   "fitness": {
+    "status": "FIT",
+    "purpose": "user_mode_emulation",
+    "checks": {
+     "run_known_program": "PASS"
+    }
+   }
+  },
+  "qemu:riscv64-linux-gnu": {
+   "status": "VERIFIED",
+   "reason": "OK",
+   "sha256": "47b25c13fbfa35feae27b2b24fa19500511d05ae5ce05fcba6a67c0242da48b1",
+   "version_banner": "qemu-riscv64 version 8.2.2 (Debian 1:8.2.2+ds-0ubuntu1.20)",
+   "identity": "NO_MANIFEST_ENTRY",
+   "fitness": {
+    "status": "FIT",
+    "purpose": "user_mode_emulation",
+    "checks": {
+     "run_known_program": "PASS"
+    }
+   }
+  }
+ },
+ "capabilities": {
+  "cross_execute_aarch64": {
+   "status": "READY",
+   "domain": "VERIFIED",
+   "reason": "OK",
+   "tools": [
+    "clang",
+    "cross_gcc:aarch64-linux-gnu",
+    "qemu:aarch64-linux-gnu"
+   ],
+   "fitness_not_tested": [],
+   "provenance": {
+    "sysroot_libm_a_sha256": "da64c4a3788aad9af9d6f9c9c83c815c77bb17a09222dd11820c32fe1e5ff47f",
+    "sysroot_libm_a_members": [
+     "libm-2.39.a",
+     "libmvec.a"
+    ],
+    "cross_gcc": {
+     "sha256": "a5ef4af6873c34e367622bd1a2c4ddbc089331af5bb04543c7f5b173f4386c31",
+     "banner": "aarch64-linux-gnu-gcc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0"
+    },
+    "qemu": {
+     "sha256": "ea6fe6e5b3acfa6569d90f45cf790520dafdedb02e70fcd273aec6b4cdce04c0",
+     "banner": "qemu-aarch64 version 8.2.2 (Debian 1:8.2.2+ds-0ubuntu1.20)"
+    },
+    "execution": "QEMU_EMULATED"
+   }
+  },
+  "cross_execute_riscv64": {
+   "status": "READY",
+   "domain": "VERIFIED",
+   "reason": "OK",
+   "tools": [
+    "clang",
+    "cross_gcc:riscv64-linux-gnu",
+    "qemu:riscv64-linux-gnu"
+   ],
+   "fitness_not_tested": [],
+   "provenance": {
+    "sysroot_libm_a_sha256": "78ca6a65e34b7cf4c196c3c3d11001af7843534656b5690f55a5fdde3c06bbc8",
+    "sysroot_libm_a_members": [
+     "libm.a"
+    ],
+    "cross_gcc": {
+     "sha256": "11c86fde01c93b47312d3f4a19989e3a5db54a21fe9a9a390d15b2cc15632f74",
+     "banner": "riscv64-linux-gnu-gcc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0"
+    },
+    "qemu": {
+     "sha256": "47b25c13fbfa35feae27b2b24fa19500511d05ae5ce05fcba6a67c0242da48b1",
+     "banner": "qemu-riscv64 version 8.2.2 (Debian 1:8.2.2+ds-0ubuntu1.20)"
+    },
+    "execution": "QEMU_EMULATED"
+   }
+  }
+ }
+}

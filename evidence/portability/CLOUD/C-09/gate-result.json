@@ -1,0 +1,16 @@
+{
+ "gate": "C-09 TC-01/S07-F06 tamper, cross tools, sysroot capability, manifest",
+ "verdict": "PASS_SCOPED",
+ "full_suite": {"PASS": 792, "FAIL": 119, "ERROR": 16, "SKIP": 4, "transitions_vs_C-08": "13 NEW (registered prefix), 0 changed", "unregistered": 0},
+ "fixed": {
+  "ARTIFACT_TAMPER": "CompiledUniversalKernel.run() re-hashes the library before loading; a modified or swapped (valid, loadable) library raises TOOLCHAIN_DRIFT:ARTIFACT_TAMPERED and is not executed",
+  "UNCONTRACTED_CROSS_TOOLS": "cross gcc (aarch64, riscv64) and qemu (aarch64, riscv64) are contract tools with identity (sha256 vs manifest) and fitness (static -lm link with ELF machine check; exact output of a known program under qemu)",
+  "SYSROOT_CAPABILITY": "capabilities cross_execute_aarch64/riscv64: READY only with clang cross object + cross gcc + qemu + sysroot libm; ENV_MISSING:SYSROOT_MISSING:<triple> otherwise; EXACT mode without pinned cross tools -> not READY",
+  "PROVENANCE": "READY capability and every hosted run record sysroot libm.a sha256 + members, cross gcc sha256/banner, qemu sha256/banner, execution QEMU_EMULATED"},
+ "re-asserted": ["corrupted manifest -> TOOLCHAIN_DRIFT:DISTRIBUTION_MANIFEST_CORRUPT", "incompatible manifest version -> DISTRIBUTION_VERSION_MISMATCH", "missing manifest -> ENV_MISSING"],
+ "mutation_checks": {"M1 run() without sha check": "caught (2)", "M2 hosted path ignores capability": "caught (1)",
+                     "M3 qemu fitness accepts wrong output": "caught (1)", "M4 sysroot missing reported READY": "caught (1)"},
+ "limitations": ["the tamper check covers files changed between certification and run; a library already mapped in the process keeps the old code (the check still refuses)",
+                 "DISTRIBUTION.json pins no cross tools: EXACT_REPRODUCTION cannot certify cross execution until the owner pins them"],
+ "status": "TC-01/S07-F06 tamper+cross tools: PLAUSIBLE_UNVERIFIED -> VERIFIED_DERIVED (this container)"
+}

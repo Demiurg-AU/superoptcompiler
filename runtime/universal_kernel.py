@@ -299,6 +299,9 @@ class CompiledUniversalKernel:
     research: bool = False                              # RESEARCH mode: non-certifying
 
     def run(self, inputs: dict[str, np.ndarray]) -> np.ndarray:
+        actual = hashlib.sha256(Path(self.so_path).read_bytes()).hexdigest()      # C-09: tamper check before load
+        if actual != self.so_sha256:
+            raise RuntimeError(f"TOOLCHAIN_DRIFT:ARTIFACT_TAMPERED:{self.so_sha256}!={actual}")
         dt = np.dtype(self.spec.dtype)
         c_ptr = ctypes.POINTER({"uint64": ctypes.c_uint64, "float32": ctypes.c_float, "float64": ctypes.c_double}[self.spec.dtype])
         lib = ctypes.CDLL(str(self.so_path))
