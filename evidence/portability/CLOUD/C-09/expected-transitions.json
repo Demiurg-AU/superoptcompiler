@@ -1,0 +1,21 @@
+{
+ "task": "C-09 TC-01/S07-F06: tamper, incompatible version, missing sysroot, corrupted manifest, missing capability; tool provenance",
+ "preregistered_before": "C-09 code",
+ "root_causes": {
+  "ARTIFACT_TAMPER": "CompiledUniversalKernel.run() loads so_path without checking so_sha256: a library replaced after certification runs under the certificate",
+  "UNCONTRACTED_CROSS_TOOLS": "C-08 hosted QEMU path uses <triple>-gcc and qemu-<arch> without identity/fitness evaluation (TC-01 gap introduced in C-08)",
+  "NO_SYSROOT_CAPABILITY": "the contract has no capability for cross EXECUTION (qemu + cross gcc + sysroot libm), so a missing sysroot is not visible in the contract",
+  "NO_SYSROOT_PROVENANCE": "the sysroot (libm.a sha256, members) and qemu identity are not recorded in the contract"
+ },
+ "contract": {
+  "artifact tamper": "run() re-hashes the library; mismatch -> RuntimeError TOOLCHAIN_DRIFT:ARTIFACT_TAMPERED:<sha_expected>!=<sha_actual>; nothing executed",
+  "cross tools": "tools cross_gcc_aarch64, cross_gcc_riscv64 (fitness: static -lm link, ELF machine), qemu_aarch64, qemu_riscv64 (fitness: run the probe, exact stdout); identity sha256 vs manifest like every tool; EXACT mode blocks without a manifest entry",
+  "capabilities": "cross_execute_aarch64 / cross_execute_riscv64: READY only if clang cross object, lld, cross gcc, qemu and the sysroot libm are all verified; reasons SYSROOT_MISSING / QEMU missing / drift",
+  "provenance": "capability records sysroot libm.a sha256 + members and the qemu banner",
+  "hosted QEMU path": "uses only tools from the contract; capability not READY -> ABSTAIN with the capability reason; detail records tool sha256s",
+  "existing behaviour": "corrupted manifest / version mismatch -> DRIFT (already); kept and re-asserted"
+ },
+ "mutants": {"M1": "run() skips the sha check", "M2": "hosted path ignores the capability", "M3": "qemu fitness accepts wrong output", "M4": "sysroot missing reported READY"},
+ "new_tests": ["tests.test_cloud_toolchain_tamper::"],
+ "allowed_transitions": []
+}
