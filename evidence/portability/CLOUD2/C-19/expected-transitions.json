@@ -1,0 +1,33 @@
+{
+ "task": "C-19 mixed precision: BF16, FP16, FP8 E4M3/E5M2, INT8, INT4, MXFP4 — conversions, rounding, scaling, accumulation, outliers",
+ "preregistered_before": "C-19 code",
+ "pre_findings_disclosed": "Before this file, the existing converters were probed by hand (direct calls, 6 inputs): frontend.bf16_avx512.float32_to_bf16_u16 maps NaN 0x7FFFFFFF -> 0x8000 (-0.0) and 0xFFFFFFFF -> 0x0000; quantize_f32_to_fp8_u8 maps NaN to code 0 and, with an Inf in the tensor, every value to code 0 (scale inf), silently; ties go to the lower code (1.1875 -> 0x39, RNE gives 0x3A); quantize_pack_mxfp4_u8 0.75 -> 0.5 (RNE gives 1.0); MXFP4 uses one fp32 per-tensor scale, not an E8M0 scale per 32-element block (OCP MX v1.0, secondary sources concordant, primary PDF not read). These probes motivate the contract; the committed tests are written against the specification, not against the probe output",
+ "references": {
+  "independent_1": "runtime/mixed_precision.py: decode/encode written from the format parameters with exact Fraction arithmetic (no numpy in the arithmetic), RNE, explicit overflow policy",
+  "independent_2": "ml_dtypes 0.7.0 (PyPI wheel sha256 5fb56999..., installed --no-deps; numpy unchanged 2.5.3): third-party casts, compared on finite in-range inputs only (its overflow/NaN policy differs and is not adopted)",
+  "agreement_rule": "the production converters, reference 1 and reference 2 must agree; a disagreement is reported, not resolved by picking one"},
+ "contract": {
+  "formats": {"bf16": "E8M7 IEEE-like, RNE, overflow -> Inf, NaN preserved (quiet, sign kept)",
+              "fp16": "IEEE binary16, RNE (numpy float16 as production path)",
+              "e4m3fn": "bias 7, no Inf, NaN = S.1111.111, max 448; quantizer saturates to +-448",
+              "e5m2": "bias 15, IEEE-like, max 57344; quantizer saturates to +-57344",
+              "e2m1": "bias 1, no Inf/NaN, values {0,.5,1,1.5,2,3,4,6}; saturates to +-6",
+              "e8m0": "scale 2^(e-127), e=255 NaN",
+              "int8": "symmetric, round half to even, clamp to [-127,127]",
+              "int4": "symmetric, round half to even, clamp to [-7,7]"},
+  "rounding": "round to nearest, ties to even code, for every narrowing conversion",
+  "non_finite_inputs": "quantizers (fp8, mxfp4, int8, int4, MX) refuse NaN/Inf with NONFINITE_INPUT; bf16/fp16 casts propagate NaN as NaN and Inf as Inf",
+  "scaling": "per-tensor scale = amax / max_finite (existing ABI, kept); MX block quantizer added in the reference: block 32, shared exponent floor(log2(amax)) - emax_elem, E8M0 code, elements RNE with saturation",
+  "accumulation": "dequantized dot products in fp32: |fl(sum) - exact| <= gamma_K * sum|a_i b_i| with exact products (fp8 x fp8, e2m1 x e2m1 and int8 x int8 products are exact in fp32), checked against Fraction sums",
+  "outliers": "for a tensor with one outlier, report the per-tensor and the MX-block reconstruction error against the exact values; no claim that either is acceptable, only that each stays within its own derived bound"},
+ "tests": {
+  "exhaustive_decode": "every code of e4m3fn, e5m2, e2m1, e8m0, bf16, fp16, int4: reference 1 = reference 2 = production LUT",
+  "edge_encode": "every midpoint between adjacent representable values, +-1 float32 ulp around it, subnormals, max, overflow, +-0, NaN, Inf",
+  "exhaustive_encode": "all 2^32 float32 inputs through the fixed bf16, e4m3fn, e5m2 and e2m1 converters against ml_dtypes on finite in-range values (script; evidence committed, test reads it)",
+  "differential": "fixed quantizers vs reference 1 on random tensors incl. outliers"},
+ "expected_changes_in_existing_tests": "none expected; any transition in tests of v047/v051/v120 is registered after the fact as an addendum, never by editing this file",
+ "negative_controls": ["truncating bf16 conversion -> caught", "ties-away-from-zero fp8 -> caught", "NaN silently quantized -> caught", "MX shared exponent off by one -> caught"],
+ "mutants": {"M1": "bf16 NaN branch removed", "M2": "tie rule lower-code", "M3": "non-finite check removed from the fp8 quantizer", "M4": "MX exponent floor -> ceil"},
+ "new_tests": ["tests.test_cloud2_mixed_precision::"],
+ "not_in_scope": ["new architectures", "GNN/MCTS (stay frozen)", "changing kernel ABIs (MXFP4 kernel keeps its per-tensor scale; its 'OCP MXFP4' label is recorded as element-format-only)"]
+}
