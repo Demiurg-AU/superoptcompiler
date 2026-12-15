@@ -159,15 +159,28 @@ def build_probe(out_dir: Path | None = None) -> tuple[Path, Path]:
     out_dir = out_dir or _cache_dir()
     out_dir.mkdir(parents=True, exist_ok=True)
     obj, exe = out_dir / f"probe-{tag}.o", out_dir / f"probe-{tag}"
-    if not exe.exists() or not obj.exists():
-        cc = probe_compiler()
-        with tempfile.TemporaryDirectory(dir=out_dir) as tmp:
-            t_obj, t_exe = Path(tmp) / "p.o", Path(tmp) / "p"
-            subprocess.run([cc, *PROBE_CFLAGS, "-c", str(PROBE_SRC), "-o", str(t_obj)], check=True)
-            subprocess.run([cc, *PROBE_CFLAGS, str(t_obj), "-o", str(t_exe)], check=True)
-            os.replace(t_obj, obj)
-            os.replace(t_exe, exe)
+    side = out_dir / f"probe-{tag}.sha256"                 # C-15: integrity sidecar, written with the probe
+    if exe.exists() and obj.exists() and side.exists():
+        want = side.read_text().split()
+        have = [hashlib.sha256(exe.read_bytes()).hexdigest(), hashlib.sha256(obj.read_bytes()).hexdigest()]
+        if want == have:
+            return exe, obj
+        PROBE_CACHE_EVENTS.append({"event": "PROBE_CACHE_CORRUPT_REBUILT", "path": str(exe)})
+    elif exe.exists() or obj.exists():
+        PROBE_CACHE_EVENTS.append({"event": "PROBE_CACHE_UNVERIFIABLE_REBUILT", "path": str(exe)})
+    cc = probe_compiler()
+    with tempfile.TemporaryDirectory(dir=out_dir) as tmp:
+        t_obj, t_exe, t_side = Path(tmp) / "p.o", Path(tmp) / "p", Path(tmp) / "p.sha256"
+        subprocess.run([cc, *PROBE_CFLAGS, "-c", str(PROBE_SRC), "-o", str(t_obj)], check=True)
+        subprocess.run([cc, *PROBE_CFLAGS, str(t_obj), "-o", str(t_exe)], check=True)
+        t_side.write_text(hashlib.sha256(t_exe.read_bytes()).hexdigest() + " " + hashlib.sha256(t_obj.read_bytes()).hexdigest())
+        os.replace(t_obj, obj)
+        os.replace(t_exe, exe)
+        os.replace(t_side, side)
     return exe, obj
+
+
+PROBE_CACHE_EVENTS: list[dict] = []
 
 
 def run_probe(runner: list[str] | None = None, exe: Path | None = None) -> dict:

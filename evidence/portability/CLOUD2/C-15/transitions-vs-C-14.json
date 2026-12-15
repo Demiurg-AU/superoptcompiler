@@ -1,0 +1,102 @@
+{
+ "before_counts": {
+  "ERROR": 16,
+  "FAIL": 115,
+  "PASS": 855,
+  "SKIP": 4
+ },
+ "after_counts": {
+  "ERROR": 16,
+  "FAIL": 115,
+  "PASS": 869,
+  "SKIP": 4
+ },
+ "transitions": [
+  {
+   "id": "tests.test_cloud2_cert_cache::test_binary_replaced_is_refused",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud2_cert_cache::test_certificate_binds_every_item_and_verifies",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud2_cert_cache::test_concurrent_builds_into_one_directory",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud2_cert_cache::test_contract_change_makes_it_stale",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud2_cert_cache::test_corrupted_probe_cache_is_rebuilt",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud2_cert_cache::test_domain_change_makes_it_stale",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud2_cert_cache::test_flags_change_makes_it_stale",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud2_cert_cache::test_hardware_without_the_profile_is_incompatible",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud2_cert_cache::test_ir_is_recomputed",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud2_cert_cache::test_math_library_and_characterization_bytes_are_bound",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud2_cert_cache::test_persisted_certificate_corrupt_or_edited_is_refused",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud2_cert_cache::test_research_mode_has_no_certificate",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud2_cert_cache::test_source_change_makes_it_stale",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud2_cert_cache::test_toolchain_change_makes_it_stale",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  }
+ ],
+ "unregistered": [],
+ "verdict": "PASS"
+}

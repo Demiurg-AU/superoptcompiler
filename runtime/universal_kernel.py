@@ -4,6 +4,7 @@ from __future__ import annotations
 from dataclasses import asdict, dataclass, field
 import ctypes
 import hashlib
+import os
 from pathlib import Path
 import subprocess
 from typing import Any
@@ -306,6 +307,15 @@ class CompiledUniversalKernel:
     toolchain_mode: str = "VERIFIED_COMPATIBILITY"     # S07-F06: recorded with every certificate
     toolchain_identity: dict = field(default_factory=dict)
     research: bool = False                              # RESEARCH mode: non-certifying
+    certificate: dict | None = None                     # C-15: runtime/certificate.py
+
+    def run_certified(self, inputs: dict[str, np.ndarray], hw=None) -> np.ndarray:
+        """C-15: run only under a VALID certificate (every bound item recomputed)."""
+        from runtime.certificate import verify
+        v = verify(self, hw)
+        if v["status"] != "VALID":
+            raise RuntimeError(f"CERTIFICATE_{v['status']}:{','.join(v['mismatch'])}")
+        return self.run(inputs)
 
     def run(self, inputs: dict[str, np.ndarray]) -> np.ndarray:
         # C-09 + C-14: load exactly the certified bytes (sealed memfd snapshot, by digest) - never the path again:
@@ -392,8 +402,17 @@ def compile_and_certify_kernel(spec: ComputeKernelSpec, out_dir: Path, *, profil
     out_dir.mkdir(parents=True, exist_ok=True)
     c_file = out_dir / f"{symbol}.c"
     so_file = out_dir / f"{symbol}.so"
-    c_file.write_text(source, encoding="utf-8")
-    subprocess.run([clang_info["resolved_path"], *flags, "-fPIC", "-shared", str(c_file), "-lm", "-o", str(so_file)], check=True, capture_output=True, text=True)
+    from runtime.certificate import atomic_write                   # C-15: no partial file is ever visible
+    atomic_write(c_file, source.encode())
+    import tempfile as _tf
+    fd, tmp_so = _tf.mkstemp(prefix=f".{so_file.name}.", dir=out_dir)
+    os.close(fd)
+    try:
+        subprocess.run([clang_info["resolved_path"], *flags, "-fPIC", "-shared", str(c_file), "-lm", "-o", tmp_so], check=True, capture_output=True, text=True)
+        os.replace(tmp_so, so_file)
+    finally:
+        if os.path.exists(tmp_so):
+            os.unlink(tmp_so)
     isa_markers: list[str] = []
     objdump_info = tc["tools"]["llvm-objdump"]
     if objdump_info["status"] == STATUS_VERIFIED:
@@ -477,4 +496,11 @@ def compile_and_certify_kernel(spec: ComputeKernelSpec, out_dir: Path, *, profil
         provisional.certified_contract = Contract("UNVERIFIED")
         return provisional
     provisional.certified_contract = cert
+    from runtime import certificate as _cert                       # C-15
+    if hw is None:
+        from runtime.hw.discovery import discover
+        hw = discover()
+    provisional.certificate = _cert.build(provisional, source=source, ir=_cert.emit_ir(clang_info["resolved_path"], source, flags),
+                                          flags=flags, clang=clang_info, hw=hw, tc_mode=mode)
+    _cert.save(provisional, out_dir)
     return provisional

@@ -1,0 +1,16 @@
+{
+ "gate": "C-15 cache and certificate safety",
+ "verdict": "PASS_SCOPED",
+ "full_suite": {"PASS": 869, "FAIL": 115, "ERROR": 16, "SKIP": 4, "transitions_vs_C-14": "14 NEW, 0 changed", "unregistered": 0},
+ "implemented": {
+  "certificate": "runtime/certificate.py: source, LLVM IR (same flags), machine code, flags, toolchain (clang sha256/banner/mode), hardware digest + profile requirements, contract, domain, math-library conditions, characterization file bytes, derivation theorem; cert_sha256 over canonical JSON",
+  "verification": "verify() recomputes every item (IR by re-emitting with the current clang); run_certified() refuses unless VALID; load_certified_kernel() re-uses a persisted kernel only through a VALID certificate",
+  "atomic writes": "source, library (clang to a unique temp file) and cert.json renamed into place",
+  "probe cache": "sha256 sidecar; corrupted or unverifiable cached probe rebuilt from source before use (event recorded)"},
+ "negative_controls_passed": ["source changed", "flags changed", "IR digest edited", "binary replaced (run_certified refuses)", "toolchain sha changed", "host cannot run the profile -> INCOMPATIBLE_ENVIRONMENT", "contract changed", "domain changed", "libm conditions changed", "characterization bytes changed", "cert.json edited (bound widened) -> cert_sha256", "cert.json truncated -> CORRUPT", "4 concurrent builds: one sha, all VALID, no temp files", "probe binary replaced by a script -> rebuilt", "RESEARCH mode: no certificate, run_certified refuses"],
+ "mutation_checks": {"M1 source hash skipped": "caught", "M2 cert digest unchecked": "caught (2)", "M3 probe sidecar ignored": "caught", "M4 characterization bytes unchecked": "caught"},
+ "limitations": ["the digest protects against corruption and stale state, not against an attacker who can rewrite both a file and its digest (no signing key; KMS/HSM out of scope)",
+                 "verify() re-emits IR with clang: it costs one compile",
+                 "the hardware digest marks a certificate STALE on any profile change, also a harmless one (conservative)"],
+ "status": "C-15: VERIFIED_DERIVED (this container)"
+}
