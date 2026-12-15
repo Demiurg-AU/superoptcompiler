@@ -1,0 +1,16 @@
+{
+ "gate": "C-06 F10 counterexamples",
+ "verdict": "PASS_SCOPED",
+ "full_suite": {"PASS": 737, "FAIL": 119, "ERROR": 16, "SKIP": 4, "transitions_vs_C-05": "13 NEW (registered prefix tests.test_cloud_f10_counterexamples::), 0 changed", "unregistered": 0},
+ "results": {
+  "k_unused":      {"ISA_EXECUTION": "PASS", "ISA_COMPUTATION": "NOT_TESTED", "why": "vpaddd perturbed twice, test still passed"},
+  "k_zero":        {"ISA_EXECUTION": "PASS", "ISA_COMPUTATION": "NOT_TESTED", "why": "only vpxor zero idiom: NO_INSTANCE of ARITH"},
+  "k_aux":         {"ISA_EXECUTION": "PASS", "ISA_COMPUTATION": "NOT_TESTED", "why": "vpor feeds vptest/branch; both branches same result"},
+  "k_overwritten": {"ISA_EXECUTION": "PASS", "ISA_COMPUTATION": "NOT_TESTED", "ISA_OUTPUT_STORE": "NOT_TESTED"},
+  "k_scratch":     {"ISA_EXECUTION": "PASS", "ISA_COMPUTATION": "NOT_TESTED", "ISA_OUTPUT_STORE": "NOT_TESTED"},
+  "positive control wf_causal::test_vadd": {"ISA_COMPUTATION": "PASS", "ISA_OUTPUT_STORE": "PASS"}},
+ "mutation_checks": {"M1 PERTURBED counted as causal": "caught (6 fail)", "M2 COMPUTATION copied from EXECUTION": "caught (7 fail)"},
+ "limitations": ["ISA_EXECUTION=PASS for k_zero: execution level counts any executed required-ISA instruction, including a zero idiom; the COMPUTATION level is the one that carries the claim",
+                 "only the first isa_level_instances (=2) ARITH/STORE instances are perturbed: a kernel whose first instances are auxiliary yields NOT_TESTED (conservative, never PASS)"],
+ "status": "F10 counterexample coverage: PLAUSIBLE_UNVERIFIED -> VERIFIED_DERIVED (scope: gcc -O1 AVX2 fixtures, this container)"
+}

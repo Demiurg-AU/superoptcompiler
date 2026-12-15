@@ -1,0 +1,124 @@
+0000000000001120 <k_unused>:
+    1120:	endbr64
+    1124:	push   %rbp
+    1125:	mov    %rsp,%rbp
+    1128:	and    $0xffffffffffffffe0,%rsp
+    112c:	mov    %rdi,%r8
+    112f:	cmp    $0x7,%ecx
+    1132:	jle    115c <k_unused+0x3c>
+    1134:	lea    -0x8(%rcx),%edi
+    1137:	shr    $0x3,%edi
+    113a:	add    $0x1,%edi
+    113d:	mov    %edi,%edi
+    113f:	shl    $0x5,%rdi
+    1143:	mov    $0x0,%eax
+    1148:	vmovdqu (%rsi,%rax,1),%ymm1
+    114d:	vpaddd (%r8,%rax,1),%ymm1,%ymm0
+    1153:	add    $0x20,%rax
+    1157:	cmp    %rdi,%rax
+    115a:	jne    1148 <k_unused+0x28>
+    115c:	mov    %r8,%rdi
+    115f:	call   10f9 <scalar_add>
+    1164:	leave
+    1165:	ret
+
+0000000000001166 <k_zero>:
+    1166:	endbr64
+    116a:	push   %rbp
+    116b:	mov    %rsp,%rbp
+    116e:	vpxor  %xmm0,%xmm0,%xmm0
+    1172:	call   10f9 <scalar_add>
+    1177:	pop    %rbp
+    1178:	ret
+
+0000000000001179 <k_aux>:
+    1179:	endbr64
+    117d:	mov    %rdx,%r8
+    1180:	vmovdqu (%rdi),%ymm0
+    1184:	cmp    $0xf,%ecx
+    1187:	jle    11cb <k_aux+0x52>
+    1189:	lea    0x20(%rdi),%rax
+    118d:	lea    -0x10(%rcx),%edx
+    1190:	shr    $0x3,%edx
+    1193:	mov    %edx,%edx
+    1195:	shl    $0x5,%rdx
+    1199:	lea    0x40(%rdi,%rdx,1),%rdx
+    119e:	vpor   (%rax),%ymm0,%ymm0
+    11a2:	add    $0x20,%rax
+    11a6:	cmp    %rdx,%rax
+    11a9:	jne    119e <k_aux+0x25>
+    11ab:	vptest %ymm0,%ymm0
+    11b0:	je     11d8 <k_aux+0x5f>
+    11b2:	sub    $0x1,%ecx
+    11b5:	movslq %ecx,%rcx
+    11b8:	mov    (%rsi,%rcx,4),%eax
+    11bb:	add    (%rdi,%rcx,4),%eax
+    11be:	mov    %eax,(%r8,%rcx,4)
+    11c2:	sub    $0x1,%rcx
+    11c6:	test   %ecx,%ecx
+    11c8:	jns    11b8 <k_aux+0x3f>
+    11ca:	ret
+    11cb:	vptest %ymm0,%ymm0
+    11d0:	je     11d8 <k_aux+0x5f>
+    11d2:	sub    $0x1,%ecx
+    11d5:	jns    11b5 <k_aux+0x3c>
+    11d7:	ret
+    11d8:	push   %rbp
+    11d9:	mov    %rsp,%rbp
+    11dc:	and    $0xffffffffffffffe0,%rsp
+    11e0:	mov    %r8,%rdx
+    11e3:	call   10f9 <scalar_add>
+    11e8:	leave
+    11e9:	ret
+
+00000000000011ea <k_overwritten>:
+    11ea:	endbr64
+    11ee:	push   %rbp
+    11ef:	mov    %rsp,%rbp
+    11f2:	and    $0xffffffffffffffe0,%rsp
+    11f6:	mov    %rdi,%r8
+    11f9:	cmp    $0x7,%ecx
+    11fc:	jle    122b <k_overwritten+0x41>
+    11fe:	lea    -0x8(%rcx),%edi
+    1201:	shr    $0x3,%edi
+    1204:	add    $0x1,%edi
+    1207:	mov    %edi,%edi
+    1209:	shl    $0x5,%rdi
+    120d:	mov    $0x0,%eax
+    1212:	vmovdqu (%rsi,%rax,1),%ymm1
+    1217:	vpaddd (%r8,%rax,1),%ymm1,%ymm0
+    121d:	vmovdqu %ymm0,(%rdx,%rax,1)
+    1222:	add    $0x20,%rax
+    1226:	cmp    %rdi,%rax
+    1229:	jne    1212 <k_overwritten+0x28>
+    122b:	mov    %r8,%rdi
+    122e:	call   10f9 <scalar_add>
+    1233:	leave
+    1234:	ret
+
+0000000000001235 <k_scratch>:
+    1235:	endbr64
+    1239:	push   %rbp
+    123a:	mov    %rsp,%rbp
+    123d:	and    $0xffffffffffffffe0,%rsp
+    1241:	mov    %rdi,%r9
+    1244:	cmp    $0x7,%ecx
+    1247:	jle    1284 <k_scratch+0x4f>
+    1249:	mov    $0x8,%eax
+    124e:	mov    0x2d73(%rip),%r10        # 3fc8 <g_scratch-0x78>
+    1255:	vmovdqu -0x20(%rsi,%rax,4),%ymm1
+    125b:	vpaddd -0x20(%r9,%rax,4),%ymm1,%ymm0
+    1262:	vmovdqu %ymm0,-0x20(%r10,%rax,4)
+    1269:	lea    0x7(%rax),%edi
+    126c:	cmp    %edi,%ecx
+    126e:	setg   %r8b
+    1272:	cmp    $0xf8,%eax
+    1277:	setle  %dil
+    127b:	add    $0x8,%rax
+    127f:	test   %dil,%r8b
+    1282:	jne    1255 <k_scratch+0x20>
+    1284:	mov    %r9,%rdi
+    1287:	call   10f9 <scalar_add>
+    128c:	leave
+    128d:	ret
+

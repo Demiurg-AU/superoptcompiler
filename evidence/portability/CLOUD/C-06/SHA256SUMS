@@ -1,1 +1,8 @@
-a08aaa7a6beee4c9053ebb51125b2c1efab8f3d75cb3d54b8aa712c01de0e664  expected-transitions.json
+a08aaa7a6beee4c9053ebb51125b2c1efab8f3d75cb3d54b8aa712c01de0e664  ./expected-transitions.json
+c36f567bab9fef4ba1fbec44cb7d4becba0882c76799ec4b4779cfa946a93319  ./gate-result.json
+58769e1f51e58c138b03ce74c830db526627115545236590c96e75809f666f29  ./raw/after-junit.xml
+2d8ef0f48a2a31c86d6e0e08440fd2cd298325c6136dd588d4efe0ca44f0be4f  ./raw/after-snapshot.json
+3244fc4a7aca73489657dd18336a88ca0684b95a5de7e8dd659d2757cb695c4a  ./raw/f10-counterexamples-witness.json
+ab333b02c43c0da8c4d2e9a4e714982ec6a5a6c9f856902eda8894a068a4fc4c  ./raw/fixture-lib.sha256
+7d0bd10da8fe43deec834b3d691e2a9c1926bffbe223afcd3aad02aa055fba39  ./raw/wf_f10_counter.objdump.txt
+ba9512ad23726ac54450fc961bbfe84e76121a29043fcad7fdc453a50d6c618e  ./transitions-vs-C-05.json

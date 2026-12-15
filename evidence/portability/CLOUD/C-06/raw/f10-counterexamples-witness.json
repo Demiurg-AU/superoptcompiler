@@ -1,0 +1,810 @@
+{
+ "tests/witness_fixtures/wf_f10_counter.py::test_unused": {
+  "witness": {
+   "N": "PASS",
+   "TEST_PASS": "PASS",
+   "L": "PASS",
+   "C": "PASS",
+   "B": "PASS",
+   "K": "PASS",
+   "M": "PASS",
+   "I": "PASS",
+   "I_EXPECTATION": "NOT_TESTED"
+  },
+  "symbols": [
+   "k_unused"
+  ],
+  "libraries": [
+   "/tmp/superopt-wf/libwf_f10_counter.so"
+  ],
+  "lib_sha256": [
+   "b6f8bbf80a57642ddff3c01dcc77acc12b998cd4b15e2c58a37dfde694f81336"
+  ],
+  "written_roles": [
+   "k_unused#arg2"
+  ],
+  "perturbation": {
+   "k_unused#arg2": "causal"
+  },
+  "knockout_outcome": "failed",
+  "isa_breakdown": {
+   "libwf_f10_counter.so": {
+    "ISA_EXECUTION": {
+     "insn": "vmovdqu (%rsi,%rax,1),%ymm1",
+     "symbol": "k_unused",
+     "addr": "0x7ffff6af6148",
+     "next_pc": "0x7ffff6af614d"
+    },
+    "ISA_COMPUTATION": {
+     "insn": "vpaddd (%r8,%rax,1),%ymm1,%ymm0",
+     "symbol": "k_unused",
+     "addr": "0x7ffff6af614d",
+     "next_pc": "0x7ffff6af6153"
+    },
+    "ISA_OUTPUT_STORE": null
+   }
+  },
+  "scalar_tail_boundary": false,
+  "isa_levels": {
+   "ISA_EXECUTION": "PASS",
+   "ISA_COMPUTATION": "NOT_TESTED",
+   "ISA_COMPUTATION_detail": [
+    {
+     "skip": 0,
+     "gdb": {
+      "mode": "arith",
+      "skip": 0,
+      "hits": 1,
+      "perturbed": {
+       "insn": "vpaddd (%r8,%rax,1),%ymm1,%ymm0",
+       "symbol": "k_unused",
+       "addr": "0x7ffff6bf614d",
+       "register": "ymm0",
+       "applied": true
+      },
+      "status": "PERTURBED"
+     },
+     "outcome": "passed"
+    },
+    {
+     "skip": 1,
+     "gdb": {
+      "mode": "arith",
+      "skip": 1,
+      "hits": 2,
+      "perturbed": {
+       "insn": "vpaddd (%r8,%rax,1),%ymm1,%ymm0",
+       "symbol": "k_unused",
+       "addr": "0x7ffff6bf614d",
+       "register": "ymm0",
+       "applied": true
+      },
+      "status": "PERTURBED"
+     },
+     "outcome": "passed"
+    }
+   ],
+   "ISA_OUTPUT_STORE": "NOT_TESTED",
+   "ISA_OUTPUT_STORE_detail": [
+    {
+     "skip": 0,
+     "gdb": {
+      "mode": "store",
+      "skip": 0,
+      "hits": 0,
+      "perturbed": null,
+      "status": "NO_INSTANCE"
+     },
+     "outcome": null
+    }
+   ]
+  },
+  "isa_expectation": {
+   "I_EXPECTATION": "NOT_TESTED",
+   "reason": "no generator contract for a called library",
+   "calls": [
+    {
+     "lib": "libwf_f10_counter.so",
+     "elements": 64,
+     "itemsize": 4,
+     "computation_expected": "YES",
+     "isa_expectation": "UNKNOWN",
+     "basis": null
+    }
+   ]
+  },
+  "abstain": [],
+  "gdb": {
+   "symbols": {
+    "libwf_f10_counter.so": {
+     "lib": "/tmp/superopt-wf/libwf_f10_counter.so",
+     "entry_symbols_called": [
+      "k_unused"
+     ],
+     "required_isa_instructions": 13,
+     "status": "EXECUTED",
+     "evidence": {
+      "insn": "vmovdqu (%rsi,%rax,1),%ymm1",
+      "symbol": "k_unused",
+      "addr": "0x7ffff6af6148",
+      "next_pc": "0x7ffff6af614d"
+     },
+     "isa_breakdown": {
+      "ISA_EXECUTION": {
+       "insn": "vmovdqu (%rsi,%rax,1),%ymm1",
+       "symbol": "k_unused",
+       "addr": "0x7ffff6af6148",
+       "next_pc": "0x7ffff6af614d"
+      },
+      "ISA_COMPUTATION": {
+       "insn": "vpaddd (%r8,%rax,1),%ymm1,%ymm0",
+       "symbol": "k_unused",
+       "addr": "0x7ffff6af614d",
+       "next_pc": "0x7ffff6af6153"
+      },
+      "ISA_OUTPUT_STORE": null
+     },
+     "inventory_complete": true
+    }
+   },
+   "libraries_seen": [
+    "/tmp/superopt-wf/libwf_f10_counter.so"
+   ],
+   "errors": [],
+   "exit": "ok"
+  }
+ },
+ "tests/witness_fixtures/wf_f10_counter.py::test_zero": {
+  "witness": {
+   "N": "PASS",
+   "TEST_PASS": "PASS",
+   "L": "PASS",
+   "C": "PASS",
+   "B": "PASS",
+   "K": "PASS",
+   "M": "PASS",
+   "I": "PASS",
+   "I_EXPECTATION": "NOT_TESTED"
+  },
+  "symbols": [
+   "k_zero"
+  ],
+  "libraries": [
+   "/tmp/superopt-wf/libwf_f10_counter.so"
+  ],
+  "lib_sha256": [
+   "b6f8bbf80a57642ddff3c01dcc77acc12b998cd4b15e2c58a37dfde694f81336"
+  ],
+  "written_roles": [
+   "k_zero#arg2"
+  ],
+  "perturbation": {
+   "k_zero#arg2": "causal"
+  },
+  "knockout_outcome": "failed",
+  "isa_breakdown": {
+   "libwf_f10_counter.so": {
+    "ISA_EXECUTION": {
+     "insn": "vpxor %xmm0,%xmm0,%xmm0",
+     "symbol": "k_zero",
+     "addr": "0x7ffff6af616e",
+     "next_pc": "0x7ffff6af6172"
+    },
+    "ISA_COMPUTATION": null,
+    "ISA_OUTPUT_STORE": null
+   }
+  },
+  "scalar_tail_boundary": false,
+  "isa_levels": {
+   "ISA_EXECUTION": "PASS",
+   "ISA_COMPUTATION": "NOT_TESTED",
+   "ISA_COMPUTATION_detail": [
+    {
+     "skip": 0,
+     "gdb": {
+      "mode": "arith",
+      "skip": 0,
+      "hits": 0,
+      "perturbed": null,
+      "status": "NO_INSTANCE"
+     },
+     "outcome": null
+    }
+   ],
+   "ISA_OUTPUT_STORE": "NOT_TESTED",
+   "ISA_OUTPUT_STORE_detail": [
+    {
+     "skip": 0,
+     "gdb": {
+      "mode": "store",
+      "skip": 0,
+      "hits": 0,
+      "perturbed": null,
+      "status": "NO_INSTANCE"
+     },
+     "outcome": null
+    }
+   ]
+  },
+  "isa_expectation": {
+   "I_EXPECTATION": "NOT_TESTED",
+   "reason": "no generator contract for a called library",
+   "calls": [
+    {
+     "lib": "libwf_f10_counter.so",
+     "elements": 64,
+     "itemsize": 4,
+     "computation_expected": "YES",
+     "isa_expectation": "UNKNOWN",
+     "basis": null
+    }
+   ]
+  },
+  "abstain": [],
+  "gdb": {
+   "symbols": {
+    "libwf_f10_counter.so": {
+     "lib": "/tmp/superopt-wf/libwf_f10_counter.so",
+     "entry_symbols_called": [
+      "k_zero"
+     ],
+     "required_isa_instructions": 13,
+     "status": "EXECUTED",
+     "evidence": {
+      "insn": "vpxor %xmm0,%xmm0,%xmm0",
+      "symbol": "k_zero",
+      "addr": "0x7ffff6af616e",
+      "next_pc": "0x7ffff6af6172"
+     },
+     "isa_breakdown": {
+      "ISA_EXECUTION": {
+       "insn": "vpxor %xmm0,%xmm0,%xmm0",
+       "symbol": "k_zero",
+       "addr": "0x7ffff6af616e",
+       "next_pc": "0x7ffff6af6172"
+      },
+      "ISA_COMPUTATION": null,
+      "ISA_OUTPUT_STORE": null
+     },
+     "inventory_complete": true
+    }
+   },
+   "libraries_seen": [
+    "/tmp/superopt-wf/libwf_f10_counter.so"
+   ],
+   "errors": [],
+   "exit": "ok"
+  }
+ },
+ "tests/witness_fixtures/wf_f10_counter.py::test_aux": {
+  "witness": {
+   "N": "PASS",
+   "TEST_PASS": "PASS",
+   "L": "PASS",
+   "C": "PASS",
+   "B": "PASS",
+   "K": "PASS",
+   "M": "PASS",
+   "I": "PASS",
+   "I_EXPECTATION": "NOT_TESTED"
+  },
+  "symbols": [
+   "k_aux"
+  ],
+  "libraries": [
+   "/tmp/superopt-wf/libwf_f10_counter.so"
+  ],
+  "lib_sha256": [
+   "b6f8bbf80a57642ddff3c01dcc77acc12b998cd4b15e2c58a37dfde694f81336"
+  ],
+  "written_roles": [
+   "k_aux#arg2"
+  ],
+  "perturbation": {
+   "k_aux#arg2": "causal"
+  },
+  "knockout_outcome": "failed",
+  "isa_breakdown": {
+   "libwf_f10_counter.so": {
+    "ISA_EXECUTION": {
+     "insn": "vmovdqu (%rdi),%ymm0",
+     "symbol": "k_aux",
+     "addr": "0x7ffff6af6180",
+     "next_pc": "0x7ffff6af6184"
+    },
+    "ISA_COMPUTATION": {
+     "insn": "vpor (%rax),%ymm0,%ymm0",
+     "symbol": "k_aux",
+     "addr": "0x7ffff6af619e",
+     "next_pc": "0x7ffff6af61a2"
+    },
+    "ISA_OUTPUT_STORE": null
+   }
+  },
+  "scalar_tail_boundary": false,
+  "isa_levels": {
+   "ISA_EXECUTION": "PASS",
+   "ISA_COMPUTATION": "NOT_TESTED",
+   "ISA_COMPUTATION_detail": [
+    {
+     "skip": 0,
+     "gdb": {
+      "mode": "arith",
+      "skip": 0,
+      "hits": 1,
+      "perturbed": {
+       "insn": "vpor (%rax),%ymm0,%ymm0",
+       "symbol": "k_aux",
+       "addr": "0x7ffff6bf619e",
+       "register": "ymm0",
+       "applied": true
+      },
+      "status": "PERTURBED"
+     },
+     "outcome": "passed"
+    },
+    {
+     "skip": 1,
+     "gdb": {
+      "mode": "arith",
+      "skip": 1,
+      "hits": 2,
+      "perturbed": {
+       "insn": "vpor (%rax),%ymm0,%ymm0",
+       "symbol": "k_aux",
+       "addr": "0x7ffff6bf619e",
+       "register": "ymm0",
+       "applied": true
+      },
+      "status": "PERTURBED"
+     },
+     "outcome": "passed"
+    }
+   ],
+   "ISA_OUTPUT_STORE": "NOT_TESTED",
+   "ISA_OUTPUT_STORE_detail": [
+    {
+     "skip": 0,
+     "gdb": {
+      "mode": "store",
+      "skip": 0,
+      "hits": 0,
+      "perturbed": null,
+      "status": "NO_INSTANCE"
+     },
+     "outcome": null
+    }
+   ]
+  },
+  "isa_expectation": {
+   "I_EXPECTATION": "NOT_TESTED",
+   "reason": "no generator contract for a called library",
+   "calls": [
+    {
+     "lib": "libwf_f10_counter.so",
+     "elements": 64,
+     "itemsize": 4,
+     "computation_expected": "YES",
+     "isa_expectation": "UNKNOWN",
+     "basis": null
+    }
+   ]
+  },
+  "abstain": [],
+  "gdb": {
+   "symbols": {
+    "libwf_f10_counter.so": {
+     "lib": "/tmp/superopt-wf/libwf_f10_counter.so",
+     "entry_symbols_called": [
+      "k_aux"
+     ],
+     "required_isa_instructions": 13,
+     "status": "EXECUTED",
+     "evidence": {
+      "insn": "vmovdqu (%rdi),%ymm0",
+      "symbol": "k_aux",
+      "addr": "0x7ffff6af6180",
+      "next_pc": "0x7ffff6af6184"
+     },
+     "isa_breakdown": {
+      "ISA_EXECUTION": {
+       "insn": "vmovdqu (%rdi),%ymm0",
+       "symbol": "k_aux",
+       "addr": "0x7ffff6af6180",
+       "next_pc": "0x7ffff6af6184"
+      },
+      "ISA_COMPUTATION": {
+       "insn": "vpor (%rax),%ymm0,%ymm0",
+       "symbol": "k_aux",
+       "addr": "0x7ffff6af619e",
+       "next_pc": "0x7ffff6af61a2"
+      },
+      "ISA_OUTPUT_STORE": null
+     },
+     "inventory_complete": true
+    }
+   },
+   "libraries_seen": [
+    "/tmp/superopt-wf/libwf_f10_counter.so"
+   ],
+   "errors": [],
+   "exit": "ok"
+  }
+ },
+ "tests/witness_fixtures/wf_f10_counter.py::test_overwritten": {
+  "witness": {
+   "N": "PASS",
+   "TEST_PASS": "PASS",
+   "L": "PASS",
+   "C": "PASS",
+   "B": "PASS",
+   "K": "PASS",
+   "M": "PASS",
+   "I": "PASS",
+   "I_EXPECTATION": "NOT_TESTED"
+  },
+  "symbols": [
+   "k_overwritten"
+  ],
+  "libraries": [
+   "/tmp/superopt-wf/libwf_f10_counter.so"
+  ],
+  "lib_sha256": [
+   "b6f8bbf80a57642ddff3c01dcc77acc12b998cd4b15e2c58a37dfde694f81336"
+  ],
+  "written_roles": [
+   "k_overwritten#arg2"
+  ],
+  "perturbation": {
+   "k_overwritten#arg2": "causal"
+  },
+  "knockout_outcome": "failed",
+  "isa_breakdown": {
+   "libwf_f10_counter.so": {
+    "ISA_EXECUTION": {
+     "insn": "vmovdqu (%rsi,%rax,1),%ymm1",
+     "symbol": "k_overwritten",
+     "addr": "0x7ffff6af6212",
+     "next_pc": "0x7ffff6af6217"
+    },
+    "ISA_COMPUTATION": {
+     "insn": "vpaddd (%r8,%rax,1),%ymm1,%ymm0",
+     "symbol": "k_overwritten",
+     "addr": "0x7ffff6af6217",
+     "next_pc": "0x7ffff6af621d"
+    },
+    "ISA_OUTPUT_STORE": {
+     "insn": "vmovdqu %ymm0,(%rdx,%rax,1)",
+     "symbol": "k_overwritten",
+     "addr": "0x7ffff6af621d",
+     "next_pc": "0x7ffff6af6222"
+    }
+   }
+  },
+  "scalar_tail_boundary": false,
+  "isa_levels": {
+   "ISA_EXECUTION": "PASS",
+   "ISA_COMPUTATION": "NOT_TESTED",
+   "ISA_COMPUTATION_detail": [
+    {
+     "skip": 0,
+     "gdb": {
+      "mode": "arith",
+      "skip": 0,
+      "hits": 1,
+      "perturbed": {
+       "insn": "vpaddd (%r8,%rax,1),%ymm1,%ymm0",
+       "symbol": "k_overwritten",
+       "addr": "0x7ffff6bf6217",
+       "register": "ymm0",
+       "applied": true
+      },
+      "status": "PERTURBED"
+     },
+     "outcome": "passed"
+    },
+    {
+     "skip": 1,
+     "gdb": {
+      "mode": "arith",
+      "skip": 1,
+      "hits": 2,
+      "perturbed": {
+       "insn": "vpaddd (%r8,%rax,1),%ymm1,%ymm0",
+       "symbol": "k_overwritten",
+       "addr": "0x7ffff6bf6217",
+       "register": "ymm0",
+       "applied": true
+      },
+      "status": "PERTURBED"
+     },
+     "outcome": "passed"
+    }
+   ],
+   "ISA_OUTPUT_STORE": "NOT_TESTED",
+   "ISA_OUTPUT_STORE_detail": [
+    {
+     "skip": 0,
+     "gdb": {
+      "mode": "store",
+      "skip": 0,
+      "hits": 1,
+      "perturbed": {
+       "insn": "vmovdqu %ymm0,(%rdx,%rax,1)",
+       "symbol": "k_overwritten",
+       "addr": "0x7ffff6bf621d",
+       "register": "ymm0",
+       "applied": true
+      },
+      "status": "PERTURBED"
+     },
+     "outcome": "passed"
+    },
+    {
+     "skip": 1,
+     "gdb": {
+      "mode": "store",
+      "skip": 1,
+      "hits": 2,
+      "perturbed": {
+       "insn": "vmovdqu %ymm0,(%rdx,%rax,1)",
+       "symbol": "k_overwritten",
+       "addr": "0x7ffff6bf621d",
+       "register": "ymm0",
+       "applied": true
+      },
+      "status": "PERTURBED"
+     },
+     "outcome": "passed"
+    }
+   ]
+  },
+  "isa_expectation": {
+   "I_EXPECTATION": "NOT_TESTED",
+   "reason": "no generator contract for a called library",
+   "calls": [
+    {
+     "lib": "libwf_f10_counter.so",
+     "elements": 64,
+     "itemsize": 4,
+     "computation_expected": "YES",
+     "isa_expectation": "UNKNOWN",
+     "basis": null
+    }
+   ]
+  },
+  "abstain": [],
+  "gdb": {
+   "symbols": {
+    "libwf_f10_counter.so": {
+     "lib": "/tmp/superopt-wf/libwf_f10_counter.so",
+     "entry_symbols_called": [
+      "k_overwritten"
+     ],
+     "required_isa_instructions": 13,
+     "status": "EXECUTED",
+     "evidence": {
+      "insn": "vmovdqu (%rsi,%rax,1),%ymm1",
+      "symbol": "k_overwritten",
+      "addr": "0x7ffff6af6212",
+      "next_pc": "0x7ffff6af6217"
+     },
+     "isa_breakdown": {
+      "ISA_EXECUTION": {
+       "insn": "vmovdqu (%rsi,%rax,1),%ymm1",
+       "symbol": "k_overwritten",
+       "addr": "0x7ffff6af6212",
+       "next_pc": "0x7ffff6af6217"
+      },
+      "ISA_COMPUTATION": {
+       "insn": "vpaddd (%r8,%rax,1),%ymm1,%ymm0",
+       "symbol": "k_overwritten",
+       "addr": "0x7ffff6af6217",
+       "next_pc": "0x7ffff6af621d"
+      },
+      "ISA_OUTPUT_STORE": {
+       "insn": "vmovdqu %ymm0,(%rdx,%rax,1)",
+       "symbol": "k_overwritten",
+       "addr": "0x7ffff6af621d",
+       "next_pc": "0x7ffff6af6222"
+      }
+     },
+     "inventory_complete": true
+    }
+   },
+   "libraries_seen": [
+    "/tmp/superopt-wf/libwf_f10_counter.so"
+   ],
+   "errors": [],
+   "exit": "ok"
+  }
+ },
+ "tests/witness_fixtures/wf_f10_counter.py::test_scratch": {
+  "witness": {
+   "N": "PASS",
+   "TEST_PASS": "PASS",
+   "L": "PASS",
+   "C": "PASS",
+   "B": "PASS",
+   "K": "PASS",
+   "M": "PASS",
+   "I": "PASS",
+   "I_EXPECTATION": "NOT_TESTED"
+  },
+  "symbols": [
+   "k_scratch"
+  ],
+  "libraries": [
+   "/tmp/superopt-wf/libwf_f10_counter.so"
+  ],
+  "lib_sha256": [
+   "b6f8bbf80a57642ddff3c01dcc77acc12b998cd4b15e2c58a37dfde694f81336"
+  ],
+  "written_roles": [
+   "k_scratch#arg2"
+  ],
+  "perturbation": {
+   "k_scratch#arg2": "causal"
+  },
+  "knockout_outcome": "failed",
+  "isa_breakdown": {
+   "libwf_f10_counter.so": {
+    "ISA_EXECUTION": {
+     "insn": "vmovdqu -0x20(%rsi,%rax,4),%ymm1",
+     "symbol": "k_scratch",
+     "addr": "0x7ffff6af6255",
+     "next_pc": "0x7ffff6af625b"
+    },
+    "ISA_COMPUTATION": {
+     "insn": "vpaddd -0x20(%r9,%rax,4),%ymm1,%ymm0",
+     "symbol": "k_scratch",
+     "addr": "0x7ffff6af625b",
+     "next_pc": "0x7ffff6af6262"
+    },
+    "ISA_OUTPUT_STORE": {
+     "insn": "vmovdqu %ymm0,-0x20(%r10,%rax,4)",
+     "symbol": "k_scratch",
+     "addr": "0x7ffff6af6262",
+     "next_pc": "0x7ffff6af6269"
+    }
+   }
+  },
+  "scalar_tail_boundary": false,
+  "isa_levels": {
+   "ISA_EXECUTION": "PASS",
+   "ISA_COMPUTATION": "NOT_TESTED",
+   "ISA_COMPUTATION_detail": [
+    {
+     "skip": 0,
+     "gdb": {
+      "mode": "arith",
+      "skip": 0,
+      "hits": 1,
+      "perturbed": {
+       "insn": "vpaddd -0x20(%r9,%rax,4),%ymm1,%ymm0",
+       "symbol": "k_scratch",
+       "addr": "0x7ffff6bf625b",
+       "register": "ymm0",
+       "applied": true
+      },
+      "status": "PERTURBED"
+     },
+     "outcome": "passed"
+    },
+    {
+     "skip": 1,
+     "gdb": {
+      "mode": "arith",
+      "skip": 1,
+      "hits": 2,
+      "perturbed": {
+       "insn": "vpaddd -0x20(%r9,%rax,4),%ymm1,%ymm0",
+       "symbol": "k_scratch",
+       "addr": "0x7ffff6bf625b",
+       "register": "ymm0",
+       "applied": true
+      },
+      "status": "PERTURBED"
+     },
+     "outcome": "passed"
+    }
+   ],
+   "ISA_OUTPUT_STORE": "NOT_TESTED",
+   "ISA_OUTPUT_STORE_detail": [
+    {
+     "skip": 0,
+     "gdb": {
+      "mode": "store",
+      "skip": 0,
+      "hits": 1,
+      "perturbed": {
+       "insn": "vmovdqu %ymm0,-0x20(%r10,%rax,4)",
+       "symbol": "k_scratch",
+       "addr": "0x7ffff6bf6262",
+       "register": "ymm0",
+       "applied": true
+      },
+      "status": "PERTURBED"
+     },
+     "outcome": "passed"
+    },
+    {
+     "skip": 1,
+     "gdb": {
+      "mode": "store",
+      "skip": 1,
+      "hits": 2,
+      "perturbed": {
+       "insn": "vmovdqu %ymm0,-0x20(%r10,%rax,4)",
+       "symbol": "k_scratch",
+       "addr": "0x7ffff6bf6262",
+       "register": "ymm0",
+       "applied": true
+      },
+      "status": "PERTURBED"
+     },
+     "outcome": "passed"
+    }
+   ]
+  },
+  "isa_expectation": {
+   "I_EXPECTATION": "NOT_TESTED",
+   "reason": "no generator contract for a called library",
+   "calls": [
+    {
+     "lib": "libwf_f10_counter.so",
+     "elements": 64,
+     "itemsize": 4,
+     "computation_expected": "YES",
+     "isa_expectation": "UNKNOWN",
+     "basis": null
+    }
+   ]
+  },
+  "abstain": [],
+  "gdb": {
+   "symbols": {
+    "libwf_f10_counter.so": {
+     "lib": "/tmp/superopt-wf/libwf_f10_counter.so",
+     "entry_symbols_called": [
+      "k_scratch"
+     ],
+     "required_isa_instructions": 13,
+     "status": "EXECUTED",
+     "evidence": {
+      "insn": "vmovdqu -0x20(%rsi,%rax,4),%ymm1",
+      "symbol": "k_scratch",
+      "addr": "0x7ffff6af6255",
+      "next_pc": "0x7ffff6af625b"
+     },
+     "isa_breakdown": {
+      "ISA_EXECUTION": {
+       "insn": "vmovdqu -0x20(%rsi,%rax,4),%ymm1",
+       "symbol": "k_scratch",
+       "addr": "0x7ffff6af6255",
+       "next_pc": "0x7ffff6af625b"
+      },
+      "ISA_COMPUTATION": {
+       "insn": "vpaddd -0x20(%r9,%rax,4),%ymm1,%ymm0",
+       "symbol": "k_scratch",
+       "addr": "0x7ffff6af625b",
+       "next_pc": "0x7ffff6af6262"
+      },
+      "ISA_OUTPUT_STORE": {
+       "insn": "vmovdqu %ymm0,-0x20(%r10,%rax,4)",
+       "symbol": "k_scratch",
+       "addr": "0x7ffff6af6262",
+       "next_pc": "0x7ffff6af6269"
+      }
+     },
+     "inventory_complete": true
+    }
+   },
+   "libraries_seen": [
+    "/tmp/superopt-wf/libwf_f10_counter.so"
+   ],
+   "errors": [],
+   "exit": "ok"
+  }
+ }
+}
