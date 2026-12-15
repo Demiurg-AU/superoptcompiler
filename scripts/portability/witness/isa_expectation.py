@@ -16,9 +16,35 @@ from pathlib import Path
 CONTRACTS = json.loads((Path(__file__).resolve().parent / "generator_contracts.json").read_text())["contracts"]
 
 
-def contract_for(lib: str | None) -> dict | None:
+_FRONTEND = Path(__file__).resolve().parent / "frontend_contracts.json"
+FRONTEND_CONTRACTS = json.loads(_FRONTEND.read_text())["contracts"] if _FRONTEND.exists() else []   # C-07
+
+
+def contract_for(lib: str | None, symbol: str | None = None) -> dict | None:
     name = os.path.basename(lib or "")
-    return next((c for c in CONTRACTS if fnmatch.fnmatch(name, c["match"])), None)
+    c = next((c for c in CONTRACTS if fnmatch.fnmatch(name, c["match"])), None)
+    if c is not None:
+        return c
+    # C-07: a frontend contract applies only to its generator's symbol (generic names such as gemm.so collide)
+    return next((c for c in FRONTEND_CONTRACTS if fnmatch.fnmatch(name, c["match"]) and symbol == c["symbol"]), None)
+
+
+def frontend_condition(c: dict, descriptors: list | None) -> tuple[bool | None, str]:
+    """C-07: does the contract's vector condition hold for this call? None = not evaluable."""
+    if c.get("vector_path") != "MANDATORY":
+        return None, f"vector_path {c.get('vector_path')}"
+    n_mem = len(c.get("memrefs", []))
+    if not descriptors or len(descriptors) != n_mem:
+        return None, f"descriptors {len(descriptors or [])} != memref args {n_mem}"
+    if any(int(x) <= 0 for d in descriptors for x in d["sizes"]):
+        return False, "degenerate: an axis has size 0"
+    for k in c["vector_condition"]:
+        sizes = descriptors[k["memref"]]["sizes"]
+        if k["axis"] >= len(sizes):
+            return None, f"axis {k['axis']} out of rank for {k['arg']}"
+        if sizes[k["axis"]] < k["min"]:
+            return False, f"{k['arg']} axis {k['axis']} = {sizes[k['axis']]} < {k['min']}"
+    return True, "all vector conditions hold"
 
 
 def call_expectation(ev: dict) -> dict:
@@ -30,8 +56,12 @@ def call_expectation(ev: dict) -> dict:
         n = max(cands) if cands else None
         isz = max((i for _, i in el.get("args", [])), default=1)
     comp = "UNKNOWN" if n is None else ("NO" if n == 0 else "YES")
-    c = contract_for(ev.get("lib"))
-    if c is None:
+    c = contract_for(ev.get("lib"), ev.get("symbol"))
+    cond = None
+    if c is not None and "vector_condition" in c:                      # C-07 frontend contract
+        holds, cond = frontend_condition(c, ev.get("descriptors"))
+        isa = "REQUIRED" if holds else "OPTIONAL"
+    elif c is None:
         isa = "UNKNOWN"
     elif c["vector_path"] == "SCALAR_ONLY":
         isa = "FORBIDDEN"
@@ -42,7 +72,8 @@ def call_expectation(ev: dict) -> dict:
     else:
         isa = "UNKNOWN"
     return {"lib": os.path.basename(ev.get("lib") or ""), "elements": n, "itemsize": isz,
-            "computation_expected": comp, "isa_expectation": isa, "basis": (c or {}).get("basis")}
+            "computation_expected": comp, "isa_expectation": isa, "basis": (c or {}).get("basis"),
+            **({"condition": cond} if cond is not None else {})}
 
 
 def test_expectation(call_events: list[dict], executed: bool | None) -> dict:

@@ -1,0 +1,576 @@
+{
+ "summary": {
+  "MANDATORY": 22,
+  "OPTIONAL_GUARDED": 5,
+  "COMPILER_DEPENDENT": 3
+ },
+ "table": {
+  "bf16_gemm.so": {
+   "vector_path": "MANDATORY",
+   "condition": [
+    "%C[axis 0]>=4",
+    "%C[axis 1]>=16"
+   ],
+   "tail": "SCALAR_REMAINDER",
+   "vector_shapes": [
+    "16xbf16",
+    "16xf32"
+   ],
+   "target": [
+    "-march=tigerlake"
+   ],
+   "pipeline": "clang-22 -O3 on lowered LLVM IR (loop/SLP vectorizers enabled)",
+   "math_ops": [],
+   "fastmath": [
+    "none"
+   ]
+  },
+  "fp8_e4m3_gemm.so": {
+   "vector_path": "MANDATORY",
+   "condition": [
+    "%C[axis 0]>=4",
+    "%C[axis 1]>=16"
+   ],
+   "tail": "SCALAR_REMAINDER",
+   "vector_shapes": [
+    "16xf32"
+   ],
+   "target": [
+    "-mcpu=tigerlake"
+   ],
+   "pipeline": "llc-22 -O3 (no IR loop vectorizer)",
+   "math_ops": [],
+   "fastmath": [
+    "none"
+   ]
+  },
+  "fp8_e5m2_gemm.so": {
+   "vector_path": "MANDATORY",
+   "condition": [
+    "%C[axis 0]>=4",
+    "%C[axis 1]>=16"
+   ],
+   "tail": "SCALAR_REMAINDER",
+   "vector_shapes": [
+    "16xf32"
+   ],
+   "target": [
+    "-mcpu=tigerlake"
+   ],
+   "pipeline": "llc-22 -O3 (no IR loop vectorizer)",
+   "math_ops": [],
+   "fastmath": [
+    "none"
+   ]
+  },
+  "batched_mha.so": {
+   "vector_path": "MANDATORY",
+   "condition": [
+    "%Q[axis 2]>=8"
+   ],
+   "tail": "SCALAR_REMAINDER",
+   "vector_shapes": [
+    "8xf64"
+   ],
+   "target": [
+    "-mcpu=tigerlake"
+   ],
+   "pipeline": "llc-22 -O3 (no IR loop vectorizer)",
+   "math_ops": [
+    "exp"
+   ],
+   "fastmath": [
+    "none"
+   ]
+  },
+  "batched_mha_bf16.so": {
+   "vector_path": "MANDATORY",
+   "condition": [
+    "%Q[axis 2]>=16"
+   ],
+   "tail": "SCALAR_REMAINDER",
+   "vector_shapes": [
+    "16xbf16",
+    "16xf32"
+   ],
+   "target": [
+    "-mcpu=tigerlake"
+   ],
+   "pipeline": "llc-22 -O3 (no IR loop vectorizer)",
+   "math_ops": [
+    "exp"
+   ],
+   "fastmath": [
+    "none"
+   ]
+  },
+  "fused_attn.so": {
+   "vector_path": "MANDATORY",
+   "condition": [
+    "%Q[axis 1]>=8"
+   ],
+   "tail": "SCALAR_REMAINDER",
+   "vector_shapes": [
+    "8xf64"
+   ],
+   "target": [
+    "-mcpu=tigerlake"
+   ],
+   "pipeline": "llc-22 -O3 (no IR loop vectorizer)",
+   "math_ops": [
+    "exp"
+   ],
+   "fastmath": [
+    "none"
+   ]
+  },
+  "fused_swiglu_f64.so": {
+   "vector_path": "MANDATORY",
+   "condition": [
+    "%Gate[axis 1]>=8"
+   ],
+   "tail": "SCALAR_REMAINDER",
+   "vector_shapes": [
+    "8xf64"
+   ],
+   "target": [
+    "-mcpu=tigerlake"
+   ],
+   "pipeline": "llc-22 -O3 (no IR loop vectorizer)",
+   "math_ops": [
+    "exp"
+   ],
+   "fastmath": [
+    "none"
+   ]
+  },
+  "fused_geglu_f64.so": {
+   "vector_path": "MANDATORY",
+   "condition": [
+    "%Gate[axis 1]>=8"
+   ],
+   "tail": "SCALAR_REMAINDER",
+   "vector_shapes": [
+    "8xf64"
+   ],
+   "target": [
+    "-mcpu=tigerlake"
+   ],
+   "pipeline": "llc-22 -O3 (no IR loop vectorizer)",
+   "math_ops": [
+    "tanh"
+   ],
+   "fastmath": [
+    "none"
+   ]
+  },
+  "fused_rmsnorm_f64.so": {
+   "vector_path": "MANDATORY",
+   "condition": [
+    "%X[axis 1]>=8"
+   ],
+   "tail": "SCALAR_REMAINDER",
+   "vector_shapes": [
+    "8xf64"
+   ],
+   "target": [
+    "-mcpu=tigerlake"
+   ],
+   "pipeline": "llc-22 -O3 (no IR loop vectorizer)",
+   "math_ops": [
+    "rsqrt"
+   ],
+   "fastmath": [
+    "none"
+   ]
+  },
+  "fused_layernorm_f64.so": {
+   "vector_path": "MANDATORY",
+   "condition": [
+    "%X[axis 1]>=8"
+   ],
+   "tail": "SCALAR_REMAINDER",
+   "vector_shapes": [
+    "8xf64"
+   ],
+   "target": [
+    "-mcpu=tigerlake"
+   ],
+   "pipeline": "llc-22 -O3 (no IR loop vectorizer)",
+   "math_ops": [
+    "rsqrt"
+   ],
+   "fastmath": [
+    "none"
+   ]
+  },
+  "gemm_cb.so": {
+   "vector_path": "MANDATORY",
+   "condition": [
+    "%C[axis 0]>=4",
+    "%C[axis 1]>=16"
+   ],
+   "tail": "TRANSFER_BOUNDS",
+   "vector_shapes": [
+    "8xi64"
+   ],
+   "target": [
+    "-march=tigerlake"
+   ],
+   "pipeline": "clang-22 -O3 on lowered LLVM IR (loop/SLP vectorizers enabled)",
+   "math_ops": [],
+   "fastmath": [
+    "none"
+   ]
+  },
+  "gemm_f64.so": {
+   "vector_path": "MANDATORY",
+   "condition": [
+    "%C[axis 0]>=4",
+    "%C[axis 1]>=16"
+   ],
+   "tail": "TRANSFER_BOUNDS",
+   "vector_shapes": [
+    "8xf64"
+   ],
+   "target": [
+    "-march=tigerlake"
+   ],
+   "pipeline": "clang-22 -O3 on lowered LLVM IR (loop/SLP vectorizers enabled)",
+   "math_ops": [],
+   "fastmath": [
+    "none"
+   ]
+  },
+  "gemm_f32.so": {
+   "vector_path": "MANDATORY",
+   "condition": [
+    "%C[axis 0]>=4",
+    "%C[axis 1]>=32"
+   ],
+   "tail": "TRANSFER_BOUNDS",
+   "vector_shapes": [
+    "16xf32"
+   ],
+   "target": [
+    "-march=tigerlake"
+   ],
+   "pipeline": "clang-22 -O3 on lowered LLVM IR (loop/SLP vectorizers enabled)",
+   "math_ops": [],
+   "fastmath": [
+    "none"
+   ]
+  },
+  "gemm.so": {
+   "vector_path": "MANDATORY",
+   "condition": [
+    "%C[axis 0]>=4",
+    "%C[axis 1]>=16"
+   ],
+   "tail": "TRANSFER_BOUNDS",
+   "vector_shapes": [
+    "8xi64"
+   ],
+   "target": [
+    "-march=tigerlake"
+   ],
+   "pipeline": "clang-22 -O3 on lowered LLVM IR (loop/SLP vectorizers enabled)",
+   "math_ops": [],
+   "fastmath": [
+    "none"
+   ]
+  },
+  "gemm_gen.so": {
+   "vector_path": "MANDATORY",
+   "condition": [
+    "%C[axis 0]>=4",
+    "%C[axis 1]>=16"
+   ],
+   "tail": "TRANSFER_BOUNDS",
+   "vector_shapes": [
+    "8xi64"
+   ],
+   "target": [
+    "-march=tigerlake"
+   ],
+   "pipeline": "clang-22 -O3 on lowered LLVM IR (loop/SLP vectorizers enabled)",
+   "math_ops": [],
+   "fastmath": [
+    "none"
+   ]
+  },
+  "gemm_packed8x16.so": {
+   "vector_path": "OPTIONAL_GUARDED",
+   "condition": [
+    "%C[axis 0]>=8",
+    "%C[axis 1]>=16"
+   ],
+   "tail": "SCALAR_REMAINDER",
+   "vector_shapes": [
+    "8xf64"
+   ],
+   "target": [
+    "-march=tigerlake"
+   ],
+   "pipeline": "clang-22 -O3 on lowered LLVM IR (loop/SLP vectorizers enabled)",
+   "math_ops": [],
+   "fastmath": [
+    "none"
+   ]
+  },
+  "gemm_packed.so": {
+   "vector_path": "MANDATORY",
+   "condition": [
+    "%C[axis 0]>=4",
+    "%C[axis 1]>=16"
+   ],
+   "tail": "SCALAR_REMAINDER",
+   "vector_shapes": [
+    "8xf64"
+   ],
+   "target": [
+    "-march=tigerlake"
+   ],
+   "pipeline": "clang-22 -O3 on lowered LLVM IR (loop/SLP vectorizers enabled)",
+   "math_ops": [],
+   "fastmath": [
+    "none"
+   ]
+  },
+  "hadamard_fwht_f64.so": {
+   "vector_path": "COMPILER_DEPENDENT",
+   "condition": [],
+   "tail": "NONE",
+   "vector_shapes": [],
+   "target": [
+    "-mcpu=tigerlake"
+   ],
+   "pipeline": "llc-22 -O3 (no IR loop vectorizer)",
+   "math_ops": [],
+   "fastmath": [
+    "none"
+   ]
+  },
+  "mxfp4_gemm_f32.so": {
+   "vector_path": "COMPILER_DEPENDENT",
+   "condition": [],
+   "tail": "NONE",
+   "vector_shapes": [],
+   "target": [
+    "-mcpu=tigerlake"
+   ],
+   "pipeline": "llc-22 -O3 (no IR loop vectorizer)",
+   "math_ops": [],
+   "fastmath": [
+    "none"
+   ]
+  },
+  "mla_attn.so": {
+   "vector_path": "MANDATORY",
+   "condition": [
+    "%Q_abs[axis 2]>=8",
+    "%V[axis 2]>=8"
+   ],
+   "tail": "SCALAR_REMAINDER",
+   "vector_shapes": [
+    "8xf64"
+   ],
+   "target": [
+    "-mcpu=tigerlake"
+   ],
+   "pipeline": "llc-22 -O3 (no IR loop vectorizer)",
+   "math_ops": [
+    "exp"
+   ],
+   "fastmath": [
+    "none"
+   ]
+  },
+  "online_flash_gqa_f64.so": {
+   "vector_path": "MANDATORY",
+   "condition": [
+    "%Q[axis 3]>=8"
+   ],
+   "tail": "SCALAR_REMAINDER",
+   "vector_shapes": [
+    "8xf64"
+   ],
+   "target": [
+    "-mcpu=tigerlake"
+   ],
+   "pipeline": "llc-22 -O3 (no IR loop vectorizer)",
+   "math_ops": [
+    "exp"
+   ],
+   "fastmath": [
+    "none"
+   ]
+  },
+  "paged_kv.so": {
+   "vector_path": "OPTIONAL_GUARDED",
+   "condition": [
+    "%Q[axis 2]>=8"
+   ],
+   "tail": "SCALAR_REMAINDER",
+   "vector_shapes": [
+    "8xf64"
+   ],
+   "target": [
+    "-mcpu=tigerlake"
+   ],
+   "pipeline": "llc-22 -O3 (no IR loop vectorizer)",
+   "math_ops": [
+    "exp"
+   ],
+   "fastmath": [
+    "none"
+   ]
+  },
+  "rope_4d_f64.so": {
+   "vector_path": "COMPILER_DEPENDENT",
+   "condition": [],
+   "tail": "NONE",
+   "vector_shapes": [],
+   "target": [
+    "-mcpu=tigerlake"
+   ],
+   "pipeline": "llc-22 -O3 (no IR loop vectorizer)",
+   "math_ops": [],
+   "fastmath": [
+    "none"
+   ]
+  },
+  "tree_attn.so": {
+   "vector_path": "OPTIONAL_GUARDED",
+   "condition": [
+    "%Q[axis 2]>=8"
+   ],
+   "tail": "SCALAR_REMAINDER",
+   "vector_shapes": [
+    "8xf64"
+   ],
+   "target": [
+    "-mcpu=tigerlake"
+   ],
+   "pipeline": "llc-22 -O3 (no IR loop vectorizer)",
+   "math_ops": [
+    "exp"
+   ],
+   "fastmath": [
+    "none"
+   ]
+  },
+  "conv2d.so": {
+   "vector_path": "MANDATORY",
+   "condition": [
+    "%Out[axis 1]>=8"
+   ],
+   "tail": "SCALAR_REMAINDER",
+   "vector_shapes": [
+    "8xf64"
+   ],
+   "target": [
+    "-march=tigerlake"
+   ],
+   "pipeline": "clang-22 -O3 on lowered LLVM IR (loop/SLP vectorizers enabled)",
+   "math_ops": [],
+   "fastmath": [
+    "none"
+   ]
+  },
+  "fused_conv.so": {
+   "vector_path": "MANDATORY",
+   "condition": [
+    "%Out[axis 1]>=8"
+   ],
+   "tail": "SCALAR_REMAINDER",
+   "vector_shapes": [
+    "8xf64"
+   ],
+   "target": [
+    "-march=tigerlake"
+   ],
+   "pipeline": "clang-22 -O3 on lowered LLVM IR (loop/SLP vectorizers enabled)",
+   "math_ops": [],
+   "fastmath": [
+    "none"
+   ]
+  },
+  "pool2d_max.so": {
+   "vector_path": "OPTIONAL_GUARDED",
+   "condition": [
+    "%Out[axis 1]>=8"
+   ],
+   "tail": "SCALAR_REMAINDER",
+   "vector_shapes": [
+    "8xf64"
+   ],
+   "target": [
+    "-march=tigerlake"
+   ],
+   "pipeline": "clang-22 -O3 on lowered LLVM IR (loop/SLP vectorizers enabled)",
+   "math_ops": [],
+   "fastmath": [
+    "none"
+   ]
+  },
+  "pool2d_avg.so": {
+   "vector_path": "OPTIONAL_GUARDED",
+   "condition": [
+    "%Out[axis 1]>=8"
+   ],
+   "tail": "SCALAR_REMAINDER",
+   "vector_shapes": [
+    "8xf64"
+   ],
+   "target": [
+    "-march=tigerlake"
+   ],
+   "pipeline": "clang-22 -O3 on lowered LLVM IR (loop/SLP vectorizers enabled)",
+   "math_ops": [],
+   "fastmath": [
+    "none"
+   ]
+  },
+  "transpose.so": {
+   "vector_path": "MANDATORY",
+   "condition": [
+    "%A[axis 0]>=8",
+    "%A[axis 1]>=8"
+   ],
+   "tail": "SCALAR_REMAINDER",
+   "vector_shapes": [
+    "8x8xf64",
+    "8xf64"
+   ],
+   "target": [
+    "-march=tigerlake"
+   ],
+   "pipeline": "clang-22 -O3 on lowered LLVM IR (loop/SLP vectorizers enabled)",
+   "math_ops": [],
+   "fastmath": [
+    "none"
+   ]
+  },
+  "vnni_int8.so": {
+   "vector_path": "MANDATORY",
+   "condition": [
+    "%C[axis 0]>=4",
+    "%C[axis 1]>=16"
+   ],
+   "tail": "SCALAR_REMAINDER",
+   "vector_shapes": [
+    "16xi32",
+    "16xi8"
+   ],
+   "target": [
+    "-march=tigerlake"
+   ],
+   "pipeline": "clang-22 -O3 on lowered LLVM IR (loop/SLP vectorizers enabled)",
+   "math_ops": [],
+   "fastmath": [
+    "none"
+   ]
+  }
+ }
+}

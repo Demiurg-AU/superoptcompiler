@@ -1,1 +1,7 @@
-e1f69b684f01d0dfd09238b9061e22b34967081019116fcfdaac3671ca82204c  expected-transitions.json
+b4a6246fb180f0a76353dd103405cab1e11da30788734b517c8e6fb5fe0b44c4  ./contracts-summary.json
+e1f69b684f01d0dfd09238b9061e22b34967081019116fcfdaac3671ca82204c  ./expected-transitions.json
+0dfc7f094e39ed4caaeececd79e8000998a4dbffd7614626d5693236af0abf73  ./gate-result.json
+78297d6bfc634f34d4107eba96a9f87b1c9dfc9f1cba1d7273e37465e99bb031  ./raw/after-junit.xml
+2fc4d698d2b1e0b7631a1ce1c875fd6a4297a485b14784c358bf243857ccbe16  ./raw/after-snapshot.json
+daa4160c680e9b6703488d371f95007990b278c9a98b8f60d218cd768a9e4992  ./raw/frontend_contracts.frozen.json
+69961fc4e745e9ca21276f41b07651bac85d5e5cb61dc9573b0d20393f9b13bf  ./transitions-vs-C-06.json

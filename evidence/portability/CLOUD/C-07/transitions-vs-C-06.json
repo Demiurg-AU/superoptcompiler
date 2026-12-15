@@ -1,0 +1,132 @@
+{
+ "before_counts": {
+  "ERROR": 16,
+  "FAIL": 119,
+  "PASS": 737,
+  "SKIP": 4
+ },
+ "after_counts": {
+  "ERROR": 16,
+  "FAIL": 119,
+  "PASS": 756,
+  "SKIP": 4
+ },
+ "transitions": [
+  {
+   "id": "tests.test_cloud_f16_frontend_contracts::test_all_axes_present",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud_f16_frontend_contracts::test_axis_condition_not_total_elements",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud_f16_frontend_contracts::test_contracts_are_not_stale",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud_f16_frontend_contracts::test_degenerate_size_never_required",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud_f16_frontend_contracts::test_derive_guard_and_unresolved",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud_f16_frontend_contracts::test_derive_scalar_ir_is_compiler_dependent",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud_f16_frontend_contracts::test_every_avx512_builder_has_a_contract",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud_f16_frontend_contracts::test_frozen_file_is_json_with_count",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud_f16_frontend_contracts::test_gemm_needs_both_axes",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud_f16_frontend_contracts::test_guarded_or_unresolved_never_required[gemm_packed8x16.so]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud_f16_frontend_contracts::test_guarded_or_unresolved_never_required[paged_kv.so]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud_f16_frontend_contracts::test_guarded_or_unresolved_never_required[pool2d_max.so]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud_f16_frontend_contracts::test_guarded_or_unresolved_never_required[tree_attn.so]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud_f16_frontend_contracts::test_missing_descriptors_not_evaluable",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud_f16_frontend_contracts::test_required_but_not_executed_fails",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud_f16_frontend_contracts::test_scalar_ir_never_promises_vector_isa[hadamard_fwht_f64.so]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud_f16_frontend_contracts::test_scalar_ir_never_promises_vector_isa[mxfp4_gemm_f32.so]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud_f16_frontend_contracts::test_scalar_ir_never_promises_vector_isa[rope_4d_f64.so]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud_f16_frontend_contracts::test_symbol_mismatch_gives_no_contract",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  }
+ ],
+ "unregistered": [],
+ "verdict": "PASS"
+}

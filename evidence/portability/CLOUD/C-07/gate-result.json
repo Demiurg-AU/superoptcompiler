@@ -1,0 +1,19 @@
+{
+ "gate": "C-07 F16 frontend generator contracts",
+ "verdict": "PASS_SCOPED",
+ "full_suite": {"PASS": 756, "FAIL": 119, "ERROR": 16, "SKIP": 4, "transitions_vs_C-06": "19 NEW (registered prefix), 0 changed", "unregistered": 0},
+ "contracts": {"total": 30, "generators_covered": "every build_verified_* in frontend/*_avx512.py (coverage test)",
+               "MANDATORY": 22, "OPTIONAL_GUARDED": 5, "COMPILER_DEPENDENT": 3},
+ "findings": {
+  "F16-N1": "rope_avx512, hadamard_fwht, mxfp4_gemm are named *_avx512 but emit NO vector ops and are compiled by llc-22 (no loop vectorizer): vector ISA is not promised. Status of the claim 'AVX-512 kernel' for them: CONTRADICTED by the generator's own IR (VERIFIED_DERIVED from IR text; execution not observed here)",
+  "F16-N2": "vector condition is per axis, not per total element count: e.g. fused_rmsnorm needs X axis 1 >= 8; a 64x7 input (448 elements) never enters the vector loop. The INT rule (total bytes >= vector_bytes) would have declared REQUIRED and produced a false I_EXPECTATION FAIL",
+  "F16-N3": "gemm-family vector path needs C rows >= mr AND cols >= nr",
+  "F16-N4": "generic library names (gemm.so is shared by 6 generators with different symbols): contracts are bound to the _mlir_ciface_ symbol"},
+ "mutation_checks": {"M1 total elements instead of axis": "caught (2)", "M2 scalar IR as MANDATORY": "caught (2: staleness + derivation)",
+                     "M3 scf.if guard ignored": "caught (2)", "M4 symbol check removed": "caught (1)"},
+ "limitations": ["no frontend/*_avx512 library can be built here (LLVM 22 absent): contracts are written before execution and checked on the owner machine",
+                 "REQUIRED assumes the memref arguments arrive as descriptors in signature order (one ctypes Structure each); any other calling form -> not evaluable -> OPTIONAL",
+                 "contracts are for default emitter parameters; other parameters change ir_sha256 and are not covered"],
+ "native_effect": "on the owner machine frontend libraries change from I_EXPECTATION NOT_TESTED (no contract) to PASS/FAIL where conditions hold; the OWNER-NATIVE-02 expectation file for 1823105 is unchanged; OWNER-NATIVE-03 (C-11) must be frozen at the final cloud HEAD",
+ "status": "F16 frontend contracts: NOT_TESTED -> VERIFIED_DERIVED (from IR; execution pending owner)"
+}

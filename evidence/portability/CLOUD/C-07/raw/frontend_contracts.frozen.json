@@ -1,0 +1,2071 @@
+{
+ "description": "C-07 F16: generator contracts for frontend/*_avx512, derived mechanically from the emitted MLIR",
+ "contracts": [
+  {
+   "match": "bf16_gemm.so",
+   "generator": "frontend/bf16_avx512.py:emit_bf16_gemm_f32_mlir",
+   "params": {},
+   "builder": "build_verified_bf16_gemm_f32_avx512",
+   "isa": {
+    "pipeline": "clang-22 -O3 on lowered LLVM IR (loop/SLP vectorizers enabled)",
+    "target": [
+     "-march=tigerlake"
+    ]
+   },
+   "symbol": "_mlir_ciface_bf16_gemm_f32_kernel",
+   "element_types": [
+    "bf16",
+    "f32"
+   ],
+   "memrefs": [
+    {
+     "arg": "%A",
+     "type": "memref<?x?xbf16>"
+    },
+    {
+     "arg": "%B",
+     "type": "memref<?x?xbf16>"
+    },
+    {
+     "arg": "%C",
+     "type": "memref<?x?xf32>"
+    }
+   ],
+   "vector_shapes": [
+    "16xbf16",
+    "16xf32"
+   ],
+   "vector_bytes": [
+    32,
+    64
+   ],
+   "vector_condition": [
+    {
+     "memref": 2,
+     "arg": "%C",
+     "axis": 0,
+     "min": 4
+    },
+    {
+     "memref": 2,
+     "arg": "%C",
+     "axis": 1,
+     "min": 16
+    }
+   ],
+   "condition_status": "RESOLVED",
+   "guarded": false,
+   "scalar_loop_bounds": [],
+   "tail": "SCALAR_REMAINDER",
+   "degenerate": "an axis of size 0 gives zero-trip loops: no computation, vector ISA not required",
+   "alignment": {
+    "explicit": [],
+    "vector_access": "element alignment (no alignment attribute on vector.load/store)"
+   },
+   "numeric_mode": {
+    "fastmath": [
+     "none"
+    ],
+    "explicit_fma": false,
+    "math_ops": []
+   },
+   "vector_path": "MANDATORY",
+   "ir_sha256": "f019478d5c339380b04b61cd360c3a0f9af1e6dadc3f8488afca848b1bf31f20",
+   "basis": "C-07 extractor: derived from emitted MLIR (sha256 f019478d5c33) before execution"
+  },
+  {
+   "match": "fp8_e4m3_gemm.so",
+   "generator": "frontend/fp8_avx512.py:emit_fp8_gemm_f32_mlir",
+   "params": {
+    "fmt": "e4m3"
+   },
+   "builder": "build_verified_fp8_gemm_f32_avx512",
+   "isa": {
+    "pipeline": "llc-22 -O3 (no IR loop vectorizer)",
+    "target": [
+     "-mcpu=tigerlake"
+    ]
+   },
+   "symbol": "_mlir_ciface_fp8_e4m3_gemm_f32_kernel",
+   "element_types": [
+    "f32",
+    "i8"
+   ],
+   "memrefs": [
+    {
+     "arg": "%A",
+     "type": "memref<?x?xi8>"
+    },
+    {
+     "arg": "%B",
+     "type": "memref<?x?xi8>"
+    },
+    {
+     "arg": "%C",
+     "type": "memref<?x?xf32>"
+    },
+    {
+     "arg": "%LUT",
+     "type": "memref<256xf32>"
+    }
+   ],
+   "vector_shapes": [
+    "16xf32"
+   ],
+   "vector_bytes": [
+    64
+   ],
+   "vector_condition": [
+    {
+     "memref": 2,
+     "arg": "%C",
+     "axis": 0,
+     "min": 4
+    },
+    {
+     "memref": 2,
+     "arg": "%C",
+     "axis": 1,
+     "min": 16
+    }
+   ],
+   "condition_status": "RESOLVED",
+   "guarded": false,
+   "scalar_loop_bounds": [],
+   "tail": "SCALAR_REMAINDER",
+   "degenerate": "an axis of size 0 gives zero-trip loops: no computation, vector ISA not required",
+   "alignment": {
+    "explicit": [],
+    "vector_access": "element alignment (no alignment attribute on vector.load/store)"
+   },
+   "numeric_mode": {
+    "fastmath": [
+     "none"
+    ],
+    "explicit_fma": false,
+    "math_ops": []
+   },
+   "vector_path": "MANDATORY",
+   "ir_sha256": "c122301cca464f92d94607839df93f6a526ccf7773e4554f57fffb362b10f925",
+   "basis": "C-07 extractor: derived from emitted MLIR (sha256 c122301cca46) before execution"
+  },
+  {
+   "match": "fp8_e5m2_gemm.so",
+   "generator": "frontend/fp8_avx512.py:emit_fp8_gemm_f32_mlir",
+   "params": {
+    "fmt": "e5m2"
+   },
+   "builder": "build_verified_fp8_gemm_f32_avx512",
+   "isa": {
+    "pipeline": "llc-22 -O3 (no IR loop vectorizer)",
+    "target": [
+     "-mcpu=tigerlake"
+    ]
+   },
+   "symbol": "_mlir_ciface_fp8_e5m2_gemm_f32_kernel",
+   "element_types": [
+    "f32",
+    "i8"
+   ],
+   "memrefs": [
+    {
+     "arg": "%A",
+     "type": "memref<?x?xi8>"
+    },
+    {
+     "arg": "%B",
+     "type": "memref<?x?xi8>"
+    },
+    {
+     "arg": "%C",
+     "type": "memref<?x?xf32>"
+    },
+    {
+     "arg": "%LUT",
+     "type": "memref<256xf32>"
+    }
+   ],
+   "vector_shapes": [
+    "16xf32"
+   ],
+   "vector_bytes": [
+    64
+   ],
+   "vector_condition": [
+    {
+     "memref": 2,
+     "arg": "%C",
+     "axis": 0,
+     "min": 4
+    },
+    {
+     "memref": 2,
+     "arg": "%C",
+     "axis": 1,
+     "min": 16
+    }
+   ],
+   "condition_status": "RESOLVED",
+   "guarded": false,
+   "scalar_loop_bounds": [],
+   "tail": "SCALAR_REMAINDER",
+   "degenerate": "an axis of size 0 gives zero-trip loops: no computation, vector ISA not required",
+   "alignment": {
+    "explicit": [],
+    "vector_access": "element alignment (no alignment attribute on vector.load/store)"
+   },
+   "numeric_mode": {
+    "fastmath": [
+     "none"
+    ],
+    "explicit_fma": false,
+    "math_ops": []
+   },
+   "vector_path": "MANDATORY",
+   "ir_sha256": "d22c5b4e6e7e5e4a7d7ac329ab831a4750e1f500cd19c498872be248f8575cab",
+   "basis": "C-07 extractor: derived from emitted MLIR (sha256 d22c5b4e6e7e) before execution"
+  },
+  {
+   "match": "batched_mha.so",
+   "generator": "frontend/fused_attention_avx512.py:emit_batched_mha_fused_attention_f64_mlir",
+   "params": {},
+   "builder": "build_verified_batched_mha_attention_avx512",
+   "isa": {
+    "pipeline": "llc-22 -O3 (no IR loop vectorizer)",
+    "target": [
+     "-mcpu=tigerlake"
+    ]
+   },
+   "symbol": "_mlir_ciface_batched_mha_fused_attention_kernel",
+   "element_types": [
+    "f64"
+   ],
+   "memrefs": [
+    {
+     "arg": "%Q",
+     "type": "memref<?x?x?xf64>"
+    },
+    {
+     "arg": "%K",
+     "type": "memref<?x?x?xf64>"
+    },
+    {
+     "arg": "%V",
+     "type": "memref<?x?x?xf64>"
+    },
+    {
+     "arg": "%O",
+     "type": "memref<?x?x?xf64>"
+    }
+   ],
+   "vector_shapes": [
+    "8xf64"
+   ],
+   "vector_bytes": [
+    64
+   ],
+   "vector_condition": [
+    {
+     "memref": 0,
+     "arg": "%Q",
+     "axis": 2,
+     "min": 8
+    }
+   ],
+   "condition_status": "RESOLVED",
+   "guarded": false,
+   "scalar_loop_bounds": [],
+   "tail": "SCALAR_REMAINDER",
+   "degenerate": "an axis of size 0 gives zero-trip loops: no computation, vector ISA not required",
+   "alignment": {
+    "explicit": [
+     64
+    ],
+    "vector_access": "element alignment (no alignment attribute on vector.load/store)"
+   },
+   "numeric_mode": {
+    "fastmath": [
+     "none"
+    ],
+    "explicit_fma": false,
+    "math_ops": [
+     "exp"
+    ]
+   },
+   "vector_path": "MANDATORY",
+   "ir_sha256": "0e84d411357a542ac2b43a0703a1f5a754abf2b75af754400aae82940ddbc6f5",
+   "basis": "C-07 extractor: derived from emitted MLIR (sha256 0e84d411357a) before execution"
+  },
+  {
+   "match": "batched_mha_bf16.so",
+   "generator": "frontend/fused_attention_avx512.py:emit_batched_mha_fused_attention_bf16_mlir",
+   "params": {},
+   "builder": "build_verified_batched_mha_attention_bf16_avx512",
+   "isa": {
+    "pipeline": "llc-22 -O3 (no IR loop vectorizer)",
+    "target": [
+     "-mcpu=tigerlake"
+    ]
+   },
+   "symbol": "_mlir_ciface_batched_mha_fused_attention_bf16_kernel",
+   "element_types": [
+    "bf16"
+   ],
+   "memrefs": [
+    {
+     "arg": "%Q",
+     "type": "memref<?x?x?xbf16>"
+    },
+    {
+     "arg": "%K",
+     "type": "memref<?x?x?xbf16>"
+    },
+    {
+     "arg": "%V",
+     "type": "memref<?x?x?xbf16>"
+    },
+    {
+     "arg": "%O",
+     "type": "memref<?x?x?xbf16>"
+    }
+   ],
+   "vector_shapes": [
+    "16xbf16",
+    "16xf32"
+   ],
+   "vector_bytes": [
+    32,
+    64
+   ],
+   "vector_condition": [
+    {
+     "memref": 0,
+     "arg": "%Q",
+     "axis": 2,
+     "min": 16
+    }
+   ],
+   "condition_status": "RESOLVED",
+   "guarded": false,
+   "scalar_loop_bounds": [],
+   "tail": "SCALAR_REMAINDER",
+   "degenerate": "an axis of size 0 gives zero-trip loops: no computation, vector ISA not required",
+   "alignment": {
+    "explicit": [
+     64
+    ],
+    "vector_access": "element alignment (no alignment attribute on vector.load/store)"
+   },
+   "numeric_mode": {
+    "fastmath": [
+     "none"
+    ],
+    "explicit_fma": false,
+    "math_ops": [
+     "exp"
+    ]
+   },
+   "vector_path": "MANDATORY",
+   "ir_sha256": "542ec4424bd5a60ccbdc7e37d62ec231f4eca0319493fa40cc3a4640c1525dc6",
+   "basis": "C-07 extractor: derived from emitted MLIR (sha256 542ec4424bd5) before execution"
+  },
+  {
+   "match": "fused_attn.so",
+   "generator": "frontend/fused_attention_avx512.py:emit_fused_self_attention_f64_mlir",
+   "params": {},
+   "builder": "build_verified_fused_attention_avx512",
+   "isa": {
+    "pipeline": "llc-22 -O3 (no IR loop vectorizer)",
+    "target": [
+     "-mcpu=tigerlake"
+    ]
+   },
+   "symbol": "_mlir_ciface_fused_self_attention_kernel",
+   "element_types": [
+    "f64"
+   ],
+   "memrefs": [
+    {
+     "arg": "%Q",
+     "type": "memref<?x?xf64>"
+    },
+    {
+     "arg": "%K",
+     "type": "memref<?x?xf64>"
+    },
+    {
+     "arg": "%V",
+     "type": "memref<?x?xf64>"
+    },
+    {
+     "arg": "%O",
+     "type": "memref<?x?xf64>"
+    }
+   ],
+   "vector_shapes": [
+    "8xf64"
+   ],
+   "vector_bytes": [
+    64
+   ],
+   "vector_condition": [
+    {
+     "memref": 0,
+     "arg": "%Q",
+     "axis": 1,
+     "min": 8
+    }
+   ],
+   "condition_status": "RESOLVED",
+   "guarded": false,
+   "scalar_loop_bounds": [],
+   "tail": "SCALAR_REMAINDER",
+   "degenerate": "an axis of size 0 gives zero-trip loops: no computation, vector ISA not required",
+   "alignment": {
+    "explicit": [
+     64
+    ],
+    "vector_access": "element alignment (no alignment attribute on vector.load/store)"
+   },
+   "numeric_mode": {
+    "fastmath": [
+     "none"
+    ],
+    "explicit_fma": false,
+    "math_ops": [
+     "exp"
+    ]
+   },
+   "vector_path": "MANDATORY",
+   "ir_sha256": "efdad2f0daa74a6cd855820d0e66fc12d0e300f9a35bbb6692db78a48e489741",
+   "basis": "C-07 extractor: derived from emitted MLIR (sha256 efdad2f0daa7) before execution"
+  },
+  {
+   "match": "fused_swiglu_f64.so",
+   "generator": "frontend/fused_mlp_avx512.py:emit_fused_gated_mlp_mlir",
+   "params": {
+    "act_kind": "swiglu",
+    "dtype": "f64"
+   },
+   "builder": "build_verified_fused_gated_mlp_avx512",
+   "isa": {
+    "pipeline": "llc-22 -O3 (no IR loop vectorizer)",
+    "target": [
+     "-mcpu=tigerlake"
+    ]
+   },
+   "symbol": "_mlir_ciface_fused_swiglu_f64_kernel",
+   "element_types": [
+    "f64"
+   ],
+   "memrefs": [
+    {
+     "arg": "%Gate",
+     "type": "memref<?x?xf64>"
+    },
+    {
+     "arg": "%Up",
+     "type": "memref<?x?xf64>"
+    },
+    {
+     "arg": "%Y",
+     "type": "memref<?x?xf64>"
+    }
+   ],
+   "vector_shapes": [
+    "8xf64"
+   ],
+   "vector_bytes": [
+    64
+   ],
+   "vector_condition": [
+    {
+     "memref": 0,
+     "arg": "%Gate",
+     "axis": 1,
+     "min": 8
+    }
+   ],
+   "condition_status": "RESOLVED",
+   "guarded": false,
+   "scalar_loop_bounds": [],
+   "tail": "SCALAR_REMAINDER",
+   "degenerate": "an axis of size 0 gives zero-trip loops: no computation, vector ISA not required",
+   "alignment": {
+    "explicit": [],
+    "vector_access": "element alignment (no alignment attribute on vector.load/store)"
+   },
+   "numeric_mode": {
+    "fastmath": [
+     "none"
+    ],
+    "explicit_fma": false,
+    "math_ops": [
+     "exp"
+    ]
+   },
+   "vector_path": "MANDATORY",
+   "ir_sha256": "e5fff2e21431119b20d05e660daa60b86fd0dc19a76ebecb6fc3087c350c4aca",
+   "basis": "C-07 extractor: derived from emitted MLIR (sha256 e5fff2e21431) before execution"
+  },
+  {
+   "match": "fused_geglu_f64.so",
+   "generator": "frontend/fused_mlp_avx512.py:emit_fused_gated_mlp_mlir",
+   "params": {
+    "act_kind": "geglu",
+    "dtype": "f64"
+   },
+   "builder": "build_verified_fused_gated_mlp_avx512",
+   "isa": {
+    "pipeline": "llc-22 -O3 (no IR loop vectorizer)",
+    "target": [
+     "-mcpu=tigerlake"
+    ]
+   },
+   "symbol": "_mlir_ciface_fused_geglu_f64_kernel",
+   "element_types": [
+    "f64"
+   ],
+   "memrefs": [
+    {
+     "arg": "%Gate",
+     "type": "memref<?x?xf64>"
+    },
+    {
+     "arg": "%Up",
+     "type": "memref<?x?xf64>"
+    },
+    {
+     "arg": "%Y",
+     "type": "memref<?x?xf64>"
+    }
+   ],
+   "vector_shapes": [
+    "8xf64"
+   ],
+   "vector_bytes": [
+    64
+   ],
+   "vector_condition": [
+    {
+     "memref": 0,
+     "arg": "%Gate",
+     "axis": 1,
+     "min": 8
+    }
+   ],
+   "condition_status": "RESOLVED",
+   "guarded": false,
+   "scalar_loop_bounds": [],
+   "tail": "SCALAR_REMAINDER",
+   "degenerate": "an axis of size 0 gives zero-trip loops: no computation, vector ISA not required",
+   "alignment": {
+    "explicit": [],
+    "vector_access": "element alignment (no alignment attribute on vector.load/store)"
+   },
+   "numeric_mode": {
+    "fastmath": [
+     "none"
+    ],
+    "explicit_fma": false,
+    "math_ops": [
+     "tanh"
+    ]
+   },
+   "vector_path": "MANDATORY",
+   "ir_sha256": "29997ad4078e730f651eee78d5ebd1b46b407a22351b1ebd5640b2b815827314",
+   "basis": "C-07 extractor: derived from emitted MLIR (sha256 29997ad4078e) before execution"
+  },
+  {
+   "match": "fused_rmsnorm_f64.so",
+   "generator": "frontend/fused_norm_avx512.py:emit_fused_norm_mlir",
+   "params": {
+    "norm_kind": "rmsnorm",
+    "dtype": "f64"
+   },
+   "builder": "build_verified_fused_norm_avx512",
+   "isa": {
+    "pipeline": "llc-22 -O3 (no IR loop vectorizer)",
+    "target": [
+     "-mcpu=tigerlake"
+    ]
+   },
+   "symbol": "_mlir_ciface_fused_rmsnorm_f64_kernel",
+   "element_types": [
+    "f64"
+   ],
+   "memrefs": [
+    {
+     "arg": "%X",
+     "type": "memref<?x?xf64>"
+    },
+    {
+     "arg": "%Gamma",
+     "type": "memref<?xf64>"
+    },
+    {
+     "arg": "%Y",
+     "type": "memref<?x?xf64>"
+    }
+   ],
+   "vector_shapes": [
+    "8xf64"
+   ],
+   "vector_bytes": [
+    64
+   ],
+   "vector_condition": [
+    {
+     "memref": 0,
+     "arg": "%X",
+     "axis": 1,
+     "min": 8
+    }
+   ],
+   "condition_status": "RESOLVED",
+   "guarded": false,
+   "scalar_loop_bounds": [],
+   "tail": "SCALAR_REMAINDER",
+   "degenerate": "an axis of size 0 gives zero-trip loops: no computation, vector ISA not required",
+   "alignment": {
+    "explicit": [],
+    "vector_access": "element alignment (no alignment attribute on vector.load/store)"
+   },
+   "numeric_mode": {
+    "fastmath": [
+     "none"
+    ],
+    "explicit_fma": false,
+    "math_ops": [
+     "rsqrt"
+    ]
+   },
+   "vector_path": "MANDATORY",
+   "ir_sha256": "939ce94b1b044df7fbea24d5fcde04f76af167967cb831ecbeb1313065d4d6b1",
+   "basis": "C-07 extractor: derived from emitted MLIR (sha256 939ce94b1b04) before execution"
+  },
+  {
+   "match": "fused_layernorm_f64.so",
+   "generator": "frontend/fused_norm_avx512.py:emit_fused_norm_mlir",
+   "params": {
+    "norm_kind": "layernorm",
+    "dtype": "f64"
+   },
+   "builder": "build_verified_fused_norm_avx512",
+   "isa": {
+    "pipeline": "llc-22 -O3 (no IR loop vectorizer)",
+    "target": [
+     "-mcpu=tigerlake"
+    ]
+   },
+   "symbol": "_mlir_ciface_fused_layernorm_f64_kernel",
+   "element_types": [
+    "f64"
+   ],
+   "memrefs": [
+    {
+     "arg": "%X",
+     "type": "memref<?x?xf64>"
+    },
+    {
+     "arg": "%Gamma",
+     "type": "memref<?xf64>"
+    },
+    {
+     "arg": "%Beta",
+     "type": "memref<?xf64>"
+    },
+    {
+     "arg": "%Y",
+     "type": "memref<?x?xf64>"
+    }
+   ],
+   "vector_shapes": [
+    "8xf64"
+   ],
+   "vector_bytes": [
+    64
+   ],
+   "vector_condition": [
+    {
+     "memref": 0,
+     "arg": "%X",
+     "axis": 1,
+     "min": 8
+    }
+   ],
+   "condition_status": "RESOLVED",
+   "guarded": false,
+   "scalar_loop_bounds": [],
+   "tail": "SCALAR_REMAINDER",
+   "degenerate": "an axis of size 0 gives zero-trip loops: no computation, vector ISA not required",
+   "alignment": {
+    "explicit": [],
+    "vector_access": "element alignment (no alignment attribute on vector.load/store)"
+   },
+   "numeric_mode": {
+    "fastmath": [
+     "none"
+    ],
+    "explicit_fma": false,
+    "math_ops": [
+     "rsqrt"
+    ]
+   },
+   "vector_path": "MANDATORY",
+   "ir_sha256": "36a5faa0ad3563ad94e0d0f70e472ab17f2fdac3dac3f34d049c6182207f4224",
+   "basis": "C-07 extractor: derived from emitted MLIR (sha256 36a5faa0ad35) before execution"
+  },
+  {
+   "match": "gemm_cb.so",
+   "generator": "frontend/gemm_avx512.py:emit_cache_blocked_gemm_avx512",
+   "params": {},
+   "builder": "build_verified_cache_blocked_gemm_avx512",
+   "isa": {
+    "pipeline": "clang-22 -O3 on lowered LLVM IR (loop/SLP vectorizers enabled)",
+    "target": [
+     "-march=tigerlake"
+    ]
+   },
+   "symbol": "_mlir_ciface_gemm_kernel",
+   "element_types": [
+    "i64"
+   ],
+   "memrefs": [
+    {
+     "arg": "%A",
+     "type": "memref<?x?xi64>"
+    },
+    {
+     "arg": "%B",
+     "type": "memref<?x?xi64>"
+    },
+    {
+     "arg": "%C",
+     "type": "memref<?x?xi64>"
+    }
+   ],
+   "vector_shapes": [
+    "8xi64"
+   ],
+   "vector_bytes": [
+    64
+   ],
+   "vector_condition": [
+    {
+     "memref": 2,
+     "arg": "%C",
+     "axis": 0,
+     "min": 4
+    },
+    {
+     "memref": 2,
+     "arg": "%C",
+     "axis": 1,
+     "min": 16
+    }
+   ],
+   "condition_status": "RESOLVED",
+   "guarded": false,
+   "scalar_loop_bounds": [],
+   "tail": "TRANSFER_BOUNDS",
+   "degenerate": "an axis of size 0 gives zero-trip loops: no computation, vector ISA not required",
+   "alignment": {
+    "explicit": [],
+    "vector_access": "element alignment (no alignment attribute on vector.load/store)"
+   },
+   "numeric_mode": {
+    "fastmath": [
+     "none"
+    ],
+    "explicit_fma": false,
+    "math_ops": []
+   },
+   "vector_path": "MANDATORY",
+   "ir_sha256": "bddd7836739ce509a94f4152efadc944781d978c7b70ba750d8b049d0e570d3f",
+   "basis": "C-07 extractor: derived from emitted MLIR (sha256 bddd7836739c) before execution"
+  },
+  {
+   "match": "gemm_f64.so",
+   "generator": "frontend/gemm_avx512.py:emit_float_generalized_gemm_avx512",
+   "params": {
+    "dtype": "f64"
+   },
+   "builder": "build_verified_float_generalized_gemm_avx512",
+   "isa": {
+    "pipeline": "clang-22 -O3 on lowered LLVM IR (loop/SLP vectorizers enabled)",
+    "target": [
+     "-march=tigerlake"
+    ]
+   },
+   "symbol": "_mlir_ciface_gemm_kernel",
+   "element_types": [
+    "f64"
+   ],
+   "memrefs": [
+    {
+     "arg": "%A",
+     "type": "memref<?x?xf64>"
+    },
+    {
+     "arg": "%B",
+     "type": "memref<?x?xf64>"
+    },
+    {
+     "arg": "%C",
+     "type": "memref<?x?xf64>"
+    }
+   ],
+   "vector_shapes": [
+    "8xf64"
+   ],
+   "vector_bytes": [
+    64
+   ],
+   "vector_condition": [
+    {
+     "memref": 2,
+     "arg": "%C",
+     "axis": 0,
+     "min": 4
+    },
+    {
+     "memref": 2,
+     "arg": "%C",
+     "axis": 1,
+     "min": 16
+    }
+   ],
+   "condition_status": "RESOLVED",
+   "guarded": false,
+   "scalar_loop_bounds": [],
+   "tail": "TRANSFER_BOUNDS",
+   "degenerate": "an axis of size 0 gives zero-trip loops: no computation, vector ISA not required",
+   "alignment": {
+    "explicit": [],
+    "vector_access": "element alignment (no alignment attribute on vector.load/store)"
+   },
+   "numeric_mode": {
+    "fastmath": [
+     "none"
+    ],
+    "explicit_fma": false,
+    "math_ops": []
+   },
+   "vector_path": "MANDATORY",
+   "ir_sha256": "48033d5a3e67096524cb7fd0d9c648f84acbf8e7a20456fccbfcde8306eb93a0",
+   "basis": "C-07 extractor: derived from emitted MLIR (sha256 48033d5a3e67) before execution"
+  },
+  {
+   "match": "gemm_f32.so",
+   "generator": "frontend/gemm_avx512.py:emit_float_generalized_gemm_avx512",
+   "params": {
+    "dtype": "f32"
+   },
+   "builder": "build_verified_float_generalized_gemm_avx512",
+   "isa": {
+    "pipeline": "clang-22 -O3 on lowered LLVM IR (loop/SLP vectorizers enabled)",
+    "target": [
+     "-march=tigerlake"
+    ]
+   },
+   "symbol": "_mlir_ciface_gemm_kernel",
+   "element_types": [
+    "f32"
+   ],
+   "memrefs": [
+    {
+     "arg": "%A",
+     "type": "memref<?x?xf32>"
+    },
+    {
+     "arg": "%B",
+     "type": "memref<?x?xf32>"
+    },
+    {
+     "arg": "%C",
+     "type": "memref<?x?xf32>"
+    }
+   ],
+   "vector_shapes": [
+    "16xf32"
+   ],
+   "vector_bytes": [
+    64
+   ],
+   "vector_condition": [
+    {
+     "memref": 2,
+     "arg": "%C",
+     "axis": 0,
+     "min": 4
+    },
+    {
+     "memref": 2,
+     "arg": "%C",
+     "axis": 1,
+     "min": 32
+    }
+   ],
+   "condition_status": "RESOLVED",
+   "guarded": false,
+   "scalar_loop_bounds": [],
+   "tail": "TRANSFER_BOUNDS",
+   "degenerate": "an axis of size 0 gives zero-trip loops: no computation, vector ISA not required",
+   "alignment": {
+    "explicit": [],
+    "vector_access": "element alignment (no alignment attribute on vector.load/store)"
+   },
+   "numeric_mode": {
+    "fastmath": [
+     "none"
+    ],
+    "explicit_fma": false,
+    "math_ops": []
+   },
+   "vector_path": "MANDATORY",
+   "ir_sha256": "98a6c8601c2f6d806b2d16599dd9bcc7ecce32b48d3db1981bd1e6b7a39cd4b9",
+   "basis": "C-07 extractor: derived from emitted MLIR (sha256 98a6c8601c2f) before execution"
+  },
+  {
+   "match": "gemm.so",
+   "generator": "frontend/gemm_avx512.py:emit_gemm_avx512",
+   "params": {},
+   "builder": "build_verified_gemm_avx512",
+   "isa": {
+    "pipeline": "clang-22 -O3 on lowered LLVM IR (loop/SLP vectorizers enabled)",
+    "target": [
+     "-march=tigerlake"
+    ]
+   },
+   "symbol": "_mlir_ciface_gemm_kernel",
+   "element_types": [
+    "i64"
+   ],
+   "memrefs": [
+    {
+     "arg": "%A",
+     "type": "memref<?x?xi64>"
+    },
+    {
+     "arg": "%B",
+     "type": "memref<?x?xi64>"
+    },
+    {
+     "arg": "%C",
+     "type": "memref<?x?xi64>"
+    }
+   ],
+   "vector_shapes": [
+    "8xi64"
+   ],
+   "vector_bytes": [
+    64
+   ],
+   "vector_condition": [
+    {
+     "memref": 2,
+     "arg": "%C",
+     "axis": 0,
+     "min": 4
+    },
+    {
+     "memref": 2,
+     "arg": "%C",
+     "axis": 1,
+     "min": 16
+    }
+   ],
+   "condition_status": "RESOLVED",
+   "guarded": false,
+   "scalar_loop_bounds": [],
+   "tail": "TRANSFER_BOUNDS",
+   "degenerate": "an axis of size 0 gives zero-trip loops: no computation, vector ISA not required",
+   "alignment": {
+    "explicit": [],
+    "vector_access": "element alignment (no alignment attribute on vector.load/store)"
+   },
+   "numeric_mode": {
+    "fastmath": [
+     "none"
+    ],
+    "explicit_fma": false,
+    "math_ops": []
+   },
+   "vector_path": "MANDATORY",
+   "ir_sha256": "db808e7af247e776fc5b276f86661385416cbea3eb9c70a999db334e292c83c8",
+   "basis": "C-07 extractor: derived from emitted MLIR (sha256 db808e7af247) before execution"
+  },
+  {
+   "match": "gemm_gen.so",
+   "generator": "frontend/gemm_avx512.py:emit_generalized_gemm_avx512",
+   "params": {},
+   "builder": "build_verified_generalized_gemm_avx512",
+   "isa": {
+    "pipeline": "clang-22 -O3 on lowered LLVM IR (loop/SLP vectorizers enabled)",
+    "target": [
+     "-march=tigerlake"
+    ]
+   },
+   "symbol": "_mlir_ciface_gemm_kernel",
+   "element_types": [
+    "i64"
+   ],
+   "memrefs": [
+    {
+     "arg": "%A",
+     "type": "memref<?x?xi64>"
+    },
+    {
+     "arg": "%B",
+     "type": "memref<?x?xi64>"
+    },
+    {
+     "arg": "%C",
+     "type": "memref<?x?xi64>"
+    }
+   ],
+   "vector_shapes": [
+    "8xi64"
+   ],
+   "vector_bytes": [
+    64
+   ],
+   "vector_condition": [
+    {
+     "memref": 2,
+     "arg": "%C",
+     "axis": 0,
+     "min": 4
+    },
+    {
+     "memref": 2,
+     "arg": "%C",
+     "axis": 1,
+     "min": 16
+    }
+   ],
+   "condition_status": "RESOLVED",
+   "guarded": false,
+   "scalar_loop_bounds": [],
+   "tail": "TRANSFER_BOUNDS",
+   "degenerate": "an axis of size 0 gives zero-trip loops: no computation, vector ISA not required",
+   "alignment": {
+    "explicit": [],
+    "vector_access": "element alignment (no alignment attribute on vector.load/store)"
+   },
+   "numeric_mode": {
+    "fastmath": [
+     "none"
+    ],
+    "explicit_fma": false,
+    "math_ops": []
+   },
+   "vector_path": "MANDATORY",
+   "ir_sha256": "ee06ef6d59899d13add02b0b948d3d9fa2e8e5d205a0de21d954447ee530079e",
+   "basis": "C-07 extractor: derived from emitted MLIR (sha256 ee06ef6d5989) before execution"
+  },
+  {
+   "match": "gemm_packed8x16.so",
+   "generator": "frontend/gemm_avx512.py:emit_packed_ab_8x16_gemm_f64_avx512",
+   "params": {},
+   "builder": "build_verified_packed_ab_8x16_gemm_f64_avx512",
+   "isa": {
+    "pipeline": "clang-22 -O3 on lowered LLVM IR (loop/SLP vectorizers enabled)",
+    "target": [
+     "-march=tigerlake"
+    ]
+   },
+   "symbol": "_mlir_ciface_gemm_packed_8x16_kernel",
+   "element_types": [
+    "f64"
+   ],
+   "memrefs": [
+    {
+     "arg": "%A",
+     "type": "memref<?x?xf64>"
+    },
+    {
+     "arg": "%B",
+     "type": "memref<?x?xf64>"
+    },
+    {
+     "arg": "%C",
+     "type": "memref<?x?xf64>"
+    }
+   ],
+   "vector_shapes": [
+    "8xf64"
+   ],
+   "vector_bytes": [
+    64
+   ],
+   "vector_condition": [
+    {
+     "memref": 2,
+     "arg": "%C",
+     "axis": 0,
+     "min": 8
+    },
+    {
+     "memref": 2,
+     "arg": "%C",
+     "axis": 1,
+     "min": 16
+    }
+   ],
+   "condition_status": "UNRESOLVED",
+   "guarded": false,
+   "scalar_loop_bounds": [],
+   "tail": "SCALAR_REMAINDER",
+   "degenerate": "an axis of size 0 gives zero-trip loops: no computation, vector ISA not required",
+   "alignment": {
+    "explicit": [
+     64
+    ],
+    "vector_access": "element alignment (no alignment attribute on vector.load/store)"
+   },
+   "numeric_mode": {
+    "fastmath": [
+     "none"
+    ],
+    "explicit_fma": false,
+    "math_ops": []
+   },
+   "vector_path": "OPTIONAL_GUARDED",
+   "ir_sha256": "f6a3e42ee2ec659e4265eea1a59ffb224791c3148cf9d5b3136453e761e487e5",
+   "basis": "C-07 extractor: derived from emitted MLIR (sha256 f6a3e42ee2ec) before execution"
+  },
+  {
+   "match": "gemm_packed.so",
+   "generator": "frontend/gemm_avx512.py:emit_packed_b_gemm_f64_avx512",
+   "params": {},
+   "builder": "build_verified_packed_b_gemm_f64_avx512",
+   "isa": {
+    "pipeline": "clang-22 -O3 on lowered LLVM IR (loop/SLP vectorizers enabled)",
+    "target": [
+     "-march=tigerlake"
+    ]
+   },
+   "symbol": "_mlir_ciface_gemm_packed_kernel",
+   "element_types": [
+    "f64"
+   ],
+   "memrefs": [
+    {
+     "arg": "%A",
+     "type": "memref<?x?xf64>"
+    },
+    {
+     "arg": "%B",
+     "type": "memref<?x?xf64>"
+    },
+    {
+     "arg": "%C",
+     "type": "memref<?x?xf64>"
+    }
+   ],
+   "vector_shapes": [
+    "8xf64"
+   ],
+   "vector_bytes": [
+    64
+   ],
+   "vector_condition": [
+    {
+     "memref": 2,
+     "arg": "%C",
+     "axis": 0,
+     "min": 4
+    },
+    {
+     "memref": 2,
+     "arg": "%C",
+     "axis": 1,
+     "min": 16
+    }
+   ],
+   "condition_status": "RESOLVED",
+   "guarded": false,
+   "scalar_loop_bounds": [],
+   "tail": "SCALAR_REMAINDER",
+   "degenerate": "an axis of size 0 gives zero-trip loops: no computation, vector ISA not required",
+   "alignment": {
+    "explicit": [
+     64
+    ],
+    "vector_access": "element alignment (no alignment attribute on vector.load/store)"
+   },
+   "numeric_mode": {
+    "fastmath": [
+     "none"
+    ],
+    "explicit_fma": false,
+    "math_ops": []
+   },
+   "vector_path": "MANDATORY",
+   "ir_sha256": "d69a1b02f2d3ff446dcf4cf5bf98435501cfdb44c6eaf2ae6af2bef72be540b1",
+   "basis": "C-07 extractor: derived from emitted MLIR (sha256 d69a1b02f2d3) before execution"
+  },
+  {
+   "match": "hadamard_fwht_f64.so",
+   "generator": "frontend/hadamard_mxfp4_avx512.py:emit_hadamard_fwht_f64_mlir",
+   "params": {},
+   "builder": "build_verified_hadamard_mxfp4_avx512",
+   "isa": {
+    "pipeline": "llc-22 -O3 (no IR loop vectorizer)",
+    "target": [
+     "-mcpu=tigerlake"
+    ]
+   },
+   "symbol": "_mlir_ciface_hadamard_fwht_f64_kernel",
+   "element_types": [
+    "f64"
+   ],
+   "memrefs": [
+    {
+     "arg": "%X",
+     "type": "memref<?x?xf64>"
+    },
+    {
+     "arg": "%Y",
+     "type": "memref<?x?xf64>"
+    }
+   ],
+   "vector_shapes": [],
+   "vector_bytes": [],
+   "vector_condition": [],
+   "condition_status": "NONE",
+   "guarded": false,
+   "scalar_loop_bounds": [],
+   "tail": "NONE",
+   "degenerate": "an axis of size 0 gives zero-trip loops: no computation, vector ISA not required",
+   "alignment": {
+    "explicit": [],
+    "vector_access": "element alignment (no alignment attribute on vector.load/store)"
+   },
+   "numeric_mode": {
+    "fastmath": [
+     "none"
+    ],
+    "explicit_fma": false,
+    "math_ops": []
+   },
+   "vector_path": "COMPILER_DEPENDENT",
+   "ir_sha256": "5732fc7d0a2f9634d501a7853342212011312abb9d389b10dd2eaae4de7f4048",
+   "basis": "C-07 extractor: derived from emitted MLIR (sha256 5732fc7d0a2f) before execution"
+  },
+  {
+   "match": "mxfp4_gemm_f32.so",
+   "generator": "frontend/hadamard_mxfp4_avx512.py:emit_mxfp4_gemm_f32_mlir",
+   "params": {},
+   "builder": "build_verified_hadamard_mxfp4_avx512",
+   "isa": {
+    "pipeline": "llc-22 -O3 (no IR loop vectorizer)",
+    "target": [
+     "-mcpu=tigerlake"
+    ]
+   },
+   "symbol": "_mlir_ciface_mxfp4_gemm_f32_kernel",
+   "element_types": [
+    "f32",
+    "i8"
+   ],
+   "memrefs": [
+    {
+     "arg": "%A",
+     "type": "memref<?x?xi8>"
+    },
+    {
+     "arg": "%BT",
+     "type": "memref<?x?xi8>"
+    },
+    {
+     "arg": "%C",
+     "type": "memref<?x?xf32>"
+    },
+    {
+     "arg": "%LUT",
+     "type": "memref<16xf32>"
+    }
+   ],
+   "vector_shapes": [],
+   "vector_bytes": [],
+   "vector_condition": [],
+   "condition_status": "NONE",
+   "guarded": false,
+   "scalar_loop_bounds": [],
+   "tail": "NONE",
+   "degenerate": "an axis of size 0 gives zero-trip loops: no computation, vector ISA not required",
+   "alignment": {
+    "explicit": [],
+    "vector_access": "element alignment (no alignment attribute on vector.load/store)"
+   },
+   "numeric_mode": {
+    "fastmath": [
+     "none"
+    ],
+    "explicit_fma": false,
+    "math_ops": []
+   },
+   "vector_path": "COMPILER_DEPENDENT",
+   "ir_sha256": "67b3c8fbc8a7ed6f8873b52e38f70067c7ec5f457873fcf27469ff150893d0df",
+   "basis": "C-07 extractor: derived from emitted MLIR (sha256 67b3c8fbc8a7) before execution"
+  },
+  {
+   "match": "mla_attn.so",
+   "generator": "frontend/mla_absorption_avx512.py:emit_mla_absorbed_attention_mlir",
+   "params": {},
+   "builder": "build_verified_mla_absorbed_attention_avx512",
+   "isa": {
+    "pipeline": "llc-22 -O3 (no IR loop vectorizer)",
+    "target": [
+     "-mcpu=tigerlake"
+    ]
+   },
+   "symbol": "_mlir_ciface_mla_absorbed_attention_f64_kernel",
+   "element_types": [
+    "f64"
+   ],
+   "memrefs": [
+    {
+     "arg": "%Q_abs",
+     "type": "memref<?x?x?xf64>"
+    },
+    {
+     "arg": "%C_kv",
+     "type": "memref<?x?xf64>"
+    },
+    {
+     "arg": "%V",
+     "type": "memref<?x?x?xf64>"
+    },
+    {
+     "arg": "%O",
+     "type": "memref<?x?x?xf64>"
+    }
+   ],
+   "vector_shapes": [
+    "8xf64"
+   ],
+   "vector_bytes": [
+    64
+   ],
+   "vector_condition": [
+    {
+     "memref": 0,
+     "arg": "%Q_abs",
+     "axis": 2,
+     "min": 8
+    },
+    {
+     "memref": 2,
+     "arg": "%V",
+     "axis": 2,
+     "min": 8
+    }
+   ],
+   "condition_status": "RESOLVED",
+   "guarded": false,
+   "scalar_loop_bounds": [],
+   "tail": "SCALAR_REMAINDER",
+   "degenerate": "an axis of size 0 gives zero-trip loops: no computation, vector ISA not required",
+   "alignment": {
+    "explicit": [
+     64
+    ],
+    "vector_access": "element alignment (no alignment attribute on vector.load/store)"
+   },
+   "numeric_mode": {
+    "fastmath": [
+     "none"
+    ],
+    "explicit_fma": false,
+    "math_ops": [
+     "exp"
+    ]
+   },
+   "vector_path": "MANDATORY",
+   "ir_sha256": "5f95f4002c60c336132caf823212d4b62de74ba6c187ab99b88b5698a5954b16",
+   "basis": "C-07 extractor: derived from emitted MLIR (sha256 5f95f4002c60) before execution"
+  },
+  {
+   "match": "online_flash_gqa_f64.so",
+   "generator": "frontend/online_flash_gqa_avx512.py:emit_online_flash_gqa_mlir",
+   "params": {
+    "dtype": "f64"
+   },
+   "builder": "build_verified_online_flash_gqa_avx512",
+   "isa": {
+    "pipeline": "llc-22 -O3 (no IR loop vectorizer)",
+    "target": [
+     "-mcpu=tigerlake"
+    ]
+   },
+   "symbol": "_mlir_ciface_online_flash_gqa_f64_kernel",
+   "element_types": [
+    "f64"
+   ],
+   "memrefs": [
+    {
+     "arg": "%Q",
+     "type": "memref<?x?x?x?xf64>"
+    },
+    {
+     "arg": "%K",
+     "type": "memref<?x?x?x?xf64>"
+    },
+    {
+     "arg": "%V",
+     "type": "memref<?x?x?x?xf64>"
+    },
+    {
+     "arg": "%O",
+     "type": "memref<?x?x?x?xf64>"
+    }
+   ],
+   "vector_shapes": [
+    "8xf64"
+   ],
+   "vector_bytes": [
+    64
+   ],
+   "vector_condition": [
+    {
+     "memref": 0,
+     "arg": "%Q",
+     "axis": 3,
+     "min": 8
+    }
+   ],
+   "condition_status": "RESOLVED",
+   "guarded": false,
+   "scalar_loop_bounds": [],
+   "tail": "SCALAR_REMAINDER",
+   "degenerate": "an axis of size 0 gives zero-trip loops: no computation, vector ISA not required",
+   "alignment": {
+    "explicit": [
+     64
+    ],
+    "vector_access": "element alignment (no alignment attribute on vector.load/store)"
+   },
+   "numeric_mode": {
+    "fastmath": [
+     "none"
+    ],
+    "explicit_fma": false,
+    "math_ops": [
+     "exp"
+    ]
+   },
+   "vector_path": "MANDATORY",
+   "ir_sha256": "4d3370d2599c02e1f6133a7552d4a8c73cb034e1eea20eb25192d1c814b9e96b",
+   "basis": "C-07 extractor: derived from emitted MLIR (sha256 4d3370d2599c) before execution"
+  },
+  {
+   "match": "paged_kv.so",
+   "generator": "frontend/paged_kv_attention_avx512.py:emit_paged_kv_gqa_attention_mlir",
+   "params": {},
+   "builder": "build_verified_paged_kv_attention_avx512",
+   "isa": {
+    "pipeline": "llc-22 -O3 (no IR loop vectorizer)",
+    "target": [
+     "-mcpu=tigerlake"
+    ]
+   },
+   "symbol": "_mlir_ciface_paged_kv_gqa_attention_f64_kernel",
+   "element_types": [
+    "f64",
+    "i32"
+   ],
+   "memrefs": [
+    {
+     "arg": "%Q",
+     "type": "memref<?x?x?xf64>"
+    },
+    {
+     "arg": "%K_cache",
+     "type": "memref<?x?x?x?xf64>"
+    },
+    {
+     "arg": "%V_cache",
+     "type": "memref<?x?x?x?xf64>"
+    },
+    {
+     "arg": "%BlockTables",
+     "type": "memref<?x?xi32>"
+    },
+    {
+     "arg": "%ContextLens",
+     "type": "memref<?xi32>"
+    },
+    {
+     "arg": "%O",
+     "type": "memref<?x?x?xf64>"
+    }
+   ],
+   "vector_shapes": [
+    "8xf64"
+   ],
+   "vector_bytes": [
+    64
+   ],
+   "vector_condition": [
+    {
+     "memref": 0,
+     "arg": "%Q",
+     "axis": 2,
+     "min": 8
+    }
+   ],
+   "condition_status": "UNRESOLVED",
+   "guarded": false,
+   "scalar_loop_bounds": [],
+   "tail": "SCALAR_REMAINDER",
+   "degenerate": "an axis of size 0 gives zero-trip loops: no computation, vector ISA not required",
+   "alignment": {
+    "explicit": [],
+    "vector_access": "element alignment (no alignment attribute on vector.load/store)"
+   },
+   "numeric_mode": {
+    "fastmath": [
+     "none"
+    ],
+    "explicit_fma": false,
+    "math_ops": [
+     "exp"
+    ]
+   },
+   "vector_path": "OPTIONAL_GUARDED",
+   "ir_sha256": "5196d48187e7fb4980d1de2c59d7eed03fcf8f411faf2a59a13329c586fa8331",
+   "basis": "C-07 extractor: derived from emitted MLIR (sha256 5196d48187e7) before execution"
+  },
+  {
+   "match": "rope_4d_f64.so",
+   "generator": "frontend/rope_avx512.py:emit_rope_4d_mlir",
+   "params": {
+    "dtype": "f64"
+   },
+   "builder": "build_verified_rope_4d_avx512",
+   "isa": {
+    "pipeline": "llc-22 -O3 (no IR loop vectorizer)",
+    "target": [
+     "-mcpu=tigerlake"
+    ]
+   },
+   "symbol": "_mlir_ciface_rope_4d_f64_kernel",
+   "element_types": [
+    "f64"
+   ],
+   "memrefs": [
+    {
+     "arg": "%X",
+     "type": "memref<?x?x?x?xf64>"
+    },
+    {
+     "arg": "%Cos",
+     "type": "memref<?x?xf64>"
+    },
+    {
+     "arg": "%Sin",
+     "type": "memref<?x?xf64>"
+    },
+    {
+     "arg": "%Out",
+     "type": "memref<?x?x?x?xf64>"
+    }
+   ],
+   "vector_shapes": [],
+   "vector_bytes": [],
+   "vector_condition": [],
+   "condition_status": "NONE",
+   "guarded": false,
+   "scalar_loop_bounds": [],
+   "tail": "NONE",
+   "degenerate": "an axis of size 0 gives zero-trip loops: no computation, vector ISA not required",
+   "alignment": {
+    "explicit": [],
+    "vector_access": "element alignment (no alignment attribute on vector.load/store)"
+   },
+   "numeric_mode": {
+    "fastmath": [
+     "none"
+    ],
+    "explicit_fma": false,
+    "math_ops": []
+   },
+   "vector_path": "COMPILER_DEPENDENT",
+   "ir_sha256": "3a6e3a5c1ae4587de12356ceb0f54912e19e6d8345c0b9cb57a2d9abf3c116f7",
+   "basis": "C-07 extractor: derived from emitted MLIR (sha256 3a6e3a5c1ae4) before execution"
+  },
+  {
+   "match": "tree_attn.so",
+   "generator": "frontend/speculative_tree_attention_avx512.py:emit_speculative_tree_attention_mlir",
+   "params": {},
+   "builder": "build_verified_speculative_tree_attention_avx512",
+   "isa": {
+    "pipeline": "llc-22 -O3 (no IR loop vectorizer)",
+    "target": [
+     "-mcpu=tigerlake"
+    ]
+   },
+   "symbol": "_mlir_ciface_speculative_tree_attention_f64_kernel",
+   "element_types": [
+    "f64",
+    "i8"
+   ],
+   "memrefs": [
+    {
+     "arg": "%Q",
+     "type": "memref<?x?x?xf64>"
+    },
+    {
+     "arg": "%K",
+     "type": "memref<?x?x?xf64>"
+    },
+    {
+     "arg": "%V",
+     "type": "memref<?x?x?xf64>"
+    },
+    {
+     "arg": "%TreeMask",
+     "type": "memref<?x?xi8>"
+    },
+    {
+     "arg": "%O",
+     "type": "memref<?x?x?xf64>"
+    }
+   ],
+   "vector_shapes": [
+    "8xf64"
+   ],
+   "vector_bytes": [
+    64
+   ],
+   "vector_condition": [
+    {
+     "memref": 0,
+     "arg": "%Q",
+     "axis": 2,
+     "min": 8
+    }
+   ],
+   "condition_status": "RESOLVED",
+   "guarded": true,
+   "scalar_loop_bounds": [],
+   "tail": "SCALAR_REMAINDER",
+   "degenerate": "an axis of size 0 gives zero-trip loops: no computation, vector ISA not required",
+   "alignment": {
+    "explicit": [
+     64
+    ],
+    "vector_access": "element alignment (no alignment attribute on vector.load/store)"
+   },
+   "numeric_mode": {
+    "fastmath": [
+     "none"
+    ],
+    "explicit_fma": false,
+    "math_ops": [
+     "exp"
+    ]
+   },
+   "vector_path": "OPTIONAL_GUARDED",
+   "ir_sha256": "bc1dfde66bcd40f9ec8bba7ab19efbab15cf5eec20868cc0211d4af7e77cce8c",
+   "basis": "C-07 extractor: derived from emitted MLIR (sha256 bc1dfde66bcd) before execution"
+  },
+  {
+   "match": "conv2d.so",
+   "generator": "frontend/tensor_kernels_avx512.py:emit_conv2d_f64_avx512",
+   "params": {},
+   "builder": "build_verified_conv2d_avx512",
+   "isa": {
+    "pipeline": "clang-22 -O3 on lowered LLVM IR (loop/SLP vectorizers enabled)",
+    "target": [
+     "-march=tigerlake"
+    ]
+   },
+   "symbol": "_mlir_ciface_conv2d_kernel",
+   "element_types": [
+    "f64"
+   ],
+   "memrefs": [
+    {
+     "arg": "%In",
+     "type": "memref<?x?xf64>"
+    },
+    {
+     "arg": "%K",
+     "type": "memref<?x?xf64>"
+    },
+    {
+     "arg": "%Out",
+     "type": "memref<?x?xf64>"
+    }
+   ],
+   "vector_shapes": [
+    "8xf64"
+   ],
+   "vector_bytes": [
+    64
+   ],
+   "vector_condition": [
+    {
+     "memref": 2,
+     "arg": "%Out",
+     "axis": 1,
+     "min": 8
+    }
+   ],
+   "condition_status": "RESOLVED",
+   "guarded": false,
+   "scalar_loop_bounds": [],
+   "tail": "SCALAR_REMAINDER",
+   "degenerate": "an axis of size 0 gives zero-trip loops: no computation, vector ISA not required",
+   "alignment": {
+    "explicit": [],
+    "vector_access": "element alignment (no alignment attribute on vector.load/store)"
+   },
+   "numeric_mode": {
+    "fastmath": [
+     "none"
+    ],
+    "explicit_fma": false,
+    "math_ops": []
+   },
+   "vector_path": "MANDATORY",
+   "ir_sha256": "996b28e0eb7dcc2f50d8809d10b42f70f611612367a90318f6cbe98bda30a334",
+   "basis": "C-07 extractor: derived from emitted MLIR (sha256 996b28e0eb7d) before execution"
+  },
+  {
+   "match": "fused_conv.so",
+   "generator": "frontend/tensor_kernels_avx512.py:emit_conv2d_bias_relu_f64_avx512",
+   "params": {},
+   "builder": "build_verified_conv2d_bias_relu_avx512",
+   "isa": {
+    "pipeline": "clang-22 -O3 on lowered LLVM IR (loop/SLP vectorizers enabled)",
+    "target": [
+     "-march=tigerlake"
+    ]
+   },
+   "symbol": "_mlir_ciface_conv2d_bias_relu_kernel",
+   "element_types": [
+    "f64"
+   ],
+   "memrefs": [
+    {
+     "arg": "%In",
+     "type": "memref<?x?xf64>"
+    },
+    {
+     "arg": "%K",
+     "type": "memref<?x?xf64>"
+    },
+    {
+     "arg": "%Out",
+     "type": "memref<?x?xf64>"
+    }
+   ],
+   "vector_shapes": [
+    "8xf64"
+   ],
+   "vector_bytes": [
+    64
+   ],
+   "vector_condition": [
+    {
+     "memref": 2,
+     "arg": "%Out",
+     "axis": 1,
+     "min": 8
+    }
+   ],
+   "condition_status": "RESOLVED",
+   "guarded": false,
+   "scalar_loop_bounds": [],
+   "tail": "SCALAR_REMAINDER",
+   "degenerate": "an axis of size 0 gives zero-trip loops: no computation, vector ISA not required",
+   "alignment": {
+    "explicit": [],
+    "vector_access": "element alignment (no alignment attribute on vector.load/store)"
+   },
+   "numeric_mode": {
+    "fastmath": [
+     "none"
+    ],
+    "explicit_fma": false,
+    "math_ops": []
+   },
+   "vector_path": "MANDATORY",
+   "ir_sha256": "c15bf8886c2ac2d364e3151539a66157f49083d5e43947f07311944250d6e7d2",
+   "basis": "C-07 extractor: derived from emitted MLIR (sha256 c15bf8886c2a) before execution"
+  },
+  {
+   "match": "pool2d_max.so",
+   "generator": "frontend/tensor_kernels_avx512.py:emit_pool2d_f64_avx512",
+   "params": {
+    "mode": "max"
+   },
+   "builder": "build_verified_pool2d_avx512",
+   "isa": {
+    "pipeline": "clang-22 -O3 on lowered LLVM IR (loop/SLP vectorizers enabled)",
+    "target": [
+     "-march=tigerlake"
+    ]
+   },
+   "symbol": "_mlir_ciface_maxpool2d_kernel",
+   "element_types": [
+    "f64"
+   ],
+   "memrefs": [
+    {
+     "arg": "%In",
+     "type": "memref<?x?xf64>"
+    },
+    {
+     "arg": "%Out",
+     "type": "memref<?x?xf64>"
+    }
+   ],
+   "vector_shapes": [
+    "8xf64"
+   ],
+   "vector_bytes": [
+    64
+   ],
+   "vector_condition": [
+    {
+     "memref": 1,
+     "arg": "%Out",
+     "axis": 1,
+     "min": 8
+    }
+   ],
+   "condition_status": "RESOLVED",
+   "guarded": false,
+   "scalar_loop_bounds": [
+    "%Kh",
+    "%Kw"
+   ],
+   "tail": "SCALAR_REMAINDER",
+   "degenerate": "an axis of size 0 gives zero-trip loops: no computation, vector ISA not required",
+   "alignment": {
+    "explicit": [],
+    "vector_access": "element alignment (no alignment attribute on vector.load/store)"
+   },
+   "numeric_mode": {
+    "fastmath": [
+     "none"
+    ],
+    "explicit_fma": false,
+    "math_ops": []
+   },
+   "vector_path": "OPTIONAL_GUARDED",
+   "ir_sha256": "10aa3aef82994f78603a72ba167b7a843ca7ba0335ec8b80623a20a049a90e25",
+   "basis": "C-07 extractor: derived from emitted MLIR (sha256 10aa3aef8299) before execution"
+  },
+  {
+   "match": "pool2d_avg.so",
+   "generator": "frontend/tensor_kernels_avx512.py:emit_pool2d_f64_avx512",
+   "params": {
+    "mode": "avg"
+   },
+   "builder": "build_verified_pool2d_avx512",
+   "isa": {
+    "pipeline": "clang-22 -O3 on lowered LLVM IR (loop/SLP vectorizers enabled)",
+    "target": [
+     "-march=tigerlake"
+    ]
+   },
+   "symbol": "_mlir_ciface_avgpool2d_kernel",
+   "element_types": [
+    "f64"
+   ],
+   "memrefs": [
+    {
+     "arg": "%In",
+     "type": "memref<?x?xf64>"
+    },
+    {
+     "arg": "%Out",
+     "type": "memref<?x?xf64>"
+    }
+   ],
+   "vector_shapes": [
+    "8xf64"
+   ],
+   "vector_bytes": [
+    64
+   ],
+   "vector_condition": [
+    {
+     "memref": 1,
+     "arg": "%Out",
+     "axis": 1,
+     "min": 8
+    }
+   ],
+   "condition_status": "RESOLVED",
+   "guarded": false,
+   "scalar_loop_bounds": [
+    "%Kh",
+    "%Kw"
+   ],
+   "tail": "SCALAR_REMAINDER",
+   "degenerate": "an axis of size 0 gives zero-trip loops: no computation, vector ISA not required",
+   "alignment": {
+    "explicit": [],
+    "vector_access": "element alignment (no alignment attribute on vector.load/store)"
+   },
+   "numeric_mode": {
+    "fastmath": [
+     "none"
+    ],
+    "explicit_fma": false,
+    "math_ops": []
+   },
+   "vector_path": "OPTIONAL_GUARDED",
+   "ir_sha256": "293b97a77cfafd45562ad66d54422ed9e97f09b154c6a6ba4d007f5a389e5e42",
+   "basis": "C-07 extractor: derived from emitted MLIR (sha256 293b97a77cfa) before execution"
+  },
+  {
+   "match": "transpose.so",
+   "generator": "frontend/tensor_kernels_avx512.py:emit_transpose_2d_f64_avx512",
+   "params": {},
+   "builder": "build_verified_transpose_2d_avx512",
+   "isa": {
+    "pipeline": "clang-22 -O3 on lowered LLVM IR (loop/SLP vectorizers enabled)",
+    "target": [
+     "-march=tigerlake"
+    ]
+   },
+   "symbol": "_mlir_ciface_transpose_kernel",
+   "element_types": [
+    "f64"
+   ],
+   "memrefs": [
+    {
+     "arg": "%A",
+     "type": "memref<?x?xf64>"
+    },
+    {
+     "arg": "%B",
+     "type": "memref<?x?xf64>"
+    }
+   ],
+   "vector_shapes": [
+    "8x8xf64",
+    "8xf64"
+   ],
+   "vector_bytes": [
+    64,
+    512
+   ],
+   "vector_condition": [
+    {
+     "memref": 0,
+     "arg": "%A",
+     "axis": 0,
+     "min": 8
+    },
+    {
+     "memref": 0,
+     "arg": "%A",
+     "axis": 1,
+     "min": 8
+    }
+   ],
+   "condition_status": "RESOLVED",
+   "guarded": false,
+   "scalar_loop_bounds": [],
+   "tail": "SCALAR_REMAINDER",
+   "degenerate": "an axis of size 0 gives zero-trip loops: no computation, vector ISA not required",
+   "alignment": {
+    "explicit": [],
+    "vector_access": "element alignment (no alignment attribute on vector.load/store)"
+   },
+   "numeric_mode": {
+    "fastmath": [
+     "none"
+    ],
+    "explicit_fma": false,
+    "math_ops": []
+   },
+   "vector_path": "MANDATORY",
+   "ir_sha256": "5d8ccf2d6287bd304c4d6ff4456fed6f57f57d3c9f794e40918f68905ef995c4",
+   "basis": "C-07 extractor: derived from emitted MLIR (sha256 5d8ccf2d6287) before execution"
+  },
+  {
+   "match": "vnni_int8.so",
+   "generator": "frontend/vnni_int8_avx512.py:emit_int8_vnni_gemm_mlir",
+   "params": {},
+   "builder": "build_verified_int8_vnni_gemm_avx512",
+   "isa": {
+    "pipeline": "clang-22 -O3 on lowered LLVM IR (loop/SLP vectorizers enabled)",
+    "target": [
+     "-march=tigerlake"
+    ]
+   },
+   "symbol": "_mlir_ciface_vnni_int8_gemm_kernel",
+   "element_types": [
+    "i32",
+    "i8"
+   ],
+   "memrefs": [
+    {
+     "arg": "%A",
+     "type": "memref<?x?xi8>"
+    },
+    {
+     "arg": "%B",
+     "type": "memref<?x?xi8>"
+    },
+    {
+     "arg": "%C",
+     "type": "memref<?x?xi32>"
+    }
+   ],
+   "vector_shapes": [
+    "16xi32",
+    "16xi8"
+   ],
+   "vector_bytes": [
+    16,
+    64
+   ],
+   "vector_condition": [
+    {
+     "memref": 2,
+     "arg": "%C",
+     "axis": 0,
+     "min": 4
+    },
+    {
+     "memref": 2,
+     "arg": "%C",
+     "axis": 1,
+     "min": 16
+    }
+   ],
+   "condition_status": "RESOLVED",
+   "guarded": false,
+   "scalar_loop_bounds": [],
+   "tail": "SCALAR_REMAINDER",
+   "degenerate": "an axis of size 0 gives zero-trip loops: no computation, vector ISA not required",
+   "alignment": {
+    "explicit": [],
+    "vector_access": "element alignment (no alignment attribute on vector.load/store)"
+   },
+   "numeric_mode": {
+    "fastmath": [
+     "none"
+    ],
+    "explicit_fma": false,
+    "math_ops": []
+   },
+   "vector_path": "MANDATORY",
+   "ir_sha256": "f514d26e0d56df5ba20b0c65c819ad7b310c3b192c1b6ab30b0230697942f22c",
+   "basis": "C-07 extractor: derived from emitted MLIR (sha256 f514d26e0d56) before execution"
+  }
+ ]
+}
