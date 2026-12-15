@@ -1,0 +1,491 @@
+{
+ "task": "C-26 LLVM 22 actual ISA contracts (30 generators)",
+ "verdict": "DONE for derivation; execution partial (12 generators NOT_TESTED on this host); contract change = derived file only",
+ "witness": "scripts/portability/witness/isa_requirements_llvm22.json",
+ "union_required": [
+  "avx",
+  "avx2",
+  "avx512bw",
+  "avx512dq",
+  "avx512f",
+  "avx512vl",
+  "cmov",
+  "fpu",
+  "sse"
+ ],
+ "rows": {
+  "bf16_gemm.so": {
+   "required": [
+    "avx",
+    "avx2",
+    "avx512f",
+    "cmov"
+   ],
+   "first_instruction_requiring": {
+    "avx": "vxorps (VXORPSrr)",
+    "avx2": "vbroadcastss (VBROADCASTSSYrr)",
+    "avx512f": "vbroadcastss (VBROADCASTSSZrr)",
+    "cmov": "cmovgq (CMOV64rr)"
+   },
+   "execution": "NATIVE_EXECUTION_NON_TIGERLAKE"
+  },
+  "fp8_e4m3_gemm.so": {
+   "required": [
+    "avx",
+    "avx512f"
+   ],
+   "first_instruction_requiring": {
+    "avx": "vxorps (VXORPSrr)",
+    "avx512f": "vbroadcastss (VBROADCASTSSZrr)"
+   },
+   "execution": "NATIVE_EXECUTION_NON_TIGERLAKE"
+  },
+  "fp8_e5m2_gemm.so": {
+   "required": [
+    "avx",
+    "avx512f"
+   ],
+   "first_instruction_requiring": {
+    "avx": "vxorps (VXORPSrr)",
+    "avx512f": "vbroadcastss (VBROADCASTSSZrr)"
+   },
+   "execution": "NATIVE_EXECUTION_NON_TIGERLAKE"
+  },
+  "batched_mha.so": {
+   "required": [
+    "avx",
+    "avx512f"
+   ],
+   "first_instruction_requiring": {
+    "avx": "vxorpd (VXORPDrr)",
+    "avx512f": "vmovupd (VMOVUPDZrm)"
+   },
+   "execution": "NOT_TESTED"
+  },
+  "batched_mha_bf16.so": {
+   "required": [
+    "avx",
+    "avx512f",
+    "cmov",
+    "fpu"
+   ],
+   "first_instruction_requiring": {
+    "avx": "vxorps (VXORPSrr)",
+    "avx512f": "vpmovzxwd (VPMOVZXWDZrm)",
+    "cmov": "cmovnel (CMOV32rr)",
+    "fpu": "fnstenv (FSTENVm)"
+   },
+   "execution": "NOT_TESTED"
+  },
+  "fused_attn.so": {
+   "required": [
+    "avx",
+    "avx512f"
+   ],
+   "first_instruction_requiring": {
+    "avx": "vxorpd (VXORPDrr)",
+    "avx512f": "vmovupd (VMOVUPDZrm)"
+   },
+   "execution": "TEST_PASSED_CALLING_BUILDER_NON_TIGERLAKE"
+  },
+  "fused_swiglu_f64.so": {
+   "required": [
+    "avx",
+    "avx512dq",
+    "avx512f",
+    "avx512vl"
+   ],
+   "first_instruction_requiring": {
+    "avx": "vzeroupper (VZEROUPPER)",
+    "avx512dq": "vxorpd (VXORPDZrmb)",
+    "avx512f": "vmovupd (VMOVUPDZrm)",
+    "avx512vl": "vxorpd (VXORPDZ128rmb)"
+   },
+   "execution": "NOT_TESTED"
+  },
+  "fused_geglu_f64.so": {
+   "required": [
+    "avx",
+    "avx512f"
+   ],
+   "first_instruction_requiring": {
+    "avx": "vzeroupper (VZEROUPPER)",
+    "avx512f": "vmovupd (VMOVUPDZrm)"
+   },
+   "execution": "NOT_TESTED"
+  },
+  "fused_rmsnorm_f64.so": {
+   "required": [
+    "avx",
+    "avx512f"
+   ],
+   "first_instruction_requiring": {
+    "avx": "vxorpd (VXORPDrr)",
+    "avx512f": "vmovupd (VMOVUPDZrm)"
+   },
+   "execution": "NOT_TESTED"
+  },
+  "fused_layernorm_f64.so": {
+   "required": [
+    "avx",
+    "avx512f"
+   ],
+   "first_instruction_requiring": {
+    "avx": "vxorpd (VXORPDrr)",
+    "avx512f": "vaddpd (VADDPDZrm)"
+   },
+   "execution": "NOT_TESTED"
+  },
+  "gemm_cb.so": {
+   "required": [
+    "avx",
+    "avx2",
+    "avx512dq",
+    "avx512f",
+    "avx512vl",
+    "cmov",
+    "sse"
+   ],
+   "first_instruction_requiring": {
+    "avx": "vpxor (VPXORrr)",
+    "avx2": "vpaddq (VPADDQYrr)",
+    "avx512dq": "vpmullq (VPMULLQZrr)",
+    "avx512f": "vmovdqu64 (VMOVDQU64Zrm)",
+    "avx512vl": "vpmullq (VPMULLQZ256rm)",
+    "cmov": "cmovbq (CMOV64rr)",
+    "sse": "prefetcht0 (PREFETCHT0)"
+   },
+   "execution": "TEST_PASSED_CALLING_BUILDER_NON_TIGERLAKE"
+  },
+  "gemm_f64.so": {
+   "required": [
+    "avx",
+    "avx2",
+    "avx512f",
+    "cmov",
+    "sse"
+   ],
+   "first_instruction_requiring": {
+    "avx": "vxorpd (VXORPDrr)",
+    "avx2": "vbroadcastsd (VBROADCASTSDYrr)",
+    "avx512f": "vbroadcastsd (VBROADCASTSDZrr)",
+    "cmov": "cmovbq (CMOV64rr)",
+    "sse": "prefetcht0 (PREFETCHT0)"
+   },
+   "execution": "TEST_PASSED_CALLING_BUILDER_NON_TIGERLAKE"
+  },
+  "gemm_f32.so": {
+   "required": [
+    "avx",
+    "avx2",
+    "avx512f",
+    "cmov",
+    "sse"
+   ],
+   "first_instruction_requiring": {
+    "avx": "vxorps (VXORPSrr)",
+    "avx2": "vbroadcastss (VBROADCASTSSYrr)",
+    "avx512f": "vbroadcastss (VBROADCASTSSZrr)",
+    "cmov": "cmovbq (CMOV64rr)",
+    "sse": "prefetcht0 (PREFETCHT0)"
+   },
+   "execution": "TEST_PASSED_CALLING_BUILDER_NON_TIGERLAKE"
+  },
+  "gemm.so": {
+   "required": [
+    "avx",
+    "avx2",
+    "avx512dq",
+    "avx512f",
+    "avx512vl"
+   ],
+   "first_instruction_requiring": {
+    "avx": "vpxor (VPXORrr)",
+    "avx2": "vpaddq (VPADDQYrr)",
+    "avx512dq": "vpmullq (VPMULLQZrr)",
+    "avx512f": "vmovdqu64 (VMOVDQU64Zmr)",
+    "avx512vl": "vpmullq (VPMULLQZ256rm)"
+   },
+   "execution": "TEST_PASSED_CALLING_BUILDER_NON_TIGERLAKE"
+  },
+  "gemm_gen.so": {
+   "required": [
+    "avx",
+    "avx2",
+    "avx512dq",
+    "avx512f",
+    "avx512vl",
+    "cmov",
+    "sse"
+   ],
+   "first_instruction_requiring": {
+    "avx": "vpxor (VPXORrr)",
+    "avx2": "vpaddq (VPADDQYrr)",
+    "avx512dq": "vpmullq (VPMULLQZrm)",
+    "avx512f": "vpbroadcastq (VPBROADCASTQrZrr)",
+    "avx512vl": "vpbroadcastq (VPBROADCASTQrZ256rr)",
+    "cmov": "cmovgq (CMOV64rr)",
+    "sse": "prefetcht0 (PREFETCHT0)"
+   },
+   "execution": "TEST_PASSED_CALLING_BUILDER_NON_TIGERLAKE"
+  },
+  "gemm_packed8x16.so": {
+   "required": [
+    "avx",
+    "avx2",
+    "avx512dq",
+    "avx512f",
+    "avx512vl",
+    "cmov"
+   ],
+   "first_instruction_requiring": {
+    "avx": "vmovapd (VMOVAPDmr)",
+    "avx2": "vbroadcastsd (VBROADCASTSDYrr)",
+    "avx512dq": "vxorpd (VXORPDZ128rr)",
+    "avx512f": "vbroadcastsd (VBROADCASTSDZrr)",
+    "avx512vl": "vxorpd (VXORPDZ128rr)",
+    "cmov": "cmovbq (CMOV64rr)"
+   },
+   "execution": "TEST_PASSED_CALLING_BUILDER_NON_TIGERLAKE"
+  },
+  "gemm_packed.so": {
+   "required": [
+    "avx",
+    "avx2",
+    "avx512f",
+    "cmov"
+   ],
+   "first_instruction_requiring": {
+    "avx": "vxorpd (VXORPDrr)",
+    "avx2": "vbroadcastsd (VBROADCASTSDYrr)",
+    "avx512f": "vbroadcastsd (VBROADCASTSDZrr)",
+    "cmov": "cmovbq (CMOV64rr)"
+   },
+   "execution": "TEST_PASSED_CALLING_BUILDER_NON_TIGERLAKE"
+  },
+  "hadamard_fwht_f64.so": {
+   "required": [
+    "avx"
+   ],
+   "first_instruction_requiring": {
+    "avx": "vmovups (VMOVUPSYrm)"
+   },
+   "execution": "NOT_TESTED"
+  },
+  "mxfp4_gemm_f32.so": {
+   "required": [
+    "avx"
+   ],
+   "first_instruction_requiring": {
+    "avx": "vxorps (VXORPSrr)"
+   },
+   "execution": "NATIVE_EXECUTION_NON_TIGERLAKE"
+  },
+  "mla_attn.so": {
+   "required": [
+    "avx",
+    "avx512f"
+   ],
+   "first_instruction_requiring": {
+    "avx": "vxorpd (VXORPDrr)",
+    "avx512f": "vmovupd (VMOVUPDZrm)"
+   },
+   "execution": "NOT_TESTED"
+  },
+  "online_flash_gqa_f64.so": {
+   "required": [
+    "avx",
+    "avx512f",
+    "cmov"
+   ],
+   "first_instruction_requiring": {
+    "avx": "vxorpd (VXORPDrr)",
+    "avx512f": "vmovupd (VMOVUPDZmr)",
+    "cmov": "cmovbq (CMOV64rr)"
+   },
+   "execution": "NOT_TESTED"
+  },
+  "paged_kv.so": {
+   "required": [
+    "avx",
+    "avx512f"
+   ],
+   "first_instruction_requiring": {
+    "avx": "vxorpd (VXORPDrr)",
+    "avx512f": "vmovupd (VMOVUPDZmr)"
+   },
+   "execution": "NOT_TESTED"
+  },
+  "rope_4d_f64.so": {
+   "required": [
+    "avx"
+   ],
+   "first_instruction_requiring": {
+    "avx": "vmovups (VMOVUPSYrm)"
+   },
+   "execution": "NOT_TESTED"
+  },
+  "tree_attn.so": {
+   "required": [
+    "avx",
+    "avx512f"
+   ],
+   "first_instruction_requiring": {
+    "avx": "vxorpd (VXORPDrr)",
+    "avx512f": "vmovupd (VMOVUPDZrm)"
+   },
+   "execution": "NOT_TESTED"
+  },
+  "conv2d.so": {
+   "required": [
+    "avx",
+    "avx512bw",
+    "avx512f",
+    "avx512vl",
+    "cmov"
+   ],
+   "first_instruction_requiring": {
+    "avx": "vzeroupper (VZEROUPPER)",
+    "avx512bw": "vpbroadcastb (VPBROADCASTBrZ256rr)",
+    "avx512f": "vmovupd (VMOVUPDZmr)",
+    "avx512vl": "vpbroadcastb (VPBROADCASTBrZ256rr)",
+    "cmov": "cmovgq (CMOV64rr)"
+   },
+   "execution": "TEST_PASSED_CALLING_BUILDER_NON_TIGERLAKE"
+  },
+  "fused_conv.so": {
+   "required": [
+    "avx",
+    "avx2",
+    "avx512bw",
+    "avx512f",
+    "avx512vl",
+    "cmov"
+   ],
+   "first_instruction_requiring": {
+    "avx": "vxorpd (VXORPDrr)",
+    "avx2": "vbroadcastsd (VBROADCASTSDYrr)",
+    "avx512bw": "vpbroadcastb (VPBROADCASTBrZ256rr)",
+    "avx512f": "vbroadcastsd (VBROADCASTSDZrr)",
+    "avx512vl": "vpbroadcastb (VPBROADCASTBrZ256rr)",
+    "cmov": "cmovgq (CMOV64rr)"
+   },
+   "execution": "TEST_PASSED_CALLING_BUILDER_NON_TIGERLAKE"
+  },
+  "pool2d_max.so": {
+   "required": [
+    "avx",
+    "avx2",
+    "avx512bw",
+    "avx512dq",
+    "avx512f",
+    "avx512vl",
+    "cmov"
+   ],
+   "first_instruction_requiring": {
+    "avx": "vmovdqa (VMOVDQAYrr)",
+    "avx2": "vpbroadcastq (VPBROADCASTQYrr)",
+    "avx512bw": "kmovd (KMOVDkr)",
+    "avx512dq": "vpmovq2m (VPMOVQ2MZkr)",
+    "avx512f": "vmovdqu64 (VMOVDQU64Zrm)",
+    "avx512vl": "vpmovq2m (VPMOVQ2MZ256kr)",
+    "cmov": "cmoveq (CMOV64rr)"
+   },
+   "execution": "TEST_PASSED_CALLING_BUILDER_NON_TIGERLAKE"
+  },
+  "pool2d_avg.so": {
+   "required": [
+    "avx",
+    "avx2",
+    "avx512f",
+    "cmov"
+   ],
+   "first_instruction_requiring": {
+    "avx": "vmovapd (VMOVAPDrr)",
+    "avx2": "vbroadcastsd (VBROADCASTSDYrr)",
+    "avx512f": "vbroadcastsd (VBROADCASTSDZrr)",
+    "cmov": "cmoveq (CMOV64rr)"
+   },
+   "execution": "TEST_PASSED_CALLING_BUILDER_NON_TIGERLAKE"
+  },
+  "transpose.so": {
+   "required": [
+    "avx",
+    "avx512bw",
+    "avx512f",
+    "avx512vl",
+    "cmov"
+   ],
+   "first_instruction_requiring": {
+    "avx": "vmovapd (VMOVAPDYrm)",
+    "avx512bw": "kmovd (KMOVDkr)",
+    "avx512f": "vpmovsxbq (VPMOVSXBQZ128rm)",
+    "avx512vl": "vpmovsxbq (VPMOVSXBQZ128rm)",
+    "cmov": "cmovbq (CMOV64rr)"
+   },
+   "execution": "TEST_PASSED_CALLING_BUILDER_NON_TIGERLAKE"
+  },
+  "vnni_int8.so": {
+   "required": [
+    "avx",
+    "avx2",
+    "avx512f"
+   ],
+   "first_instruction_requiring": {
+    "avx": "vpxor (VPXORrr)",
+    "avx2": "vpaddd (VPADDDYrr)",
+    "avx512f": "vpmovsxbd (VPMOVSXBDZrm)"
+   },
+   "execution": "NATIVE_EXECUTION_NON_TIGERLAKE"
+  }
+ },
+ "execution_summary": {
+  "NATIVE_EXECUTION_NON_TIGERLAKE": 5,
+  "NOT_TESTED": 12,
+  "TEST_PASSED_CALLING_BUILDER_NON_TIGERLAKE": 13
+ },
+ "vnni_bf16_fma": {
+  "vnni_int8.so": "KEEP_ALTERNATIVE_CORRECT_CAPABILITY_CONTRACT",
+  "bf16_gemm.so": "KEEP_ALTERNATIVE_CORRECT_CAPABILITY_CONTRACT",
+  "FMA": "KEEP_ALTERNATIVE_CORRECT_CAPABILITY_CONTRACT"
+ },
+ "findings": [
+  "no generator requires avx512_vnni, avx512_bf16, avx512_vp2intersect or fma; the union is avx, avx2, avx512bw, avx512dq, avx512f, avx512vl, cmov, sse, fpu",
+  "vnni_int8: s8 x s8 cannot be a vpdpbusd (u8 x s8) without a bias correction; LLVM 22 with -march=tigerlake chose vpmovsxbw+vpmaddwd (AVX2/AVX-512F); correct (exact, K<=131071)",
+  "C-18 label 'AVX512BW_PMADDWD' for vnni_int8 is CONTRADICTED: the 20 vpmaddwd are VEX ymm (VPMADDWDYrr, HasAVX2)",
+  "FMA absent everywhere by IR semantics (no fma intrinsics, no contract flags) — forming FMA would change rounding",
+  "builds are reproducible: two independent runs gave identical .so sha256 for all 30",
+  "the runtime Tiger Lake gate is STRICTER than any generator needs (it requires avx512_vp2intersect); changing it is an owner decision, not done"
+ ],
+ "status_changes": [
+  {
+   "what": "C-18 isa family 'AVX512BW_PMADDWD' for vnni_int8.so",
+   "old": "recorded as AVX512BW usage (name pattern)",
+   "new": "CONTRADICTED (VEX ymm, AVX2)",
+   "source": "witness first_instruction_requiring + test_ymm_vpmaddwd_needs_avx2_not_avx512bw"
+  },
+  {
+   "what": "vnni/bf16 capability",
+   "old": "implied by kernel names",
+   "new": "VERIFIED_DERIVED: not required",
+   "source": "witness"
+  }
+ ],
+ "method": "MCInst opcode (llvm-mc-22 -show-inst, one call per distinct encoding, boundaries from llvm-objdump-22) + isel predicates of that opcode from LLVM 22.1.8 X86 TableGen (scripts/portability/x86_predicates_tblgen.sh; table reproduced bit-identically, sha256 4a64fd83…)",
+ "residual_assumptions": [
+  "TableGen isel predicates = encoding requirement (direct predicate only; implied features such as VNNI=>AVX512F not added)",
+  "requirements are per whole .so (over-approximation of the kernel path)",
+  "cost figures are llvm-mca ESTIMATES"
+ ],
+ "deviations_disclosed": [
+  "prereg method 'remove one feature and re-assemble with llvm-mc' was found invalid BEFORE results (llvm-mc encodes regardless of -mattr); replaced by MCInst+TableGen; prereg written before code, committed only now",
+  "first decode attempt (one llvm-mc stream) mis-synchronised on continuation bytes; fixed (per-encoding decode) — no results were taken from it",
+  "execution: no new per-kernel harness runs; execution evidence is C-27 in-process runs (5) and alt-env LLVM-22 suite tests that call the builder (13, execution not separated)"
+ ],
+ "negative_controls": [
+  "vpdpbusd/vdpbf16ps/vfmadd detected",
+  "gate refuses after removing one host feature",
+  "kernel needing a missing feature is never run"
+ ],
+ "mutants": "3/3 caught (mutation-checks.json)"
+}

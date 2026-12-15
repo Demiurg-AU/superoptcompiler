@@ -1,0 +1,683 @@
+{
+ "vnni_int8.so": [
+  {
+   "loop": ".LBB0_6",
+   "instructions": 38,
+   "mnemonics": {
+    "vpmovsxbd": 2,
+    "movsbl": 8,
+    "vpbroadcastd": 8,
+    "vpmulld": 8,
+    "vpaddd": 8,
+    "addq": 2,
+    "cmpq": 1,
+    "jne": 1
+   },
+   "block_rthroughput_cycles": 10.0
+  },
+  {
+   "loop": ".LBB0_19",
+   "instructions": 19,
+   "mnemonics": {
+    "vpmovsxbw": 8,
+    "vpmaddwd": 4,
+    "vpaddd": 4,
+    "addq": 1,
+    "cmpq": 1,
+    "jne": 1
+   },
+   "block_rthroughput_cycles": 4.5
+  },
+  {
+   "loop": ".LBB0_23",
+   "instructions": 7,
+   "mnemonics": {
+    "vpmovsxbw": 2,
+    "vpmaddwd": 1,
+    "vpaddd": 1,
+    "addq": 1,
+    "cmpq": 1,
+    "jne": 1
+   },
+   "block_rthroughput_cycles": 1.5
+  },
+  {
+   "loop": ".LBB0_28",
+   "instructions": 8,
+   "mnemonics": {
+    "movsbl": 2,
+    "imull": 1,
+    "addl": 1,
+    "incq": 1,
+    "addq": 1,
+    "decq": 1,
+    "jne": 1
+   },
+   "block_rthroughput_cycles": 1.3
+  },
+  {
+   "loop": ".LBB0_31",
+   "instructions": 43,
+   "mnemonics": {
+    "movsbl": 16,
+    "imull": 8,
+    "addl": 8,
+    "leaq": 1,
+    "addq": 7,
+    "movq": 1,
+    "cmpq": 1,
+    "jne": 1
+   },
+   "block_rthroughput_cycles": 8.0
+  },
+  {
+   "loop": ".LBB0_42",
+   "instructions": 19,
+   "mnemonics": {
+    "vpmovsxbw": 8,
+    "vpmaddwd": 4,
+    "vpaddd": 4,
+    "addq": 1,
+    "cmpq": 1,
+    "jne": 1
+   },
+   "block_rthroughput_cycles": 4.5
+  },
+  {
+   "loop": ".LBB0_46",
+   "instructions": 7,
+   "mnemonics": {
+    "vpmovsxbw": 2,
+    "vpmaddwd": 1,
+    "vpaddd": 1,
+    "addq": 1,
+    "cmpq": 1,
+    "jne": 1
+   },
+   "block_rthroughput_cycles": 1.5
+  },
+  {
+   "loop": ".LBB0_51",
+   "instructions": 8,
+   "mnemonics": {
+    "movsbl": 2,
+    "imull": 1,
+    "addl": 1,
+    "incq": 1,
+    "addq": 1,
+    "decq": 1,
+    "jne": 1
+   },
+   "block_rthroughput_cycles": 1.3
+  },
+  {
+   "loop": ".LBB0_54",
+   "instructions": 43,
+   "mnemonics": {
+    "movsbl": 16,
+    "imull": 8,
+    "addl": 8,
+    "leaq": 1,
+    "addq": 7,
+    "movq": 1,
+    "cmpq": 1,
+    "jne": 1
+   },
+   "block_rthroughput_cycles": 8.0
+  },
+  {
+   "loop": ".LBB1_6",
+   "instructions": 38,
+   "mnemonics": {
+    "vpmovsxbd": 2,
+    "movsbl": 8,
+    "vpbroadcastd": 8,
+    "vpmulld": 8,
+    "vpaddd": 8,
+    "addq": 2,
+    "cmpq": 1,
+    "jne": 1
+   },
+   "block_rthroughput_cycles": 10.0
+  },
+  {
+   "loop": ".LBB1_19",
+   "instructions": 19,
+   "mnemonics": {
+    "vpmovsxbw": 8,
+    "vpmaddwd": 4,
+    "vpaddd": 4,
+    "addq": 1,
+    "cmpq": 1,
+    "jne": 1
+   },
+   "block_rthroughput_cycles": 4.5
+  },
+  {
+   "loop": ".LBB1_23",
+   "instructions": 7,
+   "mnemonics": {
+    "vpmovsxbw": 2,
+    "vpmaddwd": 1,
+    "vpaddd": 1,
+    "addq": 1,
+    "cmpq": 1,
+    "jne": 1
+   },
+   "block_rthroughput_cycles": 1.5
+  },
+  {
+   "loop": ".LBB1_28",
+   "instructions": 8,
+   "mnemonics": {
+    "movsbl": 2,
+    "imull": 1,
+    "addl": 1,
+    "incq": 1,
+    "addq": 1,
+    "decq": 1,
+    "jne": 1
+   },
+   "block_rthroughput_cycles": 1.3
+  },
+  {
+   "loop": ".LBB1_31",
+   "instructions": 43,
+   "mnemonics": {
+    "movsbl": 16,
+    "imull": 8,
+    "addl": 8,
+    "leaq": 1,
+    "addq": 7,
+    "movq": 1,
+    "cmpq": 1,
+    "jne": 1
+   },
+   "block_rthroughput_cycles": 8.0
+  },
+  {
+   "loop": ".LBB1_42",
+   "instructions": 19,
+   "mnemonics": {
+    "vpmovsxbw": 8,
+    "vpmaddwd": 4,
+    "vpaddd": 4,
+    "addq": 1,
+    "cmpq": 1,
+    "jne": 1
+   },
+   "block_rthroughput_cycles": 4.5
+  },
+  {
+   "loop": ".LBB1_46",
+   "instructions": 7,
+   "mnemonics": {
+    "vpmovsxbw": 2,
+    "vpmaddwd": 1,
+    "vpaddd": 1,
+    "addq": 1,
+    "cmpq": 1,
+    "jne": 1
+   },
+   "block_rthroughput_cycles": 1.5
+  },
+  {
+   "loop": ".LBB1_51",
+   "instructions": 8,
+   "mnemonics": {
+    "movsbl": 2,
+    "imull": 1,
+    "addl": 1,
+    "incq": 1,
+    "addq": 1,
+    "decq": 1,
+    "jne": 1
+   },
+   "block_rthroughput_cycles": 1.3
+  },
+  {
+   "loop": ".LBB1_54",
+   "instructions": 42,
+   "mnemonics": {
+    "movsbl": 16,
+    "imull": 8,
+    "addl": 8,
+    "leaq": 1,
+    "addq": 7,
+    "cmpq": 1,
+    "jne": 1
+   },
+   "block_rthroughput_cycles": 8.0
+  }
+ ],
+ "bf16_gemm.so": [
+  {
+   "loop": ".LBB0_11",
+   "instructions": 48,
+   "mnemonics": {
+    "vpmovzxwd": 2,
+    "vpslld": 2,
+    "movzwl": 8,
+    "shll": 8,
+    "vpbroadcastd": 8,
+    "vmulps": 8,
+    "vaddps": 8,
+    "addq": 2,
+    "cmpq": 1,
+    "jne": 1
+   },
+   "block_rthroughput_cycles": 18.0
+  },
+  {
+   "loop": ".LBB0_17",
+   "instructions": 27,
+   "mnemonics": {
+    "vmulps": 8,
+    "vaddps": 8,
+    "vmovups": 8,
+    "addq": 2,
+    "jne": 1
+   },
+   "block_rthroughput_cycles": 16.0
+  },
+  {
+   "loop": ".LBB0_32",
+   "instructions": 36,
+   "mnemonics": {
+    "movzwl": 8,
+    "shll": 8,
+    "vmovd": 8,
+    "vmulss": 4,
+    "vaddss": 4,
+    "addq": 2,
+    "cmpq": 1,
+    "jne": 1
+   },
+   "block_rthroughput_cycles": 8.0
+  },
+  {
+   "loop": ".LBB0_35",
+   "instructions": 12,
+   "mnemonics": {
+    "movzwl": 2,
+    "shll": 2,
+    "vmovd": 2,
+    "vmulss": 1,
+    "vaddss": 1,
+    "incq": 1,
+    "addq": 1,
+    "cmpq": 1,
+    "jne": 1
+   },
+   "block_rthroughput_cycles": 2.0
+  },
+  {
+   "loop": ".LBB0_41",
+   "instructions": 15,
+   "mnemonics": {
+    "vmulps": 4,
+    "vaddps": 4,
+    "vmovups": 4,
+    "addq": 1,
+    "cmpq": 1,
+    "jne": 1
+   },
+   "block_rthroughput_cycles": 4.0
+  },
+  {
+   "loop": ".LBB0_44",
+   "instructions": 6,
+   "mnemonics": {
+    "vmulps": 1,
+    "vaddps": 1,
+    "vmovups": 1,
+    "addq": 1,
+    "cmpq": 1,
+    "jne": 1
+   },
+   "block_rthroughput_cycles": 1.3
+  },
+  {
+   "loop": ".LBB0_46",
+   "instructions": 6,
+   "mnemonics": {
+    "vmulss": 1,
+    "vaddss": 1,
+    "vmovss": 1,
+    "incq": 1,
+    "cmpq": 1,
+    "jne": 1
+   },
+   "block_rthroughput_cycles": 1.3
+  },
+  {
+   "loop": ".LBB0_56",
+   "instructions": 36,
+   "mnemonics": {
+    "movzwl": 8,
+    "shll": 8,
+    "vmovd": 8,
+    "vmulss": 4,
+    "vaddss": 4,
+    "addq": 2,
+    "cmpq": 1,
+    "jne": 1
+   },
+   "block_rthroughput_cycles": 8.0
+  },
+  {
+   "loop": ".LBB0_59",
+   "instructions": 12,
+   "mnemonics": {
+    "movzwl": 2,
+    "shll": 2,
+    "vmovd": 2,
+    "vmulss": 1,
+    "vaddss": 1,
+    "incq": 1,
+    "addq": 1,
+    "cmpq": 1,
+    "jne": 1
+   },
+   "block_rthroughput_cycles": 2.0
+  },
+  {
+   "loop": ".LBB0_67",
+   "instructions": 15,
+   "mnemonics": {
+    "vmulps": 4,
+    "vaddps": 4,
+    "vmovups": 4,
+    "addq": 1,
+    "cmpq": 1,
+    "jne": 1
+   },
+   "block_rthroughput_cycles": 4.0
+  },
+  {
+   "loop": ".LBB0_71",
+   "instructions": 6,
+   "mnemonics": {
+    "vmulps": 1,
+    "vaddps": 1,
+    "vmovups": 1,
+    "addq": 1,
+    "cmpq": 1,
+    "jne": 1
+   },
+   "block_rthroughput_cycles": 1.3
+  },
+  {
+   "loop": ".LBB0_73",
+   "instructions": 6,
+   "mnemonics": {
+    "vmulss": 1,
+    "vaddss": 1,
+    "vmovss": 1,
+    "incq": 1,
+    "cmpq": 1,
+    "jl": 1
+   },
+   "block_rthroughput_cycles": 1.3
+  }
+ ],
+ "gemm_f32.so": [
+  {
+   "loop": ".LBB0_4",
+   "instructions": 22,
+   "mnemonics": {
+    "leaq": 2,
+    "vmulps": 8,
+    "vmovups": 8,
+    "addq": 2,
+    "cmpq": 1,
+    "jl": 1
+   },
+   "block_rthroughput_cycles": 8.0
+  },
+  {
+   "loop": ".LBB0_42",
+   "instructions": 34,
+   "mnemonics": {
+    "leaq": 2,
+    "cmpq": 2,
+    "cmovaeq": 1,
+    "imulq": 1,
+    "prefetcht0": 2,
+    "vmovups": 2,
+    "vbroadcastss": 4,
+    "vmulps": 8,
+    "vaddps": 8,
+    "incq": 1,
+    "addq": 2,
+    "jl": 1
+   },
+   "block_rthroughput_cycles": 16.0
+  },
+  {
+   "loop": ".LBB0_35",
+   "instructions": 23,
+   "mnemonics": {
+    "leaq": 3,
+    "vaddps": 8,
+    "vmovups": 8,
+    "addq": 2,
+    "cmpq": 1,
+    "jl": 1
+   },
+   "block_rthroughput_cycles": 8.0
+  },
+  {
+   "loop": ".LBB0_25",
+   "instructions": 3,
+   "mnemonics": {
+    "addq": 1,
+    "cmpq": 1,
+    "jl": 1
+   },
+   "block_rthroughput_cycles": 0.5
+  },
+  {
+   "loop": ".LBB0_8",
+   "instructions": 402,
+   "mnemonics": {
+    "xorl": 16,
+    "movq": 65,
+    "addq": 37,
+    "cmpq": 32,
+    "jl": 5,
+    "jmp": 16,
+    "je": 11,
+    "jle": 3,
+    "movabsq": 2,
+    "testq": 6,
+    "movl": 4,
+    "andl": 4,
+    "andq": 7,
+    "shrq": 2,
+    "imulq": 6,
+    "shlq": 6,
+    "leaq": 20,
+    "incq": 10,
+    "jge": 3,
+    "vmulss": 26,
+    "vaddss": 22,
+    "vmovss": 22,
+    "jae": 5,
+    "vxorps": 6,
+    "jne": 10,
+    "vbroadcastss": 4,
+    "vmulps": 10,
+    "vaddps": 10,
+    "vmovups": 12,
+    "testb": 1,
+    "popq": 6,
+    "vzeroupper": 1,
+    "retq": 2,
+    "orq": 1,
+    "cmovgq": 1,
+    "subq": 3,
+    "jb": 2,
+    "cmpl": 1,
+    "_mlir_ciface_gemm_kernel:": 1,
+    "callq": 1
+   },
+   "block_rthroughput_cycles": 80.8
+  },
+  {
+   "loop": ".LBB0_9",
+   "instructions": 3,
+   "mnemonics": {
+    "addq": 1,
+    "cmpq": 1,
+    "jl": 1
+   },
+   "block_rthroughput_cycles": 0.5
+  },
+  {
+   "loop": ".LBB0_13",
+   "instructions": 3,
+   "mnemonics": {
+    "addq": 1,
+    "cmpq": 1,
+    "jl": 1
+   },
+   "block_rthroughput_cycles": 0.5
+  },
+  {
+   "loop": ".LBB0_50",
+   "instructions": 36,
+   "mnemonics": {
+    "vmovss": 8,
+    "vmulss": 8,
+    "vaddss": 8,
+    "leaq": 3,
+    "addq": 5,
+    "movq": 2,
+    "cmpq": 1,
+    "jne": 1
+   },
+   "block_rthroughput_cycles": 9.0
+  },
+  {
+   "loop": ".LBB0_53",
+   "instructions": 7,
+   "mnemonics": {
+    "vmovss": 1,
+    "vmulss": 1,
+    "vaddss": 1,
+    "incq": 1,
+    "addq": 1,
+    "cmpq": 1,
+    "jne": 1
+   },
+   "block_rthroughput_cycles": 1.3
+  },
+  {
+   "loop": ".LBB0_59",
+   "instructions": 15,
+   "mnemonics": {
+    "vmulps": 4,
+    "vaddps": 4,
+    "vmovups": 4,
+    "addq": 1,
+    "cmpq": 1,
+    "jne": 1
+   },
+   "block_rthroughput_cycles": 4.0
+  },
+  {
+   "loop": ".LBB0_62",
+   "instructions": 6,
+   "mnemonics": {
+    "vmulps": 1,
+    "vaddps": 1,
+    "vmovups": 1,
+    "addq": 1,
+    "cmpq": 1,
+    "jne": 1
+   },
+   "block_rthroughput_cycles": 1.3
+  },
+  {
+   "loop": ".LBB0_64",
+   "instructions": 6,
+   "mnemonics": {
+    "vmulss": 1,
+    "vaddss": 1,
+    "vmovss": 1,
+    "incq": 1,
+    "cmpq": 1,
+    "jne": 1
+   },
+   "block_rthroughput_cycles": 1.3
+  },
+  {
+   "loop": ".LBB0_74",
+   "instructions": 34,
+   "mnemonics": {
+    "vmovss": 8,
+    "vmulss": 8,
+    "vaddss": 8,
+    "leaq": 3,
+    "addq": 5,
+    "cmpq": 1,
+    "jne": 1
+   },
+   "block_rthroughput_cycles": 8.0
+  },
+  {
+   "loop": ".LBB0_77",
+   "instructions": 7,
+   "mnemonics": {
+    "vmovss": 1,
+    "vmulss": 1,
+    "vaddss": 1,
+    "incq": 1,
+    "addq": 1,
+    "cmpq": 1,
+    "jne": 1
+   },
+   "block_rthroughput_cycles": 1.3
+  },
+  {
+   "loop": ".LBB0_85",
+   "instructions": 15,
+   "mnemonics": {
+    "vmulps": 4,
+    "vaddps": 4,
+    "vmovups": 4,
+    "addq": 1,
+    "cmpq": 1,
+    "jne": 1
+   },
+   "block_rthroughput_cycles": 4.0
+  },
+  {
+   "loop": ".LBB0_89",
+   "instructions": 6,
+   "mnemonics": {
+    "vmulps": 1,
+    "vaddps": 1,
+    "vmovups": 1,
+    "addq": 1,
+    "cmpq": 1,
+    "jne": 1
+   },
+   "block_rthroughput_cycles": 1.3
+  },
+  {
+   "loop": ".LBB0_91",
+   "instructions": 6,
+   "mnemonics": {
+    "vmulss": 1,
+    "vaddss": 1,
+    "vmovss": 1,
+    "incq": 1,
+    "cmpq": 1,
+    "jl": 1
+   },
+   "block_rthroughput_cycles": 1.3
+  }
+ ]
+}

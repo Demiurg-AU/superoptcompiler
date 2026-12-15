@@ -1,0 +1,12 @@
+{
+ "task": "C-26 LLVM 22 and actual ISA contracts for the 30 generators",
+ "preregistered_before": "C-26 code",
+ "per_generator_record": ["generator name", "declared hardware requirement (cpu_contract: Tiger Lake model 141 + REQUIRED_FLAGS)", "source MLIR sha256 + vector ops", "optimized LLVM IR sha256 + vector intrinsics/types", "machine code sha256 + mnemonic histogram (C-18 build)", "actually required ISA features", "available execution results"],
+ "required_features_method": "every distinct machine instruction is re-assembled with llvm-mc-22 under the full feature set minus one feature at a time; a feature is required iff its removal makes the instruction unencodable. Union per kernel. Mechanical, from LLVM's own encoding tables; no name-based guess",
+ "vnni_bf16_fma": "for kernels whose names suggest VNNI/BF16/FMA but whose machine code has none of them: decide whether the generated alternative (e.g. vpmovsxbw+vpmaddwd for int8; widened fp32 mul+add for bf16) is CORRECT (existing numeric contracts / exact references) and record its cost (instruction counts, llvm-mca-22 throughput estimate); if correct, the CAPABILITY contract is corrected to the actually required features; no instruction is added to match a name",
+ "contract_change": "new file scripts/portability/witness/isa_requirements_llvm22.json (derived); the frozen C-07 contracts and the runtime Tiger Lake gate are unchanged",
+ "execution": "a kernel is executed on this host only when the host has its derived required features, in a separate harness labelled NATIVE_EXECUTION_NON_TIGERLAKE; everything else stays NOT_TESTED",
+ "negative_controls": ["an instruction requiring AVX512-VNNI (vpdpbusd) is detected as requiring it", "removing a feature from the host set makes the harness refuse", "a kernel whose machine code needs a feature the host lacks is never run"],
+ "mutants": {"M1": "feature derivation returns empty set", "M2": "harness ignores missing features", "M3": "VNNI mnemonic not mapped"},
+ "new_tests": ["tests.test_cloud3_isa_contracts::"]
+}

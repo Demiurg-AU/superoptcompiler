@@ -1,0 +1,4384 @@
+{
+ "method": "For every generator (scripts/portability/witness/frontend_contracts.TABLE) the kernel is BUILT with LLVM/MLIR 22 (never\nrun here; the Tiger Lake build gate is a no-op inside this process only, as in C-18) and the record holds:\nsource MLIR, lowered MLIR and optimized LLVM IR (sha256 + vector intrinsics/types), machine code (sha256 + mnemonic\nhistogram), and the ACTUALLY REQUIRED ISA features.",
+ "predicates_sha256": "4a64fd83d6bdc8e839669e7a871c8f934b9cb63e8155f923e2e065f04f47a584",
+ "predicate_records": 31185,
+ "llvm_mc_sha256": "50a10cd3329069a12e215908d6988d12d4744d64628e0ce6b264efc7218ae564",
+ "rows": {
+  "bf16_gemm.so": {
+   "generator": "bf16_avx512:emit_bf16_gemm_f32_mlir",
+   "builder": "build_verified_bf16_gemm_f32_avx512",
+   "params": {},
+   "so": "bf16_gemm.so",
+   "declared_hardware": "runtime.cpu_contract: Tiger Lake model 141 + REQUIRED_FLAGS (unchanged)",
+   "source_mlir": {
+    "sha256": "f019478d5c339380b04b61cd360c3a0f9af1e6dadc3f8488afca848b1bf31f20",
+    "how": "builder output"
+   },
+   "lowered_mlir": {
+    "sha256": "bc65885796d2586832f21ebbcae2eb334c4b10ea5386f7e35d5d399e6f0b6158",
+    "how": "builder output"
+   },
+   "llvm_ir": {
+    "sha256": "0c385581ce3c5f8feb58bd6fe3ccaf527e1cb6a5d4c9c28af9a5dd33784dd568",
+    "how": "builder output"
+   },
+   "optimized_ir": {
+    "sha256": "e368997e1d98d778f25f4b6f8c2e88f8d9a8f3933010d054e5c0175f7c3a4e43",
+    "how": "builder output",
+    "vector_types": [
+     "<16 x bfloat>",
+     "<16 x float>",
+     "<16 x i32>",
+     "<4 x float>",
+     "<4 x i32>",
+     "<8 x float>",
+     "<8 x i32>"
+    ],
+    "intrinsics": [
+     "assume",
+     "smax.i64"
+    ],
+    "fma_intrinsic": false,
+    "fast_math_contract": false
+   },
+   "machine_code": {
+    "so_sha256": "a1ebed611b9677dda31070c0a9ec5a1ff1fae4b435b839d7aaf26a088ed10e37",
+    "instructions": 726,
+    "mnemonics": {
+     "movq": 118,
+     "leaq": 46,
+     "addq": 43,
+     "vmulps": 43,
+     "vaddps": 38,
+     "cmpq": 36,
+     "movzwl": 32,
+     "shll": 32,
+     "vmovups": 28,
+     "jmp": 21,
+     "xorl": 21,
+     "vmovd": 20,
+     "imulq": 19,
+     "vmulss": 18,
+     "nopw": 14,
+     "vxorps": 14,
+     "je": 14,
+     "jne": 14,
+     "vaddss": 14,
+     "vpbroadcastd": 12,
+     "andq": 11,
+     "incq": 10,
+     "pushq": 8,
+     "nopl": 8,
+     "testq": 8,
+     "orq": 8,
+     "vbroadcastss": 6,
+     "jge": 6,
+     "popq": 6,
+     "jae": 5,
+     "jl": 4,
+     "jle": 4,
+     "movabsq": 4,
+     "nop": 4,
+     "testb": 4,
+     "vmovss": 4,
+     "vpmovzxwd": 3,
+     "vpslld": 3,
+     "shrq": 3,
+     "shlq": 3,
+     "movl": 3,
+     "andl": 3,
+     "jmpq": 2,
+     "retq": 2,
+     "subq": 2,
+     "decq": 1,
+     "vzeroupper": 1,
+     "cmovgq": 1,
+     "jb": 1,
+     "callq": 1
+    }
+   },
+   "opcodes_without_tablegen_record": [],
+   "required_features": [
+    "avx",
+    "avx2",
+    "avx512f",
+    "cmov"
+   ],
+   "first_instruction_requiring": {
+    "avx": "vxorps (VXORPSrr)",
+    "avx2": "vbroadcastss (VBROADCASTSSYrr)",
+    "avx512f": "vbroadcastss (VBROADCASTSSZrr)",
+    "cmov": "cmovgq (CMOV64rr)"
+   },
+   "unmapped_predicates": [],
+   "isa_families_c18": {
+    "AVX512_VNNI": 0,
+    "AVX512_BF16": 0,
+    "AVX512BW_PMADDWD": 0,
+    "FMA": 0,
+    "AVX512_FP16": 0
+   },
+   "host_has_required": true,
+   "host_missing": [],
+   "execution": {
+    "tests_calling_builder": {
+     "PASS": [
+      "tests.test_v045_bf16_and_batched_mha::test_bf16_gemm_f32_avx512_proof_and_execution"
+     ]
+    },
+    "evidence_class": "NATIVE_EXECUTION_NON_TIGERLAKE",
+    "sources": [
+     "alt-env LLVM-22 suite: tests whose body calls the builder passed (raw/alt-env-llvm22-suite-junit.xml); a test calling the builder may verify without executing \u2014 not separated",
+     "C-27 evidence/portability/CLOUD3/C-27/operators.json: kernel executed in-process under the alt gate, results within bounds / exact"
+    ]
+   }
+  },
+  "fp8_e4m3_gemm.so": {
+   "generator": "fp8_avx512:emit_fp8_gemm_f32_mlir",
+   "builder": "build_verified_fp8_gemm_f32_avx512",
+   "params": {
+    "fmt": "e4m3"
+   },
+   "so": "fp8_e4m3_gemm.so",
+   "declared_hardware": "runtime.cpu_contract: Tiger Lake model 141 + REQUIRED_FLAGS (unchanged)",
+   "source_mlir": {
+    "sha256": "c122301cca464f92d94607839df93f6a526ccf7773e4554f57fffb362b10f925",
+    "how": "builder output"
+   },
+   "lowered_mlir": {
+    "sha256": "34e955b7cbf52f093c66bc588c76157a4dcd698767691aaa31d9def47aecde16",
+    "how": "builder output"
+   },
+   "llvm_ir": {
+    "sha256": "a183b44bacdb8e0ee60a688edd98f9cd19c48414b23134eac21c3de38906c56f",
+    "how": "builder output"
+   },
+   "optimized_ir": {
+    "sha256": "a183b44bacdb8e0ee60a688edd98f9cd19c48414b23134eac21c3de38906c56f",
+    "how": "no separate optimized IR: the builder's .ll goes directly to llc-22 -O3 -mcpu=tigerlake",
+    "vector_types": [
+     "<16 x float>",
+     "<16 x i32>"
+    ],
+    "intrinsics": [],
+    "fma_intrinsic": false,
+    "fast_math_contract": false
+   },
+   "machine_code": {
+    "so_sha256": "480265095f692daf7a2fd24bed6a7ddc0d01aac2af2146b5b584d37fb99fbb74",
+    "instructions": 318,
+    "mnemonics": {
+     "movq": 67,
+     "addq": 17,
+     "cmpq": 15,
+     "imulq": 15,
+     "vmovups": 14,
+     "jmp": 12,
+     "leaq": 12,
+     "vmulps": 12,
+     "nopl": 11,
+     "pushq": 10,
+     "jge": 9,
+     "movzbl": 9,
+     "retq": 8,
+     "popq": 8,
+     "xorl": 8,
+     "vaddps": 8,
+     "incq": 8,
+     "vxorps": 7,
+     "je": 6,
+     "vmulss": 6,
+     "jmpq": 5,
+     "nopw": 5,
+     "endbr64": 4,
+     "subq": 4,
+     "callq": 4,
+     "vaddss": 4,
+     "vmovss": 4,
+     "testq": 3,
+     "nop": 3,
+     "vbroadcastss": 3,
+     "sarq": 2,
+     "andq": 2,
+     "jl": 2,
+     "vzeroupper": 2,
+     "shrq": 1,
+     "cmpb": 1,
+     "jne": 1,
+     "movb": 1,
+     "vmovdqa64": 1,
+     "jg": 1,
+     "vpbroadcastd": 1,
+     "vpcmpeqd": 1,
+     "jle": 1
+    }
+   },
+   "opcodes_without_tablegen_record": [],
+   "required_features": [
+    "avx",
+    "avx512f"
+   ],
+   "first_instruction_requiring": {
+    "avx": "vxorps (VXORPSrr)",
+    "avx512f": "vbroadcastss (VBROADCASTSSZrr)"
+   },
+   "unmapped_predicates": [],
+   "isa_families_c18": {
+    "AVX512_VNNI": 0,
+    "AVX512_BF16": 0,
+    "AVX512BW_PMADDWD": 0,
+    "FMA": 0,
+    "AVX512_FP16": 0
+   },
+   "host_has_required": true,
+   "host_missing": [],
+   "execution": {
+    "tests_calling_builder": {},
+    "evidence_class": "NATIVE_EXECUTION_NON_TIGERLAKE",
+    "sources": [
+     "C-27 evidence/portability/CLOUD3/C-27/operators.json: kernel executed in-process under the alt gate, results within bounds / exact"
+    ]
+   }
+  },
+  "fp8_e5m2_gemm.so": {
+   "generator": "fp8_avx512:emit_fp8_gemm_f32_mlir",
+   "builder": "build_verified_fp8_gemm_f32_avx512",
+   "params": {
+    "fmt": "e5m2"
+   },
+   "so": "fp8_e5m2_gemm.so",
+   "declared_hardware": "runtime.cpu_contract: Tiger Lake model 141 + REQUIRED_FLAGS (unchanged)",
+   "source_mlir": {
+    "sha256": "d22c5b4e6e7e5e4a7d7ac329ab831a4750e1f500cd19c498872be248f8575cab",
+    "how": "builder output"
+   },
+   "lowered_mlir": {
+    "sha256": "3113d7b925a6c7a577e01d08c87b661a1e694a05bd4d916aed36d2e5c71bf26b",
+    "how": "builder output"
+   },
+   "llvm_ir": {
+    "sha256": "471a4813616459ab8432543e63f313427db3aec82c0906b1570d32e907931b0c",
+    "how": "builder output"
+   },
+   "optimized_ir": {
+    "sha256": "471a4813616459ab8432543e63f313427db3aec82c0906b1570d32e907931b0c",
+    "how": "no separate optimized IR: the builder's .ll goes directly to llc-22 -O3 -mcpu=tigerlake",
+    "vector_types": [
+     "<16 x float>",
+     "<16 x i32>"
+    ],
+    "intrinsics": [],
+    "fma_intrinsic": false,
+    "fast_math_contract": false
+   },
+   "machine_code": {
+    "so_sha256": "2d34ef7ec2b1cb62a7193c1a2ef9111cd9c3520149a88cbc136638f14db2d601",
+    "instructions": 318,
+    "mnemonics": {
+     "movq": 67,
+     "addq": 17,
+     "cmpq": 15,
+     "imulq": 15,
+     "vmovups": 14,
+     "jmp": 12,
+     "leaq": 12,
+     "vmulps": 12,
+     "nopl": 11,
+     "pushq": 10,
+     "jge": 9,
+     "movzbl": 9,
+     "retq": 8,
+     "popq": 8,
+     "xorl": 8,
+     "vaddps": 8,
+     "incq": 8,
+     "vxorps": 7,
+     "je": 6,
+     "vmulss": 6,
+     "jmpq": 5,
+     "nopw": 5,
+     "endbr64": 4,
+     "subq": 4,
+     "callq": 4,
+     "vaddss": 4,
+     "vmovss": 4,
+     "testq": 3,
+     "nop": 3,
+     "vbroadcastss": 3,
+     "sarq": 2,
+     "andq": 2,
+     "jl": 2,
+     "vzeroupper": 2,
+     "shrq": 1,
+     "cmpb": 1,
+     "jne": 1,
+     "movb": 1,
+     "vmovdqa64": 1,
+     "jg": 1,
+     "vpbroadcastd": 1,
+     "vpcmpeqd": 1,
+     "jle": 1
+    }
+   },
+   "opcodes_without_tablegen_record": [],
+   "required_features": [
+    "avx",
+    "avx512f"
+   ],
+   "first_instruction_requiring": {
+    "avx": "vxorps (VXORPSrr)",
+    "avx512f": "vbroadcastss (VBROADCASTSSZrr)"
+   },
+   "unmapped_predicates": [],
+   "isa_families_c18": {
+    "AVX512_VNNI": 0,
+    "AVX512_BF16": 0,
+    "AVX512BW_PMADDWD": 0,
+    "FMA": 0,
+    "AVX512_FP16": 0
+   },
+   "host_has_required": true,
+   "host_missing": [],
+   "execution": {
+    "tests_calling_builder": {},
+    "evidence_class": "NATIVE_EXECUTION_NON_TIGERLAKE",
+    "sources": [
+     "C-27 evidence/portability/CLOUD3/C-27/operators.json: kernel executed in-process under the alt gate, results within bounds / exact"
+    ]
+   }
+  },
+  "batched_mha.so": {
+   "generator": "fused_attention_avx512:emit_batched_mha_fused_attention_f64_mlir",
+   "builder": "build_verified_batched_mha_attention_avx512",
+   "params": {},
+   "so": "batched_mha.so",
+   "declared_hardware": "runtime.cpu_contract: Tiger Lake model 141 + REQUIRED_FLAGS (unchanged)",
+   "source_mlir": {
+    "sha256": "0e84d411357a542ac2b43a0703a1f5a754abf2b75af754400aae82940ddbc6f5",
+    "how": "builder output"
+   },
+   "lowered_mlir": {
+    "sha256": "984341c58fa4b329b70d6e05ba13794e8f0c17a4349b2c204ed82af71b9677a5",
+    "how": "builder output"
+   },
+   "llvm_ir": {
+    "sha256": "17934f4a9d80dfa826697eaa7ec9aab244e7fb39da250d1e3213e77878cbac79",
+    "how": "builder output"
+   },
+   "optimized_ir": {
+    "sha256": "17934f4a9d80dfa826697eaa7ec9aab244e7fb39da250d1e3213e77878cbac79",
+    "how": "no separate optimized IR: the builder's .ll goes directly to llc-22 -O3 -mcpu=tigerlake",
+    "vector_types": [
+     "<8 x double>",
+     "<8 x i32>"
+    ],
+    "intrinsics": [
+     "vector.reduce.fadd.v8f64"
+    ],
+    "fma_intrinsic": false,
+    "fast_math_contract": false
+   },
+   "machine_code": {
+    "so_sha256": "871a704627fcfa838e03629051574910e9501f163e7360f52ae168c8de2a390f",
+    "instructions": 353,
+    "mnemonics": {
+     "movq": 81,
+     "addq": 27,
+     "cmpq": 20,
+     "imulq": 19,
+     "vmovups": 14,
+     "vmovsd": 13,
+     "pushq": 11,
+     "nopl": 11,
+     "jge": 11,
+     "vaddsd": 11,
+     "jmp": 9,
+     "leaq": 9,
+     "retq": 8,
+     "nopw": 8,
+     "popq": 8,
+     "xorl": 8,
+     "incq": 8,
+     "jl": 7,
+     "je": 6,
+     "jmpq": 6,
+     "subq": 5,
+     "callq": 5,
+     "vxorpd": 5,
+     "endbr64": 4,
+     "vmulsd": 4,
+     "vshufpd": 4,
+     "testq": 3,
+     "nop": 3,
+     "vmovupd": 3,
+     "vzeroupper": 3,
+     "sarq": 2,
+     "andq": 2,
+     "vmulpd": 2,
+     "vaddpd": 2,
+     "vextractf32x4": 2,
+     "shrq": 1,
+     "cmpb": 1,
+     "jne": 1,
+     "movb": 1,
+     "vmaxsd": 1,
+     "vextractf128": 1,
+     "vsubsd": 1,
+     "vdivsd": 1,
+     "vbroadcastsd": 1
+    }
+   },
+   "opcodes_without_tablegen_record": [],
+   "required_features": [
+    "avx",
+    "avx512f"
+   ],
+   "first_instruction_requiring": {
+    "avx": "vxorpd (VXORPDrr)",
+    "avx512f": "vmovupd (VMOVUPDZrm)"
+   },
+   "unmapped_predicates": [],
+   "isa_families_c18": {
+    "AVX512_VNNI": 0,
+    "AVX512_BF16": 0,
+    "AVX512BW_PMADDWD": 0,
+    "FMA": 0,
+    "AVX512_FP16": 0
+   },
+   "host_has_required": true,
+   "host_missing": [],
+   "execution": {
+    "tests_calling_builder": {},
+    "evidence_class": "NOT_TESTED",
+    "sources": [
+     "no execution recorded for this generator on this host"
+    ]
+   }
+  },
+  "batched_mha_bf16.so": {
+   "generator": "fused_attention_avx512:emit_batched_mha_fused_attention_bf16_mlir",
+   "builder": "build_verified_batched_mha_attention_bf16_avx512",
+   "params": {},
+   "so": "batched_mha_bf16.so",
+   "declared_hardware": "runtime.cpu_contract: Tiger Lake model 141 + REQUIRED_FLAGS (unchanged)",
+   "source_mlir": {
+    "sha256": "542ec4424bd5a60ccbdc7e37d62ec231f4eca0319493fa40cc3a4640c1525dc6",
+    "how": "builder output"
+   },
+   "lowered_mlir": {
+    "sha256": "c58faa2a57d3475fa37940fa664acb86cb47bdc5664aa88b2a832d0d40de9ea0",
+    "how": "builder output"
+   },
+   "llvm_ir": {
+    "sha256": "f6da9594f038eb1f5c6282a097a88b7189209a720703a4f33208b219dfe4c377",
+    "how": "builder output"
+   },
+   "optimized_ir": {
+    "sha256": "f6da9594f038eb1f5c6282a097a88b7189209a720703a4f33208b219dfe4c377",
+    "how": "no separate optimized IR: the builder's .ll goes directly to llc-22 -O3 -mcpu=tigerlake",
+    "vector_types": [
+     "<16 x bfloat>",
+     "<16 x float>",
+     "<16 x i32>"
+    ],
+    "intrinsics": [
+     "vector.reduce.fadd.v16f32"
+    ],
+    "fma_intrinsic": false,
+    "fast_math_contract": false
+   },
+   "machine_code": {
+    "so_sha256": "6a81b51e1917c4c6d62cb12e25310beb54b0c84d2e9ee429bbecc8a4cb540ca1",
+    "instructions": 891,
+    "mnemonics": {
+     "movq": 104,
+     "je": 52,
+     "movl": 51,
+     "addq": 37,
+     "jmp": 37,
+     "nopl": 30,
+     "cmpq": 28,
+     "testq": 24,
+     "callq": 23,
+     "vmovaps": 23,
+     "jne": 19,
+     "imulq": 19,
+     "vaddss": 19,
+     "shll": 19,
+     "nopw": 18,
+     "andl": 18,
+     "xorl": 17,
+     "vpextrw": 17,
+     "vmovdqa": 16,
+     "vmovups": 15,
+     "retq": 14,
+     "pushq": 14,
+     "cmpl": 14,
+     "orl": 14,
+     "leaq": 13,
+     "vmovss": 12,
+     "shrq": 11,
+     "jge": 11,
+     "testb": 11,
+     "vzeroupper": 10,
+     "popq": 9,
+     "incq": 8,
+     "vmovshdup": 8,
+     "testl": 8,
+     "jl": 7,
+     "movzbl": 7,
+     "endbr64": 6,
+     "subq": 6,
+     "jmpq": 6,
+     "movd": 6,
+     "orw": 6,
+     "leave": 5,
+     "nop": 4,
+     "vmulss": 4,
+     "vxorps": 4,
+     "vpmovzxwd": 4,
+     "vpslld": 4,
+     "vshufpd": 4,
+     "vshufps": 4,
+     "movzwl": 4,
+     "vmovd": 4,
+     "vpermilpd": 4,
+     "vmovapd": 4,
+     "vpshufd": 4,
+     "vextractf128": 3,
+     "divss": 3,
+     "fnstenv": 3,
+     "fldenv": 3,
+     "wait": 3,
+     "sarq": 2,
+     "andq": 2,
+     "vmulps": 2,
+     "vaddps": 2,
+     "vextractf32x4": 2,
+     "shrl": 2,
+     "shlq": 2,
+     "setne": 2,
+     "orq": 2,
+     "pxor": 2,
+     "movss": 2,
+     "cmpb": 1,
+     "movb": 1,
+     "vmaxss": 1,
+     "vsubss": 1,
+     "vdivss": 1,
+     "movw": 1,
+     "vbroadcastss": 1,
+     "vextractf64x4": 1,
+     "stmxcsr": 1,
+     "cmovnel": 1,
+     "xorq": 1,
+     "sbbl": 1,
+     "negl": 1,
+     "sete": 1
+    }
+   },
+   "opcodes_without_tablegen_record": [],
+   "required_features": [
+    "avx",
+    "avx512f",
+    "cmov",
+    "fpu"
+   ],
+   "first_instruction_requiring": {
+    "avx": "vxorps (VXORPSrr)",
+    "avx512f": "vpmovzxwd (VPMOVZXWDZrm)",
+    "cmov": "cmovnel (CMOV32rr)",
+    "fpu": "fnstenv (FSTENVm)"
+   },
+   "unmapped_predicates": [],
+   "isa_families_c18": {
+    "AVX512_VNNI": 0,
+    "AVX512_BF16": 0,
+    "AVX512BW_PMADDWD": 0,
+    "FMA": 0,
+    "AVX512_FP16": 0
+   },
+   "host_has_required": true,
+   "host_missing": [],
+   "execution": {
+    "tests_calling_builder": {},
+    "evidence_class": "NOT_TESTED",
+    "sources": [
+     "no execution recorded for this generator on this host"
+    ]
+   }
+  },
+  "fused_attn.so": {
+   "generator": "fused_attention_avx512:emit_fused_self_attention_f64_mlir",
+   "builder": "build_verified_fused_attention_avx512",
+   "params": {},
+   "so": "fused_attn.so",
+   "declared_hardware": "runtime.cpu_contract: Tiger Lake model 141 + REQUIRED_FLAGS (unchanged)",
+   "source_mlir": {
+    "sha256": "efdad2f0daa74a6cd855820d0e66fc12d0e300f9a35bbb6692db78a48e489741",
+    "how": "builder output"
+   },
+   "lowered_mlir": {
+    "sha256": "8e921200bf5f6c14d6fccd41d64b5ad0a6ac5b914c893e696f938b9bf2b29eba",
+    "how": "builder output"
+   },
+   "llvm_ir": {
+    "sha256": "a690a3974838369903a6dbf28951affffb37123a93aa8d2ceb2bd1082b4016b4",
+    "how": "builder output"
+   },
+   "optimized_ir": {
+    "sha256": "a690a3974838369903a6dbf28951affffb37123a93aa8d2ceb2bd1082b4016b4",
+    "how": "no separate optimized IR: the builder's .ll goes directly to llc-22 -O3 -mcpu=tigerlake",
+    "vector_types": [
+     "<8 x double>",
+     "<8 x i32>"
+    ],
+    "intrinsics": [
+     "vector.reduce.fadd.v8f64"
+    ],
+    "fma_intrinsic": false,
+    "fast_math_contract": false
+   },
+   "machine_code": {
+    "so_sha256": "269c23726bf3bc7ff89af714d973a6d7cb91f3a1f4913b9d4ada07a05761ea3d",
+    "instructions": 298,
+    "mnemonics": {
+     "movq": 57,
+     "cmpq": 19,
+     "addq": 13,
+     "vmovsd": 13,
+     "vmovups": 12,
+     "pushq": 11,
+     "leaq": 11,
+     "vaddsd": 11,
+     "nopl": 10,
+     "jge": 10,
+     "retq": 8,
+     "jmp": 8,
+     "popq": 8,
+     "imulq": 8,
+     "nopw": 7,
+     "xorl": 7,
+     "incq": 7,
+     "jl": 7,
+     "je": 6,
+     "jmpq": 6,
+     "subq": 5,
+     "callq": 5,
+     "vxorpd": 5,
+     "endbr64": 4,
+     "nop": 4,
+     "vmulsd": 4,
+     "vshufpd": 4,
+     "testq": 3,
+     "vmovupd": 3,
+     "vzeroupper": 3,
+     "sarq": 2,
+     "andq": 2,
+     "vmulpd": 2,
+     "vaddpd": 2,
+     "vextractf32x4": 2,
+     "shrq": 1,
+     "cmpb": 1,
+     "jne": 1,
+     "movb": 1,
+     "vmaxsd": 1,
+     "vextractf128": 1,
+     "vsubsd": 1,
+     "vdivsd": 1,
+     "vbroadcastsd": 1
+    }
+   },
+   "opcodes_without_tablegen_record": [],
+   "required_features": [
+    "avx",
+    "avx512f"
+   ],
+   "first_instruction_requiring": {
+    "avx": "vxorpd (VXORPDrr)",
+    "avx512f": "vmovupd (VMOVUPDZrm)"
+   },
+   "unmapped_predicates": [],
+   "isa_families_c18": {
+    "AVX512_VNNI": 0,
+    "AVX512_BF16": 0,
+    "AVX512BW_PMADDWD": 0,
+    "FMA": 0,
+    "AVX512_FP16": 0
+   },
+   "host_has_required": true,
+   "host_missing": [],
+   "execution": {
+    "tests_calling_builder": {
+     "PASS": [
+      "tests.test_v043_fused_attention::test_fused_self_attention_avx512_execution_and_tails"
+     ]
+    },
+    "evidence_class": "TEST_PASSED_CALLING_BUILDER_NON_TIGERLAKE",
+    "sources": [
+     "alt-env LLVM-22 suite: tests whose body calls the builder passed (raw/alt-env-llvm22-suite-junit.xml); a test calling the builder may verify without executing \u2014 not separated"
+    ]
+   }
+  },
+  "fused_swiglu_f64.so": {
+   "generator": "fused_mlp_avx512:emit_fused_gated_mlp_mlir",
+   "builder": "build_verified_fused_gated_mlp_avx512",
+   "params": {
+    "act_kind": "swiglu",
+    "dtype": "f64"
+   },
+   "so": "fused_swiglu_f64.so",
+   "declared_hardware": "runtime.cpu_contract: Tiger Lake model 141 + REQUIRED_FLAGS (unchanged)",
+   "source_mlir": {
+    "sha256": "e5fff2e21431119b20d05e660daa60b86fd0dc19a76ebecb6fc3087c350c4aca",
+    "how": "builder output"
+   },
+   "lowered_mlir": {
+    "sha256": "5da24386be8bc7f88065b9208a83b0fd157c688f895240b77442d77ec3b0443f",
+    "how": "builder output"
+   },
+   "llvm_ir": {
+    "sha256": "10cd557bde56ef36f2cabbf0aa74eff4c3a25d2fe9b8bb3f7c396c459a984e74",
+    "how": "builder output"
+   },
+   "optimized_ir": {
+    "sha256": "10cd557bde56ef36f2cabbf0aa74eff4c3a25d2fe9b8bb3f7c396c459a984e74",
+    "how": "no separate optimized IR: the builder's .ll goes directly to llc-22 -O3 -mcpu=tigerlake",
+    "vector_types": [
+     "<8 x double>"
+    ],
+    "intrinsics": [],
+    "fma_intrinsic": false,
+    "fast_math_contract": false
+   },
+   "machine_code": {
+    "so_sha256": "869fbcd3eac16d8b1bd06923f4299e1f6288ab60d6bdaf86b3df980df247d8f9",
+    "instructions": 229,
+    "mnemonics": {
+     "movq": 39,
+     "callq": 13,
+     "vmovups": 13,
+     "pushq": 10,
+     "leaq": 10,
+     "vmovaps": 10,
+     "retq": 8,
+     "nopl": 7,
+     "cmpq": 7,
+     "popq": 7,
+     "vzeroupper": 7,
+     "je": 6,
+     "addq": 6,
+     "jmpq": 6,
+     "subq": 5,
+     "jmp": 5,
+     "vmovapd": 5,
+     "vmovsd": 5,
+     "endbr64": 4,
+     "vmovupd": 4,
+     "vpshufd": 4,
+     "vpunpcklqdq": 4,
+     "testq": 3,
+     "nopw": 3,
+     "jge": 3,
+     "imulq": 3,
+     "nop": 2,
+     "sarq": 2,
+     "xorl": 2,
+     "incq": 2,
+     "vxorpd": 2,
+     "vextractf32x4": 2,
+     "vinsertf128": 2,
+     "vmulpd": 2,
+     "jl": 2,
+     "vmulsd": 2,
+     "shrq": 1,
+     "cmpb": 1,
+     "jne": 1,
+     "movb": 1,
+     "andq": 1,
+     "vextractf128": 1,
+     "vinsertf64x4": 1,
+     "vbroadcastsd": 1,
+     "vaddpd": 1,
+     "vdivpd": 1,
+     "vaddsd": 1,
+     "vdivsd": 1
+    }
+   },
+   "opcodes_without_tablegen_record": [],
+   "required_features": [
+    "avx",
+    "avx512dq",
+    "avx512f",
+    "avx512vl"
+   ],
+   "first_instruction_requiring": {
+    "avx": "vzeroupper (VZEROUPPER)",
+    "avx512dq": "vxorpd (VXORPDZrmb)",
+    "avx512f": "vmovupd (VMOVUPDZrm)",
+    "avx512vl": "vxorpd (VXORPDZ128rmb)"
+   },
+   "unmapped_predicates": [],
+   "isa_families_c18": {
+    "AVX512_VNNI": 0,
+    "AVX512_BF16": 0,
+    "AVX512BW_PMADDWD": 0,
+    "FMA": 0,
+    "AVX512_FP16": 0
+   },
+   "host_has_required": true,
+   "host_missing": [],
+   "execution": {
+    "tests_calling_builder": {},
+    "evidence_class": "NOT_TESTED",
+    "sources": [
+     "no execution recorded for this generator on this host"
+    ]
+   }
+  },
+  "fused_geglu_f64.so": {
+   "generator": "fused_mlp_avx512:emit_fused_gated_mlp_mlir",
+   "builder": "build_verified_fused_gated_mlp_avx512",
+   "params": {
+    "act_kind": "geglu",
+    "dtype": "f64"
+   },
+   "so": "fused_geglu_f64.so",
+   "declared_hardware": "runtime.cpu_contract: Tiger Lake model 141 + REQUIRED_FLAGS (unchanged)",
+   "source_mlir": {
+    "sha256": "29997ad4078e730f651eee78d5ebd1b46b407a22351b1ebd5640b2b815827314",
+    "how": "builder output"
+   },
+   "lowered_mlir": {
+    "sha256": "fec629346ee90eba627b4af34133cae0c2743f2a4e52d1b2688ae887322bf4fd",
+    "how": "builder output"
+   },
+   "llvm_ir": {
+    "sha256": "e9b01a52e4c1a91d49d2e5cd9ccd4cc286cb8c8b586cb1975ba0e3de80f92f54",
+    "how": "builder output"
+   },
+   "optimized_ir": {
+    "sha256": "e9b01a52e4c1a91d49d2e5cd9ccd4cc286cb8c8b586cb1975ba0e3de80f92f54",
+    "how": "no separate optimized IR: the builder's .ll goes directly to llc-22 -O3 -mcpu=tigerlake",
+    "vector_types": [
+     "<8 x double>"
+    ],
+    "intrinsics": [],
+    "fma_intrinsic": false,
+    "fast_math_contract": false
+   },
+   "machine_code": {
+    "so_sha256": "95622a70082cc7e6ec9eb94ca9bffcc7151bec5652605c177f8eefeeda3b67fb",
+    "instructions": 234,
+    "mnemonics": {
+     "movq": 39,
+     "callq": 13,
+     "vmovups": 11,
+     "pushq": 10,
+     "leaq": 10,
+     "retq": 8,
+     "nopl": 7,
+     "cmpq": 7,
+     "popq": 7,
+     "vmulpd": 7,
+     "vzeroupper": 7,
+     "vmovaps": 7,
+     "vmovapd": 7,
+     "vmulsd": 7,
+     "je": 6,
+     "addq": 6,
+     "jmpq": 6,
+     "subq": 5,
+     "jmp": 5,
+     "vmovupd": 5,
+     "endbr64": 4,
+     "nopw": 4,
+     "vpermilpd": 4,
+     "vpunpcklqdq": 4,
+     "vmovsd": 4,
+     "testq": 3,
+     "jge": 3,
+     "imulq": 3,
+     "nop": 2,
+     "sarq": 2,
+     "xorl": 2,
+     "incq": 2,
+     "vaddpd": 2,
+     "vextractf32x4": 2,
+     "vinsertf128": 2,
+     "jl": 2,
+     "vaddsd": 2,
+     "shrq": 1,
+     "cmpb": 1,
+     "jne": 1,
+     "movb": 1,
+     "andq": 1,
+     "vextractf128": 1,
+     "vinsertf64x4": 1
+    }
+   },
+   "opcodes_without_tablegen_record": [],
+   "required_features": [
+    "avx",
+    "avx512f"
+   ],
+   "first_instruction_requiring": {
+    "avx": "vzeroupper (VZEROUPPER)",
+    "avx512f": "vmovupd (VMOVUPDZrm)"
+   },
+   "unmapped_predicates": [],
+   "isa_families_c18": {
+    "AVX512_VNNI": 0,
+    "AVX512_BF16": 0,
+    "AVX512BW_PMADDWD": 0,
+    "FMA": 0,
+    "AVX512_FP16": 0
+   },
+   "host_has_required": true,
+   "host_missing": [],
+   "execution": {
+    "tests_calling_builder": {},
+    "evidence_class": "NOT_TESTED",
+    "sources": [
+     "no execution recorded for this generator on this host"
+    ]
+   }
+  },
+  "fused_rmsnorm_f64.so": {
+   "generator": "fused_norm_avx512:emit_fused_norm_mlir",
+   "builder": "build_verified_fused_norm_avx512",
+   "params": {
+    "norm_kind": "rmsnorm",
+    "dtype": "f64"
+   },
+   "so": "fused_rmsnorm_f64.so",
+   "declared_hardware": "runtime.cpu_contract: Tiger Lake model 141 + REQUIRED_FLAGS (unchanged)",
+   "source_mlir": {
+    "sha256": "939ce94b1b044df7fbea24d5fcde04f76af167967cb831ecbeb1313065d4d6b1",
+    "how": "builder output"
+   },
+   "lowered_mlir": {
+    "sha256": "bcbcec79411d10c25d4409ab5dadd5e8c2dba8ac5605fc9385126fdac9b7dde3",
+    "how": "builder output"
+   },
+   "llvm_ir": {
+    "sha256": "863dd7bec552d176084751498ce6618bb53ba5bc3bfaa5945a60c6d0add1a98e",
+    "how": "builder output"
+   },
+   "optimized_ir": {
+    "sha256": "863dd7bec552d176084751498ce6618bb53ba5bc3bfaa5945a60c6d0add1a98e",
+    "how": "no separate optimized IR: the builder's .ll goes directly to llc-22 -O3 -mcpu=tigerlake",
+    "vector_types": [
+     "<8 x double>",
+     "<8 x i32>"
+    ],
+    "intrinsics": [
+     "vector.reduce.fadd.v8f64"
+    ],
+    "fma_intrinsic": false,
+    "fast_math_contract": false
+   },
+   "machine_code": {
+    "so_sha256": "2f0e9036ad05769b9a3f6e0aa96e5407a278962fc448707d7ed0b50e0cde34c3",
+    "instructions": 192,
+    "mnemonics": {
+     "movq": 33,
+     "cmpq": 11,
+     "leaq": 10,
+     "vaddsd": 10,
+     "retq": 8,
+     "pushq": 7,
+     "nopl": 7,
+     "je": 6,
+     "addq": 6,
+     "vmovups": 6,
+     "jmpq": 5,
+     "popq": 5,
+     "jge": 5,
+     "endbr64": 4,
+     "subq": 4,
+     "callq": 4,
+     "jmp": 4,
+     "nopw": 4,
+     "jl": 4,
+     "vshufpd": 4,
+     "testq": 3,
+     "nop": 3,
+     "xorl": 3,
+     "vmovsd": 3,
+     "incq": 3,
+     "vmulpd": 3,
+     "vmulsd": 3,
+     "sarq": 2,
+     "vxorpd": 2,
+     "imulq": 2,
+     "vmovupd": 2,
+     "vextractf32x4": 2,
+     "vdivsd": 2,
+     "vzeroupper": 2,
+     "shrq": 1,
+     "cmpb": 1,
+     "jne": 1,
+     "movb": 1,
+     "vcvtsi2sd": 1,
+     "andq": 1,
+     "vaddpd": 1,
+     "vextractf128": 1,
+     "vsqrtsd": 1,
+     "vbroadcastsd": 1
+    }
+   },
+   "opcodes_without_tablegen_record": [],
+   "required_features": [
+    "avx",
+    "avx512f"
+   ],
+   "first_instruction_requiring": {
+    "avx": "vxorpd (VXORPDrr)",
+    "avx512f": "vmovupd (VMOVUPDZrm)"
+   },
+   "unmapped_predicates": [],
+   "isa_families_c18": {
+    "AVX512_VNNI": 0,
+    "AVX512_BF16": 0,
+    "AVX512BW_PMADDWD": 0,
+    "FMA": 0,
+    "AVX512_FP16": 0
+   },
+   "host_has_required": true,
+   "host_missing": [],
+   "execution": {
+    "tests_calling_builder": {},
+    "evidence_class": "NOT_TESTED",
+    "sources": [
+     "no execution recorded for this generator on this host"
+    ]
+   }
+  },
+  "fused_layernorm_f64.so": {
+   "generator": "fused_norm_avx512:emit_fused_norm_mlir",
+   "builder": "build_verified_fused_norm_avx512",
+   "params": {
+    "norm_kind": "layernorm",
+    "dtype": "f64"
+   },
+   "so": "fused_layernorm_f64.so",
+   "declared_hardware": "runtime.cpu_contract: Tiger Lake model 141 + REQUIRED_FLAGS (unchanged)",
+   "source_mlir": {
+    "sha256": "36a5faa0ad3563ad94e0d0f70e472ab17f2fdac3dac3f34d049c6182207f4224",
+    "how": "builder output"
+   },
+   "lowered_mlir": {
+    "sha256": "62b692646da60e44e101f310d7daf0995c5f9501b5b497c58def7662cb8b583b",
+    "how": "builder output"
+   },
+   "llvm_ir": {
+    "sha256": "92830ee8f5b55eb19df895422c9c4bb4ead3c1b1859270256e861115bf3da348",
+    "how": "builder output"
+   },
+   "optimized_ir": {
+    "sha256": "92830ee8f5b55eb19df895422c9c4bb4ead3c1b1859270256e861115bf3da348",
+    "how": "no separate optimized IR: the builder's .ll goes directly to llc-22 -O3 -mcpu=tigerlake",
+    "vector_types": [
+     "<8 x double>",
+     "<8 x i32>"
+    ],
+    "intrinsics": [
+     "vector.reduce.fadd.v8f64"
+    ],
+    "fma_intrinsic": false,
+    "fast_math_contract": false
+   },
+   "machine_code": {
+    "so_sha256": "304eb240df0b1615e4311abcad8f22dfaee11e0c7c466580fee6cc3dda277ec1",
+    "instructions": 247,
+    "mnemonics": {
+     "movq": 38,
+     "vaddsd": 20,
+     "cmpq": 15,
+     "leaq": 12,
+     "pushq": 9,
+     "nopl": 9,
+     "retq": 8,
+     "vshufpd": 8,
+     "vmovups": 8,
+     "addq": 7,
+     "popq": 7,
+     "jge": 7,
+     "je": 6,
+     "nopw": 6,
+     "jl": 6,
+     "jmpq": 5,
+     "endbr64": 4,
+     "subq": 4,
+     "callq": 4,
+     "jmp": 4,
+     "xorl": 4,
+     "vmovsd": 4,
+     "incq": 4,
+     "vextractf32x4": 4,
+     "testq": 3,
+     "vxorpd": 3,
+     "vaddpd": 3,
+     "vdivsd": 3,
+     "vmovupd": 3,
+     "vmulpd": 3,
+     "vmulsd": 3,
+     "nop": 2,
+     "sarq": 2,
+     "imulq": 2,
+     "vextractf128": 2,
+     "vbroadcastsd": 2,
+     "vsubpd": 2,
+     "vsubsd": 2,
+     "vzeroupper": 2,
+     "shrq": 1,
+     "cmpb": 1,
+     "jne": 1,
+     "movb": 1,
+     "vcvtsi2sd": 1,
+     "andq": 1,
+     "vsqrtsd": 1
+    }
+   },
+   "opcodes_without_tablegen_record": [],
+   "required_features": [
+    "avx",
+    "avx512f"
+   ],
+   "first_instruction_requiring": {
+    "avx": "vxorpd (VXORPDrr)",
+    "avx512f": "vaddpd (VADDPDZrm)"
+   },
+   "unmapped_predicates": [],
+   "isa_families_c18": {
+    "AVX512_VNNI": 0,
+    "AVX512_BF16": 0,
+    "AVX512BW_PMADDWD": 0,
+    "FMA": 0,
+    "AVX512_FP16": 0
+   },
+   "host_has_required": true,
+   "host_missing": [],
+   "execution": {
+    "tests_calling_builder": {},
+    "evidence_class": "NOT_TESTED",
+    "sources": [
+     "no execution recorded for this generator on this host"
+    ]
+   }
+  },
+  "gemm_cb.so": {
+   "generator": "gemm_avx512:emit_cache_blocked_gemm_avx512",
+   "builder": "build_verified_cache_blocked_gemm_avx512",
+   "params": {},
+   "so": "gemm_cb.so",
+   "declared_hardware": "runtime.cpu_contract: Tiger Lake model 141 + REQUIRED_FLAGS (unchanged)",
+   "source_mlir": {
+    "sha256": "bddd7836739ce509a94f4152efadc944781d978c7b70ba750d8b049d0e570d3f",
+    "how": "builder output"
+   },
+   "lowered_mlir": {
+    "sha256": null,
+    "note": "not produced"
+   },
+   "llvm_ir": {
+    "sha256": "0e9227247eeaac6c8727068761efaeb90ba5078e4760f8318a814a12c5a8670a",
+    "how": "builder output"
+   },
+   "optimized_ir": {
+    "sha256": "91905e205f5eadbb3f499e63ead0ecb07f9f23a339fd2ee368d37c1192a3aaa1",
+    "how": "builder output",
+    "vector_types": [
+     "<4 x i64>",
+     "<8 x i32>",
+     "<8 x i64>"
+    ],
+    "intrinsics": [
+     "prefetch.p0",
+     "umin.i64",
+     "vector.reduce.add.v4i64"
+    ],
+    "fma_intrinsic": false,
+    "fast_math_contract": false
+   },
+   "machine_code": {
+    "so_sha256": "9058a11720424ee05ee1631476e498dfe6d88605c25e06a266aad841697e6c59",
+    "instructions": 689,
+    "mnemonics": {
+     "movq": 185,
+     "addq": 79,
+     "cmpq": 49,
+     "vpaddq": 32,
+     "imulq": 30,
+     "leaq": 25,
+     "jmp": 20,
+     "xorl": 18,
+     "vmovdqu64": 18,
+     "vpmullq": 18,
+     "nopw": 17,
+     "je": 12,
+     "nopl": 10,
+     "jl": 10,
+     "jne": 10,
+     "vmovdqu": 10,
+     "pushq": 8,
+     "shlq": 8,
+     "jge": 8,
+     "vmovq": 8,
+     "subq": 7,
+     "andq": 7,
+     "incq": 7,
+     "orq": 6,
+     "andb": 6,
+     "vpxor": 6,
+     "popq": 6,
+     "nop": 5,
+     "vpbroadcastq": 4,
+     "cmpb": 4,
+     "vextracti128": 4,
+     "vpshufd": 4,
+     "ja": 4,
+     "testq": 3,
+     "cmovbq": 3,
+     "setg": 3,
+     "jmpq": 2,
+     "jle": 2,
+     "prefetcht0": 2,
+     "setne": 2,
+     "setae": 2,
+     "sete": 2,
+     "movb": 2,
+     "movabsq": 2,
+     "jae": 2,
+     "testb": 2,
+     "subl": 2,
+     "andl": 2,
+     "decq": 2,
+     "retq": 2,
+     "vmovups": 2,
+     "cmovaeq": 1,
+     "shrq": 1,
+     "setge": 1,
+     "vzeroupper": 1,
+     "callq": 1
+    }
+   },
+   "opcodes_without_tablegen_record": [],
+   "required_features": [
+    "avx",
+    "avx2",
+    "avx512dq",
+    "avx512f",
+    "avx512vl",
+    "cmov",
+    "sse"
+   ],
+   "first_instruction_requiring": {
+    "avx": "vpxor (VPXORrr)",
+    "avx2": "vpaddq (VPADDQYrr)",
+    "avx512dq": "vpmullq (VPMULLQZrr)",
+    "avx512f": "vmovdqu64 (VMOVDQU64Zrm)",
+    "avx512vl": "vpmullq (VPMULLQZ256rm)",
+    "cmov": "cmovbq (CMOV64rr)",
+    "sse": "prefetcht0 (PREFETCHT0)"
+   },
+   "unmapped_predicates": [],
+   "isa_families_c18": {
+    "AVX512_VNNI": 0,
+    "AVX512_BF16": 0,
+    "AVX512BW_PMADDWD": 0,
+    "FMA": 0,
+    "AVX512_FP16": 0
+   },
+   "host_has_required": true,
+   "host_missing": [],
+   "execution": {
+    "tests_calling_builder": {
+     "PASS": [
+      "tests.test_cache_blocked_gemm_v031::test_cache_blocked_gemm_execution_with_tails"
+     ]
+    },
+    "evidence_class": "TEST_PASSED_CALLING_BUILDER_NON_TIGERLAKE",
+    "sources": [
+     "alt-env LLVM-22 suite: tests whose body calls the builder passed (raw/alt-env-llvm22-suite-junit.xml); a test calling the builder may verify without executing \u2014 not separated"
+    ]
+   }
+  },
+  "gemm_f64.so": {
+   "generator": "gemm_avx512:emit_float_generalized_gemm_avx512",
+   "builder": "build_verified_float_generalized_gemm_avx512",
+   "params": {
+    "dtype": "f64"
+   },
+   "so": "gemm_f64.so",
+   "declared_hardware": "runtime.cpu_contract: Tiger Lake model 141 + REQUIRED_FLAGS (unchanged)",
+   "source_mlir": {
+    "sha256": "48033d5a3e67096524cb7fd0d9c648f84acbf8e7a20456fccbfcde8306eb93a0",
+    "how": "builder output"
+   },
+   "lowered_mlir": {
+    "sha256": null,
+    "note": "not produced"
+   },
+   "llvm_ir": {
+    "sha256": "d9a34a6c8eec1b7ee761c3e4e651c74b04bdaf694e79532216554c844abfb74a",
+    "how": "builder output"
+   },
+   "optimized_ir": {
+    "sha256": "f154a5da21427c6de2698e070068a692258280cfb8bbfb32cac5090a3b789b87",
+    "how": "builder output",
+    "vector_types": [
+     "<4 x double>",
+     "<4 x i32>",
+     "<8 x double>",
+     "<8 x i32>"
+    ],
+    "intrinsics": [
+     "assume",
+     "prefetch.p0",
+     "smax.i64",
+     "umin.i64"
+    ],
+    "fma_intrinsic": false,
+    "fast_math_contract": false
+   },
+   "machine_code": {
+    "so_sha256": "7f9f83680b64fc5723100a6e4758325c1d8bfbbed6b8f8993780e9bf891714c3",
+    "instructions": 802,
+    "mnemonics": {
+     "movq": 178,
+     "addq": 72,
+     "cmpq": 58,
+     "leaq": 38,
+     "vmovupd": 36,
+     "vmulpd": 35,
+     "vaddpd": 34,
+     "xorl": 26,
+     "vmulsd": 26,
+     "jmp": 24,
+     "nopw": 22,
+     "vaddsd": 22,
+     "vmovsd": 22,
+     "jl": 17,
+     "nopl": 15,
+     "vxorpd": 15,
+     "shlq": 13,
+     "jge": 11,
+     "imulq": 11,
+     "incq": 11,
+     "je": 11,
+     "vbroadcastsd": 10,
+     "jne": 10,
+     "andq": 9,
+     "pushq": 8,
+     "testq": 7,
+     "popq": 6,
+     "subq": 5,
+     "jle": 5,
+     "orq": 5,
+     "jae": 5,
+     "cmovbq": 4,
+     "movl": 4,
+     "andl": 4,
+     "nop": 3,
+     "jmpq": 2,
+     "prefetcht0": 2,
+     "movabsq": 2,
+     "shrq": 2,
+     "retq": 2,
+     "jb": 2,
+     "vmovups": 2,
+     "cmovaeq": 1,
+     "testb": 1,
+     "vzeroupper": 1,
+     "cmovgq": 1,
+     "cmpl": 1,
+     "callq": 1
+    }
+   },
+   "opcodes_without_tablegen_record": [],
+   "required_features": [
+    "avx",
+    "avx2",
+    "avx512f",
+    "cmov",
+    "sse"
+   ],
+   "first_instruction_requiring": {
+    "avx": "vxorpd (VXORPDrr)",
+    "avx2": "vbroadcastsd (VBROADCASTSDYrr)",
+    "avx512f": "vbroadcastsd (VBROADCASTSDZrr)",
+    "cmov": "cmovbq (CMOV64rr)",
+    "sse": "prefetcht0 (PREFETCHT0)"
+   },
+   "unmapped_predicates": [],
+   "isa_families_c18": {
+    "AVX512_VNNI": 0,
+    "AVX512_BF16": 0,
+    "AVX512BW_PMADDWD": 0,
+    "FMA": 0,
+    "AVX512_FP16": 0
+   },
+   "host_has_required": true,
+   "host_missing": [],
+   "execution": {
+    "tests_calling_builder": {
+     "PASS": [
+      "tests.test_v035_cmake_and_fp_gemm::test_float32_and_float64_gemm_avx512_execution_with_tails",
+      "tests.test_v038_fusion_parallel_rust::test_parallel_multithreaded_gemm_race_free",
+      "tests.test_v039_audit_remediation::test_task01_ieee754_zero_ulp_bit_exact_single_k_block"
+     ]
+    },
+    "evidence_class": "TEST_PASSED_CALLING_BUILDER_NON_TIGERLAKE",
+    "sources": [
+     "alt-env LLVM-22 suite: tests whose body calls the builder passed (raw/alt-env-llvm22-suite-junit.xml); a test calling the builder may verify without executing \u2014 not separated"
+    ]
+   }
+  },
+  "gemm_f32.so": {
+   "generator": "gemm_avx512:emit_float_generalized_gemm_avx512",
+   "builder": "build_verified_float_generalized_gemm_avx512",
+   "params": {
+    "dtype": "f32"
+   },
+   "so": "gemm_f32.so",
+   "declared_hardware": "runtime.cpu_contract: Tiger Lake model 141 + REQUIRED_FLAGS (unchanged)",
+   "source_mlir": {
+    "sha256": "98a6c8601c2f6d806b2d16599dd9bcc7ecce32b48d3db1981bd1e6b7a39cd4b9",
+    "how": "builder output"
+   },
+   "lowered_mlir": {
+    "sha256": null,
+    "note": "not produced"
+   },
+   "llvm_ir": {
+    "sha256": "22c753c43b51799701775e2f376caa144f63638bccb21bc5055bb81ab258b416",
+    "how": "builder output"
+   },
+   "optimized_ir": {
+    "sha256": "77f0c8fe588b28a8de3b7f3212b74a0c65bf5f815c4ff45feb3dd9faca148de0",
+    "how": "builder output",
+    "vector_types": [
+     "<16 x float>",
+     "<16 x i32>",
+     "<4 x float>",
+     "<4 x i32>",
+     "<8 x float>",
+     "<8 x i32>"
+    ],
+    "intrinsics": [
+     "assume",
+     "prefetch.p0",
+     "smax.i64",
+     "umin.i64"
+    ],
+    "fma_intrinsic": false,
+    "fast_math_contract": false
+   },
+   "machine_code": {
+    "so_sha256": "e4975f5f0ab2fd67606188d034cf2080b31fa539bc7b61dc67209203c89b61fb",
+    "instructions": 804,
+    "mnemonics": {
+     "movq": 181,
+     "addq": 69,
+     "cmpq": 58,
+     "leaq": 41,
+     "vmovups": 38,
+     "vmulps": 35,
+     "vaddps": 34,
+     "xorl": 26,
+     "vmulss": 26,
+     "jmp": 24,
+     "vaddss": 22,
+     "vmovss": 22,
+     "nopl": 19,
+     "jl": 17,
+     "nopw": 16,
+     "vxorps": 15,
+     "shlq": 12,
+     "jge": 11,
+     "imulq": 11,
+     "incq": 11,
+     "je": 11,
+     "vbroadcastss": 10,
+     "jne": 10,
+     "andq": 9,
+     "pushq": 8,
+     "testq": 7,
+     "popq": 6,
+     "subq": 5,
+     "jle": 5,
+     "nop": 5,
+     "orq": 5,
+     "jae": 5,
+     "cmovbq": 4,
+     "movl": 4,
+     "andl": 4,
+     "jmpq": 2,
+     "prefetcht0": 2,
+     "movabsq": 2,
+     "shrq": 2,
+     "retq": 2,
+     "jb": 2,
+     "cmovaeq": 1,
+     "testb": 1,
+     "vzeroupper": 1,
+     "cmovgq": 1,
+     "cmpl": 1,
+     "callq": 1
+    }
+   },
+   "opcodes_without_tablegen_record": [],
+   "required_features": [
+    "avx",
+    "avx2",
+    "avx512f",
+    "cmov",
+    "sse"
+   ],
+   "first_instruction_requiring": {
+    "avx": "vxorps (VXORPSrr)",
+    "avx2": "vbroadcastss (VBROADCASTSSYrr)",
+    "avx512f": "vbroadcastss (VBROADCASTSSZrr)",
+    "cmov": "cmovbq (CMOV64rr)",
+    "sse": "prefetcht0 (PREFETCHT0)"
+   },
+   "unmapped_predicates": [],
+   "isa_families_c18": {
+    "AVX512_VNNI": 0,
+    "AVX512_BF16": 0,
+    "AVX512BW_PMADDWD": 0,
+    "FMA": 0,
+    "AVX512_FP16": 0
+   },
+   "host_has_required": true,
+   "host_missing": [],
+   "execution": {
+    "tests_calling_builder": {
+     "PASS": [
+      "tests.test_v035_cmake_and_fp_gemm::test_float32_and_float64_gemm_avx512_execution_with_tails",
+      "tests.test_v038_fusion_parallel_rust::test_parallel_multithreaded_gemm_race_free",
+      "tests.test_v039_audit_remediation::test_task01_ieee754_zero_ulp_bit_exact_single_k_block"
+     ]
+    },
+    "evidence_class": "TEST_PASSED_CALLING_BUILDER_NON_TIGERLAKE",
+    "sources": [
+     "alt-env LLVM-22 suite: tests whose body calls the builder passed (raw/alt-env-llvm22-suite-junit.xml); a test calling the builder may verify without executing \u2014 not separated"
+    ]
+   }
+  },
+  "gemm.so": {
+   "generator": "gemm_avx512:emit_gemm_avx512",
+   "builder": "build_verified_gemm_avx512",
+   "params": {},
+   "so": "gemm.so",
+   "declared_hardware": "runtime.cpu_contract: Tiger Lake model 141 + REQUIRED_FLAGS (unchanged)",
+   "source_mlir": {
+    "sha256": "db808e7af247e776fc5b276f86661385416cbea3eb9c70a999db334e292c83c8",
+    "how": "builder output"
+   },
+   "lowered_mlir": {
+    "sha256": null,
+    "note": "not produced"
+   },
+   "llvm_ir": {
+    "sha256": "3dc31b6ec031ea28fcc3b49281266a74989058a6b1c79ba7836689052ef9deeb",
+    "how": "builder output"
+   },
+   "optimized_ir": {
+    "sha256": "710ff1eb15ee994f86227def8aa98e732dd5a0ef72ff852ff55dd781a22009ea",
+    "how": "builder output",
+    "vector_types": [
+     "<4 x i64>",
+     "<8 x i32>",
+     "<8 x i64>"
+    ],
+    "intrinsics": [
+     "vector.reduce.add.v4i64"
+    ],
+    "fma_intrinsic": false,
+    "fast_math_contract": false
+   },
+   "machine_code": {
+    "so_sha256": "42687b1940e58fdb4f3bc1a5f1881e66424c79c81e6647aa13e076d41ffe77ff",
+    "instructions": 962,
+    "mnemonics": {
+     "movq": 207,
+     "addq": 128,
+     "vpaddq": 68,
+     "imulq": 65,
+     "cmpq": 53,
+     "vpmullq": 33,
+     "jmp": 30,
+     "nopw": 28,
+     "je": 26,
+     "vmovdqu": 25,
+     "leaq": 23,
+     "jne": 23,
+     "vmovq": 20,
+     "xorl": 18,
+     "vmovdqu64": 18,
+     "nopl": 16,
+     "vpxor": 15,
+     "incq": 12,
+     "vextracti128": 10,
+     "vpshufd": 10,
+     "orq": 9,
+     "pushq": 8,
+     "jge": 7,
+     "subq": 7,
+     "cmpb": 7,
+     "andq": 6,
+     "shlq": 6,
+     "nop": 6,
+     "popq": 6,
+     "jae": 5,
+     "testb": 5,
+     "subl": 5,
+     "andl": 5,
+     "decq": 5,
+     "ja": 5,
+     "andb": 4,
+     "vpbroadcastq": 4,
+     "movl": 4,
+     "testq": 3,
+     "sete": 3,
+     "movb": 3,
+     "jmpq": 2,
+     "jl": 2,
+     "setae": 2,
+     "movabsq": 2,
+     "setg": 2,
+     "retq": 2,
+     "vmovups": 2,
+     "setle": 1,
+     "orb": 1,
+     "jle": 1,
+     "setne": 1,
+     "shrq": 1,
+     "vzeroupper": 1,
+     "callq": 1
+    }
+   },
+   "opcodes_without_tablegen_record": [],
+   "required_features": [
+    "avx",
+    "avx2",
+    "avx512dq",
+    "avx512f",
+    "avx512vl"
+   ],
+   "first_instruction_requiring": {
+    "avx": "vpxor (VPXORrr)",
+    "avx2": "vpaddq (VPADDQYrr)",
+    "avx512dq": "vpmullq (VPMULLQZrr)",
+    "avx512f": "vmovdqu64 (VMOVDQU64Zmr)",
+    "avx512vl": "vpmullq (VPMULLQZ256rm)"
+   },
+   "unmapped_predicates": [],
+   "isa_families_c18": {
+    "AVX512_VNNI": 0,
+    "AVX512_BF16": 0,
+    "AVX512BW_PMADDWD": 0,
+    "FMA": 0,
+    "AVX512_FP16": 0
+   },
+   "host_has_required": true,
+   "host_missing": [],
+   "execution": {
+    "tests_calling_builder": {
+     "PASS": [
+      "tests.test_gemm_and_c_extractor_v028::test_gemm_avx512_register_tiled[shape0]",
+      "tests.test_gemm_and_c_extractor_v028::test_gemm_avx512_register_tiled[shape1]",
+      "tests.test_gemm_and_c_extractor_v028::test_gemm_avx512_register_tiled[shape2]",
+      "tests.test_gemm_and_c_extractor_v028::test_gemm_avx512_register_tiled[shape3]",
+      "tests.test_gemm_and_c_extractor_v028::test_gemm_avx512_register_tiled[shape4]"
+     ]
+    },
+    "evidence_class": "TEST_PASSED_CALLING_BUILDER_NON_TIGERLAKE",
+    "sources": [
+     "alt-env LLVM-22 suite: tests whose body calls the builder passed (raw/alt-env-llvm22-suite-junit.xml); a test calling the builder may verify without executing \u2014 not separated"
+    ]
+   }
+  },
+  "gemm_gen.so": {
+   "generator": "gemm_avx512:emit_generalized_gemm_avx512",
+   "builder": "build_verified_generalized_gemm_avx512",
+   "params": {},
+   "so": "gemm_gen.so",
+   "declared_hardware": "runtime.cpu_contract: Tiger Lake model 141 + REQUIRED_FLAGS (unchanged)",
+   "source_mlir": {
+    "sha256": "ee06ef6d59899d13add02b0b948d3d9fa2e8e5d205a0de21d954447ee530079e",
+    "how": "builder output"
+   },
+   "lowered_mlir": {
+    "sha256": null,
+    "note": "not produced"
+   },
+   "llvm_ir": {
+    "sha256": "437de54bd6ceab363c986eb97ef86d60fe18d27af289685f1a03b119f796d9d6",
+    "how": "builder output"
+   },
+   "optimized_ir": {
+    "sha256": "c6af6ccf22cbe0d8585b791c3acd141c79ab36a4379eaf3fb4e0aeeb48f481c9",
+    "how": "builder output",
+    "vector_types": [
+     "<4 x i32>",
+     "<4 x i64>",
+     "<8 x i32>",
+     "<8 x i64>"
+    ],
+    "intrinsics": [
+     "prefetch.p0",
+     "smax.i64",
+     "umin.i64",
+     "vector.reduce.add.v4i64"
+    ],
+    "fma_intrinsic": false,
+    "fast_math_contract": false
+   },
+   "machine_code": {
+    "so_sha256": "a877a24beaa31ffbd175c0074499f881e2583cc85c63037bd70a69c72f241e73",
+    "instructions": 921,
+    "mnemonics": {
+     "movq": 263,
+     "addq": 74,
+     "cmpq": 67,
+     "imulq": 47,
+     "vpmullq": 46,
+     "leaq": 34,
+     "vpaddq": 32,
+     "jmp": 27,
+     "nopw": 27,
+     "vmovdqu64": 26,
+     "xorl": 25,
+     "je": 19,
+     "nopl": 15,
+     "jl": 15,
+     "jne": 14,
+     "andq": 11,
+     "shlq": 11,
+     "incq": 11,
+     "jge": 10,
+     "vmovdqu": 10,
+     "subq": 9,
+     "vpbroadcastq": 9,
+     "pushq": 8,
+     "testq": 8,
+     "orq": 8,
+     "vmovq": 8,
+     "vpxor": 6,
+     "popq": 6,
+     "jae": 5,
+     "movl": 4,
+     "andl": 4,
+     "vextracti128": 4,
+     "vpshufd": 4,
+     "ja": 4,
+     "jle": 3,
+     "andb": 3,
+     "cmpb": 3,
+     "sete": 3,
+     "movabsq": 3,
+     "testb": 3,
+     "cmovbq": 3,
+     "jmpq": 2,
+     "setae": 2,
+     "movb": 2,
+     "shrq": 2,
+     "decq": 2,
+     "retq": 2,
+     "nop": 2,
+     "jb": 2,
+     "prefetcht0": 2,
+     "vmovups": 2,
+     "setne": 1,
+     "setg": 1,
+     "setl": 1,
+     "orb": 1,
+     "vzeroupper": 1,
+     "cmovgq": 1,
+     "cmpl": 1,
+     "cmovaeq": 1,
+     "callq": 1
+    }
+   },
+   "opcodes_without_tablegen_record": [],
+   "required_features": [
+    "avx",
+    "avx2",
+    "avx512dq",
+    "avx512f",
+    "avx512vl",
+    "cmov",
+    "sse"
+   ],
+   "first_instruction_requiring": {
+    "avx": "vpxor (VPXORrr)",
+    "avx2": "vpaddq (VPADDQYrr)",
+    "avx512dq": "vpmullq (VPMULLQZrm)",
+    "avx512f": "vpbroadcastq (VPBROADCASTQrZrr)",
+    "avx512vl": "vpbroadcastq (VPBROADCASTQrZ256rr)",
+    "cmov": "cmovgq (CMOV64rr)",
+    "sse": "prefetcht0 (PREFETCHT0)"
+   },
+   "unmapped_predicates": [],
+   "isa_families_c18": {
+    "AVX512_VNNI": 0,
+    "AVX512_BF16": 0,
+    "AVX512BW_PMADDWD": 0,
+    "FMA": 0,
+    "AVX512_FP16": 0
+   },
+   "host_has_required": true,
+   "host_missing": [],
+   "execution": {
+    "tests_calling_builder": {
+     "PASS": [
+      "tests.test_v033_gemm_selflearn::test_generalized_gemm_avx512_execution_with_tails"
+     ]
+    },
+    "evidence_class": "TEST_PASSED_CALLING_BUILDER_NON_TIGERLAKE",
+    "sources": [
+     "alt-env LLVM-22 suite: tests whose body calls the builder passed (raw/alt-env-llvm22-suite-junit.xml); a test calling the builder may verify without executing \u2014 not separated"
+    ]
+   }
+  },
+  "gemm_packed8x16.so": {
+   "generator": "gemm_avx512:emit_packed_ab_8x16_gemm_f64_avx512",
+   "builder": "build_verified_packed_ab_8x16_gemm_f64_avx512",
+   "params": {},
+   "so": "gemm_packed8x16.so",
+   "declared_hardware": "runtime.cpu_contract: Tiger Lake model 141 + REQUIRED_FLAGS (unchanged)",
+   "source_mlir": {
+    "sha256": "f6a3e42ee2ec659e4265eea1a59ffb224791c3148cf9d5b3136453e761e487e5",
+    "how": "builder output"
+   },
+   "lowered_mlir": {
+    "sha256": null,
+    "note": "not produced"
+   },
+   "llvm_ir": {
+    "sha256": "a3206b5e82a55f39f9e9dd2bb73b9910e86fab27ee379e314f2ad74686cca40f",
+    "how": "builder output"
+   },
+   "optimized_ir": {
+    "sha256": "75bcf93a2b99f6d2acb3efd6c9bcdd5ee670057054c6d4a042cc1ae9233c9cd3",
+    "how": "builder output",
+    "vector_types": [
+     "<16 x double>",
+     "<16 x i32>",
+     "<32 x double>",
+     "<32 x i32>",
+     "<4 x double>",
+     "<4 x i32>",
+     "<8 x double>",
+     "<8 x i32>"
+    ],
+    "intrinsics": [
+     "assume",
+     "smax.i64",
+     "umin.i64"
+    ],
+    "fma_intrinsic": false,
+    "fast_math_contract": false
+   },
+   "machine_code": {
+    "so_sha256": "72e97599b50d97b41f590fcfb3a8208f0d14875b4d55a2aff19faa9c5d634644",
+    "instructions": 1358,
+    "mnemonics": {
+     "movq": 312,
+     "addq": 136,
+     "leaq": 73,
+     "cmpq": 66,
+     "vmovupd": 60,
+     "vmulpd": 58,
+     "vaddpd": 42,
+     "vmovapd": 38,
+     "vmovsd": 38,
+     "xorl": 37,
+     "vxorpd": 34,
+     "jmp": 33,
+     "vmulsd": 26,
+     "shlq": 22,
+     "nopw": 22,
+     "vaddsd": 22,
+     "nopl": 20,
+     "subq": 17,
+     "imulq": 17,
+     "jne": 16,
+     "vpermt2pd": 16,
+     "vbroadcastsd": 14,
+     "testq": 14,
+     "jge": 14,
+     "incq": 14,
+     "vmovups": 14,
+     "je": 14,
+     "andq": 13,
+     "jl": 12,
+     "vmovaps": 12,
+     "jle": 11,
+     "movl": 11,
+     "andl": 11,
+     "pushq": 8,
+     "vinsertf64x4": 8,
+     "vshuff64x2": 8,
+     "cmovbq": 7,
+     "jae": 7,
+     "popq": 6,
+     "nop": 5,
+     "vbroadcasti64x4": 4,
+     "vmovdqa64": 4,
+     "vunpcklpd": 4,
+     "vunpckhpd": 4,
+     "testb": 3,
+     "cmpl": 3,
+     "jb": 3,
+     "jmpq": 2,
+     "setg": 2,
+     "shll": 2,
+     "notq": 2,
+     "movabsq": 2,
+     "shrq": 2,
+     "vmovdqu64": 2,
+     "vpxor": 2,
+     "retq": 2,
+     "vmovdqa": 1,
+     "andb": 1,
+     "cmpb": 1,
+     "vzeroupper": 1,
+     "orq": 1,
+     "cmovgq": 1,
+     "callq": 1
+    }
+   },
+   "opcodes_without_tablegen_record": [],
+   "required_features": [
+    "avx",
+    "avx2",
+    "avx512dq",
+    "avx512f",
+    "avx512vl",
+    "cmov"
+   ],
+   "first_instruction_requiring": {
+    "avx": "vmovapd (VMOVAPDmr)",
+    "avx2": "vbroadcastsd (VBROADCASTSDYrr)",
+    "avx512dq": "vxorpd (VXORPDZ128rr)",
+    "avx512f": "vbroadcastsd (VBROADCASTSDZrr)",
+    "avx512vl": "vxorpd (VXORPDZ128rr)",
+    "cmov": "cmovbq (CMOV64rr)"
+   },
+   "unmapped_predicates": [],
+   "isa_families_c18": {
+    "AVX512_VNNI": 0,
+    "AVX512_BF16": 0,
+    "AVX512BW_PMADDWD": 0,
+    "FMA": 0,
+    "AVX512_FP16": 0
+   },
+   "host_has_required": true,
+   "host_missing": [],
+   "execution": {
+    "tests_calling_builder": {
+     "PASS": [
+      "tests.test_v040_round2_audit::test_r2_task04_8x16_packed_ab_parallel_with_tails",
+      "tests.test_v041_section_c_parametric_batched::test_c2_zmm_8x8_vectorized_pack_a_parallel_gemm"
+     ]
+    },
+    "evidence_class": "TEST_PASSED_CALLING_BUILDER_NON_TIGERLAKE",
+    "sources": [
+     "alt-env LLVM-22 suite: tests whose body calls the builder passed (raw/alt-env-llvm22-suite-junit.xml); a test calling the builder may verify without executing \u2014 not separated"
+    ]
+   }
+  },
+  "gemm_packed.so": {
+   "generator": "gemm_avx512:emit_packed_b_gemm_f64_avx512",
+   "builder": "build_verified_packed_b_gemm_f64_avx512",
+   "params": {},
+   "so": "gemm_packed.so",
+   "declared_hardware": "runtime.cpu_contract: Tiger Lake model 141 + REQUIRED_FLAGS (unchanged)",
+   "source_mlir": {
+    "sha256": "d69a1b02f2d3ff446dcf4cf5bf98435501cfdb44c6eaf2ae6af2bef72be540b1",
+    "how": "builder output"
+   },
+   "lowered_mlir": {
+    "sha256": null,
+    "note": "not produced"
+   },
+   "llvm_ir": {
+    "sha256": "4ec6b05c67f3d9fafa4780b9af4b8c3e959b7ce74074202fbee7b0d17442afb3",
+    "how": "builder output"
+   },
+   "optimized_ir": {
+    "sha256": "dabe2924267fde456be77227288f5408c529acdbca2589e04cd92d0530067424",
+    "how": "builder output",
+    "vector_types": [
+     "<4 x double>",
+     "<4 x i32>",
+     "<8 x double>",
+     "<8 x i32>"
+    ],
+    "intrinsics": [
+     "assume",
+     "smax.i64",
+     "umin.i64"
+    ],
+    "fma_intrinsic": false,
+    "fast_math_contract": false
+   },
+   "machine_code": {
+    "so_sha256": "c333fd554413e125c4b24550cdd9d1fcef3ad6986f3c674da91fa213b3e3f8a8",
+    "instructions": 1016,
+    "mnemonics": {
+     "movq": 228,
+     "addq": 94,
+     "cmpq": 68,
+     "leaq": 47,
+     "vmovupd": 42,
+     "xorl": 37,
+     "vmulpd": 35,
+     "vaddpd": 34,
+     "jmp": 32,
+     "vmulsd": 26,
+     "nopl": 23,
+     "nopw": 23,
+     "vaddsd": 22,
+     "vmovsd": 22,
+     "shlq": 19,
+     "subq": 18,
+     "jl": 16,
+     "vxorpd": 15,
+     "jne": 15,
+     "vmovups": 14,
+     "jge": 13,
+     "je": 13,
+     "andq": 12,
+     "testq": 12,
+     "vmovaps": 12,
+     "imulq": 12,
+     "incq": 12,
+     "vbroadcastsd": 10,
+     "vmovapd": 10,
+     "jle": 9,
+     "pushq": 8,
+     "cmovbq": 7,
+     "movl": 7,
+     "jae": 7,
+     "andl": 6,
+     "popq": 6,
+     "orq": 5,
+     "movabsq": 4,
+     "nop": 4,
+     "jmpq": 2,
+     "shll": 2,
+     "shrq": 2,
+     "testb": 2,
+     "retq": 2,
+     "jb": 2,
+     "notq": 1,
+     "vzeroupper": 1,
+     "cmovgq": 1,
+     "cmpl": 1,
+     "callq": 1
+    }
+   },
+   "opcodes_without_tablegen_record": [],
+   "required_features": [
+    "avx",
+    "avx2",
+    "avx512f",
+    "cmov"
+   ],
+   "first_instruction_requiring": {
+    "avx": "vxorpd (VXORPDrr)",
+    "avx2": "vbroadcastsd (VBROADCASTSDYrr)",
+    "avx512f": "vbroadcastsd (VBROADCASTSDZrr)",
+    "cmov": "cmovbq (CMOV64rr)"
+   },
+   "unmapped_predicates": [],
+   "isa_families_c18": {
+    "AVX512_VNNI": 0,
+    "AVX512_BF16": 0,
+    "AVX512BW_PMADDWD": 0,
+    "FMA": 0,
+    "AVX512_FP16": 0
+   },
+   "host_has_required": true,
+   "host_missing": [],
+   "execution": {
+    "tests_calling_builder": {
+     "PASS": [
+      "tests.test_v039_audit_remediation::test_task05_packed_b_gemm_bijection_and_tails"
+     ]
+    },
+    "evidence_class": "TEST_PASSED_CALLING_BUILDER_NON_TIGERLAKE",
+    "sources": [
+     "alt-env LLVM-22 suite: tests whose body calls the builder passed (raw/alt-env-llvm22-suite-junit.xml); a test calling the builder may verify without executing \u2014 not separated"
+    ]
+   }
+  },
+  "hadamard_fwht_f64.so": {
+   "generator": "hadamard_mxfp4_avx512:emit_hadamard_fwht_f64_mlir",
+   "builder": "build_verified_hadamard_mxfp4_avx512",
+   "params": {},
+   "so": "hadamard_fwht_f64.so",
+   "declared_hardware": "runtime.cpu_contract: Tiger Lake model 141 + REQUIRED_FLAGS (unchanged)",
+   "source_mlir": {
+    "sha256": "5732fc7d0a2f9634d501a7853342212011312abb9d389b10dd2eaae4de7f4048",
+    "how": "builder output"
+   },
+   "lowered_mlir": {
+    "sha256": "3465c7d35eeab3cb35f2d15fc590c513fd87f8ea490629e8ed3f525a910ebda7",
+    "how": "builder output"
+   },
+   "llvm_ir": {
+    "sha256": "cf640f5bcee699d3eeb67c99b8dbcc389c7cc79796308fd13b7022eca9ecd589",
+    "how": "builder output"
+   },
+   "optimized_ir": {
+    "sha256": "cf640f5bcee699d3eeb67c99b8dbcc389c7cc79796308fd13b7022eca9ecd589",
+    "how": "no separate optimized IR: the builder's .ll goes directly to llc-22 -O3 -mcpu=tigerlake",
+    "vector_types": [],
+    "intrinsics": [],
+    "fma_intrinsic": false,
+    "fast_math_contract": false
+   },
+   "machine_code": {
+    "so_sha256": "02061250cc9092fd837bf3eb02fad9e4f5f54f79aea8ee067e5851f9bce7f7a6",
+    "instructions": 171,
+    "mnemonics": {
+     "movq": 28,
+     "cmpq": 11,
+     "leaq": 10,
+     "pushq": 9,
+     "nopl": 9,
+     "retq": 8,
+     "jmp": 7,
+     "nopw": 7,
+     "popq": 7,
+     "vmovsd": 7,
+     "je": 6,
+     "addq": 5,
+     "jmpq": 5,
+     "xorl": 5,
+     "incq": 5,
+     "jge": 5,
+     "endbr64": 4,
+     "subq": 4,
+     "callq": 4,
+     "vmovups": 4,
+     "testq": 3,
+     "jl": 3,
+     "sarq": 2,
+     "imulq": 2,
+     "nop": 1,
+     "shrq": 1,
+     "cmpb": 1,
+     "jne": 1,
+     "movb": 1,
+     "movl": 1,
+     "jae": 1,
+     "vaddsd": 1,
+     "vsubsd": 1,
+     "vmulsd": 1,
+     "vzeroupper": 1
+    }
+   },
+   "opcodes_without_tablegen_record": [],
+   "required_features": [
+    "avx"
+   ],
+   "first_instruction_requiring": {
+    "avx": "vmovups (VMOVUPSYrm)"
+   },
+   "unmapped_predicates": [],
+   "isa_families_c18": {
+    "AVX512_VNNI": 0,
+    "AVX512_BF16": 0,
+    "AVX512BW_PMADDWD": 0,
+    "FMA": 0,
+    "AVX512_FP16": 0
+   },
+   "host_has_required": true,
+   "host_missing": [],
+   "execution": {
+    "tests_calling_builder": {},
+    "evidence_class": "NOT_TESTED",
+    "sources": [
+     "no execution recorded for this generator on this host"
+    ]
+   }
+  },
+  "mxfp4_gemm_f32.so": {
+   "generator": "hadamard_mxfp4_avx512:emit_mxfp4_gemm_f32_mlir",
+   "builder": "build_verified_hadamard_mxfp4_avx512",
+   "params": {},
+   "so": "mxfp4_gemm_f32.so",
+   "declared_hardware": "runtime.cpu_contract: Tiger Lake model 141 + REQUIRED_FLAGS (unchanged)",
+   "source_mlir": {
+    "sha256": "67b3c8fbc8a7ed6f8873b52e38f70067c7ec5f457873fcf27469ff150893d0df",
+    "how": "builder output"
+   },
+   "lowered_mlir": {
+    "sha256": "79a9cbe005865a0004f8df597f17e3716be4fe2da27f5bd2192fc5f926d5d4e9",
+    "how": "builder output"
+   },
+   "llvm_ir": {
+    "sha256": "0af96929148ae9236ba9d6cc99ec4867827f59d2901a5edde42aada4f47515a0",
+    "how": "builder output"
+   },
+   "optimized_ir": {
+    "sha256": "0af96929148ae9236ba9d6cc99ec4867827f59d2901a5edde42aada4f47515a0",
+    "how": "no separate optimized IR: the builder's .ll goes directly to llc-22 -O3 -mcpu=tigerlake",
+    "vector_types": [],
+    "intrinsics": [],
+    "fma_intrinsic": false,
+    "fast_math_contract": false
+   },
+   "machine_code": {
+    "so_sha256": "13f94686b26d9c0cd6daab05ed5fa7c45c5357c886cc50d14ae4c89ed8de22af",
+    "instructions": 177,
+    "mnemonics": {
+     "movq": 42,
+     "pushq": 10,
+     "vmovups": 10,
+     "retq": 8,
+     "popq": 8,
+     "nopl": 7,
+     "je": 6,
+     "addq": 6,
+     "cmpq": 6,
+     "jmpq": 5,
+     "jmp": 5,
+     "leaq": 5,
+     "endbr64": 4,
+     "subq": 4,
+     "callq": 4,
+     "nopw": 4,
+     "vmulss": 4,
+     "testq": 3,
+     "xorl": 3,
+     "incq": 3,
+     "jge": 3,
+     "imulq": 3,
+     "vaddss": 3,
+     "vmovss": 3,
+     "sarq": 2,
+     "movzbl": 2,
+     "movl": 2,
+     "andl": 2,
+     "shrl": 2,
+     "nop": 1,
+     "shrq": 1,
+     "cmpb": 1,
+     "jne": 1,
+     "movb": 1,
+     "vxorps": 1,
+     "jl": 1,
+     "vzeroupper": 1
+    }
+   },
+   "opcodes_without_tablegen_record": [],
+   "required_features": [
+    "avx"
+   ],
+   "first_instruction_requiring": {
+    "avx": "vxorps (VXORPSrr)"
+   },
+   "unmapped_predicates": [],
+   "isa_families_c18": {
+    "AVX512_VNNI": 0,
+    "AVX512_BF16": 0,
+    "AVX512BW_PMADDWD": 0,
+    "FMA": 0,
+    "AVX512_FP16": 0
+   },
+   "host_has_required": true,
+   "host_missing": [],
+   "execution": {
+    "tests_calling_builder": {},
+    "evidence_class": "NATIVE_EXECUTION_NON_TIGERLAKE",
+    "sources": [
+     "C-27 evidence/portability/CLOUD3/C-27/operators.json: kernel executed in-process under the alt gate, results within bounds / exact"
+    ]
+   }
+  },
+  "mla_attn.so": {
+   "generator": "mla_absorption_avx512:emit_mla_absorbed_attention_mlir",
+   "builder": "build_verified_mla_absorbed_attention_avx512",
+   "params": {},
+   "so": "mla_attn.so",
+   "declared_hardware": "runtime.cpu_contract: Tiger Lake model 141 + REQUIRED_FLAGS (unchanged)",
+   "source_mlir": {
+    "sha256": "5f95f4002c60c336132caf823212d4b62de74ba6c187ab99b88b5698a5954b16",
+    "how": "builder output"
+   },
+   "lowered_mlir": {
+    "sha256": "3471460f0eca54d92f5db9ec94342ce047e0dec452a8940c7159e2eff453f3c0",
+    "how": "builder output"
+   },
+   "llvm_ir": {
+    "sha256": "f63769e21085656af47874ea037ca52640b2e5a0ef2f679e888536a1f6cbdd06",
+    "how": "builder output"
+   },
+   "optimized_ir": {
+    "sha256": "f63769e21085656af47874ea037ca52640b2e5a0ef2f679e888536a1f6cbdd06",
+    "how": "no separate optimized IR: the builder's .ll goes directly to llc-22 -O3 -mcpu=tigerlake",
+    "vector_types": [
+     "<8 x double>",
+     "<8 x i32>"
+    ],
+    "intrinsics": [
+     "vector.reduce.fadd.v8f64"
+    ],
+    "fma_intrinsic": false,
+    "fast_math_contract": false
+   },
+   "machine_code": {
+    "so_sha256": "27d7d1fb93b1884361f4ac836c4dc2a984fd625281bf751bdecd7a9575b276b7",
+    "instructions": 359,
+    "mnemonics": {
+     "movq": 86,
+     "addq": 25,
+     "cmpq": 20,
+     "imulq": 18,
+     "leaq": 14,
+     "vmovups": 14,
+     "vmovsd": 13,
+     "pushq": 11,
+     "jge": 11,
+     "vaddsd": 11,
+     "nopl": 9,
+     "jmp": 9,
+     "nopw": 9,
+     "retq": 8,
+     "popq": 8,
+     "xorl": 8,
+     "incq": 7,
+     "jl": 7,
+     "je": 6,
+     "jmpq": 6,
+     "subq": 5,
+     "callq": 5,
+     "vxorpd": 5,
+     "endbr64": 4,
+     "vmulsd": 4,
+     "vshufpd": 4,
+     "testq": 3,
+     "nop": 3,
+     "andq": 3,
+     "vmovupd": 3,
+     "vzeroupper": 3,
+     "sarq": 2,
+     "vmulpd": 2,
+     "vaddpd": 2,
+     "vextractf32x4": 2,
+     "shrq": 1,
+     "cmpb": 1,
+     "jne": 1,
+     "movb": 1,
+     "vmaxsd": 1,
+     "vextractf128": 1,
+     "vsubsd": 1,
+     "vdivsd": 1,
+     "vbroadcastsd": 1
+    }
+   },
+   "opcodes_without_tablegen_record": [],
+   "required_features": [
+    "avx",
+    "avx512f"
+   ],
+   "first_instruction_requiring": {
+    "avx": "vxorpd (VXORPDrr)",
+    "avx512f": "vmovupd (VMOVUPDZrm)"
+   },
+   "unmapped_predicates": [],
+   "isa_families_c18": {
+    "AVX512_VNNI": 0,
+    "AVX512_BF16": 0,
+    "AVX512BW_PMADDWD": 0,
+    "FMA": 0,
+    "AVX512_FP16": 0
+   },
+   "host_has_required": true,
+   "host_missing": [],
+   "execution": {
+    "tests_calling_builder": {},
+    "evidence_class": "NOT_TESTED",
+    "sources": [
+     "no execution recorded for this generator on this host"
+    ]
+   }
+  },
+  "online_flash_gqa_f64.so": {
+   "generator": "online_flash_gqa_avx512:emit_online_flash_gqa_mlir",
+   "builder": "build_verified_online_flash_gqa_avx512",
+   "params": {
+    "dtype": "f64"
+   },
+   "so": "online_flash_gqa_f64.so",
+   "declared_hardware": "runtime.cpu_contract: Tiger Lake model 141 + REQUIRED_FLAGS (unchanged)",
+   "source_mlir": {
+    "sha256": "4d3370d2599c02e1f6133a7552d4a8c73cb034e1eea20eb25192d1c814b9e96b",
+    "how": "builder output"
+   },
+   "lowered_mlir": {
+    "sha256": "1036d53a75efba5e919e46f59a5284425c810bc17ada9691618862e524978de8",
+    "how": "builder output"
+   },
+   "llvm_ir": {
+    "sha256": "c32398ee7a0e989ecfd408c229f41217684a6d7ab370ca05a254dff66ffe5897",
+    "how": "builder output"
+   },
+   "optimized_ir": {
+    "sha256": "c32398ee7a0e989ecfd408c229f41217684a6d7ab370ca05a254dff66ffe5897",
+    "how": "no separate optimized IR: the builder's .ll goes directly to llc-22 -O3 -mcpu=tigerlake",
+    "vector_types": [
+     "<8 x double>",
+     "<8 x i32>"
+    ],
+    "intrinsics": [
+     "vector.reduce.fadd.v8f64"
+    ],
+    "fma_intrinsic": false,
+    "fast_math_contract": false
+   },
+   "machine_code": {
+    "so_sha256": "cce8243ef18bbe1b60fcf08b3c12a68973a4a85af26f5b78e285f10aea79ed7c",
+    "instructions": 497,
+    "mnemonics": {
+     "movq": 132,
+     "addq": 37,
+     "cmpq": 30,
+     "imulq": 21,
+     "vmovups": 20,
+     "leaq": 18,
+     "vmovsd": 16,
+     "jge": 16,
+     "xorl": 15,
+     "jmp": 14,
+     "nopl": 12,
+     "pushq": 11,
+     "vaddsd": 11,
+     "nopw": 10,
+     "jl": 10,
+     "incq": 9,
+     "je": 8,
+     "retq": 8,
+     "popq": 8,
+     "subq": 6,
+     "callq": 6,
+     "jmpq": 6,
+     "vmulsd": 6,
+     "vxorpd": 5,
+     "vmovupd": 5,
+     "endbr64": 4,
+     "movl": 4,
+     "vmulpd": 4,
+     "vshufpd": 4,
+     "vzeroupper": 4,
+     "testq": 3,
+     "nop": 3,
+     "shrq": 3,
+     "vbroadcastsd": 3,
+     "sarq": 2,
+     "andq": 2,
+     "orq": 2,
+     "divq": 2,
+     "divl": 2,
+     "cmovbq": 2,
+     "vmaxsd": 2,
+     "vaddpd": 2,
+     "vextractf32x4": 2,
+     "vsubsd": 2,
+     "cmpb": 1,
+     "jne": 1,
+     "movb": 1,
+     "vextractf128": 1,
+     "vdivsd": 1
+    }
+   },
+   "opcodes_without_tablegen_record": [],
+   "required_features": [
+    "avx",
+    "avx512f",
+    "cmov"
+   ],
+   "first_instruction_requiring": {
+    "avx": "vxorpd (VXORPDrr)",
+    "avx512f": "vmovupd (VMOVUPDZmr)",
+    "cmov": "cmovbq (CMOV64rr)"
+   },
+   "unmapped_predicates": [],
+   "isa_families_c18": {
+    "AVX512_VNNI": 0,
+    "AVX512_BF16": 0,
+    "AVX512BW_PMADDWD": 0,
+    "FMA": 0,
+    "AVX512_FP16": 0
+   },
+   "host_has_required": true,
+   "host_missing": [],
+   "execution": {
+    "tests_calling_builder": {},
+    "evidence_class": "NOT_TESTED",
+    "sources": [
+     "no execution recorded for this generator on this host"
+    ]
+   }
+  },
+  "paged_kv.so": {
+   "generator": "paged_kv_attention_avx512:emit_paged_kv_gqa_attention_mlir",
+   "builder": "build_verified_paged_kv_attention_avx512",
+   "params": {},
+   "so": "paged_kv.so",
+   "declared_hardware": "runtime.cpu_contract: Tiger Lake model 141 + REQUIRED_FLAGS (unchanged)",
+   "source_mlir": {
+    "sha256": "5196d48187e7fb4980d1de2c59d7eed03fcf8f411faf2a59a13329c586fa8331",
+    "how": "builder output"
+   },
+   "lowered_mlir": {
+    "sha256": "267b2b41adf0d2006017c9b7509b499482b6d441264ee6d84e7956b4f343a509",
+    "how": "builder output"
+   },
+   "llvm_ir": {
+    "sha256": "c0e9cfbd8e0e072e65651fa6206c53acebecaaf200e6619c184187c047bd06db",
+    "how": "builder output"
+   },
+   "optimized_ir": {
+    "sha256": "c0e9cfbd8e0e072e65651fa6206c53acebecaaf200e6619c184187c047bd06db",
+    "how": "no separate optimized IR: the builder's .ll goes directly to llc-22 -O3 -mcpu=tigerlake",
+    "vector_types": [
+     "<8 x double>",
+     "<8 x i32>"
+    ],
+    "intrinsics": [
+     "vector.reduce.fadd.v8f64"
+    ],
+    "fma_intrinsic": false,
+    "fast_math_contract": false
+   },
+   "machine_code": {
+    "so_sha256": "9fb3ea165fcdfeb7da487af4bd087416bd4cec7b319892e2001b630bb28d9112",
+    "instructions": 436,
+    "mnemonics": {
+     "movq": 113,
+     "addq": 24,
+     "vmovups": 24,
+     "cmpq": 21,
+     "imulq": 16,
+     "pushq": 13,
+     "xorl": 13,
+     "leaq": 12,
+     "vmovsd": 12,
+     "nopl": 11,
+     "jmp": 11,
+     "jge": 11,
+     "vaddsd": 11,
+     "nopw": 10,
+     "popq": 10,
+     "je": 9,
+     "retq": 8,
+     "jl": 8,
+     "incq": 7,
+     "callq": 6,
+     "jmpq": 6,
+     "vmulsd": 6,
+     "subq": 5,
+     "movl": 5,
+     "vxorpd": 5,
+     "endbr64": 4,
+     "shrq": 4,
+     "vmovupd": 4,
+     "vmulpd": 4,
+     "vshufpd": 4,
+     "testq": 3,
+     "orq": 3,
+     "divq": 3,
+     "divl": 3,
+     "vzeroupper": 3,
+     "vbroadcastsd": 3,
+     "nop": 2,
+     "sarq": 2,
+     "movslq": 2,
+     "vaddpd": 2,
+     "vextractf32x4": 2,
+     "vsubsd": 2,
+     "vmovapd": 2,
+     "cmpb": 1,
+     "jne": 1,
+     "movb": 1,
+     "andq": 1,
+     "vextractf128": 1,
+     "vmaxsd": 1,
+     "vdivsd": 1
+    }
+   },
+   "opcodes_without_tablegen_record": [],
+   "required_features": [
+    "avx",
+    "avx512f"
+   ],
+   "first_instruction_requiring": {
+    "avx": "vxorpd (VXORPDrr)",
+    "avx512f": "vmovupd (VMOVUPDZmr)"
+   },
+   "unmapped_predicates": [],
+   "isa_families_c18": {
+    "AVX512_VNNI": 0,
+    "AVX512_BF16": 0,
+    "AVX512BW_PMADDWD": 0,
+    "FMA": 0,
+    "AVX512_FP16": 0
+   },
+   "host_has_required": true,
+   "host_missing": [],
+   "execution": {
+    "tests_calling_builder": {},
+    "evidence_class": "NOT_TESTED",
+    "sources": [
+     "no execution recorded for this generator on this host"
+    ]
+   }
+  },
+  "rope_4d_f64.so": {
+   "generator": "rope_avx512:emit_rope_4d_mlir",
+   "builder": "build_verified_rope_4d_avx512",
+   "params": {
+    "dtype": "f64"
+   },
+   "so": "rope_4d_f64.so",
+   "declared_hardware": "runtime.cpu_contract: Tiger Lake model 141 + REQUIRED_FLAGS (unchanged)",
+   "source_mlir": {
+    "sha256": "3a6e3a5c1ae4587de12356ceb0f54912e19e6d8345c0b9cb57a2d9abf3c116f7",
+    "how": "builder output"
+   },
+   "lowered_mlir": {
+    "sha256": "be4dcaa60f84c49683383df9cda65b62c811ebe41c182ef334b1a540e7a1edd9",
+    "how": "builder output"
+   },
+   "llvm_ir": {
+    "sha256": "1ea797f27f23778f88a091e3d0de214ba17dc7a5de3156982a9640b4c97931a2",
+    "how": "builder output"
+   },
+   "optimized_ir": {
+    "sha256": "1ea797f27f23778f88a091e3d0de214ba17dc7a5de3156982a9640b4c97931a2",
+    "how": "no separate optimized IR: the builder's .ll goes directly to llc-22 -O3 -mcpu=tigerlake",
+    "vector_types": [],
+    "intrinsics": [],
+    "fma_intrinsic": false,
+    "fast_math_contract": false
+   },
+   "machine_code": {
+    "so_sha256": "b2b8d41ede965318f1b27883fb4b29a81f73918f87c3891491706e225fae957e",
+    "instructions": 215,
+    "mnemonics": {
+     "movq": 60,
+     "vmovups": 16,
+     "addq": 10,
+     "pushq": 10,
+     "retq": 8,
+     "nopl": 8,
+     "leaq": 8,
+     "popq": 8,
+     "imulq": 8,
+     "cmpq": 7,
+     "je": 6,
+     "jmp": 6,
+     "vmovsd": 6,
+     "subq": 5,
+     "jmpq": 5,
+     "xorl": 5,
+     "endbr64": 4,
+     "callq": 4,
+     "nopw": 4,
+     "incq": 4,
+     "jge": 4,
+     "vmulsd": 4,
+     "testq": 3,
+     "shrq": 2,
+     "sarq": 2,
+     "nop": 1,
+     "cmpb": 1,
+     "jne": 1,
+     "movb": 1,
+     "vsubsd": 1,
+     "vaddsd": 1,
+     "jl": 1,
+     "vzeroupper": 1
+    }
+   },
+   "opcodes_without_tablegen_record": [],
+   "required_features": [
+    "avx"
+   ],
+   "first_instruction_requiring": {
+    "avx": "vmovups (VMOVUPSYrm)"
+   },
+   "unmapped_predicates": [],
+   "isa_families_c18": {
+    "AVX512_VNNI": 0,
+    "AVX512_BF16": 0,
+    "AVX512BW_PMADDWD": 0,
+    "FMA": 0,
+    "AVX512_FP16": 0
+   },
+   "host_has_required": true,
+   "host_missing": [],
+   "execution": {
+    "tests_calling_builder": {},
+    "evidence_class": "NOT_TESTED",
+    "sources": [
+     "no execution recorded for this generator on this host"
+    ]
+   }
+  },
+  "tree_attn.so": {
+   "generator": "speculative_tree_attention_avx512:emit_speculative_tree_attention_mlir",
+   "builder": "build_verified_speculative_tree_attention_avx512",
+   "params": {},
+   "so": "tree_attn.so",
+   "declared_hardware": "runtime.cpu_contract: Tiger Lake model 141 + REQUIRED_FLAGS (unchanged)",
+   "source_mlir": {
+    "sha256": "bc1dfde66bcd40f9ec8bba7ab19efbab15cf5eec20868cc0211d4af7e77cce8c",
+    "how": "builder output"
+   },
+   "lowered_mlir": {
+    "sha256": "2a9f3561855f754bb96692e5ee2aeec1b5c3f18b461dbf5c0f54421f28b6e06c",
+    "how": "builder output"
+   },
+   "llvm_ir": {
+    "sha256": "6902bc421e585d8ec6db55eb6fdfea1616bc60b9cab002192f5a7224cccbe31c",
+    "how": "builder output"
+   },
+   "optimized_ir": {
+    "sha256": "6902bc421e585d8ec6db55eb6fdfea1616bc60b9cab002192f5a7224cccbe31c",
+    "how": "no separate optimized IR: the builder's .ll goes directly to llc-22 -O3 -mcpu=tigerlake",
+    "vector_types": [
+     "<8 x double>",
+     "<8 x i32>"
+    ],
+    "intrinsics": [
+     "vector.reduce.fadd.v8f64"
+    ],
+    "fma_intrinsic": false,
+    "fast_math_contract": false
+   },
+   "machine_code": {
+    "so_sha256": "86ff5a79f4c979d42992eb85051759124cb4d9644ec5a1619886421e876f4804",
+    "instructions": 382,
+    "mnemonics": {
+     "movq": 87,
+     "addq": 30,
+     "imulq": 21,
+     "cmpq": 19,
+     "vmovups": 18,
+     "leaq": 14,
+     "vmovsd": 13,
+     "pushq": 12,
+     "jmp": 12,
+     "nopl": 11,
+     "jge": 11,
+     "vaddsd": 11,
+     "nopw": 9,
+     "popq": 9,
+     "je": 8,
+     "retq": 8,
+     "xorl": 8,
+     "incq": 7,
+     "jmpq": 6,
+     "jl": 6,
+     "subq": 5,
+     "callq": 5,
+     "vxorpd": 5,
+     "endbr64": 4,
+     "cmpb": 4,
+     "vmulsd": 4,
+     "vshufpd": 4,
+     "testq": 3,
+     "nop": 3,
+     "vmovupd": 3,
+     "vzeroupper": 3,
+     "sarq": 2,
+     "jne": 2,
+     "andq": 2,
+     "vmulpd": 2,
+     "vaddpd": 2,
+     "vextractf32x4": 2,
+     "shrq": 1,
+     "movb": 1,
+     "vmaxsd": 1,
+     "vextractf128": 1,
+     "vsubsd": 1,
+     "vdivsd": 1,
+     "vbroadcastsd": 1
+    }
+   },
+   "opcodes_without_tablegen_record": [],
+   "required_features": [
+    "avx",
+    "avx512f"
+   ],
+   "first_instruction_requiring": {
+    "avx": "vxorpd (VXORPDrr)",
+    "avx512f": "vmovupd (VMOVUPDZrm)"
+   },
+   "unmapped_predicates": [],
+   "isa_families_c18": {
+    "AVX512_VNNI": 0,
+    "AVX512_BF16": 0,
+    "AVX512BW_PMADDWD": 0,
+    "FMA": 0,
+    "AVX512_FP16": 0
+   },
+   "host_has_required": true,
+   "host_missing": [],
+   "execution": {
+    "tests_calling_builder": {},
+    "evidence_class": "NOT_TESTED",
+    "sources": [
+     "no execution recorded for this generator on this host"
+    ]
+   }
+  },
+  "conv2d.so": {
+   "generator": "tensor_kernels_avx512:emit_conv2d_f64_avx512",
+   "builder": "build_verified_conv2d_avx512",
+   "params": {},
+   "so": "conv2d.so",
+   "declared_hardware": "runtime.cpu_contract: Tiger Lake model 141 + REQUIRED_FLAGS (unchanged)",
+   "source_mlir": {
+    "sha256": "996b28e0eb7dcc2f50d8809d10b42f70f611612367a90318f6cbe98bda30a334",
+    "how": "builder output"
+   },
+   "lowered_mlir": {
+    "sha256": null,
+    "note": "not produced"
+   },
+   "llvm_ir": {
+    "sha256": "d1cfda6df02607cda781fbba3b80a329d7243bae94378ee9928095a6244891f1",
+    "how": "builder output"
+   },
+   "optimized_ir": {
+    "sha256": "34195279da23f5caa76c6543094071be4a7643893a7ea0be588286899c611445",
+    "how": "builder output",
+    "vector_types": [
+     "<32 x i32>",
+     "<32 x i8>",
+     "<8 x double>",
+     "<8 x i32>",
+     "<8 x i8>"
+    ],
+    "intrinsics": [
+     "assume",
+     "memset.p0.i64",
+     "smax.i64"
+    ],
+    "fma_intrinsic": false,
+    "fast_math_contract": false
+   },
+   "machine_code": {
+    "so_sha256": "be9942dd14e32608fdfab0a8067cce1d0b6fd9b5208fe2cffed5ddf48f39640a",
+    "instructions": 1133,
+    "mnemonics": {
+     "movq": 315,
+     "addq": 120,
+     "xorl": 100,
+     "callq": 66,
+     "cmpq": 56,
+     "leaq": 45,
+     "jmp": 33,
+     "vmovsd": 30,
+     "jne": 28,
+     "je": 25,
+     "vmovupd": 22,
+     "nopw": 20,
+     "testq": 17,
+     "incq": 17,
+     "andq": 16,
+     "nopl": 15,
+     "vmulsd": 15,
+     "vaddsd": 15,
+     "pushq": 14,
+     "shlq": 13,
+     "popq": 12,
+     "imulq": 11,
+     "vmulpd": 10,
+     "vaddpd": 10,
+     "movl": 8,
+     "andl": 8,
+     "movabsq": 8,
+     "jae": 8,
+     "jle": 6,
+     "vzeroupper": 6,
+     "subq": 5,
+     "jge": 5,
+     "vxorpd": 5,
+     "nop": 5,
+     "decq": 5,
+     "setle": 4,
+     "orq": 4,
+     "jb": 4,
+     "vmovdqu": 4,
+     "movb": 3,
+     "cmpb": 3,
+     "testb": 3,
+     "retq": 3,
+     "jmpq": 2,
+     "cmovgq": 2,
+     "orb": 2,
+     "jl": 2,
+     "vpbroadcastb": 2,
+     "vmovq": 1
+    }
+   },
+   "opcodes_without_tablegen_record": [],
+   "required_features": [
+    "avx",
+    "avx512bw",
+    "avx512f",
+    "avx512vl",
+    "cmov"
+   ],
+   "first_instruction_requiring": {
+    "avx": "vzeroupper (VZEROUPPER)",
+    "avx512bw": "vpbroadcastb (VPBROADCASTBrZ256rr)",
+    "avx512f": "vmovupd (VMOVUPDZmr)",
+    "avx512vl": "vpbroadcastb (VPBROADCASTBrZ256rr)",
+    "cmov": "cmovgq (CMOV64rr)"
+   },
+   "unmapped_predicates": [],
+   "isa_families_c18": {
+    "AVX512_VNNI": 0,
+    "AVX512_BF16": 0,
+    "AVX512BW_PMADDWD": 0,
+    "FMA": 0,
+    "AVX512_FP16": 0
+   },
+   "host_has_required": true,
+   "host_missing": [],
+   "execution": {
+    "tests_calling_builder": {
+     "PASS": [
+      "tests.test_v036_tensor_kernels::test_conv2d_avx512_execution_with_tails"
+     ]
+    },
+    "evidence_class": "TEST_PASSED_CALLING_BUILDER_NON_TIGERLAKE",
+    "sources": [
+     "alt-env LLVM-22 suite: tests whose body calls the builder passed (raw/alt-env-llvm22-suite-junit.xml); a test calling the builder may verify without executing \u2014 not separated"
+    ]
+   }
+  },
+  "fused_conv.so": {
+   "generator": "tensor_kernels_avx512:emit_conv2d_bias_relu_f64_avx512",
+   "builder": "build_verified_conv2d_bias_relu_avx512",
+   "params": {},
+   "so": "fused_conv.so",
+   "declared_hardware": "runtime.cpu_contract: Tiger Lake model 141 + REQUIRED_FLAGS (unchanged)",
+   "source_mlir": {
+    "sha256": "c15bf8886c2ac2d364e3151539a66157f49083d5e43947f07311944250d6e7d2",
+    "how": "builder output"
+   },
+   "lowered_mlir": {
+    "sha256": null,
+    "note": "not produced"
+   },
+   "llvm_ir": {
+    "sha256": "2bc6e58c36c9172dde7c309db25a6e5b20617b01b14ef0a74ad8fb03268d004b",
+    "how": "builder output"
+   },
+   "optimized_ir": {
+    "sha256": "0f8c607beb09a5501e6d150a61c1dfed66370a61ceda209b9f6c54ef5f5d520d",
+    "how": "builder output",
+    "vector_types": [
+     "<32 x i32>",
+     "<32 x i8>",
+     "<4 x double>",
+     "<4 x i32>",
+     "<8 x double>",
+     "<8 x i32>",
+     "<8 x i8>"
+    ],
+    "intrinsics": [
+     "assume",
+     "maximum.f64",
+     "maximum.v8f64",
+     "smax.i64"
+    ],
+    "fma_intrinsic": false,
+    "fast_math_contract": false
+   },
+   "machine_code": {
+    "so_sha256": "e13866930f70715954db6bc55d3a67b2d01afcae09d17efadb403ba889235f5a",
+    "instructions": 1221,
+    "mnemonics": {
+     "movq": 258,
+     "cmpq": 103,
+     "addq": 102,
+     "vmovupd": 94,
+     "xorl": 51,
+     "leaq": 48,
+     "je": 44,
+     "vmovsd": 43,
+     "jmp": 42,
+     "jne": 36,
+     "nopw": 34,
+     "andq": 30,
+     "incq": 30,
+     "vaddsd": 20,
+     "nopl": 20,
+     "testq": 15,
+     "vmulsd": 15,
+     "vaddpd": 14,
+     "movl": 14,
+     "pushq": 12,
+     "vxorpd": 12,
+     "andl": 12,
+     "jae": 12,
+     "popq": 12,
+     "subq": 11,
+     "jle": 10,
+     "shlq": 10,
+     "jb": 10,
+     "vmulpd": 10,
+     "testb": 9,
+     "cmovgq": 8,
+     "vbroadcastsd": 7,
+     "jl": 7,
+     "vcmpunordsd": 5,
+     "vmaxsd": 5,
+     "orq": 5,
+     "jge": 5,
+     "nop": 5,
+     "vmaxpd": 4,
+     "vcmpunordpd": 4,
+     "vmovapd": 4,
+     "shrq": 4,
+     "shll": 4,
+     "imulq": 4,
+     "vmovdqu": 4,
+     "movabsq": 3,
+     "vzeroupper": 3,
+     "retq": 3,
+     "vpbroadcastb": 2,
+     "vmovq": 1,
+     "movb": 1
+    }
+   },
+   "opcodes_without_tablegen_record": [],
+   "required_features": [
+    "avx",
+    "avx2",
+    "avx512bw",
+    "avx512f",
+    "avx512vl",
+    "cmov"
+   ],
+   "first_instruction_requiring": {
+    "avx": "vxorpd (VXORPDrr)",
+    "avx2": "vbroadcastsd (VBROADCASTSDYrr)",
+    "avx512bw": "vpbroadcastb (VPBROADCASTBrZ256rr)",
+    "avx512f": "vbroadcastsd (VBROADCASTSDZrr)",
+    "avx512vl": "vpbroadcastb (VPBROADCASTBrZ256rr)",
+    "cmov": "cmovgq (CMOV64rr)"
+   },
+   "unmapped_predicates": [],
+   "isa_families_c18": {
+    "AVX512_VNNI": 0,
+    "AVX512_BF16": 0,
+    "AVX512BW_PMADDWD": 0,
+    "FMA": 0,
+    "AVX512_FP16": 0
+   },
+   "host_has_required": true,
+   "host_missing": [],
+   "execution": {
+    "tests_calling_builder": {
+     "PASS": [
+      "tests.test_v038_fusion_parallel_rust::test_fused_conv2d_bias_relu_proof_and_execution"
+     ]
+    },
+    "evidence_class": "TEST_PASSED_CALLING_BUILDER_NON_TIGERLAKE",
+    "sources": [
+     "alt-env LLVM-22 suite: tests whose body calls the builder passed (raw/alt-env-llvm22-suite-junit.xml); a test calling the builder may verify without executing \u2014 not separated"
+    ]
+   }
+  },
+  "pool2d_max.so": {
+   "generator": "tensor_kernels_avx512:emit_pool2d_f64_avx512",
+   "builder": "build_verified_pool2d_avx512",
+   "params": {
+    "mode": "max"
+   },
+   "so": "pool2d_max.so",
+   "declared_hardware": "runtime.cpu_contract: Tiger Lake model 141 + REQUIRED_FLAGS (unchanged)",
+   "source_mlir": {
+    "sha256": "10aa3aef82994f78603a72ba167b7a843ca7ba0335ec8b80623a20a049a90e25",
+    "how": "builder output"
+   },
+   "lowered_mlir": {
+    "sha256": null,
+    "note": "not produced"
+   },
+   "llvm_ir": {
+    "sha256": "8e2bac68b0056f2da3d5bc50c98b586c2e895e183eae02a465892dbb9930043e",
+    "how": "builder output"
+   },
+   "optimized_ir": {
+    "sha256": "ac14fb8529b589d4b3b793190c082d45cc25236d4b503d49e42dd920d97a69a1",
+    "how": "builder output",
+    "vector_types": [
+     "<4 x double>",
+     "<4 x i32>",
+     "<8 x double>"
+    ],
+    "intrinsics": [
+     "assume",
+     "maximum.f64",
+     "maximum.v4f64",
+     "maximum.v8f64",
+     "vector.reduce.fmaximum.v4f64"
+    ],
+    "fma_intrinsic": false,
+    "fast_math_contract": false
+   },
+   "machine_code": {
+    "so_sha256": "0e9b97e36844d29418de6f8b3782c0076fc49883cf8d0c84c26a8dfecb92f8aa",
+    "instructions": 943,
+    "mnemonics": {
+     "movq": 177,
+     "vmovsd": 89,
+     "addq": 65,
+     "vmovupd": 51,
+     "cmpq": 49,
+     "vmovapd": 49,
+     "leaq": 34,
+     "vmovups": 30,
+     "xorl": 21,
+     "je": 20,
+     "jne": 20,
+     "vpmovq2m": 19,
+     "vblendmpd": 19,
+     "vmaxpd": 19,
+     "vcmpunordpd": 19,
+     "imulq": 18,
+     "jmp": 16,
+     "testq": 15,
+     "nopw": 15,
+     "vmovq": 13,
+     "sets": 11,
+     "kmovd": 11,
+     "vmaxsd": 11,
+     "vcmpunordsd": 11,
+     "incq": 10,
+     "jle": 9,
+     "pushq": 8,
+     "nopl": 8,
+     "andq": 7,
+     "andl": 7,
+     "testb": 7,
+     "subq": 6,
+     "popq": 6,
+     "movl": 5,
+     "setb": 5,
+     "orb": 5,
+     "jae": 5,
+     "decq": 4,
+     "nop": 4,
+     "andb": 3,
+     "vmovdqa": 3,
+     "subl": 3,
+     "ja": 3,
+     "jmpq": 2,
+     "shlq": 2,
+     "shrq": 2,
+     "movabsq": 2,
+     "orq": 2,
+     "movb": 2,
+     "vmovdqu64": 2,
+     "vextractf128": 2,
+     "vshufpd": 2,
+     "retq": 2,
+     "cmoveq": 1,
+     "setae": 1,
+     "sete": 1,
+     "shll": 1,
+     "notb": 1,
+     "jge": 1,
+     "jb": 1,
+     "setne": 1,
+     "vpbroadcastq": 1,
+     "vbroadcastsd": 1,
+     "movzbl": 1,
+     "vzeroupper": 1,
+     "callq": 1
+    }
+   },
+   "opcodes_without_tablegen_record": [],
+   "required_features": [
+    "avx",
+    "avx2",
+    "avx512bw",
+    "avx512dq",
+    "avx512f",
+    "avx512vl",
+    "cmov"
+   ],
+   "first_instruction_requiring": {
+    "avx": "vmovdqa (VMOVDQAYrr)",
+    "avx2": "vpbroadcastq (VPBROADCASTQYrr)",
+    "avx512bw": "kmovd (KMOVDkr)",
+    "avx512dq": "vpmovq2m (VPMOVQ2MZkr)",
+    "avx512f": "vmovdqu64 (VMOVDQU64Zrm)",
+    "avx512vl": "vpmovq2m (VPMOVQ2MZ256kr)",
+    "cmov": "cmoveq (CMOV64rr)"
+   },
+   "unmapped_predicates": [],
+   "isa_families_c18": {
+    "AVX512_VNNI": 0,
+    "AVX512_BF16": 0,
+    "AVX512BW_PMADDWD": 0,
+    "FMA": 0,
+    "AVX512_FP16": 0
+   },
+   "host_has_required": true,
+   "host_missing": [],
+   "execution": {
+    "tests_calling_builder": {
+     "PASS": [
+      "tests.test_v037_pooling_and_k3_tensors::test_maxpool2d_and_avgpool2d_stride1_and_stride2"
+     ]
+    },
+    "evidence_class": "TEST_PASSED_CALLING_BUILDER_NON_TIGERLAKE",
+    "sources": [
+     "alt-env LLVM-22 suite: tests whose body calls the builder passed (raw/alt-env-llvm22-suite-junit.xml); a test calling the builder may verify without executing \u2014 not separated"
+    ]
+   }
+  },
+  "pool2d_avg.so": {
+   "generator": "tensor_kernels_avx512:emit_pool2d_f64_avx512",
+   "builder": "build_verified_pool2d_avx512",
+   "params": {
+    "mode": "avg"
+   },
+   "so": "pool2d_avg.so",
+   "declared_hardware": "runtime.cpu_contract: Tiger Lake model 141 + REQUIRED_FLAGS (unchanged)",
+   "source_mlir": {
+    "sha256": "293b97a77cfafd45562ad66d54422ed9e97f09b154c6a6ba4d007f5a389e5e42",
+    "how": "builder output"
+   },
+   "lowered_mlir": {
+    "sha256": null,
+    "note": "not produced"
+   },
+   "llvm_ir": {
+    "sha256": "04e3dfd13f11dcb56f0f4766e1370447aa4b7a92d292cc57a1e1eae90ab7c69a",
+    "how": "builder output"
+   },
+   "optimized_ir": {
+    "sha256": "0a8610d03fd306b2c96d69ea8b2263de4b181c0c5c4ca30a4039bf6c27d5293e",
+    "how": "builder output",
+    "vector_types": [
+     "<4 x double>",
+     "<4 x i32>",
+     "<8 x double>",
+     "<8 x i32>"
+    ],
+    "intrinsics": [
+     "assume"
+    ],
+    "fma_intrinsic": false,
+    "fast_math_contract": false
+   },
+   "machine_code": {
+    "so_sha256": "c759cae3050ffa171aff3127b2f1e8afd0209e61518b5983b527465fac8bfde9",
+    "instructions": 1213,
+    "mnemonics": {
+     "movq": 239,
+     "vmovupd": 116,
+     "addq": 84,
+     "cmpq": 68,
+     "leaq": 64,
+     "vmovsd": 56,
+     "vsubpd": 48,
+     "vdivpd": 48,
+     "xorl": 39,
+     "imulq": 38,
+     "jmp": 30,
+     "je": 30,
+     "jne": 28,
+     "vaddsd": 27,
+     "nopw": 24,
+     "incq": 22,
+     "nopl": 19,
+     "vaddpd": 18,
+     "jle": 16,
+     "testq": 15,
+     "vsubsd": 13,
+     "vdivsd": 13,
+     "pushq": 12,
+     "popq": 12,
+     "andq": 11,
+     "andl": 11,
+     "movl": 10,
+     "shlq": 9,
+     "vmovapd": 9,
+     "testb": 8,
+     "nop": 6,
+     "jae": 6,
+     "subq": 5,
+     "jb": 5,
+     "vbroadcastsd": 4,
+     "shrq": 4,
+     "decq": 4,
+     "andb": 4,
+     "setb": 4,
+     "orb": 4,
+     "movabsq": 3,
+     "jge": 3,
+     "cmoveq": 2,
+     "vcvtsi2sd": 2,
+     "shll": 2,
+     "vzeroupper": 2,
+     "retq": 2,
+     "setae": 2,
+     "sete": 2,
+     "orq": 2,
+     "notb": 2,
+     "movb": 2,
+     "subl": 2,
+     "ja": 2
+    }
+   },
+   "opcodes_without_tablegen_record": [],
+   "required_features": [
+    "avx",
+    "avx2",
+    "avx512f",
+    "cmov"
+   ],
+   "first_instruction_requiring": {
+    "avx": "vmovapd (VMOVAPDrr)",
+    "avx2": "vbroadcastsd (VBROADCASTSDYrr)",
+    "avx512f": "vbroadcastsd (VBROADCASTSDZrr)",
+    "cmov": "cmoveq (CMOV64rr)"
+   },
+   "unmapped_predicates": [],
+   "isa_families_c18": {
+    "AVX512_VNNI": 0,
+    "AVX512_BF16": 0,
+    "AVX512BW_PMADDWD": 0,
+    "FMA": 0,
+    "AVX512_FP16": 0
+   },
+   "host_has_required": true,
+   "host_missing": [],
+   "execution": {
+    "tests_calling_builder": {
+     "PASS": [
+      "tests.test_v037_pooling_and_k3_tensors::test_maxpool2d_and_avgpool2d_stride1_and_stride2"
+     ]
+    },
+    "evidence_class": "TEST_PASSED_CALLING_BUILDER_NON_TIGERLAKE",
+    "sources": [
+     "alt-env LLVM-22 suite: tests whose body calls the builder passed (raw/alt-env-llvm22-suite-junit.xml); a test calling the builder may verify without executing \u2014 not separated"
+    ]
+   }
+  },
+  "transpose.so": {
+   "generator": "tensor_kernels_avx512:emit_transpose_2d_f64_avx512",
+   "builder": "build_verified_transpose_2d_avx512",
+   "params": {},
+   "so": "transpose.so",
+   "declared_hardware": "runtime.cpu_contract: Tiger Lake model 141 + REQUIRED_FLAGS (unchanged)",
+   "source_mlir": {
+    "sha256": "5d8ccf2d6287bd304c4d6ff4456fed6f57f57d3c9f794e40918f68905ef995c4",
+    "how": "builder output"
+   },
+   "lowered_mlir": {
+    "sha256": null,
+    "note": "not produced"
+   },
+   "llvm_ir": {
+    "sha256": "df8699858011224e6cd4207f85a79cf82b29293c3ab92dcbda57f3841d1e5eb4",
+    "how": "builder output"
+   },
+   "optimized_ir": {
+    "sha256": "9287ade27ddc313f395672558ea78c782c401cab40339e5cd0212815bb37e5a5",
+    "how": "builder output",
+    "vector_types": [
+     "<4 x double>",
+     "<8 x double>",
+     "<8 x i32>"
+    ],
+    "intrinsics": [
+     "smax.i64",
+     "umin.i64"
+    ],
+    "fma_intrinsic": false,
+    "fast_math_contract": false
+   },
+   "machine_code": {
+    "so_sha256": "2c28efc7c4d45ec0677a33b99b1ca69211f556c5eb99c4c905b844151c6bc5f9",
+    "instructions": 597,
+    "mnemonics": {
+     "movq": 95,
+     "vmovapd": 73,
+     "addq": 45,
+     "cmpq": 42,
+     "vmovupd": 41,
+     "vpermt2pd": 40,
+     "leaq": 32,
+     "vmovsd": 20,
+     "nopl": 12,
+     "jmp": 12,
+     "xorl": 11,
+     "je": 10,
+     "shlq": 9,
+     "pushq": 8,
+     "andq": 8,
+     "jne": 8,
+     "nopw": 7,
+     "subq": 6,
+     "jl": 6,
+     "vpmovsxbq": 6,
+     "imulq": 6,
+     "popq": 6,
+     "jge": 5,
+     "vblendpd": 5,
+     "andb": 5,
+     "orb": 5,
+     "movb": 4,
+     "setb": 4,
+     "incq": 4,
+     "testb": 4,
+     "vshuff64x2": 3,
+     "kmovd": 3,
+     "setne": 3,
+     "orq": 3,
+     "cmovgq": 3,
+     "sete": 3,
+     "movabsq": 3,
+     "jmpq": 2,
+     "cmovbq": 2,
+     "vinsertf128": 2,
+     "vbroadcastsd": 2,
+     "setae": 2,
+     "testq": 2,
+     "notb": 2,
+     "jae": 2,
+     "movl": 2,
+     "andl": 2,
+     "decq": 2,
+     "retq": 2,
+     "jle": 1,
+     "nop": 1,
+     "vpunpcklqdq": 1,
+     "vinsertf64x4": 1,
+     "vinsertf32x4": 1,
+     "setg": 1,
+     "cmpb": 1,
+     "shrq": 1,
+     "subl": 1,
+     "ja": 1,
+     "setl": 1,
+     "vzeroupper": 1,
+     "callq": 1
+    }
+   },
+   "opcodes_without_tablegen_record": [],
+   "required_features": [
+    "avx",
+    "avx512bw",
+    "avx512f",
+    "avx512vl",
+    "cmov"
+   ],
+   "first_instruction_requiring": {
+    "avx": "vmovapd (VMOVAPDYrm)",
+    "avx512bw": "kmovd (KMOVDkr)",
+    "avx512f": "vpmovsxbq (VPMOVSXBQZ128rm)",
+    "avx512vl": "vpmovsxbq (VPMOVSXBQZ128rm)",
+    "cmov": "cmovbq (CMOV64rr)"
+   },
+   "unmapped_predicates": [],
+   "isa_families_c18": {
+    "AVX512_VNNI": 0,
+    "AVX512_BF16": 0,
+    "AVX512BW_PMADDWD": 0,
+    "FMA": 0,
+    "AVX512_FP16": 0
+   },
+   "host_has_required": true,
+   "host_missing": [],
+   "execution": {
+    "tests_calling_builder": {
+     "PASS": [
+      "tests.test_v036_tensor_kernels::test_transpose_2d_execution_with_tails",
+      "tests.test_v037_pooling_and_k3_tensors::test_8x8_avx512_transpose_with_tails"
+     ]
+    },
+    "evidence_class": "TEST_PASSED_CALLING_BUILDER_NON_TIGERLAKE",
+    "sources": [
+     "alt-env LLVM-22 suite: tests whose body calls the builder passed (raw/alt-env-llvm22-suite-junit.xml); a test calling the builder may verify without executing \u2014 not separated"
+    ]
+   }
+  },
+  "vnni_int8.so": {
+   "generator": "vnni_int8_avx512:emit_int8_vnni_gemm_mlir",
+   "builder": "build_verified_int8_vnni_gemm_avx512",
+   "params": {},
+   "so": "vnni_int8.so",
+   "declared_hardware": "runtime.cpu_contract: Tiger Lake model 141 + REQUIRED_FLAGS (unchanged)",
+   "source_mlir": {
+    "sha256": "f514d26e0d56df5ba20b0c65c819ad7b310c3b192c1b6ab30b0230697942f22c",
+    "how": "builder output"
+   },
+   "lowered_mlir": {
+    "sha256": "ba11928da701e44cb365b7ce6f02db303d563e65f40e7d7cf3e704ab5b253650",
+    "how": "builder output"
+   },
+   "llvm_ir": {
+    "sha256": "e92afd1eb17ee91b75580527b8f0dc29ba826e992615773f6c050323b1169d7b",
+    "how": "builder output"
+   },
+   "optimized_ir": {
+    "sha256": "0f25b5683a6537fbf9111812d5355cd73360383a663e1130a79d0603f14e1ada",
+    "how": "builder output",
+    "vector_types": [
+     "<16 x i32>",
+     "<16 x i8>",
+     "<8 x i32>",
+     "<8 x i8>"
+    ],
+    "intrinsics": [
+     "assume",
+     "vector.reduce.add.v8i32"
+    ],
+    "fma_intrinsic": false,
+    "fast_math_contract": false
+   },
+   "machine_code": {
+    "so_sha256": "ef277cd064ede18c789d8df34e3e5335d4b973a9121134f2787ec6897f969399",
+    "instructions": 1244,
+    "mnemonics": {
+     "movq": 223,
+     "movsbl": 96,
+     "addq": 92,
+     "vpaddd": 88,
+     "cmpq": 66,
+     "leaq": 45,
+     "addl": 40,
+     "vpmovsxbw": 40,
+     "imull": 36,
+     "xorl": 32,
+     "imulq": 32,
+     "vpxor": 31,
+     "jmp": 30,
+     "jne": 26,
+     "je": 26,
+     "nopw": 24,
+     "vpbroadcastd": 24,
+     "vpmulld": 24,
+     "incq": 20,
+     "vpmaddwd": 20,
+     "andb": 16,
+     "vpshufd": 16,
+     "andq": 14,
+     "nopl": 14,
+     "pushq": 13,
+     "vmovd": 12,
+     "popq": 12,
+     "cmpb": 10,
+     "testq": 9,
+     "setg": 8,
+     "jge": 8,
+     "vmovdqu64": 8,
+     "vextracti128": 8,
+     "setge": 6,
+     "movabsq": 6,
+     "orq": 6,
+     "vpmovsxbd": 6,
+     "testb": 6,
+     "subq": 5,
+     "ja": 5,
+     "nop": 4,
+     "setne": 4,
+     "setae": 4,
+     "sete": 4,
+     "movb": 4,
+     "andl": 4,
+     "jae": 4,
+     "decq": 4,
+     "movl": 3,
+     "shrq": 2,
+     "vzeroupper": 2,
+     "retq": 2
+    }
+   },
+   "opcodes_without_tablegen_record": [],
+   "required_features": [
+    "avx",
+    "avx2",
+    "avx512f"
+   ],
+   "first_instruction_requiring": {
+    "avx": "vpxor (VPXORrr)",
+    "avx2": "vpaddd (VPADDDYrr)",
+    "avx512f": "vpmovsxbd (VPMOVSXBDZrm)"
+   },
+   "unmapped_predicates": [],
+   "isa_families_c18": {
+    "AVX512_VNNI": 0,
+    "AVX512_BF16": 0,
+    "AVX512BW_PMADDWD": 20,
+    "FMA": 0,
+    "AVX512_FP16": 0
+   },
+   "host_has_required": true,
+   "host_missing": [],
+   "execution": {
+    "tests_calling_builder": {},
+    "evidence_class": "NATIVE_EXECUTION_NON_TIGERLAKE",
+    "sources": [
+     "C-27 evidence/portability/CLOUD3/C-27/operators.json: kernel executed in-process under the alt gate, results within bounds / exact"
+    ]
+   }
+  }
+ },
+ "union_required": [
+  "avx",
+  "avx2",
+  "avx512bw",
+  "avx512dq",
+  "avx512f",
+  "avx512vl",
+  "cmov",
+  "fpu",
+  "sse"
+ ],
+ "vnni_bf16_fma": {
+  "vnni_int8.so": {
+   "machine_code": "no vpdpbusd/vpdpwssd; inner loops vpmovsxbw + vpmaddwd ymm (+vpmovsxbd/vpmulld) \u2014 VEX AVX2 encodings",
+   "why_not_vnni": "source MLIR is s8 x s8 -> i32 (arith.extsi/muli/addi); vpdpbusd is u8 x s8, so it cannot implement it without an added bias correction; LLVM 22 built with -march=tigerlake (VNNI available) did not select it",
+   "correctness": "builder verdict PASS, max_proven_k 131071, int32_overflow_free; C-27 int8 GEMM exact incl. K=131071 worst case",
+   "cost_estimate": [
+    {
+     "loop": ".LBB0_6",
+     "instructions": 38,
+     "mnemonics": {
+      "vpmovsxbd": 2,
+      "movsbl": 8,
+      "vpbroadcastd": 8,
+      "vpmulld": 8,
+      "vpaddd": 8,
+      "addq": 2,
+      "cmpq": 1,
+      "jne": 1
+     },
+     "block_rthroughput_cycles": 10.0
+    },
+    {
+     "loop": ".LBB0_19",
+     "instructions": 19,
+     "mnemonics": {
+      "vpmovsxbw": 8,
+      "vpmaddwd": 4,
+      "vpaddd": 4,
+      "addq": 1,
+      "cmpq": 1,
+      "jne": 1
+     },
+     "block_rthroughput_cycles": 4.5
+    },
+    {
+     "loop": ".LBB0_23",
+     "instructions": 7,
+     "mnemonics": {
+      "vpmovsxbw": 2,
+      "vpmaddwd": 1,
+      "vpaddd": 1,
+      "addq": 1,
+      "cmpq": 1,
+      "jne": 1
+     },
+     "block_rthroughput_cycles": 1.5
+    },
+    {
+     "loop": ".LBB0_28",
+     "instructions": 8,
+     "mnemonics": {
+      "movsbl": 2,
+      "imull": 1,
+      "addl": 1,
+      "incq": 1,
+      "addq": 1,
+      "decq": 1,
+      "jne": 1
+     },
+     "block_rthroughput_cycles": 1.3
+    },
+    {
+     "loop": ".LBB0_31",
+     "instructions": 43,
+     "mnemonics": {
+      "movsbl": 16,
+      "imull": 8,
+      "addl": 8,
+      "leaq": 1,
+      "addq": 7,
+      "movq": 1,
+      "cmpq": 1,
+      "jne": 1
+     },
+     "block_rthroughput_cycles": 8.0
+    },
+    {
+     "loop": ".LBB0_42",
+     "instructions": 19,
+     "mnemonics": {
+      "vpmovsxbw": 8,
+      "vpmaddwd": 4,
+      "vpaddd": 4,
+      "addq": 1,
+      "cmpq": 1,
+      "jne": 1
+     },
+     "block_rthroughput_cycles": 4.5
+    },
+    {
+     "loop": ".LBB0_46",
+     "instructions": 7,
+     "mnemonics": {
+      "vpmovsxbw": 2,
+      "vpmaddwd": 1,
+      "vpaddd": 1,
+      "addq": 1,
+      "cmpq": 1,
+      "jne": 1
+     },
+     "block_rthroughput_cycles": 1.5
+    },
+    {
+     "loop": ".LBB0_51",
+     "instructions": 8,
+     "mnemonics": {
+      "movsbl": 2,
+      "imull": 1,
+      "addl": 1,
+      "incq": 1,
+      "addq": 1,
+      "decq": 1,
+      "jne": 1
+     },
+     "block_rthroughput_cycles": 1.3
+    },
+    {
+     "loop": ".LBB0_54",
+     "instructions": 43,
+     "mnemonics": {
+      "movsbl": 16,
+      "imull": 8,
+      "addl": 8,
+      "leaq": 1,
+      "addq": 7,
+      "movq": 1,
+      "cmpq": 1,
+      "jne": 1
+     },
+     "block_rthroughput_cycles": 8.0
+    },
+    {
+     "loop": ".LBB1_6",
+     "instructions": 38,
+     "mnemonics": {
+      "vpmovsxbd": 2,
+      "movsbl": 8,
+      "vpbroadcastd": 8,
+      "vpmulld": 8,
+      "vpaddd": 8,
+      "addq": 2,
+      "cmpq": 1,
+      "jne": 1
+     },
+     "block_rthroughput_cycles": 10.0
+    },
+    {
+     "loop": ".LBB1_19",
+     "instructions": 19,
+     "mnemonics": {
+      "vpmovsxbw": 8,
+      "vpmaddwd": 4,
+      "vpaddd": 4,
+      "addq": 1,
+      "cmpq": 1,
+      "jne": 1
+     },
+     "block_rthroughput_cycles": 4.5
+    },
+    {
+     "loop": ".LBB1_23",
+     "instructions": 7,
+     "mnemonics": {
+      "vpmovsxbw": 2,
+      "vpmaddwd": 1,
+      "vpaddd": 1,
+      "addq": 1,
+      "cmpq": 1,
+      "jne": 1
+     },
+     "block_rthroughput_cycles": 1.5
+    },
+    {
+     "loop": ".LBB1_28",
+     "instructions": 8,
+     "mnemonics": {
+      "movsbl": 2,
+      "imull": 1,
+      "addl": 1,
+      "incq": 1,
+      "addq": 1,
+      "decq": 1,
+      "jne": 1
+     },
+     "block_rthroughput_cycles": 1.3
+    },
+    {
+     "loop": ".LBB1_31",
+     "instructions": 43,
+     "mnemonics": {
+      "movsbl": 16,
+      "imull": 8,
+      "addl": 8,
+      "leaq": 1,
+      "addq": 7,
+      "movq": 1,
+      "cmpq": 1,
+      "jne": 1
+     },
+     "block_rthroughput_cycles": 8.0
+    },
+    {
+     "loop": ".LBB1_42",
+     "instructions": 19,
+     "mnemonics": {
+      "vpmovsxbw": 8,
+      "vpmaddwd": 4,
+      "vpaddd": 4,
+      "addq": 1,
+      "cmpq": 1,
+      "jne": 1
+     },
+     "block_rthroughput_cycles": 4.5
+    },
+    {
+     "loop": ".LBB1_46",
+     "instructions": 7,
+     "mnemonics": {
+      "vpmovsxbw": 2,
+      "vpmaddwd": 1,
+      "vpaddd": 1,
+      "addq": 1,
+      "cmpq": 1,
+      "jne": 1
+     },
+     "block_rthroughput_cycles": 1.5
+    },
+    {
+     "loop": ".LBB1_51",
+     "instructions": 8,
+     "mnemonics": {
+      "movsbl": 2,
+      "imull": 1,
+      "addl": 1,
+      "incq": 1,
+      "addq": 1,
+      "decq": 1,
+      "jne": 1
+     },
+     "block_rthroughput_cycles": 1.3
+    },
+    {
+     "loop": ".LBB1_54",
+     "instructions": 42,
+     "mnemonics": {
+      "movsbl": 16,
+      "imull": 8,
+      "addl": 8,
+      "leaq": 1,
+      "addq": 7,
+      "cmpq": 1,
+      "jne": 1
+     },
+     "block_rthroughput_cycles": 8.0
+    }
+   ],
+   "decision": "KEEP_ALTERNATIVE_CORRECT_CAPABILITY_CONTRACT",
+   "capability_contract": "requires avx, avx2, avx512f (NOT avx512_vnni); C-18 family label 'AVX512BW_PMADDWD' is CONTRADICTED by the encoding (VPMADDWDYrr = HasAVX2)"
+  },
+  "bf16_gemm.so": {
+   "machine_code": "no vdpbf16ps/vcvtne*ps2bf16; bf16 widened by vpmovzxwd + vpslld 16, then vmulps/vaddps in fp32",
+   "why_not_bf16": "source rounds each product and sum in fp32 (separately rounded mul/add); vdpbf16ps fuses two products with different rounding \u2014 would change results; no fp32->bf16 conversion in the kernel",
+   "correctness": "C-27 bf16 GEMM within gamma_{K+1} bound (max err/bound ~0.02), exact widening",
+   "cost_estimate": [
+    {
+     "loop": ".LBB0_11",
+     "instructions": 48,
+     "mnemonics": {
+      "vpmovzxwd": 2,
+      "vpslld": 2,
+      "movzwl": 8,
+      "shll": 8,
+      "vpbroadcastd": 8,
+      "vmulps": 8,
+      "vaddps": 8,
+      "addq": 2,
+      "cmpq": 1,
+      "jne": 1
+     },
+     "block_rthroughput_cycles": 18.0
+    },
+    {
+     "loop": ".LBB0_17",
+     "instructions": 27,
+     "mnemonics": {
+      "vmulps": 8,
+      "vaddps": 8,
+      "vmovups": 8,
+      "addq": 2,
+      "jne": 1
+     },
+     "block_rthroughput_cycles": 16.0
+    },
+    {
+     "loop": ".LBB0_32",
+     "instructions": 36,
+     "mnemonics": {
+      "movzwl": 8,
+      "shll": 8,
+      "vmovd": 8,
+      "vmulss": 4,
+      "vaddss": 4,
+      "addq": 2,
+      "cmpq": 1,
+      "jne": 1
+     },
+     "block_rthroughput_cycles": 8.0
+    },
+    {
+     "loop": ".LBB0_35",
+     "instructions": 12,
+     "mnemonics": {
+      "movzwl": 2,
+      "shll": 2,
+      "vmovd": 2,
+      "vmulss": 1,
+      "vaddss": 1,
+      "incq": 1,
+      "addq": 1,
+      "cmpq": 1,
+      "jne": 1
+     },
+     "block_rthroughput_cycles": 2.0
+    },
+    {
+     "loop": ".LBB0_41",
+     "instructions": 15,
+     "mnemonics": {
+      "vmulps": 4,
+      "vaddps": 4,
+      "vmovups": 4,
+      "addq": 1,
+      "cmpq": 1,
+      "jne": 1
+     },
+     "block_rthroughput_cycles": 4.0
+    },
+    {
+     "loop": ".LBB0_44",
+     "instructions": 6,
+     "mnemonics": {
+      "vmulps": 1,
+      "vaddps": 1,
+      "vmovups": 1,
+      "addq": 1,
+      "cmpq": 1,
+      "jne": 1
+     },
+     "block_rthroughput_cycles": 1.3
+    },
+    {
+     "loop": ".LBB0_46",
+     "instructions": 6,
+     "mnemonics": {
+      "vmulss": 1,
+      "vaddss": 1,
+      "vmovss": 1,
+      "incq": 1,
+      "cmpq": 1,
+      "jne": 1
+     },
+     "block_rthroughput_cycles": 1.3
+    },
+    {
+     "loop": ".LBB0_56",
+     "instructions": 36,
+     "mnemonics": {
+      "movzwl": 8,
+      "shll": 8,
+      "vmovd": 8,
+      "vmulss": 4,
+      "vaddss": 4,
+      "addq": 2,
+      "cmpq": 1,
+      "jne": 1
+     },
+     "block_rthroughput_cycles": 8.0
+    },
+    {
+     "loop": ".LBB0_59",
+     "instructions": 12,
+     "mnemonics": {
+      "movzwl": 2,
+      "shll": 2,
+      "vmovd": 2,
+      "vmulss": 1,
+      "vaddss": 1,
+      "incq": 1,
+      "addq": 1,
+      "cmpq": 1,
+      "jne": 1
+     },
+     "block_rthroughput_cycles": 2.0
+    },
+    {
+     "loop": ".LBB0_67",
+     "instructions": 15,
+     "mnemonics": {
+      "vmulps": 4,
+      "vaddps": 4,
+      "vmovups": 4,
+      "addq": 1,
+      "cmpq": 1,
+      "jne": 1
+     },
+     "block_rthroughput_cycles": 4.0
+    },
+    {
+     "loop": ".LBB0_71",
+     "instructions": 6,
+     "mnemonics": {
+      "vmulps": 1,
+      "vaddps": 1,
+      "vmovups": 1,
+      "addq": 1,
+      "cmpq": 1,
+      "jne": 1
+     },
+     "block_rthroughput_cycles": 1.3
+    },
+    {
+     "loop": ".LBB0_73",
+     "instructions": 6,
+     "mnemonics": {
+      "vmulss": 1,
+      "vaddss": 1,
+      "vmovss": 1,
+      "incq": 1,
+      "cmpq": 1,
+      "jl": 1
+     },
+     "block_rthroughput_cycles": 1.3
+    }
+   ],
+   "decision": "KEEP_ALTERNATIVE_CORRECT_CAPABILITY_CONTRACT",
+   "capability_contract": "requires avx, avx2, avx512f, cmov (NOT avx512_bf16)"
+  },
+  "FMA": {
+   "machine_code": "0 vfmadd/vfmsub in all 30 generators",
+   "why_not_fma": "no generator emits vector.fma/math.fma; optimized IR has no llvm.fma/fmuladd and no contract/fast flags; forming FMA would change rounding and break the separately-rounded error models",
+   "cost_estimate": {
+    "gemm_f32.so": [
+     {
+      "loop": ".LBB0_4",
+      "instructions": 22,
+      "mnemonics": {
+       "leaq": 2,
+       "vmulps": 8,
+       "vmovups": 8,
+       "addq": 2,
+       "cmpq": 1,
+       "jl": 1
+      },
+      "block_rthroughput_cycles": 8.0
+     },
+     {
+      "loop": ".LBB0_42",
+      "instructions": 34,
+      "mnemonics": {
+       "leaq": 2,
+       "cmpq": 2,
+       "cmovaeq": 1,
+       "imulq": 1,
+       "prefetcht0": 2,
+       "vmovups": 2,
+       "vbroadcastss": 4,
+       "vmulps": 8,
+       "vaddps": 8,
+       "incq": 1,
+       "addq": 2,
+       "jl": 1
+      },
+      "block_rthroughput_cycles": 16.0
+     },
+     {
+      "loop": ".LBB0_35",
+      "instructions": 23,
+      "mnemonics": {
+       "leaq": 3,
+       "vaddps": 8,
+       "vmovups": 8,
+       "addq": 2,
+       "cmpq": 1,
+       "jl": 1
+      },
+      "block_rthroughput_cycles": 8.0
+     },
+     {
+      "loop": ".LBB0_25",
+      "instructions": 3,
+      "mnemonics": {
+       "addq": 1,
+       "cmpq": 1,
+       "jl": 1
+      },
+      "block_rthroughput_cycles": 0.5
+     },
+     {
+      "loop": ".LBB0_8",
+      "instructions": 402,
+      "mnemonics": {
+       "xorl": 16,
+       "movq": 65,
+       "addq": 37,
+       "cmpq": 32,
+       "jl": 5,
+       "jmp": 16,
+       "je": 11,
+       "jle": 3,
+       "movabsq": 2,
+       "testq": 6,
+       "movl": 4,
+       "andl": 4,
+       "andq": 7,
+       "shrq": 2,
+       "imulq": 6,
+       "shlq": 6,
+       "leaq": 20,
+       "incq": 10,
+       "jge": 3,
+       "vmulss": 26,
+       "vaddss": 22,
+       "vmovss": 22,
+       "jae": 5,
+       "vxorps": 6,
+       "jne": 10,
+       "vbroadcastss": 4,
+       "vmulps": 10,
+       "vaddps": 10,
+       "vmovups": 12,
+       "testb": 1,
+       "popq": 6,
+       "vzeroupper": 1,
+       "retq": 2,
+       "orq": 1,
+       "cmovgq": 1,
+       "subq": 3,
+       "jb": 2,
+       "cmpl": 1,
+       "_mlir_ciface_gemm_kernel:": 1,
+       "callq": 1
+      },
+      "block_rthroughput_cycles": 80.8
+     },
+     {
+      "loop": ".LBB0_9",
+      "instructions": 3,
+      "mnemonics": {
+       "addq": 1,
+       "cmpq": 1,
+       "jl": 1
+      },
+      "block_rthroughput_cycles": 0.5
+     },
+     {
+      "loop": ".LBB0_13",
+      "instructions": 3,
+      "mnemonics": {
+       "addq": 1,
+       "cmpq": 1,
+       "jl": 1
+      },
+      "block_rthroughput_cycles": 0.5
+     },
+     {
+      "loop": ".LBB0_50",
+      "instructions": 36,
+      "mnemonics": {
+       "vmovss": 8,
+       "vmulss": 8,
+       "vaddss": 8,
+       "leaq": 3,
+       "addq": 5,
+       "movq": 2,
+       "cmpq": 1,
+       "jne": 1
+      },
+      "block_rthroughput_cycles": 9.0
+     },
+     {
+      "loop": ".LBB0_53",
+      "instructions": 7,
+      "mnemonics": {
+       "vmovss": 1,
+       "vmulss": 1,
+       "vaddss": 1,
+       "incq": 1,
+       "addq": 1,
+       "cmpq": 1,
+       "jne": 1
+      },
+      "block_rthroughput_cycles": 1.3
+     },
+     {
+      "loop": ".LBB0_59",
+      "instructions": 15,
+      "mnemonics": {
+       "vmulps": 4,
+       "vaddps": 4,
+       "vmovups": 4,
+       "addq": 1,
+       "cmpq": 1,
+       "jne": 1
+      },
+      "block_rthroughput_cycles": 4.0
+     },
+     {
+      "loop": ".LBB0_62",
+      "instructions": 6,
+      "mnemonics": {
+       "vmulps": 1,
+       "vaddps": 1,
+       "vmovups": 1,
+       "addq": 1,
+       "cmpq": 1,
+       "jne": 1
+      },
+      "block_rthroughput_cycles": 1.3
+     },
+     {
+      "loop": ".LBB0_64",
+      "instructions": 6,
+      "mnemonics": {
+       "vmulss": 1,
+       "vaddss": 1,
+       "vmovss": 1,
+       "incq": 1,
+       "cmpq": 1,
+       "jne": 1
+      },
+      "block_rthroughput_cycles": 1.3
+     },
+     {
+      "loop": ".LBB0_74",
+      "instructions": 34,
+      "mnemonics": {
+       "vmovss": 8,
+       "vmulss": 8,
+       "vaddss": 8,
+       "leaq": 3,
+       "addq": 5,
+       "cmpq": 1,
+       "jne": 1
+      },
+      "block_rthroughput_cycles": 8.0
+     },
+     {
+      "loop": ".LBB0_77",
+      "instructions": 7,
+      "mnemonics": {
+       "vmovss": 1,
+       "vmulss": 1,
+       "vaddss": 1,
+       "incq": 1,
+       "addq": 1,
+       "cmpq": 1,
+       "jne": 1
+      },
+      "block_rthroughput_cycles": 1.3
+     },
+     {
+      "loop": ".LBB0_85",
+      "instructions": 15,
+      "mnemonics": {
+       "vmulps": 4,
+       "vaddps": 4,
+       "vmovups": 4,
+       "addq": 1,
+       "cmpq": 1,
+       "jne": 1
+      },
+      "block_rthroughput_cycles": 4.0
+     },
+     {
+      "loop": ".LBB0_89",
+      "instructions": 6,
+      "mnemonics": {
+       "vmulps": 1,
+       "vaddps": 1,
+       "vmovups": 1,
+       "addq": 1,
+       "cmpq": 1,
+       "jne": 1
+      },
+      "block_rthroughput_cycles": 1.3
+     },
+     {
+      "loop": ".LBB0_91",
+      "instructions": 6,
+      "mnemonics": {
+       "vmulss": 1,
+       "vaddss": 1,
+       "vmovss": 1,
+       "incq": 1,
+       "cmpq": 1,
+       "jl": 1
+      },
+      "block_rthroughput_cycles": 1.3
+     }
+    ]
+   },
+   "decision": "KEEP_ALTERNATIVE_CORRECT_CAPABILITY_CONTRACT",
+   "capability_contract": "no generator requires fma"
+  }
+ },
+ "declared_vs_actual": {
+  "declared": "Tiger Lake model 141 + REQUIRED_FLAGS (runtime gate, unchanged)",
+  "actual_union": [
+   "avx",
+   "avx2",
+   "avx512bw",
+   "avx512dq",
+   "avx512f",
+   "avx512vl",
+   "cmov",
+   "fpu",
+   "sse"
+  ],
+  "not_required_by_any_generator_but_gated": "avx512_vp2intersect, avx512_vnni, avx512_bf16, fma, ... (see runtime.cpu_contract.REQUIRED_FLAGS)",
+  "note": "derived file only; the frozen C-07 contracts and the runtime gate are not changed by C-26 (owner decision)"
+ }
+}

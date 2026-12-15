@@ -1,0 +1,17 @@
+[
+ {
+  "mutant": "M1 feature derivation returns empty set",
+  "result": "3 failed, 4 passed in 0.22s",
+  "caught": true
+ },
+ {
+  "mutant": "M2 harness ignores missing features",
+  "result": "2 failed, 5 passed in 0.22s",
+  "caught": true
+ },
+ {
+  "mutant": "M3 VNNI predicate not mapped",
+  "result": "1 failed, 6 passed in 0.21s",
+  "caught": true
+ }
+]
