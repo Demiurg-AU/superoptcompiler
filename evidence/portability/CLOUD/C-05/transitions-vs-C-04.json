@@ -1,0 +1,66 @@
+{
+ "before_counts": {
+  "ERROR": 16,
+  "FAIL": 119,
+  "PASS": 716,
+  "SKIP": 4
+ },
+ "after_counts": {
+  "ERROR": 16,
+  "FAIL": 119,
+  "PASS": 724,
+  "SKIP": 4
+ },
+ "transitions": [
+  {
+   "id": "tests.test_cloud_f11_links::test_assertion_in_other_file_is_causal[test_helper_equal]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud_f11_links::test_assertion_in_other_file_is_causal[test_helper_testing_assert]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud_f11_links::test_evidence_has_no_absolute_paths",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud_f11_links::test_helper_registry_recorded_with_hash",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud_f11_links::test_rule_requires_linked_failed_check",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud_f11_links::test_rule_requires_registered_line_and_assertion",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud_f11_links::test_unlinked_numeric_failure_is_never_m_pass[test_copy_compare]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud_f11_links::test_unlinked_numeric_failure_is_never_m_pass[test_unrelated_numeric]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  }
+ ],
+ "unregistered": [],
+ "verdict": "PASS"
+}

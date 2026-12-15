@@ -1,0 +1,470 @@
+{
+ "tests/witness_fixtures/wf_f11_cases.py::test_helper_equal": {
+  "witness": {
+   "N": "PASS",
+   "TEST_PASS": "PASS",
+   "L": "PASS",
+   "C": "PASS",
+   "B": "PASS",
+   "K": "PASS",
+   "M": "PASS",
+   "I": "PASS",
+   "I_EXPECTATION": "PASS"
+  },
+  "symbols": [
+   "k_vadd"
+  ],
+  "libraries": [
+   "/tmp/superopt-wf/libwf_causal.so"
+  ],
+  "lib_sha256": [
+   "ce292b3cd0235a7c5a8862f4160b882ef10b0134fc5af7b779b8e200935ccef7"
+  ],
+  "written_roles": [
+   "k_vadd#arg2"
+  ],
+  "perturbation": {
+   "k_vadd#arg2": "causal"
+  },
+  "knockout_outcome": "failed",
+  "isa_breakdown": {
+   "libwf_causal.so": {
+    "ISA_EXECUTION": {
+     "insn": "vmovdqu (%rsi,%rax,1),%ymm1",
+     "symbol": "k_vadd",
+     "addr": "0x7ffff6bf613c",
+     "next_pc": "0x7ffff6bf6141"
+    },
+    "ISA_COMPUTATION": {
+     "insn": "vpaddd (%rdi,%rax,1),%ymm1,%ymm0",
+     "symbol": "k_vadd",
+     "addr": "0x7ffff6bf6141",
+     "next_pc": "0x7ffff6bf6146"
+    },
+    "ISA_OUTPUT_STORE": {
+     "insn": "vmovdqu %ymm0,(%r8,%rax,1)",
+     "symbol": "k_vadd",
+     "addr": "0x7ffff6bf6146",
+     "next_pc": "0x7ffff6bf614c"
+    }
+   }
+  },
+  "scalar_tail_boundary": false,
+  "isa_levels": {
+   "ISA_EXECUTION": "PASS",
+   "ISA_COMPUTATION": "NOT_TESTED",
+   "ISA_OUTPUT_STORE": "NOT_TESTED",
+   "reason": "isa_levels disabled"
+  },
+  "isa_expectation": {
+   "I_EXPECTATION": "PASS",
+   "reason": "expectation met",
+   "calls": [
+    {
+     "lib": "libwf_causal.so",
+     "elements": 64,
+     "itemsize": 4,
+     "computation_expected": "YES",
+     "isa_expectation": "REQUIRED",
+     "basis": "tests/witness_fixtures/wf_causal.py: _mm256 loops for i+8<=n"
+    }
+   ]
+  },
+  "abstain": [],
+  "gdb": {
+   "symbols": {
+    "libwf_causal.so": {
+     "lib": "/tmp/superopt-wf/libwf_causal.so",
+     "entry_symbols_called": [
+      "k_vadd"
+     ],
+     "required_isa_instructions": 5,
+     "status": "EXECUTED",
+     "evidence": {
+      "insn": "vmovdqu (%rsi,%rax,1),%ymm1",
+      "symbol": "k_vadd",
+      "addr": "0x7ffff6bf613c",
+      "next_pc": "0x7ffff6bf6141"
+     },
+     "isa_breakdown": {
+      "ISA_EXECUTION": {
+       "insn": "vmovdqu (%rsi,%rax,1),%ymm1",
+       "symbol": "k_vadd",
+       "addr": "0x7ffff6bf613c",
+       "next_pc": "0x7ffff6bf6141"
+      },
+      "ISA_COMPUTATION": {
+       "insn": "vpaddd (%rdi,%rax,1),%ymm1,%ymm0",
+       "symbol": "k_vadd",
+       "addr": "0x7ffff6bf6141",
+       "next_pc": "0x7ffff6bf6146"
+      },
+      "ISA_OUTPUT_STORE": {
+       "insn": "vmovdqu %ymm0,(%r8,%rax,1)",
+       "symbol": "k_vadd",
+       "addr": "0x7ffff6bf6146",
+       "next_pc": "0x7ffff6bf614c"
+      }
+     },
+     "inventory_complete": true
+    }
+   },
+   "libraries_seen": [
+    "/tmp/superopt-wf/libwf_causal.so"
+   ],
+   "errors": [],
+   "exit": "ok"
+  }
+ },
+ "tests/witness_fixtures/wf_f11_cases.py::test_helper_testing_assert": {
+  "witness": {
+   "N": "PASS",
+   "TEST_PASS": "PASS",
+   "L": "PASS",
+   "C": "PASS",
+   "B": "PASS",
+   "K": "PASS",
+   "M": "PASS",
+   "I": "PASS",
+   "I_EXPECTATION": "PASS"
+  },
+  "symbols": [
+   "k_vadd"
+  ],
+  "libraries": [
+   "/tmp/superopt-wf/libwf_causal.so"
+  ],
+  "lib_sha256": [
+   "ce292b3cd0235a7c5a8862f4160b882ef10b0134fc5af7b779b8e200935ccef7"
+  ],
+  "written_roles": [
+   "k_vadd#arg2"
+  ],
+  "perturbation": {
+   "k_vadd#arg2": "causal"
+  },
+  "knockout_outcome": "failed",
+  "isa_breakdown": {
+   "libwf_causal.so": {
+    "ISA_EXECUTION": {
+     "insn": "vmovdqu (%rsi,%rax,1),%ymm1",
+     "symbol": "k_vadd",
+     "addr": "0x7ffff6bf613c",
+     "next_pc": "0x7ffff6bf6141"
+    },
+    "ISA_COMPUTATION": {
+     "insn": "vpaddd (%rdi,%rax,1),%ymm1,%ymm0",
+     "symbol": "k_vadd",
+     "addr": "0x7ffff6bf6141",
+     "next_pc": "0x7ffff6bf6146"
+    },
+    "ISA_OUTPUT_STORE": {
+     "insn": "vmovdqu %ymm0,(%r8,%rax,1)",
+     "symbol": "k_vadd",
+     "addr": "0x7ffff6bf6146",
+     "next_pc": "0x7ffff6bf614c"
+    }
+   }
+  },
+  "scalar_tail_boundary": false,
+  "isa_levels": {
+   "ISA_EXECUTION": "PASS",
+   "ISA_COMPUTATION": "NOT_TESTED",
+   "ISA_OUTPUT_STORE": "NOT_TESTED",
+   "reason": "isa_levels disabled"
+  },
+  "isa_expectation": {
+   "I_EXPECTATION": "PASS",
+   "reason": "expectation met",
+   "calls": [
+    {
+     "lib": "libwf_causal.so",
+     "elements": 64,
+     "itemsize": 4,
+     "computation_expected": "YES",
+     "isa_expectation": "REQUIRED",
+     "basis": "tests/witness_fixtures/wf_causal.py: _mm256 loops for i+8<=n"
+    }
+   ]
+  },
+  "abstain": [],
+  "gdb": {
+   "symbols": {
+    "libwf_causal.so": {
+     "lib": "/tmp/superopt-wf/libwf_causal.so",
+     "entry_symbols_called": [
+      "k_vadd"
+     ],
+     "required_isa_instructions": 5,
+     "status": "EXECUTED",
+     "evidence": {
+      "insn": "vmovdqu (%rsi,%rax,1),%ymm1",
+      "symbol": "k_vadd",
+      "addr": "0x7ffff6bf613c",
+      "next_pc": "0x7ffff6bf6141"
+     },
+     "isa_breakdown": {
+      "ISA_EXECUTION": {
+       "insn": "vmovdqu (%rsi,%rax,1),%ymm1",
+       "symbol": "k_vadd",
+       "addr": "0x7ffff6bf613c",
+       "next_pc": "0x7ffff6bf6141"
+      },
+      "ISA_COMPUTATION": {
+       "insn": "vpaddd (%rdi,%rax,1),%ymm1,%ymm0",
+       "symbol": "k_vadd",
+       "addr": "0x7ffff6bf6141",
+       "next_pc": "0x7ffff6bf6146"
+      },
+      "ISA_OUTPUT_STORE": {
+       "insn": "vmovdqu %ymm0,(%r8,%rax,1)",
+       "symbol": "k_vadd",
+       "addr": "0x7ffff6bf6146",
+       "next_pc": "0x7ffff6bf614c"
+      }
+     },
+     "inventory_complete": true
+    }
+   },
+   "libraries_seen": [
+    "/tmp/superopt-wf/libwf_causal.so"
+   ],
+   "errors": [],
+   "exit": "ok"
+  }
+ },
+ "tests/witness_fixtures/wf_f11_cases.py::test_unrelated_numeric": {
+  "witness": {
+   "N": "PASS",
+   "TEST_PASS": "PASS",
+   "L": "PASS",
+   "C": "PASS",
+   "B": "PASS",
+   "K": "PASS",
+   "M": "NOT_TESTED",
+   "I": "PASS",
+   "I_EXPECTATION": "PASS"
+  },
+  "symbols": [
+   "k_vadd"
+  ],
+  "libraries": [
+   "/tmp/superopt-wf/libwf_causal.so"
+  ],
+  "lib_sha256": [
+   "ce292b3cd0235a7c5a8862f4160b882ef10b0134fc5af7b779b8e200935ccef7"
+  ],
+  "written_roles": [
+   "k_vadd#arg2"
+  ],
+  "perturbation": {
+   "k_vadd#arg2": "inconclusive"
+  },
+  "knockout_outcome": "failed",
+  "isa_breakdown": {
+   "libwf_causal.so": {
+    "ISA_EXECUTION": {
+     "insn": "vmovdqu (%rsi,%rax,1),%ymm1",
+     "symbol": "k_vadd",
+     "addr": "0x7ffff6bf613c",
+     "next_pc": "0x7ffff6bf6141"
+    },
+    "ISA_COMPUTATION": {
+     "insn": "vpaddd (%rdi,%rax,1),%ymm1,%ymm0",
+     "symbol": "k_vadd",
+     "addr": "0x7ffff6bf6141",
+     "next_pc": "0x7ffff6bf6146"
+    },
+    "ISA_OUTPUT_STORE": {
+     "insn": "vmovdqu %ymm0,(%r8,%rax,1)",
+     "symbol": "k_vadd",
+     "addr": "0x7ffff6bf6146",
+     "next_pc": "0x7ffff6bf614c"
+    }
+   }
+  },
+  "scalar_tail_boundary": false,
+  "isa_levels": {
+   "ISA_EXECUTION": "PASS",
+   "ISA_COMPUTATION": "NOT_TESTED",
+   "ISA_OUTPUT_STORE": "NOT_TESTED",
+   "reason": "isa_levels disabled"
+  },
+  "isa_expectation": {
+   "I_EXPECTATION": "PASS",
+   "reason": "expectation met",
+   "calls": [
+    {
+     "lib": "libwf_causal.so",
+     "elements": 64,
+     "itemsize": 4,
+     "computation_expected": "YES",
+     "isa_expectation": "REQUIRED",
+     "basis": "tests/witness_fixtures/wf_causal.py: _mm256 loops for i+8<=n"
+    }
+   ]
+  },
+  "abstain": [],
+  "gdb": {
+   "symbols": {
+    "libwf_causal.so": {
+     "lib": "/tmp/superopt-wf/libwf_causal.so",
+     "entry_symbols_called": [
+      "k_vadd"
+     ],
+     "required_isa_instructions": 5,
+     "status": "EXECUTED",
+     "evidence": {
+      "insn": "vmovdqu (%rsi,%rax,1),%ymm1",
+      "symbol": "k_vadd",
+      "addr": "0x7ffff6bf613c",
+      "next_pc": "0x7ffff6bf6141"
+     },
+     "isa_breakdown": {
+      "ISA_EXECUTION": {
+       "insn": "vmovdqu (%rsi,%rax,1),%ymm1",
+       "symbol": "k_vadd",
+       "addr": "0x7ffff6bf613c",
+       "next_pc": "0x7ffff6bf6141"
+      },
+      "ISA_COMPUTATION": {
+       "insn": "vpaddd (%rdi,%rax,1),%ymm1,%ymm0",
+       "symbol": "k_vadd",
+       "addr": "0x7ffff6bf6141",
+       "next_pc": "0x7ffff6bf6146"
+      },
+      "ISA_OUTPUT_STORE": {
+       "insn": "vmovdqu %ymm0,(%r8,%rax,1)",
+       "symbol": "k_vadd",
+       "addr": "0x7ffff6bf6146",
+       "next_pc": "0x7ffff6bf614c"
+      }
+     },
+     "inventory_complete": true
+    }
+   },
+   "libraries_seen": [
+    "/tmp/superopt-wf/libwf_causal.so"
+   ],
+   "errors": [],
+   "exit": "ok"
+  }
+ },
+ "tests/witness_fixtures/wf_f11_cases.py::test_copy_compare": {
+  "witness": {
+   "N": "PASS",
+   "TEST_PASS": "PASS",
+   "L": "PASS",
+   "C": "PASS",
+   "B": "PASS",
+   "K": "PASS",
+   "M": "NOT_TESTED",
+   "I": "PASS",
+   "I_EXPECTATION": "PASS"
+  },
+  "symbols": [
+   "k_vadd"
+  ],
+  "libraries": [
+   "/tmp/superopt-wf/libwf_causal.so"
+  ],
+  "lib_sha256": [
+   "ce292b3cd0235a7c5a8862f4160b882ef10b0134fc5af7b779b8e200935ccef7"
+  ],
+  "written_roles": [
+   "k_vadd#arg2"
+  ],
+  "perturbation": {
+   "k_vadd#arg2": "inconclusive"
+  },
+  "knockout_outcome": "failed",
+  "isa_breakdown": {
+   "libwf_causal.so": {
+    "ISA_EXECUTION": {
+     "insn": "vmovdqu (%rsi,%rax,1),%ymm1",
+     "symbol": "k_vadd",
+     "addr": "0x7ffff6bf613c",
+     "next_pc": "0x7ffff6bf6141"
+    },
+    "ISA_COMPUTATION": {
+     "insn": "vpaddd (%rdi,%rax,1),%ymm1,%ymm0",
+     "symbol": "k_vadd",
+     "addr": "0x7ffff6bf6141",
+     "next_pc": "0x7ffff6bf6146"
+    },
+    "ISA_OUTPUT_STORE": {
+     "insn": "vmovdqu %ymm0,(%r8,%rax,1)",
+     "symbol": "k_vadd",
+     "addr": "0x7ffff6bf6146",
+     "next_pc": "0x7ffff6bf614c"
+    }
+   }
+  },
+  "scalar_tail_boundary": false,
+  "isa_levels": {
+   "ISA_EXECUTION": "PASS",
+   "ISA_COMPUTATION": "NOT_TESTED",
+   "ISA_OUTPUT_STORE": "NOT_TESTED",
+   "reason": "isa_levels disabled"
+  },
+  "isa_expectation": {
+   "I_EXPECTATION": "PASS",
+   "reason": "expectation met",
+   "calls": [
+    {
+     "lib": "libwf_causal.so",
+     "elements": 64,
+     "itemsize": 4,
+     "computation_expected": "YES",
+     "isa_expectation": "REQUIRED",
+     "basis": "tests/witness_fixtures/wf_causal.py: _mm256 loops for i+8<=n"
+    }
+   ]
+  },
+  "abstain": [],
+  "gdb": {
+   "symbols": {
+    "libwf_causal.so": {
+     "lib": "/tmp/superopt-wf/libwf_causal.so",
+     "entry_symbols_called": [
+      "k_vadd"
+     ],
+     "required_isa_instructions": 5,
+     "status": "EXECUTED",
+     "evidence": {
+      "insn": "vmovdqu (%rsi,%rax,1),%ymm1",
+      "symbol": "k_vadd",
+      "addr": "0x7ffff6bf613c",
+      "next_pc": "0x7ffff6bf6141"
+     },
+     "isa_breakdown": {
+      "ISA_EXECUTION": {
+       "insn": "vmovdqu (%rsi,%rax,1),%ymm1",
+       "symbol": "k_vadd",
+       "addr": "0x7ffff6bf613c",
+       "next_pc": "0x7ffff6bf6141"
+      },
+      "ISA_COMPUTATION": {
+       "insn": "vpaddd (%rdi,%rax,1),%ymm1,%ymm0",
+       "symbol": "k_vadd",
+       "addr": "0x7ffff6bf6141",
+       "next_pc": "0x7ffff6bf6146"
+      },
+      "ISA_OUTPUT_STORE": {
+       "insn": "vmovdqu %ymm0,(%r8,%rax,1)",
+       "symbol": "k_vadd",
+       "addr": "0x7ffff6bf6146",
+       "next_pc": "0x7ffff6bf614c"
+      }
+     },
+     "inventory_complete": true
+    }
+   },
+   "libraries_seen": [
+    "/tmp/superopt-wf/libwf_causal.so"
+   ],
+   "errors": [],
+   "exit": "ok"
+  }
+ }
+}

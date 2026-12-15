@@ -1,0 +1,16 @@
+{
+ "tests/witness_fixtures/wf_f11_cases.py": {
+  "lines": [
+   21,
+   26
+  ],
+  "sha256": "dabe7658040df8c38dedd483800eee17484699180a31b7e9d154b4e560a4cf68"
+ },
+ "tests/witness_fixtures/wf_f11_helpers.py": {
+  "lines": [
+   6,
+   10
+  ],
+  "sha256": "71ba0d3bf4d93004813d1f57dc02107700aa61cb1c24ec66e353743fdede6012"
+ }
+}

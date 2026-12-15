@@ -23,6 +23,7 @@ import ctypes
 import hashlib
 import json
 import os
+import sys
 import threading
 
 MODE = os.environ.get("WITNESS_MODE", "record")
@@ -379,10 +380,13 @@ def _hooked_call(orig_call):
                         abstain.append({"arg": pos, "reason": "REGISTRY_SELFTEST_FAILED", "role": role})
                     elif role == want:
                         addr = _perturb(a, changed_at[pos])
+                        _link_views.append(a)
                         lo, hi = regions[pos]
                         perturbed.append(role)
                         pinfo.append({"role": role, "index": changed_at[pos], "address": addr,
                                       "view_bounds": [int(lo), int(hi)], "inside_view": bool(lo <= addr < hi)})
+        if MODE == "record":
+            _link_views.extend(a for _, a in written)
         _log({"event": "call", "lib": lib, "symbol": sym, "sha256": _sha(lib), "written_roles": roles,
               "written_dtypes": [str(a.dtype) for _, a in written], "perturbed": perturbed,
               "perturbation": pinfo, "aliased_with": [[f"arg{p}", f"arg{q}"] for p, q in aliased],
@@ -420,6 +424,8 @@ def CFUNCTYPE(restype, *argtypes, **kw):
 
 def pytest_configure(config):
     _install_numpy_registry()
+    if MODE in ("perturb", "record"):
+        _install_numeric_probe()
     _log({"event": "registry_selftest", **registry_selftest()})
     ctypes.CDLL = CDLL
     ctypes.CFUNCTYPE = CFUNCTYPE
@@ -428,21 +434,79 @@ def pytest_configure(config):
 
 def pytest_runtest_setup(item):
     _current["nodeid"] = item.nodeid
+    _link_views.clear()                  # C-05
+    _numeric_checks.clear()
 
 
 _failure_site: dict = {}
+_link_views: list = []               # C-05: perturbed (perturb mode) or written (record mode) buffers of the current test
+_numeric_checks: list = []           # C-05: numpy comparisons seen in the current test
+_REPO = os.path.realpath(os.environ.get("WITNESS_REPO", os.getcwd()))
+_NUMERIC_NAMES = ("array_equal", "array_equiv", "allclose", "isclose")
+_TESTING_NAMES = ("assert_allclose", "assert_array_equal", "assert_array_almost_equal", "assert_equal",
+                  "assert_array_less", "assert_almost_equal", "assert_array_max_ulp")
+
+
+def _linked(args) -> bool:
+    import numpy as np
+    for x in args:
+        if isinstance(x, np.ndarray):
+            for p in _link_views:
+                if np.may_share_memory(x, p) and np.shares_memory(x, p):
+                    return True
+    return False
+
+
+def _install_numeric_probe():
+    """C-05: record numpy comparisons (call site, linked to a perturbed buffer, failed) in perturb mode."""
+    import numpy as np
+    import numpy.testing as npt
+    if getattr(np, "_superopt_probe", False):
+        return
+
+    def wrap(mod, name, testing):
+        orig = getattr(mod, name)
+
+        def w(*a, **k):
+            f = sys._getframe(1)
+            fn_ = os.path.realpath(f.f_code.co_filename)
+            rec = {"fn": name, "file": os.path.relpath(fn_, _REPO) if fn_.startswith(_REPO + os.sep) else "<external>", "line": f.f_lineno, "linked": _linked(list(a) + list(k.values()))}
+            try:
+                r = orig(*a, **k)
+            except AssertionError:
+                rec["failed"] = True
+                _numeric_checks.append(rec)
+                raise
+            if not testing:
+                rec["failed"] = bool(r is False or (isinstance(r, np.ndarray) and r.size and not bool(r.all())) or r is np.False_)
+            else:
+                rec["failed"] = False
+            _numeric_checks.append(rec)
+            return r
+        w.__wrapped__ = orig
+        setattr(mod, name, w)
+    for n in _NUMERIC_NAMES:
+        wrap(np, n, False)
+    for n in _TESTING_NAMES:
+        if hasattr(npt, n):
+            wrap(npt, n, True)
+    np._superopt_probe = True
 
 
 def pytest_runtest_makereport(item, call):
     """INT F11: where did the test fail? Last traceback entry inside the test's own file."""
     if call.when != "call" or call.excinfo is None:
         return
-    site = {"exc": call.excinfo.type.__name__, "file": None, "line": None}
+    site = {"exc": call.excinfo.type.__name__, "file": None, "line": None, "repo_site": None}
     try:
         tf = os.path.realpath(str(item.path))
         for entry in call.excinfo.traceback:
-            if os.path.realpath(str(entry.path)) == tf:
+            rp = os.path.realpath(str(entry.path))
+            if rp == tf:
                 site["file"], site["line"] = str(item.path), entry.lineno + 1     # 1-based
+            if (rp.startswith(_REPO + os.sep) and "site-packages" not in rp
+                    and rp != os.path.realpath(__file__)):                  # not the probe wrapper itself        # C-05: deepest repo frame
+                site["repo_site"] = {"file": os.path.relpath(rp, _REPO), "line": entry.lineno + 1}
     except Exception as e:   # noqa: BLE001
         site["error"] = str(e)[:120]
     _failure_site[item.nodeid] = site
@@ -454,4 +518,6 @@ def pytest_runtest_logreport(report):
         ev = {"event": "outcome", "when": report.when, "outcome": report.outcome}
         if report.when == "call" and report.nodeid in _failure_site:
             ev["failure_site"] = _failure_site[report.nodeid]
+        if report.when == "call" and MODE in ("perturb", "record"):
+            ev["numeric_checks"] = _numeric_checks[-50:]
         _log(ev)

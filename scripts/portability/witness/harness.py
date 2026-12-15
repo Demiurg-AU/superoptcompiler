@@ -54,15 +54,33 @@ def _site(evs: list[dict]) -> dict | None:
     return s[-1] if s else None
 
 
+def _registered(reg: dict, rel_file: str) -> set:
+    """C-05: numeric lines of ANY repository file (pure function of its source); recorded into reg."""
+    if rel_file not in reg:
+        from numeric_assertions import numeric_lines
+        try:
+            reg[rel_file] = numeric_lines(_repo_root() / rel_file)
+        except (OSError, SyntaxError):
+            reg[rel_file] = []
+    return set(reg[rel_file])
+
+
 def causal_outcome(evs: list[dict], reg: dict, test_file: str) -> str:
-    """INT F11: 'passed' | 'causal' (AssertionError at a registered numeric line) | 'inconclusive'."""
+    """F11 (INT + C-05): 'passed' | 'causal' | 'inconclusive'. causal = AssertionError raised at a registered
+    numeric line of any repository file AND a failed numpy comparison linked to the perturbed buffer."""
     o = _outcome(evs)
     if o == "passed":
         return "passed"
     site = _site(evs)
-    if (site and site.get("exc") == "AssertionError" and site.get("line") in set(reg.get(test_file, []))):
-        return "causal"
-    return "inconclusive"
+    if not site or site.get("exc") != "AssertionError":
+        return "inconclusive"
+    rs = site.get("repo_site") or ({"file": test_file, "line": site.get("line")} if site.get("line") else None)
+    if not rs or rs["line"] not in _registered(reg, rs["file"]):
+        return "inconclusive"
+    checks = [c for e in evs if e["event"] == "outcome" for c in e.get("numeric_checks", [])]
+    if not any(c.get("linked") and c.get("failed") for c in checks):
+        return "inconclusive"
+    return "causal"
 
 
 def run(repo: Path, ids: list[str], isa_prefixes=("avx512",), out_dir: Path | None = None,
@@ -171,6 +189,10 @@ def run(repo: Path, ids: list[str], isa_prefixes=("avx512",), out_dir: Path | No
                                       for e in calls if e["event"] == "call" for x in e.get("abstain", [])}),
                    "gdb": idet}
     (out_dir / "witness.json").write_text(json.dumps(rows, indent=1))
+    import hashlib as _h
+    (out_dir / "numeric-assertions-final.json").write_text(json.dumps(
+        {f: {"lines": v, "sha256": _h.sha256((Path(repo) / f).read_bytes()).hexdigest() if (Path(repo) / f).exists() else None}
+         for f, v in reg.items()}, indent=1))                              # C-05: every file consulted, with its hash
     return rows
 
 

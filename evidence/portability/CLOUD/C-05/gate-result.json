@@ -1,0 +1,17 @@
+{
+ "gate": "C-05 F11 cross-file numeric assertions with buffer link",
+ "verdict": "PASS_SCOPED",
+ "full_suite": {"PASS": 724, "FAIL": 119, "ERROR": 16, "SKIP": 4, "transitions_vs_C-04": "8 NEW (registered prefix tests.test_cloud_f11_links::), 0 changed", "unregistered": 0,
+                "known_red_unchanged": "tests.test_int_accept::test_frozen_list_is_consistent_with_this_checkout (registered in C-01, fixed in C-11)"},
+ "rule": "M=PASS per role requires: AssertionError raised at a registered numeric line of ANY repository file (deepest repo frame, probe wrapper excluded; registry computed from that file's source, recorded with sha256) AND a failed numpy comparison sharing memory with the perturbed (perturb mode) or written (gdb causal mode) buffer",
+ "fixtures": {"test_helper_equal": "M=PASS (assertion in wf_f11_helpers.py)", "test_helper_testing_assert": "M=PASS (np.testing in helper)",
+              "test_unrelated_numeric": "M=NOT_TESTED (failing comparison not linked)", "test_copy_compare": "M=NOT_TESTED (copy breaks the link)"},
+ "existing_witness_suites": "87/87 pass (port02d, port02e abi, int f13, int causal, cloud f13): verdicts unchanged",
+ "mutation_checks": {"M1 link requirement removed": "caught (3 fail)", "M2 cross-file site ignored": "caught (4 fail)",
+                     "M3 _linked always true": "caught (2 fail)", "M4 probe frame not excluded": "caught (1 fail)"},
+ "bugs_fixed": ["probe wrapper frame was taken as the raising site for np.testing.* (found by target test, fixed)",
+                "absolute paths would have leaked into evidence via numeric_checks.file (relativised; guard test)"],
+ "limitations": ["a check on a derived array (copy, astype, out - ref) is not linked: conservative NOT_TESTED, never PASS",
+                 "comparisons done without numpy (pure Python, math) are not observed: NOT_TESTED"],
+ "status": "F11: PLAUSIBLE_UNVERIFIED -> VERIFIED_DERIVED (scope: fixtures + existing witness suites in this container; native owner run pending)"
+}
