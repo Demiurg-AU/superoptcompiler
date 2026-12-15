@@ -1,0 +1,31 @@
+{
+ "task": "C-24-B",
+ "verdict": "FIXED (in this cloud; owner outcome NOT_TESTED)",
+ "defect": "KeyError 'source_commit' in runtime/cli.py after the C-24-A selector picked the prepared 2.5.0 manifest",
+ "found_by": "alt-env LLVM-22 full suite (C-29/C-30 prediction run); masked in the default-PATH suite by 'mlir-opt-22' missing earlier in the same commands",
+ "effect_of_fix": "alt-env LLVM 22: 12 of the 14 CLI tests PASS; 2 remain FAIL with ENV_CHECK_FAILED:ALIVE_TV_MISSING (alive2 not provisioned here)",
+ "fields_added": [
+  "source_commit",
+  "source_tree",
+  "source_commit_role",
+  "alive2_revision",
+  "cargo_lock_sha256",
+  "python_hash_lock_sha256",
+  "dependency_manifest_sha256 (null: deps/DEPENDENCIES_SHA256SUMS absent)",
+  "global_target_110",
+  "source_rebuild",
+  "generator.completed_by"
+ ],
+ "unchanged": [
+  "DISTRIBUTION.json (2.4.0) byte-identical",
+  "every measured field of DISTRIBUTION-2.5.0.json",
+  "version check, digest checks"
+ ],
+ "status_change": {
+  "what": "C-24-A 'all actual consumers checked'",
+  "old": "VERIFIED_DERIVED (claimed in C-24-A gate)",
+  "new": "CONTRADICTED for cli.py source_commit; fixed here",
+  "source": "this gate"
+ },
+ "mutants": "see mutation-checks.json"
+}

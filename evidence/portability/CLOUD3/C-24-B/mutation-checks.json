@@ -1,0 +1,12 @@
+[
+ {
+  "mutant": "M1 2.5.0 manifest without source_commit (state before C-24-B)",
+  "result": "3 failed, 9 passed in 2.56s",
+  "caught": true
+ },
+ {
+  "mutant": "M2 source_commit names a non-existing commit",
+  "result": "1 failed, 11 passed in 2.45s",
+  "caught": true
+ }
+]

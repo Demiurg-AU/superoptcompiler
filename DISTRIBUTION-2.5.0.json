@@ -6,6 +6,7 @@
     "mlir-opt",
     "mlir-translate"
   ],
+  "alive2_revision": "913e1556032ee70a9ebf147b5a0c7e10086b7490",
   "alive2_sha256": null,
   "architectures": {
     "aarch64": "QEMU_EMULATED (qemu-user) here; NATIVE_EXECUTION only where an arm64 host runs it (CI runner, C-28)",
@@ -19,6 +20,7 @@
     "toolchain/alive-tv": "ABSENT"
   },
   "baseline_sha256": null,
+  "cargo_lock_sha256": "aa2ad68f4d11c43c69fa9eca62b6106c753618e0f862748ba5bd153d9a95ea32",
   "contract_tools": {
     "aarch64-linux-gnu-gcc": {
       "path": "/usr/bin/aarch64-linux-gnu-gcc-13",
@@ -89,12 +91,19 @@
       "sha256": "da6ff4e0768c4deb4fff02b9feb77d7f0a300fcef85dccb96dff896330e874fa"
     }
   },
+  "dependency_manifest_sha256": null,
   "dispatch_policy_sha256": null,
   "egraph_sha256": "a736da4cbb3944e472692e1373b0ec58b6db05c0c0e967b2df3937d3d89d42d9",
   "generator": {
+    "completed_by": {
+      "note": "measured fields unchanged from the C-24 run (generator sha256 above); only the release-identity fields were added",
+      "script": "scripts/portability/make_distribution_manifest.py (release_identity, C-24-B)",
+      "sha256": "c7e45549f5eda0048f03cdae2d8477f9e91918d26f78ce60f5bf752d12e81b8c"
+    },
     "script": "scripts/portability/make_distribution_manifest.py",
     "sha256": "a3d9f1fbd6e286d503ee615ea7b9a9fcb1a6cb2d0773281c0231a090cb99d748"
   },
+  "global_target_110": "NOT_PROVEN",
   "host_libm": {
     "glibc": "glibc 2.39",
     "libm_path": "/usr/lib/x86_64-linux-gnu/libm.so.6",
@@ -208,8 +217,13 @@
     "utc": "2026-12-15T17:28:03Z"
   },
   "production_release": "HOLD",
+  "python_hash_lock_sha256": "3b761d5e3eb1ba639adac1383b3eebfe5105babb6ee453aa61799e1e3756891a",
   "python_version": "3.13.18",
   "release_status": "PREPARED_NOT_RELEASED",
+  "source_commit": "7cf08e2f9a2a5caded9ce329676457adf773fe37",
+  "source_commit_role": "code revision this prepared manifest was completed from; not a release tag",
+  "source_rebuild": "NOT_REBUILT:PREPARED_NOT_RELEASED",
+  "source_tree": "ee41f1cdb0d5e54df7cc8a8c3026580ef83390bf",
   "sysroots": {
     "aarch64-linux-gnu": {
       "libm_a_members": [

@@ -66,6 +66,25 @@ def tool(name: str, path: str | None) -> dict:
             "origin": origin(real)}
 
 
+def release_identity(root: Path, old: dict) -> dict:
+    """C-24-B: the fields of the 2.4.0 manifest that runtime consumers read (cli.py: source_commit), with values
+    that are true for a PREPARED manifest: source_commit = the code revision it is completed from (an existing
+    commit, not a release tag); hashes of the lock files as they are; absent inputs recorded as null."""
+    head = subprocess.run(["git", "-C", str(root), "rev-parse", "HEAD"], capture_output=True, text=True,
+                          check=True).stdout.strip()
+    tree = subprocess.run(["git", "-C", str(root), "rev-parse", head + "^{tree}"], capture_output=True, text=True,
+                          check=True).stdout.strip()
+    dep = root / "deps" / "DEPENDENCIES_SHA256SUMS"
+    return {"source_commit": head, "source_tree": tree,
+            "source_commit_role": "code revision this prepared manifest was completed from; not a release tag",
+            "alive2_revision": old.get("alive2_revision"),
+            "cargo_lock_sha256": sha(root / "engine" / "egraph" / "Cargo.lock"),
+            "python_hash_lock_sha256": sha(root / "requirements.hashed.lock"),
+            "dependency_manifest_sha256": sha(dep) if dep.is_file() else None,
+            "global_target_110": "NOT_PROVEN",
+            "source_rebuild": "NOT_REBUILT:PREPARED_NOT_RELEASED"}
+
+
 def main(version: str, out: Path) -> dict:
     from runtime.numeric_characterization import machine_conditions, target_conditions
     tools = {t: tool(t, shutil.which(t)) for t in DEFAULT_PATH_TOOLS}
@@ -135,6 +154,7 @@ def main(version: str, out: Path) -> dict:
             "aarch64": "QEMU_EMULATED (qemu-user) here; NATIVE_EXECUTION only where an arm64 host runs it (CI runner, C-28)",
             "riscv64": "QEMU_EMULATED only"},
     }
+    m |= release_identity(ROOT, old)
     out.write_text(json.dumps(m, indent=2, sort_keys=True) + "\n")
     return m
 

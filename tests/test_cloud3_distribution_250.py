@@ -1,5 +1,7 @@
 """C-24: prepared DISTRIBUTION-2.5.0.json — selection, pins, modes; never a release; 2.4.0 untouched."""
 import copy
+import os
+import sys
 import hashlib
 import json
 import re
@@ -98,3 +100,34 @@ def test_legacy_inventory_is_exactly_system_tools_and_fails_closed_for_absent():
         assert ("sha256" in v and SHA.fullmatch(v["sha256"])) or v == {"status": "ABSENT"}, k
     for key, rel in (("alive2_sha256", "toolchain/alive-tv"), ("egraph_sha256", "engine/egraph/target/release/superopt-egraph")):
         assert (M[key] is None) == (M["asset_status"][rel] == "ABSENT")
+
+
+# ---- C-24-B: every field a runtime consumer reads, and every field of the 2.4.0 manifest, exists in 2.5.0 ----
+def test_250_has_every_field_the_240_manifest_has():
+    old = json.loads((ROOT / "DISTRIBUTION.json").read_text())
+    assert set(old) <= set(M), sorted(set(old) - set(M))
+    assert M["global_target_110"] == "NOT_PROVEN" and M["source_rebuild"].startswith("NOT_REBUILT")
+
+
+def test_cli_status_reports_an_existing_source_commit(monkeypatch):
+    import subprocess
+    monkeypatch.delenv("SUPEROPT_DISTRIBUTION_MANIFEST", raising=False)
+    from runtime.build_info import provenance
+    c = provenance()["source_commit"]
+    r = subprocess.run(["git", "-C", str(ROOT), "cat-file", "-t", c], capture_output=True, text=True)
+    assert r.stdout.strip() == "commit", c
+    t = subprocess.run(["git", "-C", str(ROOT), "rev-parse", c + "^{tree}"], capture_output=True, text=True).stdout.strip()
+    assert t == M["source_tree"]
+    out = subprocess.run([sys.executable, "-m", "runtime.cli", "status"], cwd=ROOT, capture_output=True, text=True)
+    assert out.returncode == 0 and json.loads(out.stdout)["commit"] == c, out.stderr[-300:]
+
+
+def test_negative_control_manifest_without_source_commit_fails_visibly(tmp_path):
+    import subprocess
+    m = dict(M)
+    del m["source_commit"]
+    f = tmp_path / "DISTRIBUTION-2.5.0.json"
+    f.write_text(json.dumps(m))
+    out = subprocess.run([sys.executable, "-m", "runtime.cli", "status"], cwd=ROOT, capture_output=True, text=True,
+                         env={**os.environ, "SUPEROPT_DISTRIBUTION_MANIFEST": str(f)})
+    assert out.returncode != 0 or "source_commit" in out.stdout, (out.returncode, out.stdout[-200:])
