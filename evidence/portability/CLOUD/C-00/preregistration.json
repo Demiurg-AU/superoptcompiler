@@ -1,0 +1,10 @@
+{
+ "task": "CLOUD stage (owner order 2026-12-15 07:35 CET): continue implementation without the owner machine",
+ "branch": "integration/cloud-completion from integration/port02e @ 1823105b5ef22cc3ef75b895f2ea88a3489e1857",
+ "kept_unchanged": ["main 8e463b9", "port/02-next a01529d (A)", "stage-07-universal-runtime 1f560f6 (B)", "integration/port02e 1823105", "all evidence of earlier stages", "OWNER-NATIVE-02 procedure and expectations for 1823105"],
+ "baseline": {"file": "snapshot.json + junit.xml (this dir)", "counts": "PASS 646 / FAIL 127 / ERROR 16 / SKIP 4 (793)", "reproduces": "the ACCEPT run of 1823105 (0 transitions)"},
+ "rule": "every task C-NN: preregistration (expected-transitions.json) committed BEFORE its code; full-suite diff vs the previous task's snapshot; unregistered transitions forbidden; ABSTAIN/UNKNOWN/TIMEOUT never count as PASS",
+ "order": ["C-01 F14-b ids", "C-02 FLAKE-01 z3", "C-03 numerical contracts (SiLU, SwiGLU, Softmax, RMSNorm; libm characterised)", "C-04 F13 hardening", "C-05 F11 cross-file assertions", "C-06 F10 counterexamples", "C-07 F16 frontend contracts", "C-08 cross-platform CI (ARM64 native, RISC-V/AArch64 QEMU)", "C-09 TC-01/S07-F06 tamper controls", "C-10 SOLVER-VALIDATION-01 preparation", "C-11 next native run procedure"],
+ "waiting_for_owner_data": ["EVID-01", "D-04", "OWNER-NATIVE-02 execution"],
+ "locks": ["MAIN_MERGE HOLD", "STAGE_08 HOLD", "PRODUCTION HOLD", "no paid compute"]
+}
