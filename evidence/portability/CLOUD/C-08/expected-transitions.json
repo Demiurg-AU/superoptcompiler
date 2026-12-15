@@ -1,0 +1,25 @@
+{
+ "task": "C-08 cross-platform: hosted QEMU execution with target sysroot/libm, target expf characterization, native ARM64 execution path, x86 fallback chain, CI expansion (free runners only)",
+ "preregistered_before": "C-08 code",
+ "root_causes": {
+  "LIBM_ABSTAIN": "the QEMU path is freestanding (-nostdlib): every op needing expf/sqrtf ABSTAINs (silu, fused_swiglu, softmax, rmsnorm)",
+  "HOST_CHAR_ON_TARGET": "derive_abs_bound for softmax loads the HOST expf characterization; under QEMU the target libm is a different binary, so a host rho must never bound a target run",
+  "NO_NATIVE_ARM_EXECUTION": "the ARM64 CI job runs only discovery and contract tests; no kernel is executed natively on ARM64"
+ },
+ "contract": {
+  "hosted path": "when {triple}-gcc and the sysroot libm.a exist: the SAME clang object that passed the ISA check is linked statically with libm by the cross gcc and run under qemu-user; detail records kernel object sha256, executable sha256, libm.a sha256, qemu version; status QEMU_EXECUTED_MATCH (never NATIVE)",
+  "rmsnorm": "PROVEN bound (needs only correctly rounded sqrt), executed under QEMU on aarch64 and riscv64",
+  "softmax": "bound only from a TARGET characterization keyed by (triple, libm.a sha256, cross gcc version); rho_target = max|expf - exp_d|/exp_d over all binary32 in [-4,0] (exhaustive under QEMU) + assumption A-EXP64: target exp(double) relative error <= 2^-52 (glibc claim; sampled cross-check vs host expl recorded, status PLAUSIBLE_UNVERIFIED). Missing characterization -> ABSTAIN:TARGET_LIBM_UNCHARACTERIZED",
+  "silu/fused_swiglu": "analytic bound from rho_target if derived in this stage, otherwise ABSTAIN:TARGET_BOUND_NOT_DERIVED (never a host bound)",
+  "sysroot missing": "ABSTAIN ENV_MISSING:SYSROOT_MISSING:<triple>",
+  "native ARM64": "native_execute_and_compare: on an aarch64 host compile natively and compare with PROVEN bound -> NATIVE_EXECUTED_MATCH; on any other host -> ABSTAIN NOT_TESTED:HOST_ARCH_MISMATCH (asserted, not skipped)",
+  "x86 fallback": "with AVX-512 masked the dispatcher selects avx2_generic, with AVX2 masked scalar_c; each selected profile executes and matches"
+ },
+ "registered_transitions": {
+  "tests.test_int_rest::test_libm_op_abstains_instead_of_claiming_execution": "precondition made explicit (sysroot absent via monkeypatch); expected to stay PASS",
+  "no other existing test may change status": true
+ },
+ "mutants": {"M1": "host expf characterization used for a target run", "M2": "hosted link ignores missing sysroot", "M3": "QEMU run labelled NATIVE", "M4": "fallback chain returns avx512 when masked"},
+ "new_tests": ["tests.test_cloud_cross_platform::"],
+ "allowed_transitions": []
+}
