@@ -71,7 +71,7 @@ def test_cpu_one_bad_core():
 
 @pytest.mark.parametrize("text,marker", [("", "CPUINFO_EMPTY"), ("flags : avx2", "PROCESSOR_ID_MISSING"),
     ("processor: 0\nprocessor: 1", "MALFORMED_CPUINFO"),
-    (cpuinfo()+"\n"+cpuinfo(), "PROCESSOR_ID_INVALID")])
+    pytest.param(cpuinfo()+"\n"+cpuinfo(), "PROCESSOR_ID_INVALID", id="text3-PROCESSOR_ID_INVALID")])  # C-01 F14-b
 def test_cpuinfo_reject(text, marker):
     with pytest.raises(RuntimeError, match=marker):
         check(text)
@@ -228,7 +228,8 @@ def test_pax_rejected(installer, tmp_path):
         extract(installer, archive, tmp_path)
 
 
-@pytest.mark.parametrize("manifest", [b"", b"0"*64+b"  ./superoptc\n", b"0"*64+b"  ./superoptc\n"+b"0"*64+b"  superoptc\n"])
+@pytest.mark.parametrize("manifest", [b"", b"0"*64+b"  ./superoptc\n",
+                                      pytest.param(b"0"*64+b"  ./superoptc\n"+b"0"*64+b"  superoptc\n", id="manifest2")])  # C-01 F14-b
 def test_bad_internal_manifest(installer, tmp_path, manifest):
     archive = make_archive(tmp_path/"bad.tar.gz", manifest=manifest)
     with pytest.raises(installer.InstallError, match="PACKAGE_MANIFEST_"):

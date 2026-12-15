@@ -1,0 +1,3 @@
+{"written_before": "C-02 preregistration",
+ "known_red_until_C-11": ["tests.test_int_accept::test_frozen_list_is_consistent_with_this_checkout"],
+ "why": "see gate-result.json: the OWNER-NATIVE-02 frozen list stays unchanged; a new list is frozen in C-11"}

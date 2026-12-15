@@ -1,0 +1,71 @@
+{
+ "before_counts": {
+  "ERROR": 16,
+  "FAIL": 127,
+  "PASS": 646,
+  "SKIP": 4
+ },
+ "after_counts": {
+  "ERROR": 16,
+  "FAIL": 128,
+  "PASS": 647,
+  "SKIP": 4
+ },
+ "transitions": [
+  {
+   "id": "tests.test_cloud_ids::test_no_duplicate_ids",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud_ids::test_stable_ids_of_f14b_present",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_installer_cpu_v0182::test_bad_internal_manifest[0000000000000000000000000000000000000000000000000000000000000000  ./superoptc\\n0000000000000000000000000000000000000000000000000000000000000000  superoptc\\n]",
+   "class": "LOST",
+   "from": "PASS",
+   "to": "MISSING",
+   "from_cause": null,
+   "to_cause": null,
+   "registered": true
+  },
+  {
+   "id": "tests.test_installer_cpu_v0182::test_bad_internal_manifest[manifest2]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_installer_cpu_v0182::test_cpuinfo_reject[processor : 0\\nvendor_id : GenuineIntel\\ncpu family : 6\\nmodel : 141\\nflags : abm adx aes avx avx2 avx512_bitalg avx512_vbmi2 avx512_vnni avx512_vp2intersect avx512_vpopcntdq avx512bw avx512cd avx512dq avx512f avx512ifma avx512vbmi avx512vl bmi1 bmi2 clflushopt clwb cmov cx16 cx8 f16c fma fpu fsgsbase fxsr gfni mmx movbe movdir64b movdiri pclmulqdq pni popcnt rdpid rdrand rdseed sha_ni sse sse2 sse4_1 sse4_2 ssse3 vaes vpclmulqdq xsave xsavec xsaveopt xsaves\\n\\nprocessor : 0\\nvendor_id : GenuineIntel\\ncpu family : 6\\nmodel : 141\\nflags : abm adx aes avx avx2 avx512_bitalg avx512_vbmi2 avx512_vnni avx512_vp2intersect avx512_vpopcntdq avx512bw avx512cd avx512dq avx512f avx512ifma avx512vbmi avx512vl bmi1 bmi2 clflushopt clwb cmov cx16 cx8 f16c fma fpu fsgsbase fxsr gfni mmx movbe movdir64b movdiri pclmulqdq pni popcnt rdpid rdrand rdseed sha_ni sse sse2 sse4_1 sse4_2 ssse3 vaes vpclmulqdq xsave xsavec xsaveopt xsaves\\n-PROCESSOR_ID_INVALID]",
+   "class": "LOST",
+   "from": "PASS",
+   "to": "MISSING",
+   "from_cause": null,
+   "to_cause": null,
+   "registered": true
+  },
+  {
+   "id": "tests.test_installer_cpu_v0182::test_cpuinfo_reject[text3-PROCESSOR_ID_INVALID]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_int_accept::test_frozen_list_is_consistent_with_this_checkout",
+   "class": "REGRESSION",
+   "from": "PASS",
+   "to": "FAIL",
+   "from_cause": null,
+   "to_cause": "EXCEPTION:AssertionError",
+   "registered": false
+  }
+ ],
+ "unregistered": [
+  "tests.test_int_accept::test_frozen_list_is_consistent_with_this_checkout"
+ ],
+ "verdict": "FAIL"
+}

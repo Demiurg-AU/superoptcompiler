@@ -1,0 +1,14 @@
+{
+ "gate": "C-01 F14-b",
+ "verdict": "PASS_SCOPED with one unregistered transition, explained below (not hidden)",
+ "result": "ids identical under pytest 9.1.1 and 9.2.0 (795/795, diff 0; on the previous code diff 4 = negative control); stable ids equal the 9.2.0 rendering, i.e. the ids of OWNER-NATIVE-01 and of CI history",
+ "full_suite": "PASS 647 / FAIL 128 / ERROR 16 / SKIP 4; vs C-00: 2 LOST (registered renames), 4 NEW (2 stable ids + 2 guard tests), 1 REGRESSION unregistered",
+ "unregistered_regression": {
+  "id": "tests.test_int_accept::test_frozen_list_is_consistent_with_this_checkout",
+  "cause": "the guard requires collection == base ids + the OWNER-NATIVE-02 frozen list (frozen at 1823105). Any test added or renamed after freezing makes it fail - here the C-01 guard tests and the 2 renamed ids. It is the guard working as designed; I did not foresee it in the C-01 preregistration.",
+  "resolution": "kept failing on purpose until C-11 freezes the list for the next native run (OWNER-NATIVE-03) at the final cloud commit and owner_native_check points to it. Registered from now on (addendum below) for C-02..C-10.",
+  "not_done": "the test was not changed and the OWNER-NATIVE-02 list was not edited"
+ },
+ "ci": "new CI step: check_id_stability.py with pytest 9.1.1 in a side venv vs the runner's pytest; artifact id-stability.json",
+ "mutation_check": "the old parametrization (git stash) -> check_id_stability FAIL, diff 4"
+}
