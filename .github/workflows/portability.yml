@@ -38,6 +38,7 @@ jobs:
             tests/test_int_causal_witness.py tests/test_int_rest.py tests/test_int_accept.py \
             tests/test_cloud_ids.py
       - name: Test-id stability across pytest versions (C-01 F14-b)
+        if: always()
         run: |
           python3 -m venv --system-site-packages /tmp/pyalt
           /tmp/pyalt/bin/pip install -q "pytest==9.1.1"

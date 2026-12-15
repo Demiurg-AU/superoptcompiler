@@ -1,0 +1,23 @@
+{
+ "task": "C-04 F13 hardening + memory sanitizers for native kernels",
+ "preregistered_before": "C-04 code",
+ "registry_controls (unit level, no kernel call)": {
+  "dtypes": "int8, uint8, int16, uint16, int32, int64, float16, float32, float64, bf16 stored as uint16: reconstructed view has exactly the array's extent and dtype",
+  "negative strides": "a[::-1] and a[::-1, ::2]: reconstructed view equal to the original view, shares memory, descriptor extent check uses min/max of the strided span",
+  "non-contiguous": "a[:, ::3], a.T: exact view",
+  "zero size": "no view, no perturbation, explicit ABSTAIN reason ZERO_SIZE (was reported as UNKNOWN_POINTER)",
+  "malformed descriptor": "negative size -> ABSTAIN DESCRIPTOR_MALFORMED (was treated as an empty descriptor that 'fits')",
+  "size overflow": "sizes 2^62 x 2^62 -> exact big-integer extent -> ABSTAIN DESCRIPTOR_EXCEEDS_OWNER; no wrap-around",
+  "threads": "8 threads registering and resolving 2,000 views concurrently: no exception, every resolved view correct",
+  "lifetime": "dead owner -> OWNER_DEAD; registered view outliving a replaced base -> resolves to the registered base only"
+ },
+ "sanitizers": {
+  "tool": "scripts/portability/sanitize_kernels.py: every universal-kernel op x float32/float64 (+ uint64 where supported) compiled with clang -fsanitize=address,undefined -fno-sanitize-recover=all into a standalone C driver with malloc'ed buffers of EXACTLY the element count (no slack), sizes 0, 1, 7, 8, 9, 63, 64, 65, 130",
+  "negative control": "a deliberately off-by-one kernel (reads a[n]) must be reported by ASan",
+  "witness fixtures": "tests/witness_fixtures C kernels (wf_avx2, wf_abi, wf_int_f13, wf_causal) under the same driver approach where a standalone call is possible"
+ },
+ "code_changes": "superopt_witness_plugin.py: ZERO_SIZE and DESCRIPTOR_MALFORMED reasons; nothing else in the perturbation path",
+ "new_tests": ["tests.test_cloud_f13_hardening::"],
+ "expected_existing_tests": "zero transitions vs C-03",
+ "allowed_transitions": []
+}
