@@ -98,10 +98,29 @@ def test_cross_gcc_that_cannot_link_libm_is_unfit(tmp_path, monkeypatch):
     assert tc["capabilities"]["cross_execute_aarch64"]["status"] != "READY"
 
 
-def test_exact_mode_without_manifest_entries_holds_cross_execution():
+def test_exact_mode_without_manifest_entries_holds_cross_execution(monkeypatch):
+    # C-30: the premise 'no cross tool is pinned' holds for DISTRIBUTION.json (2.4.0). Since C-24-A the default
+    # manifest of version 2.5.0 is DISTRIBUTION-2.5.0.json, which DOES pin the cross tools, so the premise is made
+    # explicit here instead of depending on which manifest the selector finds.
+    monkeypatch.setenv("SUPEROPT_DISTRIBUTION_MANIFEST", "DISTRIBUTION.json")
     tc = evaluate_toolchain_contract(mode=MODE_EXACT)
+    assert tc["manifest"]["manifest_file"] == "DISTRIBUTION.json"
     cap = tc["capabilities"]["cross_execute_aarch64"]
     assert cap["status"] != "READY"                          # no cross tool is pinned in DISTRIBUTION.json
+
+
+def test_exact_mode_with_pinned_cross_tools_is_ready_only_if_every_pin_verifies(monkeypatch):
+    """C-30 counterpart for the 2.5.0 manifest: READY in EXACT mode only with every pinned tool VERIFIED."""
+    monkeypatch.delenv("SUPEROPT_DISTRIBUTION_MANIFEST", raising=False)
+    tc = evaluate_toolchain_contract(mode=MODE_EXACT)
+    assert tc["manifest"]["manifest_file"] == "DISTRIBUTION-2.5.0.json"
+    assert tc["manifest"]["release_status"] == "PREPARED_NOT_RELEASED"
+    cap = tc["capabilities"]["cross_execute_aarch64"]
+    assert cap["tools"], cap
+    if cap["status"] == "READY":
+        assert all(tc["tools"][t]["status"] == "VERIFIED" for t in cap["tools"]), cap
+    else:
+        assert cap["reason"] and any(tc["tools"][t]["status"] != "VERIFIED" for t in cap["tools"]), cap
 
 
 def test_sysroot_missing_is_visible_in_the_contract(monkeypatch):
