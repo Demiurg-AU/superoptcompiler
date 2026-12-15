@@ -129,6 +129,12 @@ def test_native_edge_sizes(tmp_path, n, op, dtype):
 @pytest.mark.parametrize("n", [1, 17])
 def test_cross_cells_are_emulated_never_native(tmp_path, target, n):
     c = cm.cross_cell("fma", "float32", n, target, tmp_path)
+    if c["class"] == "NOT_TESTED" and "CROSS_TARGET_ISA_NOT_EMITTED" in c.get("reason", ""):
+        import re                                                   # same rule as test_cloud_cross_platform:
+        from runtime.toolchain_contract import evaluate_toolchain_contract   # only clang < 18 may refuse (RVV)
+        m = re.search(r"clang version (\d+)", evaluate_toolchain_contract()["tools"]["clang"].get("version_banner") or "")
+        assert m and int(m.group(1)) < 18, c
+        return
     assert c["class"] == "QEMU_EMULATED" and c["status"] == "PASS" and c["abi_ok"], c
     st, why, _ = cp.native_execute_and_compare(cm.spec("fma", "float32", n), target, tmp_path / "nat")
     assert st == "ABSTAIN" and "HOST_ARCH_MISMATCH" in why     # an emulated run is never offered as native

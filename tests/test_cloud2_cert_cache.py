@@ -180,13 +180,34 @@ def _resign(c: dict) -> dict:
     return body | {"cert_sha256": C.sha256_bytes(json.dumps(body, sort_keys=True, default=str).encode())}
 
 
+@pytest.fixture
+def host_chars(tmp_path, monkeypatch):
+    """Characterizations valid for THIS host. On the cloud host they are the real recomputed files. On a host
+    without its own (e.g. CI runners, other libm) a MECHANISM FIXTURE is used: the cloud files copied into a
+    temporary directory with their conditions set to this host. It exercises the refusal/acceptance logic only;
+    the numbers are not a measurement of that host and nothing outside tmp_path is written."""
+    import shutil
+    if ch.load("expf_rel_rig") is not None:
+        return "REAL"
+    data = tmp_path / "chardata"
+    shutil.copytree(ch.DATA, data)
+    cur, key = ch.machine_conditions(), ch.conditions_key()
+    for f in sorted(ch.DATA.glob("*-215130c480d9ad22.json")):
+        rec = json.loads(f.read_text())
+        rec["conditions"] = dict(rec["conditions"], **{k: cur.get(k) for k in ("glibc", "libm_sha256", "cpu_fma", "numpy")})
+        (data / f.name.replace("215130c480d9ad22", key)).write_text(json.dumps(rec))
+    monkeypatch.setattr(ch, "DATA", data)
+    assert ch.load("expf_rel_rig") is not None
+    return "FIXTURE"
+
+
 def _proven_softmax(tmp_path):
     k = _k(tmp_path, "softmax", (18,))
     assert k.derivation and k.certificate["characterization_files"] and k.certificate["math_library"]
     return k
 
 
-def test_old_environment_certificate_is_refused_in_the_new_environment(tmp_path):
+def test_old_environment_certificate_is_refused_in_the_new_environment(tmp_path, host_chars):
     old_math, old_files = _old_env()
     assert old_math != C.math_conditions("softmax")                   # the environments really differ
     k = _proven_softmax(tmp_path)
@@ -200,7 +221,7 @@ def test_old_environment_certificate_is_refused_in_the_new_environment(tmp_path)
         C.load_certified_kernel(d)
 
 
-def test_new_certificate_in_its_environment_is_accepted_only_after_verification(tmp_path, monkeypatch):
+def test_new_certificate_in_its_environment_is_accepted_only_after_verification(tmp_path, host_chars, monkeypatch):
     k = _proven_softmax(tmp_path)
     d = Path(k.so_path).parent
     calls = []
@@ -214,7 +235,7 @@ def test_new_certificate_in_its_environment_is_accepted_only_after_verification(
 
 
 @pytest.mark.parametrize("damage", ["truncated", "negative_max", "nan_max", "no_conditions"])
-def test_damaged_characterization_is_refused(tmp_path, monkeypatch, damage):
+def test_damaged_characterization_is_refused(tmp_path, host_chars, monkeypatch, damage):
     import shutil
     data = tmp_path / "data"
     shutil.copytree(ch.DATA, data)
@@ -242,7 +263,7 @@ def test_missing_characterization_refuses_certification(tmp_path, monkeypatch):
         _k(tmp_path / "k", "softmax", (18,))
 
 
-def test_incompatible_certificate_is_never_applied_automatically(tmp_path):
+def test_incompatible_certificate_is_never_applied_automatically(tmp_path, host_chars):
     old_math, _ = _old_env()
     k = _proven_softmax(tmp_path)
     d = Path(k.so_path).parent
