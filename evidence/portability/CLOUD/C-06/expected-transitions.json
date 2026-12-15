@@ -1,0 +1,16 @@
+{
+ "task": "C-06 F10 counterexamples: executed vector instructions that do not compute the checked numeric result",
+ "preregistered_before": "C-06 fixtures and tests",
+ "root_cause": "INT F10 had one counterexample (scalar compute + vector copy). An executed required-ISA instruction may still not produce the result: unused result, zero idiom, auxiliary (control/mask) use, result overwritten, result written to a scratch buffer",
+ "contract": "for each counterexample: ISA_EXECUTION may be PASS (instructions do execute); ISA_COMPUTATION must NOT be PASS; where the vector store does not reach the checked output (overwritten, scratch), ISA_OUTPUT_STORE must NOT be PASS. Positive control k_vadd keeps ISA_COMPUTATION=PASS",
+ "fixtures": {"k_unused": "vector add executed, result kept alive by an asm barrier, never used",
+              "k_zero": "only a zero idiom (vpxor) executed in vector ISA",
+              "k_aux": "vector or + test decide a branch; both branches compute the same scalar result",
+              "k_overwritten": "vector add stored to the output, then overwritten by a scalar loop",
+              "k_scratch": "vector add stored into a scratch buffer that is not the output"},
+ "mutants": {"M1": "ISA_COMPUTATION = PASS when an instruction was PERTURBED (outcome ignored)",
+             "M2": "ISA_COMPUTATION copied from ISA_EXECUTION"},
+ "new_tests": ["tests.test_cloud_f10_counterexamples::"],
+ "expected_existing_tests": "zero transitions vs C-05",
+ "allowed_transitions": []
+}
