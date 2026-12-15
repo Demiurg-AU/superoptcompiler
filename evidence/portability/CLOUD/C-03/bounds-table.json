@@ -1,0 +1,90 @@
+[
+ {
+  "op": "silu",
+  "n": 131,
+  "derived_abs_bound": 2.384185791015625e-07,
+  "PROVEN_for_1e-5": true,
+  "theorem": "exhaustive enumeration of all 2147483650 binary32 inputs in [-2, 2] (max |S_k - S_r|)"
+ },
+ {
+  "op": "fused_swiglu",
+  "n": 2,
+  "derived_abs_bound": 8.96833739716385e-07,
+  "PROVEN_for_1e-5": true,
+  "theorem": "exhaustive enumeration of all 2147483650 binary32 inputs in [-2, 2] (max |b||S_k - S_r| + u|b|(|S_k| + |S_r|), b <= 2)"
+ },
+ {
+  "op": "fused_swiglu",
+  "n": 18,
+  "derived_abs_bound": 8.96833739716385e-07,
+  "PROVEN_for_1e-5": true,
+  "theorem": "exhaustive enumeration of all 2147483650 binary32 inputs in [-2, 2] (max |b||S_k - S_r| + u|b|(|S_k| + |S_r|), b <= 2)"
+ },
+ {
+  "op": "fused_swiglu",
+  "n": 130,
+  "derived_abs_bound": 8.96833739716385e-07,
+  "PROVEN_for_1e-5": true,
+  "theorem": "exhaustive enumeration of all 2147483650 binary32 inputs in [-2, 2] (max |b||S_k - S_r| + u|b|(|S_k| + |S_r|), b <= 2)"
+ },
+ {
+  "op": "softmax",
+  "n": 2,
+  "derived_abs_bound": 7.748533021538191e-07,
+  "PROVEN_for_1e-5": true,
+  "theorem": "t_i = fl(x_i - m) rel u, |t| <= 4; expf rel rho (exhaustive) ; sum of positives gamma_{n-1}; one division; E_i <= 1"
+ },
+ {
+  "op": "softmax",
+  "n": 18,
+  "derived_abs_bound": 1.7285302919750371e-06,
+  "PROVEN_for_1e-5": true,
+  "theorem": "t_i = fl(x_i - m) rel u, |t| <= 4; expf rel rho (exhaustive) ; sum of positives gamma_{n-1}; one division; E_i <= 1"
+ },
+ {
+  "op": "softmax",
+  "n": 130,
+  "derived_abs_bound": 8.40437108598201e-06,
+  "PROVEN_for_1e-5": true,
+  "theorem": "t_i = fl(x_i - m) rel u, |t| <= 4; expf rel rho (exhaustive) ; sum of positives gamma_{n-1}; one division; E_i <= 1"
+ },
+ {
+  "op": "rmsnorm",
+  "n": 2,
+  "derived_abs_bound": 1.180112016900513e-06,
+  "PROVEN_for_1e-5": true,
+  "theorem": "sum of squares gamma_n (any order, FMA allowed), /n, eps literal rounded, +, sqrt correctly rounded, 1/r, two products; |E_i| <= Bw sqrt(n)"
+ },
+ {
+  "op": "rmsnorm",
+  "n": 18,
+  "derived_abs_bound": 7.586444126623089e-06,
+  "PROVEN_for_1e-5": true,
+  "theorem": "sum of squares gamma_n (any order, FMA allowed), /n, eps literal rounded, +, sqrt correctly rounded, 1/r, two products; |E_i| <= Bw sqrt(n)"
+ },
+ {
+  "op": "rmsnorm",
+  "n": 64,
+  "derived_abs_bound": 3.623984493006841e-05,
+  "PROVEN_for_1e-5": false,
+  "theorem": "sum of squares gamma_n (any order, FMA allowed), /n, eps literal rounded, +, sqrt correctly rounded, 1/r, two products; |E_i| <= Bw sqrt(n)"
+ },
+ {
+  "op": "rmsnorm",
+  "n": 130,
+  "derived_abs_bound": 9.650409334096683e-05,
+  "PROVEN_for_1e-5": false,
+  "theorem": "sum of squares gamma_n (any order, FMA allowed), /n, eps literal rounded, +, sqrt correctly rounded, 1/r, two products; |E_i| <= Bw sqrt(n)"
+ },
+ {
+  "z3_cross_checks": {
+   "softmax n=2": "UNSAT",
+   "softmax n=18": "UNSAT",
+   "softmax n=130": "UNSAT",
+   "rmsnorm n=2": "UNSAT",
+   "rmsnorm n=18": "UNSAT",
+   "rmsnorm n=64": "UNSAT",
+   "rmsnorm n=130": "UNSAT"
+  }
+ }
+]

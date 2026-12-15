@@ -145,7 +145,44 @@ def _gamma(n: int, u: float) -> float:
     return n * u / (1 - n * u)
 
 
-def derive_abs_bound(spec: "ComputeKernelSpec") -> dict | None:
+def _libm_derivation(spec: "ComputeKernelSpec", profile: str | None) -> dict | None:
+    """C-03: SiLU/SwiGLU by exhaustive enumeration, Softmax/RMSNorm analytically (runtime/numeric_bounds.py).
+    Valid only on a machine whose characterization matches (glibc, libm sha256, CPU FMA, numpy)."""
+    if spec.dtype != "float32":
+        return None
+    from fractions import Fraction as Fr
+    from runtime import numeric_bounds as nb
+    from runtime import numeric_characterization as ch
+    n = 1
+    for d in spec.shape:
+        n *= d
+    if spec.op in ("silu", "fused_swiglu"):
+        profiles = [profile] if profile else ["avx512_generic", "avx2_generic", "scalar_c"]
+        chars = [ch.load(spec.op, profile=p) for p in profiles]
+        if any(c is None for c in chars):
+            return None
+        key = "max_abs_diff_kernel_vs_reference" if spec.op == "silu" else "max_swiglu_term"
+        b = max(c[key] for c in chars)
+        return {"bound": b, "theorem": f"exhaustive enumeration of all {chars[0]['inputs']} binary32 inputs in [-2, 2] "
+                + ("(max |S_k - S_r|)" if spec.op == "silu" else "(max |b||S_k - S_r| + u|b|(|S_k| + |S_r|), b <= 2)"),
+                "assumptions": ["same kernel binary (sha256)", "same libm/glibc/CPU FMA/numpy as the characterization",
+                                "inputs a in [-2, 2]" + (", b in [0.2, 2]" if spec.op == "fused_swiglu" else "")],
+                "requires_kernel_sha256": {c["profile"]: c["kernel_so_sha256"] for c in chars},
+                "characterization": [c["conditions"] for c in chars][:1]}
+    if spec.op == "softmax":
+        c = ch.load("expf_rel")
+        if c is None:
+            return None
+        r = nb.softmax_bound(n, Fr(str(c["max_rel_error"])))
+        return {"bound": float(r["bound"]) * (1 + 1e-12), "theorem": r["theorem"], "assumptions": r["assumptions"],
+                "rho_expf": c["max_rel_error"], "characterization": [c["conditions"]]}
+    if spec.op == "rmsnorm" and float(spec.metadata.get("eps", 1e-6)) == 1e-6:
+        r = nb.rmsnorm_bound(n)
+        return {"bound": float(r["bound"]) * (1 + 1e-12), "theorem": r["theorem"], "assumptions": r["assumptions"]}
+    return None
+
+
+def derive_abs_bound(spec: "ComputeKernelSpec", profile: str | None = None) -> dict | None:
     """Proven absolute error bound of the emitted kernel vs reference_execute on CERT_DOMAIN, or None.
     Assumptions: IEEE-754 binary32/64, round-to-nearest-even, no fast-math, FTZ/DAZ off, no overflow
     (domains are small), libm not involved. Kernel and reference are both bounded against the exact value."""
@@ -160,7 +197,7 @@ def derive_abs_bound(spec: "ComputeKernelSpec") -> dict | None:
     if n_elems == 0 and spec.op != "dot_product":
         return {"bound": 0.0, "theorem": "empty: nothing computed", "assumptions": []}
     if spec.op in _NO_DERIVATION:
-        return None
+        return _libm_derivation(spec, profile)            # C-03
     if spec.op in ("elementwise_add", "elementwise_mul"):
         return {"bound": 0.0, "theorem": "kernel and reference perform the same single correctly rounded operation on identical operands",
                 "assumptions": assumptions}
@@ -363,7 +400,10 @@ def compile_and_certify_kernel(spec: ComputeKernelSpec, out_dir: Path, *, profil
         # INT S07-F03/F04: absolute error, said so; PROVEN only with a derivation
         max_abs = float(np.max(np.abs(got_out.astype(np.float64) - ref_out.astype(np.float64)))) if got_out.size else 0.0
         eps = 1e-5 if spec.dtype == "float32" else 1e-12
-        der = derive_abs_bound(spec)
+        der = derive_abs_bound(spec, profile)
+        need = (der or {}).get("requires_kernel_sha256")
+        if need is not None and need.get(profile) != so_sha:      # C-03: an exhaustive proof covers one binary only
+            der = None
         provisional.derivation = der
         provisional.empirical = {"max_abs_error": max_abs, "seed": seed, "samples": int(got_out.size), "tolerance": eps}
         if der is not None:
@@ -373,6 +413,10 @@ def compile_and_certify_kernel(spec: ComputeKernelSpec, out_dir: Path, *, profil
             stated = want.eps_ulp if (want is not None and want.mode.endswith("BOUNDED") and want.error_kind == "abs"
                                       and want.eps_ulp is not None and der["bound"] <= want.eps_ulp) else der["bound"]
             cert = Contract("PROVEN_BOUNDED", eps_ulp=stated, reference="scalar_reference", error_kind="abs")
+            # C-03: a proven bound looser than an EMPIRICAL request must not block the empirical certificate
+            if (want is not None and want.mode == "EMPIRICALLY_BOUNDED" and not satisfies(cert, want)[0]
+                    and max_abs <= eps):
+                cert = Contract("EMPIRICALLY_BOUNDED", eps_ulp=eps, reference="scalar_reference", error_kind="abs")
         else:
             if max_abs > eps:
                 raise AssertionError(f"UNIVERSAL_KERNEL_BOUND_EXCEEDED:{spec.name}:{profile}:{max_abs}>{eps}")

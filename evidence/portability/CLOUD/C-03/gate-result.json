@@ -1,0 +1,28 @@
+{
+ "gate": "C-03 numerical contracts (SiLU, SwiGLU, Softmax, RMSNorm; float32, abs error vs scalar_reference)",
+ "verdict": "PASS_SCOPED: 9 of the 13 registered red tests now PROVEN (FIX, all preregistered); 4 stay red with a real derived bound",
+ "full_suite": "PASS 695 / FAIL 119 / ERROR 16 / SKIP 4; vs C-02: 9 FIX (registered), 31 NEW, 0 unregistered",
+ "results": "bounds-table.json; characterizations/ (exhaustive runs, ~2.15e9 inputs each, 61-71 s; expf rho on 1.08e9 inputs = 5.96e-8 ~ 1.0 u)",
+ "methods": {
+  "SiLU, SwiGLU": "proof by exhaustion over every binary32 input in [-2, 2] through the exact kernel binary (sha256 bound into the certificate): max |S_k - S_r| = 2.38e-7; SwiGLU bound 8.97e-7 via |fl(p)-fl(q)| <= u|p| + |p-q| + u|q|. Identical for avx512_generic, avx2_generic, scalar_c",
+  "Softmax": "analytic, exact rationals; rho of expf measured exhaustively; z3 confirms the relative-factor inequality (UNSAT of the negation) for n = 2, 18, 130",
+  "RMSNorm": "analytic, exact rationals; no machine constant needed (sqrt correctly rounded); z3 confirms for n = 2, 18, 64, 130"
+ },
+ "still_red": {
+  "stage06 rmsnorm 130": "derived bound 9.65e-5 > 1e-5 (worst case |E_i| <= 2 sqrt(130) and gamma_130/2)",
+  "stage06 auto_dispatch (rmsnorm 64, PROVEN request)": "derived bound 3.62e-5 > 1e-5",
+  "stage07 composed block 16, 130": "no composition theorem yet (E_{i+1} <= L_i E_i + eps_i not implemented)"
+ },
+ "conditions": "PROVEN for SiLU/SwiGLU/Softmax only where glibc, libm.so.6 sha256, CPU FMA and numpy match a stored characterization (here: glibc 2.39, libm 5dcc4d25..., FMA, numpy 2.5.3); elsewhere EMPIRICALLY_BOUNDED. RMSNorm needs no machine constant.",
+ "assumptions": ["IEEE-754 round to nearest, no fast-math", "A-expl: expl and numpy float64 exp relative error <= 2^-40", "inputs inside the certification domain"],
+ "mutation_checks": {"M1 rmsnorm gamma/10": "caught (1, later 4 of 31)", "M2 softmax gamma dropped": "first survived (25/25 pass) -> added error-source value tests -> caught (5 of 31)", "M3 kernel sha binding removed": "caught (1)", "M4 exhaustive bound /10": "caught (3)"},
+ "bugs_found_and_fixed": [
+  "characterization loader looked for kind-key.json instead of kind-profile-key.json: proofs silently absent; a test adapted to the absence and passed. Fixed; guard test_stored_characterizations_for_this_machine_are_loadable fails on the old loader",
+  "latent since S07-F03: a PROVEN bound looser than an EMPIRICALLY_BOUNDED request blocked the empirical certificate (certifier and dispatch). Fixed: the empirical certificate is issued when the sample respects the tolerance"
+ ],
+ "deviations_from_preregistration": [
+  {"what": "softmax kernel relative factor uses (1+theta)(1+u)/((1-theta)(1-gamma)) - 1 (and the lower side) instead of the shorthand with sigma", "why": "exact form of the same derivation; the z3 check uses it"},
+  {"what": "4 tests of tests/test_int_numeric_contracts.py retargeted, not loosened: 'no derivation for libm ops' and 'silu PROVEN refused / EMPIRICAL labelled' now use float64 (still no derivation); the CLI refusal case uses rmsnorm 130 instead of softmax 32 (softmax 32 is now provable)", "why": "they asserted the S07-F03 state that C-03 changes on purpose; not listed in the C-03 preregistration - recorded here"}
+ ],
+ "open": ["composition theorem for the transformer block", "tighter RMSNorm bound (blockwise/pairwise summation in the kernel would shrink gamma_n)", "mixed precision (bf16/fp16 kernels) not in universal kernels", "characterization of other machines (owner run, ARM64 runner)"]
+}

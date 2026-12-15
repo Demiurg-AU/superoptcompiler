@@ -1,0 +1,21 @@
+{
+ "conditions": {
+  "cpu_fma": true,
+  "glibc": "glibc 2.39",
+  "libm_path": "/usr/lib/x86_64-linux-gnu/libm.so.6",
+  "libm_sha256": "5dcc4d25466e29ca390ed6fabb371c69b65dff6fa4e91c34561057a020d6994a",
+  "numpy": "2.5.3"
+ },
+ "domain": "every binary32 in [-2, 2] (+-0 .. +-2)",
+ "inputs": 2147483650,
+ "inputs_differing": 77799570,
+ "kernel_so_sha256": "1a0ea85e06cb99ff78d6f99201bee31ad04ade146a6aa177c5ba24355598a199",
+ "kind": "silu",
+ "max_abs_S": 1.7615940570831299,
+ "max_abs_diff_kernel_vs_reference": 2.384185791015625e-07,
+ "max_swiglu_term": 8.96833739716385e-07,
+ "profile": "avx512_generic",
+ "seconds": 63.0,
+ "swiglu_bound_term_b_max": 2.0,
+ "tool_run_py_sha256": "86ce372303d6ec255daeb5db94f5235fcf4827c650f4f0cc44efee9d720b9020"
+}

@@ -78,7 +78,8 @@ def test_derivation_exists_for_arithmetic_ops(op, dtype, shape):
 
 @pytest.mark.parametrize("op", ["silu", "fused_swiglu", "softmax", "rmsnorm"])
 def test_no_derivation_for_libm_or_reordered_ops(op):
-    assert derive_abs_bound(_spec(op, "float32", (8,))) is None
+    # C-03: float32 now has derivations (exhaustive / analytic, conditional on the machine); float64 has none
+    assert derive_abs_bound(_spec(op, "float64", (8,))) is None
 
 
 def test_dot_bound_value_is_higham():
@@ -111,14 +112,15 @@ def test_matmul_f64_proven_with_derivation_recorded(tmp_path):
 
 
 def test_silu_proven_request_refused(tmp_path):
+    # C-03: float32 SiLU may now be proven on a characterized machine; float64 SiLU has no derivation anywhere
     with pytest.raises(ValueError, match="CONTRACT_NOT_SATISFIED"):
-        compile_and_certify_kernel(_spec("silu", "float32", (131,)), tmp_path, profile="scalar_c")
+        compile_and_certify_kernel(_spec("silu", "float64", (131,), eps=1e-12), tmp_path, profile="scalar_c")
 
 
 def test_silu_empirical_request_satisfied_and_labelled(tmp_path):
-    k = compile_and_certify_kernel(_spec("silu", "float32", (131,), mode="EMPIRICALLY_BOUNDED"), tmp_path, profile="scalar_c")
-    assert k.certified_contract.mode == "EMPIRICALLY_BOUNDED" and k.derivation is None
-    assert k.empirical["samples"] == 131 and k.empirical["max_abs_error"] <= 1e-5
+    k = compile_and_certify_kernel(_spec("silu", "float64", (131,), mode="EMPIRICALLY_BOUNDED", eps=1e-12), tmp_path, profile="scalar_c")
+    assert k.certified_contract.mode == "EMPIRICALLY_BOUNDED" and k.derivation is None          # C-03: float64
+    assert k.empirical["samples"] == 131 and k.empirical["max_abs_error"] <= 1e-12
 
 
 def test_proven_but_too_loose_bound_is_refused(tmp_path):
@@ -182,8 +184,9 @@ def test_composite_block_is_unverified_but_runs(tmp_path):
 
 def test_cli_select_backend_contract_option():
     def run(*extra):
-        return subprocess.run([sys.executable, "-m", "runtime.cli", "select-backend", "--op", "softmax",
-                               "--dtype", "float32", "--dim", "32", *extra], capture_output=True, text=True)
+        # C-03: softmax float32 is now provable on a characterized machine; rmsnorm 130 is not (bound ~9.7e-5)
+        return subprocess.run([sys.executable, "-m", "runtime.cli", "select-backend", "--op", "rmsnorm",
+                               "--dtype", "float32", "--dim", "130", *extra], capture_output=True, text=True)
     ok = run()
     assert ok.returncode == 0, ok.stderr
     assert json.loads(ok.stdout)["selected_profile"]

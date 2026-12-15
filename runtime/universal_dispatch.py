@@ -39,6 +39,8 @@ def _potential_contract(spec: ComputeKernelSpec, profile: str) -> Contract:
     want = spec.contract
     stated = want.eps_ulp if (want is not None and want.error_kind == "abs" and want.eps_ulp is not None
                               and der["bound"] <= want.eps_ulp) else der["bound"]
+    if want is not None and want.mode == "EMPIRICALLY_BOUNDED" and stated > (want.eps_ulp or 0):
+        return Contract("EMPIRICALLY_BOUNDED", eps_ulp=eps, reference="scalar_reference", error_kind="abs")   # C-03
     return Contract("PROVEN_BOUNDED", eps_ulp=stated, reference="scalar_reference", error_kind="abs")
 
 

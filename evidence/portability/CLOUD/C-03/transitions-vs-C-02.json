@@ -1,0 +1,285 @@
+{
+ "before_counts": {
+  "ERROR": 16,
+  "FAIL": 128,
+  "PASS": 655,
+  "SKIP": 4
+ },
+ "after_counts": {
+  "ERROR": 16,
+  "FAIL": 119,
+  "PASS": 695,
+  "SKIP": 4
+ },
+ "transitions": [
+  {
+   "id": "tests.test_cloud_numeric_proofs::test_analytic_bound_holds_on_adversarial_inputs[130-rmsnorm]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud_numeric_proofs::test_analytic_bound_holds_on_adversarial_inputs[130-softmax]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud_numeric_proofs::test_analytic_bound_holds_on_adversarial_inputs[18-rmsnorm]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud_numeric_proofs::test_analytic_bound_holds_on_adversarial_inputs[18-softmax]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud_numeric_proofs::test_analytic_bound_holds_on_adversarial_inputs[2-rmsnorm]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud_numeric_proofs::test_analytic_bound_holds_on_adversarial_inputs[2-softmax]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud_numeric_proofs::test_certificate_is_proven_only_with_a_matching_characterization[fused_swiglu-130]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud_numeric_proofs::test_certificate_is_proven_only_with_a_matching_characterization[rmsnorm-18]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud_numeric_proofs::test_certificate_is_proven_only_with_a_matching_characterization[silu-131]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud_numeric_proofs::test_certificate_is_proven_only_with_a_matching_characterization[softmax-130]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud_numeric_proofs::test_exhaustive_proof_is_bound_to_the_kernel_binary",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud_numeric_proofs::test_other_machine_gets_no_proof",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud_numeric_proofs::test_rmsnorm_bound_contains_every_error_source[130]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud_numeric_proofs::test_rmsnorm_bound_contains_every_error_source[18]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud_numeric_proofs::test_rmsnorm_bound_contains_every_error_source[2]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud_numeric_proofs::test_rmsnorm_bound_values[130-False]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud_numeric_proofs::test_rmsnorm_bound_values[18-True]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud_numeric_proofs::test_rmsnorm_bound_values[2-True]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud_numeric_proofs::test_rmsnorm_bound_values[64-False]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud_numeric_proofs::test_softmax_bound_contains_every_error_source[130]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud_numeric_proofs::test_softmax_bound_contains_every_error_source[18]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud_numeric_proofs::test_softmax_bound_contains_every_error_source[2]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud_numeric_proofs::test_softmax_bound_values[130-True]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud_numeric_proofs::test_softmax_bound_values[18-True]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud_numeric_proofs::test_softmax_bound_values[2-True]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud_numeric_proofs::test_stored_characterizations_for_this_machine_are_loadable",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud_numeric_proofs::test_stored_exhaustive_maximum_reproduces_on_a_subrange",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud_numeric_proofs::test_z3_confirms_the_relative_factors[130]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud_numeric_proofs::test_z3_confirms_the_relative_factors[18]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud_numeric_proofs::test_z3_confirms_the_relative_factors[2]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_cloud_numeric_proofs::test_z3_refutes_a_too_small_factor",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_stage05_universal_kernel::test_stage05_silu_float32_differential_against_scalar_reference",
+   "class": "FIX",
+   "from": "FAIL",
+   "to": "PASS",
+   "from_cause": "EXCEPTION:ValueError",
+   "to_cause": null,
+   "registered": true
+  },
+  {
+   "id": "tests.test_stage06_universal_dispatch::test_stage06_transformer_layers_certified_on_avx512[130-fused_swiglu]",
+   "class": "FIX",
+   "from": "FAIL",
+   "to": "PASS",
+   "from_cause": "UNCLASSIFIED",
+   "to_cause": null,
+   "registered": true
+  },
+  {
+   "id": "tests.test_stage06_universal_dispatch::test_stage06_transformer_layers_certified_on_avx512[130-softmax]",
+   "class": "FIX",
+   "from": "FAIL",
+   "to": "PASS",
+   "from_cause": "UNCLASSIFIED",
+   "to_cause": null,
+   "registered": true
+  },
+  {
+   "id": "tests.test_stage06_universal_dispatch::test_stage06_transformer_layers_certified_on_avx512[18-fused_swiglu]",
+   "class": "FIX",
+   "from": "FAIL",
+   "to": "PASS",
+   "from_cause": "UNCLASSIFIED",
+   "to_cause": null,
+   "registered": true
+  },
+  {
+   "id": "tests.test_stage06_universal_dispatch::test_stage06_transformer_layers_certified_on_avx512[18-rmsnorm]",
+   "class": "FIX",
+   "from": "FAIL",
+   "to": "PASS",
+   "from_cause": "UNCLASSIFIED",
+   "to_cause": null,
+   "registered": true
+  },
+  {
+   "id": "tests.test_stage06_universal_dispatch::test_stage06_transformer_layers_certified_on_avx512[18-softmax]",
+   "class": "FIX",
+   "from": "FAIL",
+   "to": "PASS",
+   "from_cause": "UNCLASSIFIED",
+   "to_cause": null,
+   "registered": true
+  },
+  {
+   "id": "tests.test_stage06_universal_dispatch::test_stage06_transformer_layers_certified_on_avx512[2-fused_swiglu]",
+   "class": "FIX",
+   "from": "FAIL",
+   "to": "PASS",
+   "from_cause": "UNCLASSIFIED",
+   "to_cause": null,
+   "registered": true
+  },
+  {
+   "id": "tests.test_stage06_universal_dispatch::test_stage06_transformer_layers_certified_on_avx512[2-rmsnorm]",
+   "class": "FIX",
+   "from": "FAIL",
+   "to": "PASS",
+   "from_cause": "UNCLASSIFIED",
+   "to_cause": null,
+   "registered": true
+  },
+  {
+   "id": "tests.test_stage06_universal_dispatch::test_stage06_transformer_layers_certified_on_avx512[2-softmax]",
+   "class": "FIX",
+   "from": "FAIL",
+   "to": "PASS",
+   "from_cause": "UNCLASSIFIED",
+   "to_cause": null,
+   "registered": true
+  }
+ ],
+ "unregistered": [],
+ "verdict": "PASS"
+}
