@@ -1,0 +1,544 @@
+{
+  "absent_on_this_host": [
+    "alive-tv",
+    "lake",
+    "lean",
+    "mlir-opt",
+    "mlir-translate"
+  ],
+  "alive2_sha256": null,
+  "architectures": {
+    "aarch64": "QEMU_EMULATED (qemu-user) here; NATIVE_EXECUTION only where an arm64 host runs it (CI runner, C-28)",
+    "riscv64": "QEMU_EMULATED only",
+    "x86_64": "NATIVE_EXECUTION on this host (scalar_c, avx2_generic, avx512_generic); Tiger Lake-gated frontend kernels NOT_TESTED"
+  },
+  "asset_status": {
+    "engine/egraph/target/release/superopt-egraph": "PRESENT",
+    "runtime/assets/dispatch-policy.json": "ABSENT",
+    "runtime/assets/llvm_baseline/kernel.so": "ABSENT",
+    "toolchain/alive-tv": "ABSENT"
+  },
+  "baseline_sha256": null,
+  "contract_tools": {
+    "aarch64-linux-gnu-gcc": {
+      "path": "/usr/bin/aarch64-linux-gnu-gcc-13",
+      "sha256": "a5ef4af6873c34e367622bd1a2c4ddbc089331af5bb04543c7f5b173f4386c31"
+    },
+    "cargo": {
+      "path": "/root/.cargo/bin/rustup",
+      "sha256": "20a06e644b0d9bd2fbdbfd52d42540bdde820ea7df86e92e533c073da0cdd43c"
+    },
+    "cc": {
+      "path": "/usr/bin/x86_64-linux-gnu-gcc-13",
+      "sha256": "1b99826121ae6682a634e5efe09bd3e3df58ce58e0b28f849114ab5b89139c26"
+    },
+    "clang": {
+      "path": "/usr/lib/llvm-18/bin/clang",
+      "sha256": "8ef402d453d1ba4902e4ee0f0f847f6cfa01400c95aa43c24e97818b9c0e3f45"
+    },
+    "clang++": {
+      "path": "/usr/lib/llvm-18/bin/clang",
+      "sha256": "8ef402d453d1ba4902e4ee0f0f847f6cfa01400c95aa43c24e97818b9c0e3f45"
+    },
+    "gcc": {
+      "path": "/usr/bin/x86_64-linux-gnu-gcc-13",
+      "sha256": "1b99826121ae6682a634e5efe09bd3e3df58ce58e0b28f849114ab5b89139c26"
+    },
+    "gdb": {
+      "path": "/usr/bin/gdb",
+      "sha256": "3832cc070ae1716e322105d3b39fb398695e5f031c9d39224cf227a8c2b889f6"
+    },
+    "ld.lld": {
+      "path": "/usr/lib/llvm-18/bin/lld",
+      "sha256": "7ad9a0e8fe6d0e79b71172d731e33872c0274e49fceb7b516d774876d5a58ade"
+    },
+    "llc": {
+      "path": "/usr/lib/llvm-18/bin/llc",
+      "sha256": "1efd161c597a2c4255987800505303e298eba00dbee1e93468271c1f7f738181"
+    },
+    "llvm-mca": {
+      "path": "/usr/lib/llvm-18/bin/llvm-mca",
+      "sha256": "8cefd92358db270eca203de93d56529770292a28344ab03b565821fb0b6addbb"
+    },
+    "llvm-objdump": {
+      "path": "/usr/lib/llvm-18/bin/llvm-objdump",
+      "sha256": "4f98b86448d23bd1f858c50e93fbfc799f1c3640961a95e3b6c89d229a1b91bb"
+    },
+    "python3": {
+      "path": "/usr/local/bin/python3.13",
+      "sha256": "3fff8e682225671f0ab9659e9a0f540f7c81491352004fc1397b16f57bed56ca"
+    },
+    "qemu-aarch64": {
+      "path": "/usr/bin/qemu-aarch64",
+      "sha256": "ea6fe6e5b3acfa6569d90f45cf790520dafdedb02e70fcd273aec6b4cdce04c0"
+    },
+    "qemu-riscv64": {
+      "path": "/usr/bin/qemu-riscv64",
+      "sha256": "47b25c13fbfa35feae27b2b24fa19500511d05ae5ce05fcba6a67c0242da48b1"
+    },
+    "riscv64-linux-gnu-gcc": {
+      "path": "/usr/bin/riscv64-linux-gnu-gcc-13",
+      "sha256": "11c86fde01c93b47312d3f4a19989e3a5db54a21fe9a9a390d15b2cc15632f74"
+    },
+    "rustc": {
+      "path": "/root/.cargo/bin/rustup",
+      "sha256": "20a06e644b0d9bd2fbdbfd52d42540bdde820ea7df86e92e533c073da0cdd43c"
+    },
+    "z3": {
+      "path": "/usr/local/bin/z3",
+      "sha256": "da6ff4e0768c4deb4fff02b9feb77d7f0a300fcef85dccb96dff896330e874fa"
+    }
+  },
+  "dispatch_policy_sha256": null,
+  "egraph_sha256": "a736da4cbb3944e472692e1373b0ec58b6db05c0c0e967b2df3937d3d89d42d9",
+  "generator": {
+    "script": "scripts/portability/make_distribution_manifest.py",
+    "sha256": "a3d9f1fbd6e286d503ee615ea7b9a9fcb1a6cb2d0773281c0231a090cb99d748"
+  },
+  "host_libm": {
+    "glibc": "glibc 2.39",
+    "libm_path": "/usr/lib/x86_64-linux-gnu/libm.so.6",
+    "libm_sha256": "9f251faba7797b5ff70da47a84169d1d1d3f31516660f55cf301bb5647222416",
+    "packages": [
+      "libc-bin 2.39-0ubuntu8.13",
+      "libc6 2.39-0ubuntu8.13",
+      "libc6-dev 2.39-0ubuntu8.13"
+    ]
+  },
+  "llvm22_isolated": {
+    "bin": "/opt/llvm22-shim",
+    "note": "not on the default PATH; used by the C-18/C-26 static checks via LLVM22_BIN",
+    "packages": [
+      "clang-22 1:22.1.8~++20260714014902+ca7933e47d3a-1~exp1~20260714135019.80",
+      "libllvm22 1:22.1.8~++20260714014902+ca7933e47d3a-1~exp1~20260714135019.80",
+      "libmlir-22 1:22.1.8~++20260714014902+ca7933e47d3a-1~exp1~20260714135019.80",
+      "lld-22 1:22.1.8~++20260714014902+ca7933e47d3a-1~exp1~20260714135019.80",
+      "llvm-22 1:22.1.8~++20260714014902+ca7933e47d3a-1~exp1~20260714135019.80",
+      "mlir-22-tools 1:22.1.8~++20260714014902+ca7933e47d3a-1~exp1~20260714135019.80"
+    ],
+    "source": "apt.llvm.org llvm-toolchain-noble-22 (C-18)",
+    "tools": {
+      "clang-22": {
+        "banner": "Ubuntu clang version 22.1.8 (++20260714014902+ca7933e47d3a-1~exp1~20260714135019.80)",
+        "origin": {
+          "kind": "unknown"
+        },
+        "path": "/opt/llvm22-shim/clang-22",
+        "resolved": "/opt/llvm-22/bin/clang",
+        "sha256": "9dff149140cff7484c1efd85a5cfe0e3f046edcf71c63b42b5501c4a2ee462ae",
+        "status": "PRESENT"
+      },
+      "ld.lld-22": {
+        "banner": "Ubuntu LLD 22.1.8 (compatible with GNU linkers)",
+        "origin": {
+          "kind": "unknown"
+        },
+        "path": "/opt/llvm22-shim/ld.lld-22",
+        "resolved": "/opt/llvm-22/bin/lld",
+        "sha256": "057e42c6104e20a7358a51fb9abb456d74ba37997331d99183e877539da95982",
+        "status": "PRESENT"
+      },
+      "llc-22": {
+        "banner": "Ubuntu LLVM version 22.1.8",
+        "origin": {
+          "kind": "unknown"
+        },
+        "path": "/opt/llvm22-shim/llc-22",
+        "resolved": "/opt/llvm-22/bin/llc",
+        "sha256": "57df6e6e9a23e5575d8a12a878025695a7c12029c17b252de7c8aae24e007a37",
+        "status": "PRESENT"
+      },
+      "llvm-mca-22": {
+        "banner": "Ubuntu LLVM version 22.1.8",
+        "origin": {
+          "kind": "unknown"
+        },
+        "path": "/opt/llvm22-shim/llvm-mca-22",
+        "resolved": "/opt/llvm-22/bin/llvm-mca",
+        "sha256": "ac18ee602b1a7088989bcb00a4d7acad3e171c0abf6b753fd3787cf50a65d8ad",
+        "status": "PRESENT"
+      },
+      "llvm-objdump-22": {
+        "banner": "Ubuntu LLVM version 22.1.8",
+        "origin": {
+          "kind": "unknown"
+        },
+        "path": "/opt/llvm22-shim/llvm-objdump-22",
+        "resolved": "/opt/llvm-22/bin/llvm-objdump",
+        "sha256": "9f12aa8cefc7e8df053b8862b181f7d51926d2f6c1f1a9cc75d5cf54b6592b8a",
+        "status": "PRESENT"
+      },
+      "mlir-opt-22": {
+        "banner": "Ubuntu LLVM version 22.1.8",
+        "origin": {
+          "kind": "unknown"
+        },
+        "path": "/opt/llvm22-shim/mlir-opt-22",
+        "resolved": "/opt/llvm-22/bin/mlir-opt",
+        "sha256": "9c6e35ed9121b0c1941d67e5c59524b53fcdf5a14ad2d38d5664d6024bb26841",
+        "status": "PRESENT"
+      },
+      "mlir-translate-22": {
+        "banner": "Ubuntu LLVM version 22.1.8",
+        "origin": {
+          "kind": "unknown"
+        },
+        "path": "/opt/llvm22-shim/mlir-translate-22",
+        "resolved": "/opt/llvm-22/bin/mlir-translate",
+        "sha256": "3cf2db5d7fd91a643c84afb15f5b20fda5541ae150e725e1b48eb137955aad4f",
+        "status": "PRESENT"
+      },
+      "opt-22": {
+        "banner": "Ubuntu LLVM version 22.1.8",
+        "origin": {
+          "kind": "unknown"
+        },
+        "path": "/opt/llvm22-shim/opt-22",
+        "resolved": "/opt/llvm-22/bin/opt",
+        "sha256": "0839c639826ed254370706964abcffbfe901ad40c5bae1593e2772f29b5c97a1",
+        "status": "PRESENT"
+      }
+    }
+  },
+  "measured_path": "/opt/llvm22-shim:/root/.claude/rm-guard/2583fbdc6b2964c8294629e0d18f1fa9/refuse:/home/claude/.npm-global/bin:/nix/var/nix/profiles/default/bin:/root/.local/bin:/root/.cargo/bin:/usr/local/go/bin:/opt/node22/bin:/opt/maven/bin:/opt/gradle/bin:/opt/rbenv/bin:/root/.bun/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+  "note": "Prepared toolchain manifest for the 2.5.0 code line (C-24). Not a release; DISTRIBUTION.json (2.4.0) unchanged.",
+  "prepared_on": {
+    "machine": "x86_64",
+    "os": "Linux-6.18.44-fc-v1782-x86_64-with-glibc2.39",
+    "utc": "2026-12-15T17:28:03Z"
+  },
+  "production_release": "HOLD",
+  "python_version": "3.13.18",
+  "release_status": "PREPARED_NOT_RELEASED",
+  "sysroots": {
+    "aarch64-linux-gnu": {
+      "libm_a_members": [
+        "libm-2.39.a",
+        "libmvec.a"
+      ],
+      "libm_a_sha256": "da64c4a3788aad9af9d6f9c9c83c815c77bb17a09222dd11820c32fe1e5ff47f",
+      "status": "PRESENT"
+    },
+    "riscv64-linux-gnu": {
+      "libm_a_members": [
+        "libm.a"
+      ],
+      "libm_a_sha256": "78ca6a65e34b7cf4c196c3c3d11001af7843534656b5690f55a5fdde3c06bbc8",
+      "status": "PRESENT"
+    }
+  },
+  "system_tools": {
+    "clang++-21": {
+      "status": "ABSENT"
+    },
+    "clang-21": {
+      "status": "ABSENT"
+    },
+    "clang-22": {
+      "path": "/opt/llvm-22/bin/clang",
+      "sha256": "9dff149140cff7484c1efd85a5cfe0e3f046edcf71c63b42b5501c4a2ee462ae"
+    },
+    "cmake": {
+      "path": "/usr/bin/cmake",
+      "sha256": "1c5227af4edd22d8d689def545e18ee458260c0fd579eba2187967f38817e638"
+    },
+    "llc-22": {
+      "path": "/opt/llvm-22/bin/llc",
+      "sha256": "57df6e6e9a23e5575d8a12a878025695a7c12029c17b252de7c8aae24e007a37"
+    },
+    "llvm-config-21": {
+      "status": "ABSENT"
+    },
+    "llvm-mca-22": {
+      "path": "/opt/llvm-22/bin/llvm-mca",
+      "sha256": "ac18ee602b1a7088989bcb00a4d7acad3e171c0abf6b753fd3787cf50a65d8ad"
+    },
+    "llvm-objdump-22": {
+      "path": "/opt/llvm-22/bin/llvm-objdump",
+      "sha256": "9f12aa8cefc7e8df053b8862b181f7d51926d2f6c1f1a9cc75d5cf54b6592b8a"
+    },
+    "mlir-opt-22": {
+      "path": "/opt/llvm-22/bin/mlir-opt",
+      "sha256": "9c6e35ed9121b0c1941d67e5c59524b53fcdf5a14ad2d38d5664d6024bb26841"
+    },
+    "mlir-translate-22": {
+      "path": "/opt/llvm-22/bin/mlir-translate",
+      "sha256": "3cf2db5d7fd91a643c84afb15f5b20fda5541ae150e725e1b48eb137955aad4f"
+    },
+    "ninja": {
+      "path": "/usr/bin/ninja",
+      "sha256": "5965527e09fe2b3787772aa4f711d6a36b393e7f2fcaa744a7a96c5a4ddf59cb"
+    },
+    "opt-22": {
+      "path": "/opt/llvm-22/bin/opt",
+      "sha256": "0839c639826ed254370706964abcffbfe901ad40c5bae1593e2772f29b5c97a1"
+    },
+    "z3": {
+      "path": "/usr/local/bin/z3",
+      "sha256": "da6ff4e0768c4deb4fff02b9feb77d7f0a300fcef85dccb96dff896330e874fa"
+    }
+  },
+  "tools_detail": {
+    "aarch64-linux-gnu-gcc": {
+      "banner": "aarch64-linux-gnu-gcc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+      "origin": {
+        "kind": "dpkg",
+        "package": "gcc-13-aarch64-linux-gnu",
+        "source": "ubuntu",
+        "version": "13.3.0-6ubuntu2~24.04.2cross1"
+      },
+      "path": "/usr/bin/aarch64-linux-gnu-gcc",
+      "resolved": "/usr/bin/aarch64-linux-gnu-gcc-13",
+      "sha256": "a5ef4af6873c34e367622bd1a2c4ddbc089331af5bb04543c7f5b173f4386c31",
+      "status": "PRESENT"
+    },
+    "alive-tv": {
+      "status": "ABSENT"
+    },
+    "cargo": {
+      "banner": "cargo 1.97.0 (c980f4866 2026-06-30)",
+      "origin": {
+        "kind": "rustup",
+        "toolchain": "stable-x86_64-unknown-linux-gnu (default)"
+      },
+      "path": "/root/.cargo/bin/cargo",
+      "resolved": "/root/.cargo/bin/rustup",
+      "sha256": "20a06e644b0d9bd2fbdbfd52d42540bdde820ea7df86e92e533c073da0cdd43c",
+      "status": "PRESENT"
+    },
+    "cc": {
+      "banner": "cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+      "origin": {
+        "kind": "dpkg",
+        "package": "gcc-13-x86-64-linux-gnu",
+        "source": "ubuntu",
+        "version": "13.3.0-6ubuntu2~24.04.1"
+      },
+      "path": "/usr/bin/cc",
+      "resolved": "/usr/bin/x86_64-linux-gnu-gcc-13",
+      "sha256": "1b99826121ae6682a634e5efe09bd3e3df58ce58e0b28f849114ab5b89139c26",
+      "status": "PRESENT"
+    },
+    "clang": {
+      "banner": "Ubuntu clang version 18.1.3 (1ubuntu1)",
+      "origin": {
+        "kind": "dpkg",
+        "package": "clang-18",
+        "source": "ubuntu",
+        "version": "1:18.1.3-1ubuntu1"
+      },
+      "path": "/usr/bin/clang",
+      "resolved": "/usr/lib/llvm-18/bin/clang",
+      "sha256": "8ef402d453d1ba4902e4ee0f0f847f6cfa01400c95aa43c24e97818b9c0e3f45",
+      "status": "PRESENT"
+    },
+    "clang++": {
+      "banner": "Ubuntu clang version 18.1.3 (1ubuntu1)",
+      "origin": {
+        "kind": "dpkg",
+        "package": "clang-18",
+        "source": "ubuntu",
+        "version": "1:18.1.3-1ubuntu1"
+      },
+      "path": "/usr/bin/clang++",
+      "resolved": "/usr/lib/llvm-18/bin/clang",
+      "sha256": "8ef402d453d1ba4902e4ee0f0f847f6cfa01400c95aa43c24e97818b9c0e3f45",
+      "status": "PRESENT"
+    },
+    "gcc": {
+      "banner": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+      "origin": {
+        "kind": "dpkg",
+        "package": "gcc-13-x86-64-linux-gnu",
+        "source": "ubuntu",
+        "version": "13.3.0-6ubuntu2~24.04.1"
+      },
+      "path": "/usr/bin/gcc",
+      "resolved": "/usr/bin/x86_64-linux-gnu-gcc-13",
+      "sha256": "1b99826121ae6682a634e5efe09bd3e3df58ce58e0b28f849114ab5b89139c26",
+      "status": "PRESENT"
+    },
+    "gdb": {
+      "banner": "GNU gdb (Ubuntu 15.1-1ubuntu1~24.04.1) 15.1",
+      "origin": {
+        "kind": "dpkg",
+        "package": "gdb",
+        "source": "ubuntu",
+        "version": "15.1-1ubuntu1~24.04.1"
+      },
+      "path": "/usr/bin/gdb",
+      "resolved": "/usr/bin/gdb",
+      "sha256": "3832cc070ae1716e322105d3b39fb398695e5f031c9d39224cf227a8c2b889f6",
+      "status": "PRESENT"
+    },
+    "lake": {
+      "status": "ABSENT"
+    },
+    "ld.lld": {
+      "banner": "Ubuntu LLD 18.1.3 (compatible with GNU linkers)",
+      "origin": {
+        "kind": "dpkg",
+        "package": "lld-18",
+        "source": "ubuntu",
+        "version": "1:18.1.3-1ubuntu1"
+      },
+      "path": "/usr/bin/ld.lld",
+      "resolved": "/usr/lib/llvm-18/bin/lld",
+      "sha256": "7ad9a0e8fe6d0e79b71172d731e33872c0274e49fceb7b516d774876d5a58ade",
+      "status": "PRESENT"
+    },
+    "lean": {
+      "status": "ABSENT"
+    },
+    "llc": {
+      "banner": "Ubuntu LLVM version 18.1.3",
+      "origin": {
+        "kind": "dpkg",
+        "package": "llvm-18",
+        "source": "ubuntu",
+        "version": "1:18.1.3-1ubuntu1"
+      },
+      "path": "/usr/bin/llc",
+      "resolved": "/usr/lib/llvm-18/bin/llc",
+      "sha256": "1efd161c597a2c4255987800505303e298eba00dbee1e93468271c1f7f738181",
+      "status": "PRESENT"
+    },
+    "llvm-mca": {
+      "banner": "Ubuntu LLVM version 18.1.3",
+      "origin": {
+        "kind": "dpkg",
+        "package": "llvm-18",
+        "source": "ubuntu",
+        "version": "1:18.1.3-1ubuntu1"
+      },
+      "path": "/usr/bin/llvm-mca",
+      "resolved": "/usr/lib/llvm-18/bin/llvm-mca",
+      "sha256": "8cefd92358db270eca203de93d56529770292a28344ab03b565821fb0b6addbb",
+      "status": "PRESENT"
+    },
+    "llvm-objdump": {
+      "banner": "Ubuntu LLVM version 18.1.3",
+      "origin": {
+        "kind": "dpkg",
+        "package": "llvm-18",
+        "source": "ubuntu",
+        "version": "1:18.1.3-1ubuntu1"
+      },
+      "path": "/usr/bin/llvm-objdump",
+      "resolved": "/usr/lib/llvm-18/bin/llvm-objdump",
+      "sha256": "4f98b86448d23bd1f858c50e93fbfc799f1c3640961a95e3b6c89d229a1b91bb",
+      "status": "PRESENT"
+    },
+    "mlir-opt": {
+      "status": "ABSENT"
+    },
+    "mlir-translate": {
+      "status": "ABSENT"
+    },
+    "python3": {
+      "banner": "Python 3.13.18",
+      "origin": {
+        "kind": "unknown"
+      },
+      "path": "/usr/local/bin/python3",
+      "resolved": "/usr/local/bin/python3.13",
+      "sha256": "3fff8e682225671f0ab9659e9a0f540f7c81491352004fc1397b16f57bed56ca",
+      "status": "PRESENT"
+    },
+    "qemu-aarch64": {
+      "banner": "qemu-aarch64 version 8.2.2 (Debian 1:8.2.2+ds-0ubuntu1.20)",
+      "origin": {
+        "kind": "dpkg",
+        "package": "qemu-user",
+        "source": "ubuntu",
+        "version": "1:8.2.2+ds-0ubuntu1.20"
+      },
+      "path": "/usr/bin/qemu-aarch64",
+      "resolved": "/usr/bin/qemu-aarch64",
+      "sha256": "ea6fe6e5b3acfa6569d90f45cf790520dafdedb02e70fcd273aec6b4cdce04c0",
+      "status": "PRESENT"
+    },
+    "qemu-riscv64": {
+      "banner": "qemu-riscv64 version 8.2.2 (Debian 1:8.2.2+ds-0ubuntu1.20)",
+      "origin": {
+        "kind": "dpkg",
+        "package": "qemu-user",
+        "source": "ubuntu",
+        "version": "1:8.2.2+ds-0ubuntu1.20"
+      },
+      "path": "/usr/bin/qemu-riscv64",
+      "resolved": "/usr/bin/qemu-riscv64",
+      "sha256": "47b25c13fbfa35feae27b2b24fa19500511d05ae5ce05fcba6a67c0242da48b1",
+      "status": "PRESENT"
+    },
+    "riscv64-linux-gnu-gcc": {
+      "banner": "riscv64-linux-gnu-gcc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+      "origin": {
+        "kind": "dpkg",
+        "package": "gcc-13-riscv64-linux-gnu",
+        "source": "ubuntu",
+        "version": "13.3.0-6ubuntu2~24.04.2cross1"
+      },
+      "path": "/usr/bin/riscv64-linux-gnu-gcc",
+      "resolved": "/usr/bin/riscv64-linux-gnu-gcc-13",
+      "sha256": "11c86fde01c93b47312d3f4a19989e3a5db54a21fe9a9a390d15b2cc15632f74",
+      "status": "PRESENT"
+    },
+    "rustc": {
+      "banner": "rustc 1.97.0 (2d8144b78 2026-07-07)",
+      "origin": {
+        "kind": "rustup",
+        "toolchain": "stable-x86_64-unknown-linux-gnu (default)"
+      },
+      "path": "/root/.cargo/bin/rustc",
+      "resolved": "/root/.cargo/bin/rustup",
+      "sha256": "20a06e644b0d9bd2fbdbfd52d42540bdde820ea7df86e92e533c073da0cdd43c",
+      "status": "PRESENT"
+    },
+    "z3": {
+      "banner": "Z3 version 5.5.0 - 64 bit",
+      "origin": {
+        "kind": "pypi-wheel",
+        "package": "z3-solver",
+        "version": "5.5.0.0"
+      },
+      "path": "/usr/local/bin/z3",
+      "resolved": "/usr/local/bin/z3",
+      "sha256": "da6ff4e0768c4deb4fff02b9feb77d7f0a300fcef85dccb96dff896330e874fa",
+      "status": "PRESENT"
+    }
+  },
+  "verification_python_deps": {
+    "cvc5": {
+      "installed_version": "1.5.0",
+      "sha256": "9cf5a3be3680eca94e52f6d7d20cb8dbfa9046c8e1b060eae47cc51a7b21180f",
+      "version": "1.5.0",
+      "wheel": "cvc5-1.5.0-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl"
+    },
+    "ml_dtypes": {
+      "installed_version": "0.7.0",
+      "sha256": "5fb56999e1a03f47af5583af4089e00d04b68f87d4fadd659a5927ecd7687c3d",
+      "version": "0.7.0",
+      "wheel": "ml_dtypes-0.7.0-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl"
+    },
+    "mpmath": {
+      "installed_version": "1.4.1",
+      "sha256": "dc4f0ea2304480d4a9a48a94c1020571558ade522b44a6912efac63a586e140f",
+      "version": "1.4.1",
+      "wheel": "mpmath-1.4.1-py3-none-any.whl"
+    },
+    "numpy": {
+      "installed_version": "2.5.3",
+      "sha256": "a5fa86b80fd24bcd1aff83ad23be44ea323de3f787be8f8b15d4a65621e25321",
+      "version": "2.5.3",
+      "wheel": "numpy-2.5.3-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl"
+    },
+    "z3-solver": {
+      "installed_version": "5.5.0.0",
+      "sha256": "fd14a8733748c4e5a6f8aa458ab592753436c97ee0900a17bcfd6f618bc7d060",
+      "version": "5.5.0.0",
+      "wheel": "z3_solver-5.5.0.0-py3-none-manylinux_2_27_x86_64.whl"
+    }
+  },
+  "version": "2.5.0"
+}

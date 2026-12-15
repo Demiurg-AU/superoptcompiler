@@ -1,0 +1,19 @@
+{
+ "M1 versioned manifest ignored": {
+  "caught": true,
+  "summary": "3 failed, 5 passed in 1.72s"
+ },
+ "M2 EXACT accepts digest mismatch": {
+  "caught": true,
+  "summary": "1 failed, 7 passed in 1.70s"
+ },
+ "M3 release status not checked": {
+  "caught": false,
+  "summary": "8 passed in 1.87s",
+  "note": "INVALID mutant (it edited the test itself); replaced by M3'"
+ },
+ "M3' contract reports the manifest as RELEASED": {
+  "caught": true,
+  "summary": "1 failed, 7 passed in 1.79s"
+ }
+}

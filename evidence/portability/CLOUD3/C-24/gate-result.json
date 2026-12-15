@@ -1,0 +1,10 @@
+{
+ "gate": "C-24 DISTRIBUTION 2.5.0 (prepared manifest, NOT a release)",
+ "verdict": "PASS_SCOPED",
+ "file": "DISTRIBUTION-2.5.0.json: release_status PREPARED_NOT_RELEASED, production_release HOLD; DISTRIBUTION.json (2.4.0) byte-identical (sha256 checked by a test)",
+ "content": "contract_tools (17 pins: clang/llc/llvm-objdump/llvm-mca/ld.lld 18, gcc, cross gcc x2, qemu x2, rustc, cargo, z3, gdb, python3 …; resolved path, sha256, banner, dpkg/rustup/PyPI origin); system_tools = the old-circuit inventory build_info.SYSTEM_TOOLS (clang-21, clang++-21, llvm-config-21 ABSENT on this host; *-22 via the isolated LLVM 22.1.8); LLVM/MLIR 22 isolated section with package versions; host libm + glibc packages; sysroots; Python deps with wheel sha256; asset digests (egraph present; alive-tv, dispatch policy, baseline kernel ABSENT); architectures with their evidence class. Lean/lake, alive-tv, default mlir-opt: ABSENT, not invented",
+ "modes": "EXACT: a tool is VERIFIED iff its digest equals its 2.5.0 pin (host-independent test); altered pin -> HOLD; COMPAT records identity; RESEARCH not certifying",
+ "mutation_checks": "3/3 caught; the first M3 was invalid (it mutated the test) and was replaced by M3' (contract reports RELEASED)",
+ "generated_with": "PATH=/opt/llvm22-shim:$PATH (recorded in measured_path)",
+ "full_suite": "../SUITE-v3a"
+}
