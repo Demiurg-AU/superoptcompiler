@@ -1,0 +1,21 @@
+{
+ "task": "C-22 extended cross-platform checks: ARM64, RISC-V, x86-64; scalar/vector profiles; edge sizes; numeric modes; ABI; multithreading",
+ "preregistered_before": "C-22 code",
+ "pre_findings_disclosed": "found by reading the code before this file: the bounds of every derivation assume round-to-nearest and FTZ/DAZ off (universal_kernel.derive_abs_bound assumptions), but run_certified never checks the floating-point environment of the calling thread; a caller with another rounding mode or FTZ/DAZ set (e.g. a library built with -ffast-math) would get a 'certified' result outside its premises",
+ "evidence_classes": {"NATIVE_EXECUTED": "the kernel ran on this x86-64 host and matched the reference within its bound",
+                      "QEMU_EMULATED": "the target object ran under qemu-user (aarch64, riscv64): functional evidence for the emulator, not for silicon",
+                      "STATIC_ISA_ONLY": "object built and its vector instructions found by disassembly, not executed",
+                      "PROOF": "a derivation (bound) exists; it is a property of the arithmetic, independent of where the code ran",
+                      "rule": "every matrix cell records exactly one execution class plus whether a PROOF basis exists; classes are never merged or upgraded"},
+ "matrix": {"ops": ["elementwise_add", "fma", "dot_product", "rmsnorm", "softmax"], "dtypes": ["float32", "float64"],
+            "sizes": [1, 2, 3, 7, 8, 9, 15, 16, 17, 31, 32, 33, 130, 1031],
+            "x86_64_profiles": ["scalar_c", "avx2_generic", "avx512_generic (only if the host executes it)"],
+            "targets": ["aarch64_neon (qemu)", "riscv64_rvv (qemu)"]},
+ "abi": "ELF class/endianness/e_machine of every produced object; host refuses foreign ELF (C-14); a target object never runs natively",
+ "numeric_modes": "run_certified refuses (NUMERIC_MODE_VIOLATION) when the calling thread's rounding mode is not to-nearest or (x86-64) MXCSR FTZ/DAZ is set; restored environment -> accepted",
+ "multithreading": "N threads run the same certified kernel on distinct buffers concurrently; every result equals the single-threaded result bit for bit; the verified-library cache is loaded once",
+ "negative_controls": ["upward rounding in the calling thread -> refusal", "FTZ set -> refusal", "a cell claiming NATIVE for a qemu run -> test fails", "foreign ELF -> refusal (C-14 control re-run)"],
+ "mutants": {"M1": "rounding-mode check removed", "M2": "FTZ/DAZ check removed", "M3": "qemu cell labelled NATIVE", "M4": "edge size 1 skipped"},
+ "new_tests": ["tests.test_cloud2_cross_matrix::"],
+ "not_claimed": ["execution on ARM64/RISC-V silicon (no such host)", "AVX-512 Tiger Lake gate changes"]
+}
