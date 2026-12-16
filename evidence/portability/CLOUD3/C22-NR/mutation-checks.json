@@ -1,0 +1,67 @@
+{
+ "first_run": [
+  {
+   "mutant": "M1 gamma_n dropped from the binary64 rmsnorm bound",
+   "file": "runtime/numeric_bounds.py",
+   "result": "1 failed, 19 passed in 6.36s",
+   "caught": true
+  },
+  {
+   "mutant": "M2 binary64 softmax labelled PROVEN",
+   "file": "runtime/cross_platform.py",
+   "result": "1 failed, 19 passed in 6.22s",
+   "caught": true
+  },
+  {
+   "mutant": "M3 characterization of other target conditions accepted",
+   "file": "runtime/numeric_characterization/__init__.py",
+   "result": "20 passed in 6.24s",
+   "caught": false
+  },
+  {
+   "mutant": "M4 STATIC_ISA_ONLY counted PASS",
+   "file": "scripts/portability/cross_matrix.py",
+   "result": "1 failed, 19 passed in 5.74s",
+   "caught": true
+  },
+  {
+   "mutant": "M5 linker found by shutil.which('ld.lld') again",
+   "file": "runtime/cross_platform.py",
+   "result": "1 failed, 19 passed in 5.70s",
+   "caught": true
+  }
+ ],
+ "note": "M3 SURVIVED the first run: the only test changed the target conditions, which changes the file-name key, so the file was simply not found (and the C-23 receipt check would also refuse it). Added test_conditions_comparison_alone_refuses_a_foreign_characterization (key and receipt made valid, recorded conditions differ). Second run below.",
+ "second_run": [
+  {
+   "mutant": "M1 gamma_n dropped from the binary64 rmsnorm bound",
+   "file": "runtime/numeric_bounds.py",
+   "result": "1 failed, 20 passed in 5.67s",
+   "caught": true
+  },
+  {
+   "mutant": "M2 binary64 softmax labelled PROVEN",
+   "file": "runtime/cross_platform.py",
+   "result": "1 failed, 20 passed in 5.25s",
+   "caught": true
+  },
+  {
+   "mutant": "M3 characterization of other target conditions accepted",
+   "file": "runtime/numeric_characterization/__init__.py",
+   "result": "1 failed, 20 passed in 6.01s",
+   "caught": true
+  },
+  {
+   "mutant": "M4 STATIC_ISA_ONLY counted PASS",
+   "file": "scripts/portability/cross_matrix.py",
+   "result": "1 failed, 20 passed in 5.76s",
+   "caught": true
+  },
+  {
+   "mutant": "M5 linker found by shutil.which('ld.lld') again",
+   "file": "runtime/cross_platform.py",
+   "result": "1 failed, 20 passed in 5.17s",
+   "caught": true
+  }
+ ]
+}

@@ -42,12 +42,13 @@ PROGRAM_FILES = {                          # the code that produces / reproduces
     "expf_rel": (_NC + "run.py", _NC + "expf_rel.c"),
     "wide": (_NC + "run_wide.py", _NC + "expf_rel.c"),
     "target": (_NC + "run_target.py", _NC + "expf_rel_target.c"),
+    "target_f64": (_NC + "run_target_f64.py", _NC + "exp_rel_f64_target.c"),     # C22-NR
 }
 
 
 def program_group(name: str, kind: str) -> str:
     if "-target-" in name:
-        return "target"
+        return "target_f64" if name.startswith("exp_rel_f64-") else "target"
     if kind in RIG:
         return "rig"
     if kind in ("silu", "fused_swiglu"):
@@ -179,7 +180,12 @@ def reproduce(path: Path, workers: int = 2) -> dict:
         tri = name.split("-target-")[1].rsplit("-", 1)[0]
         if rec["conditions"] != ch.target_conditions(tri):
             return {"file": name, "status": "REFUSED:TARGET_CONDITIONS_DIFFER"}
-        from runtime.numeric_characterization import run_target as rt
+        if name.startswith("exp_rel_f64-"):         # C22-NR
+            from runtime.numeric_characterization import run_target_f64 as rt
+            keys, method = ("inputs", "max_rel_error_upper"), "run_target_f64"
+        else:
+            from runtime.numeric_characterization import run_target as rt
+            keys, method = ("inputs", "max_rel_error"), "run_target"
         with tempfile.TemporaryDirectory() as td:
             real_data = rt.DATA
             rt.DATA = Path(td)                       # the reproduction never writes into data/
@@ -187,8 +193,8 @@ def reproduce(path: Path, workers: int = 2) -> dict:
                 new = rt.characterize(tri, Path(td))
             finally:
                 rt.DATA = real_data
-        bad, method = _compare(new, rec, skip=("seconds", "conditions", "exe_sha256")), "run_target"
-        repro = {k: new.get(k) for k in ("inputs", "max_rel_error")}
+        bad = _compare(new, rec, skip=("seconds", "conditions", "exe_sha256"))
+        repro = {k: new.get(k) for k in keys}
     else:
         cur = ch.machine_conditions()
         if any(rec["conditions"].get(k) != cur.get(k) for k in ("glibc", "libm_sha256", "cpu_fma", "numpy")):

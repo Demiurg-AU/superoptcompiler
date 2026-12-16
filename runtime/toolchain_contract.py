@@ -168,6 +168,8 @@ def _self_test_tool(family: str, name: str, exe: Path) -> tuple[bool, str | None
             return False, banner, "ALIVE2_IDENTITY_MISMATCH"
     if family == "lean4" and "lean" not in combined.lower() and "lake" not in combined.lower():
         return False, banner, "LEAN4_IDENTITY_MISMATCH"
+    if family == "lld" and not re.match(r"^(Ubuntu |Debian |Homebrew )?LLD \d+", banner or ""):
+        return False, banner, "LLD_IDENTITY_MISMATCH"          # C22-NR: a versioned name alone proves nothing
     return True, banner, "OK"
 
 
@@ -230,6 +232,21 @@ def _fitness(family: str, name: str, exe: Path, helpers: dict) -> dict:
             rc, out, _ = _run_probe_cmd([str(exe), "-d", str(t / "o.o")])
             checks["disassemble_known_object"] = "PASS" if rc == 0 and "superopt_probe_fn" in out else f"FAIL:{rc}"
             return {"status": FIT if checks["disassemble_known_object"] == "PASS" else UNFIT, "purpose": "disassembly", "checks": checks}
+        if family == "lld":                        # C22-NR: link a freestanding target executable with THIS linker
+            cc = helpers.get("clang")
+            if not cc:
+                return {"status": FIT_NOT_TESTED, "purpose": "cross_freestanding_link",
+                        "checks": {"link_freestanding_target": "NOT_TESTED:no fit clang"}}
+            (t / "s.c").write_text("void _start(void){ for(;;); }\n")
+            for triple, mach in _ELF_MACHINE.items():
+                e = t / f"s-{triple}"
+                rc, _, err = _run_probe_cmd([cc, f"--target={triple}", "-ffreestanding", "-nostdlib", "-static",
+                                             "-fuse-ld=lld", f"--ld-path={exe}", str(t / "s.c"), "-o", str(e)], timeout=60)
+                got = _elf_machine(e) if rc == 0 else None
+                checks[f"link_freestanding:{triple}"] = ("PASS" if got == mach else
+                                                         f"FAIL:{rc}:{got}:{(err.splitlines() or [''])[0][:120]}")
+            ok = all(v == "PASS" for v in checks.values())
+            return {"status": FIT if ok else UNFIT, "purpose": "cross_freestanding_link", "checks": checks}
         if name == "mlir-opt":
             rc, out, _ = _run_probe_cmd([str(exe)], stdin_text="module {}\n")
             checks["parse_print_module"] = "PASS" if rc == 0 and "module" in out else f"FAIL:{rc}"
@@ -374,6 +391,8 @@ def evaluate_toolchain_contract(
         ("llc", "llvm_clang", ("llc-22", "llc-21", "llc"), "SUPEROPT_LLC"),
         ("llvm-mca", "llvm_clang", ("llvm-mca-22", "llvm-mca-21", "llvm-mca"), "SUPEROPT_LLVM_MCA"),
         ("llvm-objdump", "llvm_clang", ("llvm-objdump-22", "llvm-objdump-21", "llvm-objdump"), "SUPEROPT_LLVM_OBJDUMP"),
+        # C22-NR: the linker of the freestanding cross path; Ubuntu ships LLVM 22's lld as ld.lld-22 only
+        ("ld.lld", "lld", ("ld.lld-22", "ld.lld-21", "ld.lld"), "SUPEROPT_LD_LLD"),
         ("mlir-opt", "mlir", ("mlir-opt-22", "mlir-opt-21", "mlir-opt"), "SUPEROPT_MLIR_OPT"),
         ("mlir-translate", "mlir", ("mlir-translate-22", "mlir-translate-21", "mlir-translate"), "SUPEROPT_MLIR_TRANSLATE"),
         ("z3", "z3", ("z3",), "SUPEROPT_Z3"),

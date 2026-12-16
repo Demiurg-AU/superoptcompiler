@@ -14,7 +14,9 @@ from scripts.portability.owner_gate import evaluate  # noqa: E402
 # v3 is still checked, against the test ids of its own checkpoint fca57ee (collected in a temporary worktree).
 FROZEN_V3 = ROOT / "evidence/portability/CLOUD/ACCEPT/expected-new-test-ids.v3.json"
 CHECKPOINT_V3 = "fca57ee0bf8942d36c98fdc2ec590b87cbbc1203"
-FROZEN = ROOT / "evidence/portability/CLOUD3/ACCEPT/expected-new-test-ids.v4.json"
+FROZEN_V4 = ROOT / "evidence/portability/CLOUD3/ACCEPT/expected-new-test-ids.v4.json"
+CHECKPOINT_V4 = "d2fc6006c0057342b60c3f06e5a5ae20b612d559"      # OWNER-NATIVE-04 runs at this commit
+FROZEN = ROOT / "evidence/portability/CLOUD3/ACCEPT-v5/expected-new-test-ids.v5.json"
 BASE_IDS = ROOT / "evidence/portability/INT-port02e/ACCEPT/test-ids-at-base-8e463b9.txt"
 
 
@@ -61,20 +63,29 @@ def _check_list(frozen_path, here):
                                                               sorted(here - base - set(d["ids"]))[:5])
 
 
-def test_frozen_v3_list_is_consistent_with_its_checkpoint(tmp_path):
-    """C-29: OWNER-NATIVE-03's list, unchanged, against the tests of its own checkpoint (not of this checkout)."""
-    wt = tmp_path / "wt-v3"
-    sha = subprocess.run(["git", "rev-parse", "--verify", CHECKPOINT_V3 + "^{commit}"], cwd=ROOT,
+def _check_at_checkpoint(tmp_path, frozen, checkpoint, label):
+    wt = tmp_path / f"wt-{label}"
+    sha = subprocess.run(["git", "rev-parse", "--verify", checkpoint + "^{commit}"], cwd=ROOT,
                          capture_output=True, text=True)
-    assert sha.returncode == 0, "checkpoint fca57ee not in this clone (CI must fetch full history)"
+    assert sha.returncode == 0, f"checkpoint {checkpoint[:7]} not in this clone (CI must fetch full history)"
     r = subprocess.run(["git", "worktree", "add", "--detach", str(wt), sha.stdout.strip()], cwd=ROOT,
                        capture_output=True, text=True)
     assert r.returncode == 0, r.stderr
     try:
-        assert (wt / FROZEN_V3.relative_to(ROOT)).read_bytes() == FROZEN_V3.read_bytes()   # list unchanged since
-        _check_list(FROZEN_V3, _collected(wt))
+        assert (wt / frozen.relative_to(ROOT)).read_bytes() == frozen.read_bytes()   # list unchanged since
+        _check_list(frozen, _collected(wt))
     finally:
         subprocess.run(["git", "worktree", "remove", "--force", str(wt)], cwd=ROOT, capture_output=True)
+
+
+def test_frozen_v3_list_is_consistent_with_its_checkpoint(tmp_path):
+    """C-29: OWNER-NATIVE-03's list, unchanged, against the tests of its own checkpoint (not of this checkout)."""
+    _check_at_checkpoint(tmp_path, FROZEN_V3, CHECKPOINT_V3, "v3")
+
+
+def test_frozen_v4_list_is_consistent_with_its_checkpoint(tmp_path):
+    """C22-NR: OWNER-NATIVE-04's list, unchanged, against the tests of its own checkpoint d2fc600."""
+    _check_at_checkpoint(tmp_path, FROZEN_V4, CHECKPOINT_V4, "v4")
 
 
 def test_frozen_list_is_consistent_with_this_checkout():

@@ -1,0 +1,31 @@
+{
+ "kind": "exp_rel_f64",
+ "triple": "riscv64-linux-gnu",
+ "domain": [
+  -4.0,
+  0.0
+ ],
+ "inputs": 135169,
+ "sample": "every k/1024 (k=0..4096) + 131072 xorshift64 binary64 inputs in [-4,0)",
+ "max_rel_error_upper": 1.1062026129212156e-16,
+ "at": -1.3848658148777009,
+ "max_ulp_observed": 0.49890156266443647,
+ "reference": "mpmath.iv exp, prec 200 (rigorous enclosure; the upper end of the error is recorded)",
+ "assumption_A_EXP64": {
+  "statement": "target exp(double) relative error <= 2^-52 on [-4, 0]",
+  "type": "ASSUMPTION",
+  "status": "PLAUSIBLE_UNVERIFIED",
+  "falsification_sample": "NO_COUNTEREXAMPLE"
+ },
+ "execution": "QEMU_EMULATED (not native)",
+ "exe_sha256": "ae77948b391d11d74b719974f0b1820b8c741acb841b5e23e849e73407aed050",
+ "conditions": {
+  "triple": "riscv64-linux-gnu",
+  "libm_a_sha256": "78ca6a65e34b7cf4c196c3c3d11001af7843534656b5690f55a5fdde3c06bbc8",
+  "libm_a_members": [
+   "libm.a"
+  ],
+  "cross_gcc": "riscv64-linux-gnu-gcc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+  "qemu": "qemu-riscv64 version 8.2.2 (Debian 1:8.2.2+ds-0ubuntu1.20)"
+ }
+}

@@ -5,7 +5,8 @@
 Each cell (arch, profile/target, op, dtype, size) records exactly ONE execution class:
   NATIVE_EXECUTED   ran on this x86-64 host, compared with the float64/exact reference within the cell's bound
   QEMU_EMULATED     target object ran under the contracted qemu-user
-  STATIC_ISA_ONLY   target object built and its vector instructions found; not executed
+  STATIC_ISA_ONLY   target object built and its vector instructions found; NOT EXECUTED - its status is
+                    NOT_EXECUTED, never PASS (C22-NR), and its reason says why (one of the separated reasons)
   NOT_TESTED        with a reason (host cannot execute the profile, tool missing, ...)
 plus `proof`: whether a derivation (bound) exists for the cell. Mismatches are recorded as FAIL, never hidden.
 """
@@ -86,12 +87,39 @@ def cross_cell(op, dtype, n, target, work: Path) -> dict:
     if rep.execution_status == "QEMU_EXECUTED_MATCH":
         cls, status = "QEMU_EMULATED", "PASS"
     elif rep.execution_status == "ABSTAIN":
-        cls, status = "STATIC_ISA_ONLY", "PASS"
+        cls, status = "STATIC_ISA_ONLY", "NOT_EXECUTED"          # C22-NR: never counted as a success
     else:
         cls, status = "QEMU_EMULATED", "FAIL"
-    return cell | {"class": cls, "status": status, "reason": rep.execution_reason[:200], "elf": elf,
+    d = rep.execution_detail or {}
+    return cell | {"class": cls, "status": status, "execution_status": rep.execution_status,
+                   "reason": rep.execution_reason[:200], "elf": elf,
                    "abi_ok": elf["class"] == 2 and elf["little_endian"] and elf["e_machine"] == ELF_MACHINE[target],
-                   "isa_markers": rep.isa_markers_found[:3]}
+                   "isa_markers": rep.isa_markers_found[:3],
+                   **({"bound_basis": d.get("bound_basis"), "max_abs_error": d.get("max_abs_error"), "bound": d.get("bound"),
+                       "preconditions": d.get("preconditions")} if cls == "QEMU_EMULATED" else {})}
+
+
+def run_targets(out: Path, sizes=SIZES, ops=OPS, dtypes=DTYPES, targets=TARGETS) -> dict:
+    """C22-NR: the 280 target cells only; success = QEMU_EXECUTED_MATCH, counted by bound basis."""
+    from collections import Counter
+    t0 = time.time()
+    cells = []
+    with tempfile.TemporaryDirectory() as td:
+        for op in ops:
+            for dt in dtypes:
+                for n in sizes:
+                    for t in targets:
+                        cells.append(cross_cell(op, dt, n, t, Path(td) / f"x-{op}-{dt}-{n}-{t}"))
+    match = [c for c in cells if c.get("execution_status") == "QEMU_EXECUTED_MATCH"]
+    rep = {"host": platform.machine(), "seconds": round(time.time() - t0, 1), "cells": cells,
+           "summary": {"cells": len(cells), "QEMU_EXECUTED_MATCH": len(match),
+                       "by_basis": dict(Counter(c["bound_basis"] for c in match)),
+                       "not_executed": dict(Counter(":".join(c["reason"].split(":")[:2]) for c in cells
+                                                    if c["status"] == "NOT_EXECUTED")),
+                       "fail": sum(1 for c in cells if c.get("status") == "FAIL"),
+                       "by_class_status": dict(Counter(f"{c['class']}:{c['status']}" for c in cells))}}
+    out.write_text(json.dumps(rep, indent=1, default=str))
+    return rep
 
 
 def native_profiles() -> tuple[str, ...]:
@@ -139,6 +167,10 @@ def run(out: Path, sizes=SIZES, ops=OPS, dtypes=DTYPES, profiles=PROFILES, targe
 
 
 if __name__ == "__main__":
+    if len(sys.argv) > 2 and sys.argv[2] == "targets":
+        r = run_targets(Path(sys.argv[1]))
+        print(json.dumps(r["summary"], indent=1), r["seconds"])
+        sys.exit(0)
     if len(sys.argv) > 2 and sys.argv[2] == "native":
         r = run_native(Path(sys.argv[1]))
         print(json.dumps(r["summary"], indent=1), r["seconds"])

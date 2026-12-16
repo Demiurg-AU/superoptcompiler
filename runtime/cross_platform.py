@@ -159,11 +159,12 @@ def qemu_execute_and_compare(spec: ComputeKernelSpec, target: str, cfg: dict, cl
                              work: Path, seed: int = 707) -> tuple[str, str, dict]:
     """INT S07-F01: really run the kernel on the target ISA under qemu-user and compare with the host reference."""
     from runtime.universal_kernel import derive_abs_bound
-    lld = shutil.which("ld.lld")
-    if not lld:
-        return "ABSTAIN", f"{STATUS_MISSING}:LD_LLD_MISSING", {}
-    if spec.dtype not in ("float32", "float64"):
-        return "ABSTAIN", f"NOT_TESTED:DTYPE:{spec.dtype}", {}
+    if spec.dtype not in TARGET_DTYPES:
+        return "ABSTAIN", f"NOT_TESTED:TARGET_DTYPE_UNSUPPORTED:{spec.dtype}", {}
+    ld = evaluate_toolchain_contract(mode=toolchain_mode())["tools"]["ld.lld"]     # C22-NR: contracted linker only
+    if ld["status"] != STATUS_VERIFIED or (ld.get("fitness") or {}).get("status") != "FIT":
+        return "ABSTAIN", (ld.get("reason") if ld["status"] != STATUS_VERIFIED else
+                           f"{STATUS_MISSING}:LD_LLD_FITNESS:{(ld.get('fitness') or {}).get('status')}"), {}
     ct, dt, inputs, n_out, call = _inputs_and_call(spec, seed)
     if spec.op in _LIBM_OPS:                         # C-08: hosted static link against the TARGET sysroot libm
         return _hosted_execute(spec, cfg, clang, qemu_path, work, inputs, n_out, call, dt, ct)
@@ -177,7 +178,8 @@ def qemu_execute_and_compare(spec: ComputeKernelSpec, target: str, cfg: dict, cl
     (work / "run.c").write_text(src)
     exe = work / "run.elf"
     cc = subprocess.run([clang, f"--target={cfg['triple']}", *cfg["cflags"], "-ffreestanding", "-fno-builtin", "-nostdlib",
-                         "-static", "-fuse-ld=lld", "-fno-stack-protector", str(work / "run.c"), "-o", str(exe)],
+                         "-static", "-fuse-ld=lld", f"--ld-path={ld['resolved_path']}", "-fno-stack-protector",
+                         str(work / "run.c"), "-o", str(exe)],
                         capture_output=True, text=True)
     if cc.returncode != 0:
         return "ABSTAIN", "NOT_TESTED:LINK_FAILED:" + (cc.stderr.splitlines() or ["?"])[0][:160], {}
@@ -188,16 +190,26 @@ def qemu_execute_and_compare(spec: ComputeKernelSpec, target: str, cfg: dict, cl
     ref = np.asarray(reference_execute(spec, inputs), dtype=dt).ravel()[:n_out]
     err = float(np.max(np.abs(got.astype(np.float64) - ref.astype(np.float64)))) if n_out else 0.0
     der = derive_abs_bound(spec)
-    bound, basis = (der["bound"], "PROVEN_DERIVATION") if der is not None else ((1e-5 if ct == "float" else 1e-12), "EMPIRICAL_TOLERANCE")
+    if der is None:                                   # C22-NR: no empirical tolerance can certify a target run
+        return "ABSTAIN", f"NOT_TESTED:TARGET_BOUND_NOT_DERIVED:{spec.op}:{spec.dtype}", {"max_abs_error": err}
+    bound, basis = der["bound"], "PROVEN_DERIVATION"
     detail = {"max_abs_error": err, "bound": bound, "bound_basis": basis, "elements": int(n_out),
-              "exe_sha256": hashlib.sha256(exe.read_bytes()).hexdigest(), "qemu": qemu_path}
+              "exe_sha256": hashlib.sha256(exe.read_bytes()).hexdigest(), "qemu": qemu_path,
+              "linker": {"path": ld["resolved_path"], "sha256": ld.get("sha256"), "banner": ld.get("version_banner")}}
     if got.size != n_out or not err <= bound:
         return "QEMU_EXECUTED_MISMATCH", f"MAX_ABS_ERROR:{err}>{bound}", detail
     return "QEMU_EXECUTED_MATCH", f"{basis}:{err}<={bound}", detail
 
 
-def target_bound(spec: ComputeKernelSpec, triple: str) -> dict | None:
-    """C-08: error bound valid for a run on `triple` (never the host libm characterization)."""
+TARGET_DTYPES = ("float32", "float64")
+_SQRT_INSN = {"aarch64-linux-gnu": re.compile(r"\bfsqrt\s+d\d+"), "riscv64-linux-gnu": re.compile(r"\bfsqrt\.d\b")}
+
+
+def target_bound_or_refusal(spec: ComputeKernelSpec, triple: str) -> tuple[dict | None, str | None]:
+    """C-08 + C22-NR: error bound valid for a run on `triple` - never from a host characterization - or exactly one
+    refusal reason: TARGET_DTYPE_UNSUPPORTED (dtype outside the target derivations), TARGET_LIBM_UNCHARACTERIZED
+    (the derivation needs a characterization of the TARGET libm that is missing / invalid for the current target
+    conditions), TARGET_BOUND_NOT_DERIVED (no derivation for this op/dtype/parameters)."""
     from fractions import Fraction as Fr
 
     from runtime import numeric_bounds as nb
@@ -205,21 +217,132 @@ def target_bound(spec: ComputeKernelSpec, triple: str) -> dict | None:
     n = 1
     for d in spec.shape:
         n *= d
-    if spec.dtype != "float32":
-        return None
-    if spec.op == "rmsnorm" and float(spec.metadata.get("eps", 1e-6)) == 1e-6:
-        r = nb.rmsnorm_f64acc_bound(n)              # libm-free: needs only correctly rounded sqrt (IEEE-754)
-        return {"bound": float(r["bound"]) * (1 + 1e-12), "basis": "PROVEN_DERIVATION", "theorem": r["theorem"]}
+    if spec.dtype not in TARGET_DTYPES:
+        return None, "TARGET_DTYPE_UNSUPPORTED"
+    eps = float(spec.metadata.get("eps", 1e-6))
+    if spec.op == "rmsnorm":
+        if eps != 1e-6:
+            return None, "TARGET_BOUND_NOT_DERIVED"
+        if spec.dtype == "float32":
+            r = nb.rmsnorm_f64acc_bound(n)              # libm-free: needs only correctly rounded sqrt (IEEE-754)
+            return {"bound": float(r["bound"]) * (1 + 1e-12), "basis": "PROVEN_DERIVATION", "theorem": r["theorem"]}, None
+        r = nb.rmsnorm_f64_bound(n)                     # C22-NR; sqrt precondition is checked on the executable
+        return {"bound": float(r["bound"]) * (1 + 1e-12), "basis": "PROVEN_DERIVATION", "theorem": r["theorem"],
+                "assumptions": r["assumptions"], "requires": ["HARDWARE_SQRT"], "reference": "ENCLOSURE"}, None
     if spec.op == "softmax":
-        c = ch.load_target("expf_rel", triple)
+        if spec.dtype == "float32":
+            c = ch.load_target("expf_rel", triple)
+            if c is None:
+                return None, "TARGET_LIBM_UNCHARACTERIZED"
+            r = nb.softmax_bound(n, Fr(float(c["max_rel_error"])))
+            return {"bound": float(r["bound"]) * (1 + 1e-12), "basis": "BOUND_CONDITIONAL:A-EXP64",   # C-16: not proven
+                    "theorem": r["theorem"], "rho_expf_target": c["max_rel_error"],
+                    "assumptions": ["A-EXP64 (" + c["assumption_A_EXP64"]["status"] + ")"],
+                    "characterization_key": ch.target_key(c["conditions"])}, None
+        c = ch.load_target("exp_rel_f64", triple)       # C22-NR: falsification sample of A-EXP64 on THIS target
         if c is None:
-            return None
-        r = nb.softmax_bound(n, Fr(float(c["max_rel_error"])))
-        return {"bound": float(r["bound"]) * (1 + 1e-12), "basis": "BOUND_CONDITIONAL:A-EXP64",   # C-16: not proven
-                "theorem": r["theorem"], "rho_expf_target": c["max_rel_error"],
-                "assumptions": ["A-EXP64 (" + c["assumption_A_EXP64"]["status"] + ")"],
-                "characterization_key": ch.target_key(c["conditions"])}
-    return None
+            return None, "TARGET_LIBM_UNCHARACTERIZED"
+        if not float(c["max_rel_error_upper"]) <= float(nb.A_EXP64):
+            return None, "TARGET_BOUND_NOT_DERIVED"     # the premise is falsified on this target
+        r = nb.softmax_f64_bound(n)
+        return {"bound": float(r["bound"]) * (1 + 1e-12), "basis": "BOUND_CONDITIONAL:A-EXP64",
+                "theorem": r["theorem"], "assumptions": ["A-EXP64 (PLAUSIBLE_UNVERIFIED; target sample max rel "
+                                                         f"{c['max_rel_error_upper']:.3e} over {c['inputs']} inputs)"],
+                "characterization_key": ch.target_key(c["conditions"]), "reference": "ENCLOSURE",
+                "domain_check": "max - min <= 4"}, None
+    return None, "TARGET_BOUND_NOT_DERIVED"
+
+
+def target_bound(spec: ComputeKernelSpec, triple: str) -> dict | None:
+    """C-08: error bound valid for a run on `triple` (never the host libm characterization); None if refused."""
+    return target_bound_or_refusal(spec, triple)[0]
+
+
+def hardware_sqrt_reached(exe: Path, triple: str, objdump: str) -> tuple[bool, str]:
+    """C22-NR: in the LINKED executable, every function reachable from `sqrt` by direct calls/branches (depth <= 4)
+    is searched: the hardware square-root instruction (IEEE-754 correctly rounded by the ISA) must be there and no
+    floating-point arithmetic other than it (a software sqrt would need fmul/fadd/fdiv/fmadd)."""
+    dis = subprocess.run([objdump, "-d", "--no-show-raw-insn", str(exe)], capture_output=True, text=True).stdout
+    funcs: dict[str, list[str]] = {}
+    at: dict[int, str] = {}
+    cur = None
+    for line in dis.splitlines():
+        m = re.match(r"^([0-9a-f]+) <([^>]+)>:", line)
+        if m:
+            cur = m.group(2)
+            funcs[cur] = []
+            at[int(m.group(1), 16)] = cur
+        elif cur and line.strip():
+            funcs[cur].append(line.split(":", 1)[-1].strip())
+    # the kernel calls `sqrt`; the disassembler may print an alias (sqrtf64, __sqrt) at that address
+    syms = subprocess.run([objdump, "-t", str(exe)], capture_output=True, text=True).stdout
+    m = re.search(r"^([0-9a-f]+)\s.*\bF\s+\.text\s+[0-9a-f]+\s+sqrt$", syms, re.M)
+    start = at.get(int(m.group(1), 16)) if m else None
+    if start is None:
+        return False, "NO_SQRT_SYMBOL"
+    arith = re.compile(r"^(fmul|fadd|fsub|fdiv|fmadd|fmsub|fnmadd|fnmsub|frsqrt|frecp)")
+    seen, todo, found = set(), [start], False
+    while todo:
+        f = todo.pop()
+        if f in seen or f not in funcs or len(seen) > 8:
+            continue
+        seen.add(f)
+        for ins in funcs[f]:
+            if _SQRT_INSN[triple].search(ins):
+                found = True
+            if arith.match(ins.split()[0] if ins.split() else ""):
+                return False, f"FP_ARITHMETIC_IN_SQRT_PATH:{f}:{ins[:40]}"
+            m = re.search(r"<([A-Za-z_][\w.]*)(?:\+0x[0-9a-f]+)?>", ins)
+            if m and re.match(r"^(bl|b|j|jal|call|tail)\b", ins):
+                todo.append(m.group(1))
+    return (True, "HARDWARE_SQRT:" + ",".join(sorted(seen))) if found else (False, "NO_HARDWARE_SQRT_INSTRUCTION")
+
+
+def enclosure_reference(spec: ComputeKernelSpec, inputs: dict) -> tuple[np.ndarray, float]:
+    """C22-NR: rigorous reference for binary64 rmsnorm/softmax target cells: (midpoints, max relative half-width).
+    rmsnorm: exact rationals, sqrt by Decimal(60) with directed margins. softmax: mpmath interval exp, prec 200."""
+    from fractions import Fraction as Fr
+
+    from runtime import numeric_bounds as nb
+    a = [Fr(float(x)) for x in np.asarray(inputs["a"], dtype=np.float64)]
+    n = len(a)
+    mids, worst = [], 0.0
+    if spec.op == "rmsnorm":
+        w = [Fr(float(x)) for x in np.asarray(inputs["b"], dtype=np.float64)]
+        A = sum(x * x for x in a) / n + nb.EPS_D
+        lo_r, hi_r = nb.sqrt_down(A), nb.sqrt_up(A)
+        for x, ww in zip(a, w):
+            p = x * ww
+            e1, e2 = p / hi_r, p / lo_r
+            lo, hi = min(e1, e2), max(e1, e2)
+            mid = (lo + hi) / 2
+            mids.append(float(mid))
+            if mid:
+                worst = max(worst, float((hi - lo) / 2 / abs(mid)))
+        return np.array(mids, dtype=np.float64), worst
+    if spec.op == "softmax":
+        import mpmath
+        iv = mpmath.iv
+        iv.prec = 200
+
+        def fr(t):                                   # exact Fraction of a raw mpf tuple (sign, man, exp, bc)
+            sign, man, ex, _ = t
+            v = Fr(man) * (Fr(2) ** ex)
+            return -v if sign else v
+        m = max(a)
+        # x - m is a dyadic rational (difference of two binary64 values): numerator / power of two, exact at prec 200
+        ex = [iv.exp(iv.mpf((x - m).numerator) / iv.mpf((x - m).denominator)) for x in a]
+        tot = ex[0]
+        for e in ex[1:]:
+            tot = tot + e
+        for e in ex:
+            q = e / tot
+            lo, hi = fr(q._mpi_[0]), fr(q._mpi_[1])
+            mid = (lo + hi) / 2
+            mids.append(float(mid))
+            worst = max(worst, float((hi - lo) / 2 / mid))
+        return np.array(mids, dtype=np.float64), worst
+    raise ValueError(f"NO_ENCLOSURE_REFERENCE:{spec.op}")
 
 
 def _hosted_execute(spec, cfg, clang, qemu_path, work, inputs, n_out, call, dt, ct):
@@ -235,10 +358,15 @@ def _hosted_execute(spec, cfg, clang, qemu_path, work, inputs, n_out, call, dt, 
         return "ABSTAIN", cap["reason"], {"capability": cap}
     gcc = tc["tools"][f"cross_gcc:{triple}"]["resolved_path"]
     qemu_path = tc["tools"][f"qemu:{triple}"]["resolved_path"]
-    tb = target_bound(spec, triple)
-    if tb is None:
-        why = "TARGET_LIBM_UNCHARACTERIZED" if spec.op == "softmax" else "TARGET_BOUND_NOT_DERIVED"
-        return "ABSTAIN", f"NOT_TESTED:{why}:{spec.op}:{triple}", {"target_conditions": cond}
+    tb, why = target_bound_or_refusal(spec, triple)
+    if tb is None:                                   # C22-NR: exactly one separated reason
+        return "ABSTAIN", f"NOT_TESTED:{why}:{spec.op}:{spec.dtype}:{triple}", {"target_conditions": cond}
+    a = np.asarray(inputs["a"], dtype=np.float64)
+    if spec.op == "softmax" and a.size and not float(a.max() - a.min()) <= 4.0:
+        return "ABSTAIN", f"NOT_TESTED:TARGET_BOUND_NOT_DERIVED:DOMAIN:{spec.op}", {}
+    if spec.op == "rmsnorm" and a.size and not (float(np.abs(a).max()) <= 2.0 and
+                                                 float(np.abs(np.asarray(inputs["b"], dtype=np.float64)).max()) <= 2.0):
+        return "ABSTAIN", f"NOT_TESTED:TARGET_BOUND_NOT_DERIVED:DOMAIN:{spec.op}", {}
     work.mkdir(parents=True, exist_ok=True)
     (work / "kern.c").write_text(emit_portable_c_kernel(spec, symbol="k"))
     obj = work / "kern.o"
@@ -256,13 +384,28 @@ def _hosted_execute(spec, cfg, clang, qemu_path, work, inputs, n_out, call, dt, 
                         capture_output=True, text=True)
     if cc.returncode != 0:
         return "ABSTAIN", "NOT_TESTED:LINK_FAILED:" + (cc.stderr.splitlines() or ["?"])[0][:160], {}
+    pre = {}
+    if "HARDWARE_SQRT" in tb.get("requires", []):   # C22-NR: precondition of the binary64 rmsnorm derivation
+        ok, how = hardware_sqrt_reached(exe, triple, tc["tools"]["llvm-objdump"]["resolved_path"])
+        if not ok:
+            return "ABSTAIN", f"NOT_TESTED:TARGET_BOUND_NOT_DERIVED:SQRT_NOT_HARDWARE:{how}:{triple}", {}
+        pre["sqrt"] = how
     r = subprocess.run([qemu_path, str(exe)], capture_output=True, timeout=300)
     if r.returncode != 0:
         return "QEMU_EXECUTED_MISMATCH", f"QEMU_RC:{r.returncode}", {}
     got = np.frombuffer(r.stdout, dtype=dt)[:n_out]
-    ref = np.asarray(reference_execute(spec, inputs), dtype=np.float64).ravel()[:n_out]
+    if tb.get("reference") == "ENCLOSURE":          # C22-NR: rigorous reference, half-width checked
+        from runtime import numeric_bounds as nb
+        ref, hw = enclosure_reference(spec, inputs)
+        if not hw <= float(nb.REF_ALLOW):
+            return "ABSTAIN", f"NOT_TESTED:TARGET_BOUND_NOT_DERIVED:REFERENCE_ENCLOSURE_TOO_WIDE:{hw}", {}
+        pre["reference"] = {"kind": "ENCLOSURE", "max_rel_half_width": hw}
+        ref = ref[:n_out]
+    else:
+        ref = np.asarray(reference_execute(spec, inputs), dtype=np.float64).ravel()[:n_out]
     err = float(np.max(np.abs(got.astype(np.float64) - ref))) if n_out else 0.0
     detail = {"max_abs_error": err, "bound": tb["bound"], "bound_basis": tb["basis"], "elements": int(n_out),
+              "preconditions": pre,
               "kernel_obj_sha256": hashlib.sha256(obj.read_bytes()).hexdigest(),
               "exe_sha256": hashlib.sha256(exe.read_bytes()).hexdigest(), "qemu": qemu_path,
               "execution": "QEMU_EMULATED", "link": "hosted static, target sysroot libm", "target_conditions": cond,

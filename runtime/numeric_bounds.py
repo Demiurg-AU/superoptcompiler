@@ -248,3 +248,85 @@ def composite_block_bound(n: int, rho_expf: Fr, rho_np32: Fr, wb: Fr = Fr(3, 2),
                             "glibc expf and numpy float32 exp of this machine: rigorous enclosure, exhaustive on [-64,64] (C-16)",
                             "softmax reference exp: enclosure midpoint, half-width <= 2^-48 checked per call",
                             "sqrt correctly rounded (IEEE-754)"], "unverified_premises": []}
+
+
+# ---- C22-NR: binary64 kernels on a cross target (rmsnorm, softmax) ----
+
+ETA64 = Fr(1, 2 ** 1074)              # smallest binary64 subnormal: absolute error of one underflowing rounding <= ETA64/2
+EPS_D = Fr(1e-06)                     # the kernel's literal 1e-06 as a binary64 value (the reference uses the same value)
+A_EXP64 = Fr(1, 2 ** 52)              # ASSUMPTION A-EXP64: target exp(double) relative error <= 2^-52 on [-4, 0]
+REF_ALLOW = Fr(1, 2 ** 140)           # allowance for the interval-enclosure reference (half-width checked per element)
+
+
+def rmsnorm_f64_bound(n: int, bw: Fr = Fr(2)) -> dict:
+    """binary64 RMSNorm kernel  K_i = fl(fl(x_i c) w_i), c = fl(1/fl(sqrt(fl(fl(S^/n) + eps)))), S^ = binary64
+    sum of x_j^2 (any order; each square rounded or fused into the sum).  Exact E_i = x_i w_i (S/n + eps)^(-1/2).
+    Underflow is explicit:  S^ = S(1+t) + z, |t| <= gamma_n, |z| <= n ETA64;  fl(S^/n) adds <= ETA64/2;  the
+    two output products add <= ETA64/2 each (|w| <= Bw).  Everything after the sum is normal (A >= eps).
+    |K_i - E_i| <= rho |E_i| + (Bw+1) ETA64,  |E_i| <= Bw sqrt(n)  (x_i^2 <= S)."""
+    if n == 0:
+        return {"bound": Fr(0), "theorem": "empty"}
+    u = U64
+    beta1 = (1 + gamma(n, u)) * (1 + u) - 1 + 2 * ETA64 / EPS_D       # (S^/n rounded) + eps, relative to S/n + eps
+    beta_k = (1 + beta1) * (1 + u) - 1                                 # the rounding of the addition
+    up = (1 + u) ** 3 / (sqrt_down(1 - beta_k) * (1 - u)) - 1          # (1+d4)(1+d5)(1+d6) / ((1+d3) sqrt(q))
+    lo = 1 - (1 - u) ** 3 / (sqrt_up(1 + beta_k) * (1 + u))
+    rho = max(up, lo)
+    emax = bw * sqrt_up(Fr(n))
+    bound = rho * emax + (bw + 1) * ETA64 + REF_ALLOW * emax
+    return {"bound": bound, "rho": rho, "beta_k": beta_k, "E_max": emax,
+            "theorem": "binary64: sum of squares gamma_n (+ n ETA64 underflow), /n, +eps, sqrt, 1/r, x*c, *w each one rounding; |E_i| <= Bw sqrt(n); reference = rigorous enclosure (half-width <= 2^-140 E_max, checked)",
+            "assumptions": ["IEEE-754 binary64, round to nearest, no fast-math (FMA contraction allowed)",
+                            "sqrt is correctly rounded: CHECKED per executable (the kernel's sqrt reaches the hardware instruction)",
+                            "x finite, |w| <= Bw = 2", "eps = binary64(1e-06) in kernel and reference"],
+            "unverified_premises": []}
+
+
+def softmax_f64_bound(n: int, rho_exp: Fr = A_EXP64) -> dict:
+    """binary64 softmax kernel: m = max (exact), t_i = fl(x_i - m) (|t - tau| <= u|tau| <= 4u, tau in [-4, 0]),
+    e_i = exp(t_i)(1 + r_i) with |r_i| <= rho_exp (ASSUMPTION A-EXP64 for the target libm), S^ = binary64 sum of
+    positive terms gamma_{n-1}, out_i = fl(e_i / S^).  No underflow: e_i >= e^-4 (1-rho), out_i >= e^-4/(2n).
+    |K_i - E_i| <= rel E_i <= rel  (E_i <= 1)."""
+    if n == 0:
+        return {"bound": Fr(0), "theorem": "empty"}
+    u = U64
+    th = max((1 + rho_exp) * exp_up(4 * u) - 1, 1 - (1 - rho_exp) / exp_up(4 * u))
+    g = gamma(max(n - 1, 0), u) if n > 1 else Fr(0)
+    rel = max((1 + th) * (1 + u) / ((1 - th) * (1 - g)) - 1, 1 - (1 - th) * (1 - u) / ((1 + th) * (1 + g)))
+    return {"bound": rel + REF_ALLOW, "rel_kernel": rel, "theta": th, "gamma_n_minus_1": g,
+            "theorem": "binary64: t = fl(x - max) rel u (|t| <= 4); target exp rel rho (A-EXP64); positive sum gamma_{n-1}; one division; E_i <= 1; reference = rigorous enclosure",
+            "assumptions": ["IEEE-754 binary64, round to nearest, no fast-math", "x in [-2, 2]^n (checked per call: max - min <= 4)",
+                            "A-EXP64: target exp(double) relative error <= 2^-52 on [-4, 0] (UNVERIFIED premise; falsification sample per target: exp_rel_f64)"],
+            "unverified_premises": ["A-EXP64"]}
+
+
+def z3_check_rmsnorm_f64_factor(n: int) -> dict:
+    """Independent QF_NRA check: d3..d6 in [-u64, u64], q in [1 - beta_k, 1 + beta_k], s > 0, s^2 = q:
+    (1+d4)(1+d5)(1+d6) / (s (1+d3)) in [1 - rho, 1 + rho]. The negation must be UNSAT."""
+    import z3
+    from verifier.solver_policy import deterministic_check, new_solver
+    b = rmsnorm_f64_bound(n)
+    Q = lambda f: z3.Q(f.numerator, f.denominator)
+    s = new_solver()
+    d3, d4, d5, d6, q, r = z3.Reals("d3 d4 d5 d6 q s")
+    for d in (d3, d4, d5, d6):
+        s.add(d >= -Q(U64), d <= Q(U64))
+    s.add(q >= Q(1 - b["beta_k"]), q <= Q(1 + b["beta_k"]), r > 0, r * r == q)
+    num, den = (1 + d4) * (1 + d5) * (1 + d6), r * (1 + d3)
+    s.add(z3.Or(num > (1 + Q(b["rho"])) * den, num < (1 - Q(b["rho"])) * den))
+    return deterministic_check(s, f"rmsnorm_f64_factor_n{n}")
+
+
+def z3_check_softmax_f64_factor(n: int) -> dict:
+    import z3
+    from verifier.solver_policy import deterministic_check, new_solver
+    b = softmax_f64_bound(n)
+    th, g, rel = b["theta"], b["gamma_n_minus_1"], b["rel_kernel"]
+    Q = lambda f: z3.Q(f.numerator, f.denominator)
+    s = new_solver()
+    ti, d, sg = z3.Reals("ti d sg")
+    s.add(ti >= -Q(th), ti <= Q(th), d >= -Q(U64), d <= Q(U64))
+    s.add(sg >= (1 - Q(th)) * (1 - Q(g)), sg <= (1 + Q(th)) * (1 + Q(g)))
+    num = (1 + ti) * (1 + d)
+    s.add(z3.Or(num > (1 + Q(rel)) * sg, num < (1 - Q(rel)) * sg))
+    return deterministic_check(s, f"softmax_f64_factor_n{n}")

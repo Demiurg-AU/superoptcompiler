@@ -1,0 +1,7579 @@
+{
+ "host": "x86_64",
+ "seconds": 240.6,
+ "cells": [
+  {
+   "arch": "aarch64",
+   "where": "aarch64_neon",
+   "op": "elementwise_add",
+   "dtype": "float32",
+   "n": 1,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:0.0<=0.0",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v0.4s, v1.4s, v0.4s",
+    "v1.4s, v2.4s, v3.4s"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 0.0,
+   "bound": 0.0,
+   "preconditions": null
+  },
+  {
+   "arch": "riscv64",
+   "where": "riscv64_rvv",
+   "op": "elementwise_add",
+   "dtype": "float32",
+   "n": 1,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:0.0<=0.0",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 243
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v8, v8, v10"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 0.0,
+   "bound": 0.0,
+   "preconditions": null
+  },
+  {
+   "arch": "aarch64",
+   "where": "aarch64_neon",
+   "op": "elementwise_add",
+   "dtype": "float32",
+   "n": 2,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:0.0<=0.0",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v0.4s, v1.4s, v0.4s",
+    "v1.4s, v2.4s, v3.4s"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 0.0,
+   "bound": 0.0,
+   "preconditions": null
+  },
+  {
+   "arch": "riscv64",
+   "where": "riscv64_rvv",
+   "op": "elementwise_add",
+   "dtype": "float32",
+   "n": 2,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:0.0<=0.0",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 243
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v8, v8, v10"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 0.0,
+   "bound": 0.0,
+   "preconditions": null
+  },
+  {
+   "arch": "aarch64",
+   "where": "aarch64_neon",
+   "op": "elementwise_add",
+   "dtype": "float32",
+   "n": 3,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:0.0<=0.0",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v0.4s, v1.4s, v0.4s",
+    "v1.4s, v2.4s, v3.4s"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 0.0,
+   "bound": 0.0,
+   "preconditions": null
+  },
+  {
+   "arch": "riscv64",
+   "where": "riscv64_rvv",
+   "op": "elementwise_add",
+   "dtype": "float32",
+   "n": 3,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:0.0<=0.0",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 243
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v8, v8, v10"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 0.0,
+   "bound": 0.0,
+   "preconditions": null
+  },
+  {
+   "arch": "aarch64",
+   "where": "aarch64_neon",
+   "op": "elementwise_add",
+   "dtype": "float32",
+   "n": 7,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:0.0<=0.0",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v0.4s, v1.4s, v0.4s",
+    "v1.4s, v2.4s, v3.4s"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 0.0,
+   "bound": 0.0,
+   "preconditions": null
+  },
+  {
+   "arch": "riscv64",
+   "where": "riscv64_rvv",
+   "op": "elementwise_add",
+   "dtype": "float32",
+   "n": 7,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:0.0<=0.0",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 243
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v8, v8, v10"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 0.0,
+   "bound": 0.0,
+   "preconditions": null
+  },
+  {
+   "arch": "aarch64",
+   "where": "aarch64_neon",
+   "op": "elementwise_add",
+   "dtype": "float32",
+   "n": 8,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:0.0<=0.0",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v0.4s, v1.4s, v0.4s",
+    "v1.4s, v2.4s, v3.4s"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 0.0,
+   "bound": 0.0,
+   "preconditions": null
+  },
+  {
+   "arch": "riscv64",
+   "where": "riscv64_rvv",
+   "op": "elementwise_add",
+   "dtype": "float32",
+   "n": 8,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:0.0<=0.0",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 243
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v8, v8, v10"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 0.0,
+   "bound": 0.0,
+   "preconditions": null
+  },
+  {
+   "arch": "aarch64",
+   "where": "aarch64_neon",
+   "op": "elementwise_add",
+   "dtype": "float32",
+   "n": 9,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:0.0<=0.0",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v0.4s, v1.4s, v0.4s",
+    "v1.4s, v2.4s, v3.4s"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 0.0,
+   "bound": 0.0,
+   "preconditions": null
+  },
+  {
+   "arch": "riscv64",
+   "where": "riscv64_rvv",
+   "op": "elementwise_add",
+   "dtype": "float32",
+   "n": 9,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:0.0<=0.0",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 243
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v8, v8, v10"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 0.0,
+   "bound": 0.0,
+   "preconditions": null
+  },
+  {
+   "arch": "aarch64",
+   "where": "aarch64_neon",
+   "op": "elementwise_add",
+   "dtype": "float32",
+   "n": 15,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:0.0<=0.0",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v0.4s, v1.4s, v0.4s",
+    "v1.4s, v2.4s, v3.4s"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 0.0,
+   "bound": 0.0,
+   "preconditions": null
+  },
+  {
+   "arch": "riscv64",
+   "where": "riscv64_rvv",
+   "op": "elementwise_add",
+   "dtype": "float32",
+   "n": 15,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:0.0<=0.0",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 243
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v8, v8, v10"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 0.0,
+   "bound": 0.0,
+   "preconditions": null
+  },
+  {
+   "arch": "aarch64",
+   "where": "aarch64_neon",
+   "op": "elementwise_add",
+   "dtype": "float32",
+   "n": 16,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:0.0<=0.0",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v0.4s, v1.4s, v0.4s",
+    "v1.4s, v2.4s, v3.4s"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 0.0,
+   "bound": 0.0,
+   "preconditions": null
+  },
+  {
+   "arch": "riscv64",
+   "where": "riscv64_rvv",
+   "op": "elementwise_add",
+   "dtype": "float32",
+   "n": 16,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:0.0<=0.0",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 243
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v8, v8, v10"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 0.0,
+   "bound": 0.0,
+   "preconditions": null
+  },
+  {
+   "arch": "aarch64",
+   "where": "aarch64_neon",
+   "op": "elementwise_add",
+   "dtype": "float32",
+   "n": 17,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:0.0<=0.0",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v0.4s, v1.4s, v0.4s",
+    "v1.4s, v2.4s, v3.4s"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 0.0,
+   "bound": 0.0,
+   "preconditions": null
+  },
+  {
+   "arch": "riscv64",
+   "where": "riscv64_rvv",
+   "op": "elementwise_add",
+   "dtype": "float32",
+   "n": 17,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:0.0<=0.0",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 243
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v8, v8, v10"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 0.0,
+   "bound": 0.0,
+   "preconditions": null
+  },
+  {
+   "arch": "aarch64",
+   "where": "aarch64_neon",
+   "op": "elementwise_add",
+   "dtype": "float32",
+   "n": 31,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:0.0<=0.0",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v0.4s, v1.4s, v0.4s",
+    "v1.4s, v2.4s, v3.4s"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 0.0,
+   "bound": 0.0,
+   "preconditions": null
+  },
+  {
+   "arch": "riscv64",
+   "where": "riscv64_rvv",
+   "op": "elementwise_add",
+   "dtype": "float32",
+   "n": 31,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:0.0<=0.0",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 243
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v8, v8, v10"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 0.0,
+   "bound": 0.0,
+   "preconditions": null
+  },
+  {
+   "arch": "aarch64",
+   "where": "aarch64_neon",
+   "op": "elementwise_add",
+   "dtype": "float32",
+   "n": 32,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:0.0<=0.0",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v0.4s, v1.4s, v0.4s",
+    "v1.4s, v2.4s, v3.4s"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 0.0,
+   "bound": 0.0,
+   "preconditions": null
+  },
+  {
+   "arch": "riscv64",
+   "where": "riscv64_rvv",
+   "op": "elementwise_add",
+   "dtype": "float32",
+   "n": 32,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:0.0<=0.0",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 243
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v8, v8, v10"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 0.0,
+   "bound": 0.0,
+   "preconditions": null
+  },
+  {
+   "arch": "aarch64",
+   "where": "aarch64_neon",
+   "op": "elementwise_add",
+   "dtype": "float32",
+   "n": 33,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:0.0<=0.0",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v0.4s, v1.4s, v0.4s",
+    "v1.4s, v2.4s, v3.4s"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 0.0,
+   "bound": 0.0,
+   "preconditions": null
+  },
+  {
+   "arch": "riscv64",
+   "where": "riscv64_rvv",
+   "op": "elementwise_add",
+   "dtype": "float32",
+   "n": 33,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:0.0<=0.0",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 243
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v8, v8, v10"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 0.0,
+   "bound": 0.0,
+   "preconditions": null
+  },
+  {
+   "arch": "aarch64",
+   "where": "aarch64_neon",
+   "op": "elementwise_add",
+   "dtype": "float32",
+   "n": 130,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:0.0<=0.0",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v0.4s, v1.4s, v0.4s",
+    "v1.4s, v2.4s, v3.4s"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 0.0,
+   "bound": 0.0,
+   "preconditions": null
+  },
+  {
+   "arch": "riscv64",
+   "where": "riscv64_rvv",
+   "op": "elementwise_add",
+   "dtype": "float32",
+   "n": 130,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:0.0<=0.0",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 243
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v8, v8, v10"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 0.0,
+   "bound": 0.0,
+   "preconditions": null
+  },
+  {
+   "arch": "aarch64",
+   "where": "aarch64_neon",
+   "op": "elementwise_add",
+   "dtype": "float32",
+   "n": 1031,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:0.0<=0.0",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v0.4s, v1.4s, v0.4s",
+    "v1.4s, v2.4s, v3.4s"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 0.0,
+   "bound": 0.0,
+   "preconditions": null
+  },
+  {
+   "arch": "riscv64",
+   "where": "riscv64_rvv",
+   "op": "elementwise_add",
+   "dtype": "float32",
+   "n": 1031,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:0.0<=0.0",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 243
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v8, v8, v10"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 0.0,
+   "bound": 0.0,
+   "preconditions": null
+  },
+  {
+   "arch": "aarch64",
+   "where": "aarch64_neon",
+   "op": "elementwise_add",
+   "dtype": "float64",
+   "n": 1,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:0.0<=0.0",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v0.2d, v1.2d, v0.2d",
+    "v1.2d, v2.2d, v3.2d"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 0.0,
+   "bound": 0.0,
+   "preconditions": null
+  },
+  {
+   "arch": "riscv64",
+   "where": "riscv64_rvv",
+   "op": "elementwise_add",
+   "dtype": "float64",
+   "n": 1,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:0.0<=0.0",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 243
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v8, v8, v10"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 0.0,
+   "bound": 0.0,
+   "preconditions": null
+  },
+  {
+   "arch": "aarch64",
+   "where": "aarch64_neon",
+   "op": "elementwise_add",
+   "dtype": "float64",
+   "n": 2,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:0.0<=0.0",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v0.2d, v1.2d, v0.2d",
+    "v1.2d, v2.2d, v3.2d"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 0.0,
+   "bound": 0.0,
+   "preconditions": null
+  },
+  {
+   "arch": "riscv64",
+   "where": "riscv64_rvv",
+   "op": "elementwise_add",
+   "dtype": "float64",
+   "n": 2,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:0.0<=0.0",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 243
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v8, v8, v10"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 0.0,
+   "bound": 0.0,
+   "preconditions": null
+  },
+  {
+   "arch": "aarch64",
+   "where": "aarch64_neon",
+   "op": "elementwise_add",
+   "dtype": "float64",
+   "n": 3,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:0.0<=0.0",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v0.2d, v1.2d, v0.2d",
+    "v1.2d, v2.2d, v3.2d"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 0.0,
+   "bound": 0.0,
+   "preconditions": null
+  },
+  {
+   "arch": "riscv64",
+   "where": "riscv64_rvv",
+   "op": "elementwise_add",
+   "dtype": "float64",
+   "n": 3,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:0.0<=0.0",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 243
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v8, v8, v10"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 0.0,
+   "bound": 0.0,
+   "preconditions": null
+  },
+  {
+   "arch": "aarch64",
+   "where": "aarch64_neon",
+   "op": "elementwise_add",
+   "dtype": "float64",
+   "n": 7,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:0.0<=0.0",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v0.2d, v1.2d, v0.2d",
+    "v1.2d, v2.2d, v3.2d"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 0.0,
+   "bound": 0.0,
+   "preconditions": null
+  },
+  {
+   "arch": "riscv64",
+   "where": "riscv64_rvv",
+   "op": "elementwise_add",
+   "dtype": "float64",
+   "n": 7,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:0.0<=0.0",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 243
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v8, v8, v10"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 0.0,
+   "bound": 0.0,
+   "preconditions": null
+  },
+  {
+   "arch": "aarch64",
+   "where": "aarch64_neon",
+   "op": "elementwise_add",
+   "dtype": "float64",
+   "n": 8,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:0.0<=0.0",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v0.2d, v1.2d, v0.2d",
+    "v1.2d, v2.2d, v3.2d"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 0.0,
+   "bound": 0.0,
+   "preconditions": null
+  },
+  {
+   "arch": "riscv64",
+   "where": "riscv64_rvv",
+   "op": "elementwise_add",
+   "dtype": "float64",
+   "n": 8,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:0.0<=0.0",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 243
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v8, v8, v10"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 0.0,
+   "bound": 0.0,
+   "preconditions": null
+  },
+  {
+   "arch": "aarch64",
+   "where": "aarch64_neon",
+   "op": "elementwise_add",
+   "dtype": "float64",
+   "n": 9,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:0.0<=0.0",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v0.2d, v1.2d, v0.2d",
+    "v1.2d, v2.2d, v3.2d"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 0.0,
+   "bound": 0.0,
+   "preconditions": null
+  },
+  {
+   "arch": "riscv64",
+   "where": "riscv64_rvv",
+   "op": "elementwise_add",
+   "dtype": "float64",
+   "n": 9,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:0.0<=0.0",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 243
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v8, v8, v10"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 0.0,
+   "bound": 0.0,
+   "preconditions": null
+  },
+  {
+   "arch": "aarch64",
+   "where": "aarch64_neon",
+   "op": "elementwise_add",
+   "dtype": "float64",
+   "n": 15,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:0.0<=0.0",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v0.2d, v1.2d, v0.2d",
+    "v1.2d, v2.2d, v3.2d"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 0.0,
+   "bound": 0.0,
+   "preconditions": null
+  },
+  {
+   "arch": "riscv64",
+   "where": "riscv64_rvv",
+   "op": "elementwise_add",
+   "dtype": "float64",
+   "n": 15,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:0.0<=0.0",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 243
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v8, v8, v10"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 0.0,
+   "bound": 0.0,
+   "preconditions": null
+  },
+  {
+   "arch": "aarch64",
+   "where": "aarch64_neon",
+   "op": "elementwise_add",
+   "dtype": "float64",
+   "n": 16,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:0.0<=0.0",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v0.2d, v1.2d, v0.2d",
+    "v1.2d, v2.2d, v3.2d"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 0.0,
+   "bound": 0.0,
+   "preconditions": null
+  },
+  {
+   "arch": "riscv64",
+   "where": "riscv64_rvv",
+   "op": "elementwise_add",
+   "dtype": "float64",
+   "n": 16,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:0.0<=0.0",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 243
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v8, v8, v10"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 0.0,
+   "bound": 0.0,
+   "preconditions": null
+  },
+  {
+   "arch": "aarch64",
+   "where": "aarch64_neon",
+   "op": "elementwise_add",
+   "dtype": "float64",
+   "n": 17,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:0.0<=0.0",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v0.2d, v1.2d, v0.2d",
+    "v1.2d, v2.2d, v3.2d"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 0.0,
+   "bound": 0.0,
+   "preconditions": null
+  },
+  {
+   "arch": "riscv64",
+   "where": "riscv64_rvv",
+   "op": "elementwise_add",
+   "dtype": "float64",
+   "n": 17,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:0.0<=0.0",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 243
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v8, v8, v10"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 0.0,
+   "bound": 0.0,
+   "preconditions": null
+  },
+  {
+   "arch": "aarch64",
+   "where": "aarch64_neon",
+   "op": "elementwise_add",
+   "dtype": "float64",
+   "n": 31,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:0.0<=0.0",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v0.2d, v1.2d, v0.2d",
+    "v1.2d, v2.2d, v3.2d"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 0.0,
+   "bound": 0.0,
+   "preconditions": null
+  },
+  {
+   "arch": "riscv64",
+   "where": "riscv64_rvv",
+   "op": "elementwise_add",
+   "dtype": "float64",
+   "n": 31,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:0.0<=0.0",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 243
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v8, v8, v10"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 0.0,
+   "bound": 0.0,
+   "preconditions": null
+  },
+  {
+   "arch": "aarch64",
+   "where": "aarch64_neon",
+   "op": "elementwise_add",
+   "dtype": "float64",
+   "n": 32,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:0.0<=0.0",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v0.2d, v1.2d, v0.2d",
+    "v1.2d, v2.2d, v3.2d"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 0.0,
+   "bound": 0.0,
+   "preconditions": null
+  },
+  {
+   "arch": "riscv64",
+   "where": "riscv64_rvv",
+   "op": "elementwise_add",
+   "dtype": "float64",
+   "n": 32,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:0.0<=0.0",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 243
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v8, v8, v10"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 0.0,
+   "bound": 0.0,
+   "preconditions": null
+  },
+  {
+   "arch": "aarch64",
+   "where": "aarch64_neon",
+   "op": "elementwise_add",
+   "dtype": "float64",
+   "n": 33,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:0.0<=0.0",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v0.2d, v1.2d, v0.2d",
+    "v1.2d, v2.2d, v3.2d"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 0.0,
+   "bound": 0.0,
+   "preconditions": null
+  },
+  {
+   "arch": "riscv64",
+   "where": "riscv64_rvv",
+   "op": "elementwise_add",
+   "dtype": "float64",
+   "n": 33,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:0.0<=0.0",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 243
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v8, v8, v10"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 0.0,
+   "bound": 0.0,
+   "preconditions": null
+  },
+  {
+   "arch": "aarch64",
+   "where": "aarch64_neon",
+   "op": "elementwise_add",
+   "dtype": "float64",
+   "n": 130,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:0.0<=0.0",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v0.2d, v1.2d, v0.2d",
+    "v1.2d, v2.2d, v3.2d"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 0.0,
+   "bound": 0.0,
+   "preconditions": null
+  },
+  {
+   "arch": "riscv64",
+   "where": "riscv64_rvv",
+   "op": "elementwise_add",
+   "dtype": "float64",
+   "n": 130,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:0.0<=0.0",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 243
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v8, v8, v10"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 0.0,
+   "bound": 0.0,
+   "preconditions": null
+  },
+  {
+   "arch": "aarch64",
+   "where": "aarch64_neon",
+   "op": "elementwise_add",
+   "dtype": "float64",
+   "n": 1031,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:0.0<=0.0",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v0.2d, v1.2d, v0.2d",
+    "v1.2d, v2.2d, v3.2d"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 0.0,
+   "bound": 0.0,
+   "preconditions": null
+  },
+  {
+   "arch": "riscv64",
+   "where": "riscv64_rvv",
+   "op": "elementwise_add",
+   "dtype": "float64",
+   "n": 1031,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:0.0<=0.0",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 243
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v8, v8, v10"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 0.0,
+   "bound": 0.0,
+   "preconditions": null
+  },
+  {
+   "arch": "aarch64",
+   "where": "aarch64_neon",
+   "op": "fma",
+   "dtype": "float32",
+   "n": 1,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:0.0<=9.536743306171047e-07",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v1.4s, v0.4s, v2.4s",
+    "v5.4s, v4.4s, v3.4s"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 0.0,
+   "bound": 9.536743306171047e-07,
+   "preconditions": null
+  },
+  {
+   "arch": "riscv64",
+   "where": "riscv64_rvv",
+   "op": "fma",
+   "dtype": "float32",
+   "n": 1,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:0.0<=9.536743306171047e-07",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 243
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v12, v8, v10"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 0.0,
+   "bound": 9.536743306171047e-07,
+   "preconditions": null
+  },
+  {
+   "arch": "aarch64",
+   "where": "aarch64_neon",
+   "op": "fma",
+   "dtype": "float32",
+   "n": 2,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:0.0<=9.536743306171047e-07",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v1.4s, v0.4s, v2.4s",
+    "v5.4s, v4.4s, v3.4s"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 0.0,
+   "bound": 9.536743306171047e-07,
+   "preconditions": null
+  },
+  {
+   "arch": "riscv64",
+   "where": "riscv64_rvv",
+   "op": "fma",
+   "dtype": "float32",
+   "n": 2,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:0.0<=9.536743306171047e-07",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 243
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v12, v8, v10"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 0.0,
+   "bound": 9.536743306171047e-07,
+   "preconditions": null
+  },
+  {
+   "arch": "aarch64",
+   "where": "aarch64_neon",
+   "op": "fma",
+   "dtype": "float32",
+   "n": 3,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:0.0<=9.536743306171047e-07",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v1.4s, v0.4s, v2.4s",
+    "v5.4s, v4.4s, v3.4s"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 0.0,
+   "bound": 9.536743306171047e-07,
+   "preconditions": null
+  },
+  {
+   "arch": "riscv64",
+   "where": "riscv64_rvv",
+   "op": "fma",
+   "dtype": "float32",
+   "n": 3,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:0.0<=9.536743306171047e-07",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 243
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v12, v8, v10"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 0.0,
+   "bound": 9.536743306171047e-07,
+   "preconditions": null
+  },
+  {
+   "arch": "aarch64",
+   "where": "aarch64_neon",
+   "op": "fma",
+   "dtype": "float32",
+   "n": 7,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:2.384185791015625e-07<=9.536743306171047e-07",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v1.4s, v0.4s, v2.4s",
+    "v5.4s, v4.4s, v3.4s"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 2.384185791015625e-07,
+   "bound": 9.536743306171047e-07,
+   "preconditions": null
+  },
+  {
+   "arch": "riscv64",
+   "where": "riscv64_rvv",
+   "op": "fma",
+   "dtype": "float32",
+   "n": 7,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:2.384185791015625e-07<=9.536743306171047e-07",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 243
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v12, v8, v10"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 2.384185791015625e-07,
+   "bound": 9.536743306171047e-07,
+   "preconditions": null
+  },
+  {
+   "arch": "aarch64",
+   "where": "aarch64_neon",
+   "op": "fma",
+   "dtype": "float32",
+   "n": 8,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:2.384185791015625e-07<=9.536743306171047e-07",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v1.4s, v0.4s, v2.4s",
+    "v5.4s, v4.4s, v3.4s"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 2.384185791015625e-07,
+   "bound": 9.536743306171047e-07,
+   "preconditions": null
+  },
+  {
+   "arch": "riscv64",
+   "where": "riscv64_rvv",
+   "op": "fma",
+   "dtype": "float32",
+   "n": 8,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:2.384185791015625e-07<=9.536743306171047e-07",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 243
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v12, v8, v10"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 2.384185791015625e-07,
+   "bound": 9.536743306171047e-07,
+   "preconditions": null
+  },
+  {
+   "arch": "aarch64",
+   "where": "aarch64_neon",
+   "op": "fma",
+   "dtype": "float32",
+   "n": 9,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:1.1920928955078125e-07<=9.536743306171047e-07",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v1.4s, v0.4s, v2.4s",
+    "v5.4s, v4.4s, v3.4s"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 1.1920928955078125e-07,
+   "bound": 9.536743306171047e-07,
+   "preconditions": null
+  },
+  {
+   "arch": "riscv64",
+   "where": "riscv64_rvv",
+   "op": "fma",
+   "dtype": "float32",
+   "n": 9,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:1.1920928955078125e-07<=9.536743306171047e-07",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 243
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v12, v8, v10"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 1.1920928955078125e-07,
+   "bound": 9.536743306171047e-07,
+   "preconditions": null
+  },
+  {
+   "arch": "aarch64",
+   "where": "aarch64_neon",
+   "op": "fma",
+   "dtype": "float32",
+   "n": 15,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:2.384185791015625e-07<=9.536743306171047e-07",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v1.4s, v0.4s, v2.4s",
+    "v5.4s, v4.4s, v3.4s"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 2.384185791015625e-07,
+   "bound": 9.536743306171047e-07,
+   "preconditions": null
+  },
+  {
+   "arch": "riscv64",
+   "where": "riscv64_rvv",
+   "op": "fma",
+   "dtype": "float32",
+   "n": 15,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:2.384185791015625e-07<=9.536743306171047e-07",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 243
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v12, v8, v10"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 2.384185791015625e-07,
+   "bound": 9.536743306171047e-07,
+   "preconditions": null
+  },
+  {
+   "arch": "aarch64",
+   "where": "aarch64_neon",
+   "op": "fma",
+   "dtype": "float32",
+   "n": 16,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:2.384185791015625e-07<=9.536743306171047e-07",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v1.4s, v0.4s, v2.4s",
+    "v5.4s, v4.4s, v3.4s"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 2.384185791015625e-07,
+   "bound": 9.536743306171047e-07,
+   "preconditions": null
+  },
+  {
+   "arch": "riscv64",
+   "where": "riscv64_rvv",
+   "op": "fma",
+   "dtype": "float32",
+   "n": 16,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:2.384185791015625e-07<=9.536743306171047e-07",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 243
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v12, v8, v10"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 2.384185791015625e-07,
+   "bound": 9.536743306171047e-07,
+   "preconditions": null
+  },
+  {
+   "arch": "aarch64",
+   "where": "aarch64_neon",
+   "op": "fma",
+   "dtype": "float32",
+   "n": 17,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:2.9802322387695312e-08<=9.536743306171047e-07",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v1.4s, v0.4s, v2.4s",
+    "v5.4s, v4.4s, v3.4s"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 2.9802322387695312e-08,
+   "bound": 9.536743306171047e-07,
+   "preconditions": null
+  },
+  {
+   "arch": "riscv64",
+   "where": "riscv64_rvv",
+   "op": "fma",
+   "dtype": "float32",
+   "n": 17,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:2.9802322387695312e-08<=9.536743306171047e-07",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 243
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v12, v8, v10"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 2.9802322387695312e-08,
+   "bound": 9.536743306171047e-07,
+   "preconditions": null
+  },
+  {
+   "arch": "aarch64",
+   "where": "aarch64_neon",
+   "op": "fma",
+   "dtype": "float32",
+   "n": 31,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:1.1920928955078125e-07<=9.536743306171047e-07",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v1.4s, v0.4s, v2.4s",
+    "v5.4s, v4.4s, v3.4s"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 1.1920928955078125e-07,
+   "bound": 9.536743306171047e-07,
+   "preconditions": null
+  },
+  {
+   "arch": "riscv64",
+   "where": "riscv64_rvv",
+   "op": "fma",
+   "dtype": "float32",
+   "n": 31,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:1.1920928955078125e-07<=9.536743306171047e-07",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 243
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v12, v8, v10"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 1.1920928955078125e-07,
+   "bound": 9.536743306171047e-07,
+   "preconditions": null
+  },
+  {
+   "arch": "aarch64",
+   "where": "aarch64_neon",
+   "op": "fma",
+   "dtype": "float32",
+   "n": 32,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:1.1920928955078125e-07<=9.536743306171047e-07",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v1.4s, v0.4s, v2.4s",
+    "v5.4s, v4.4s, v3.4s"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 1.1920928955078125e-07,
+   "bound": 9.536743306171047e-07,
+   "preconditions": null
+  },
+  {
+   "arch": "riscv64",
+   "where": "riscv64_rvv",
+   "op": "fma",
+   "dtype": "float32",
+   "n": 32,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:1.1920928955078125e-07<=9.536743306171047e-07",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 243
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v12, v8, v10"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 1.1920928955078125e-07,
+   "bound": 9.536743306171047e-07,
+   "preconditions": null
+  },
+  {
+   "arch": "aarch64",
+   "where": "aarch64_neon",
+   "op": "fma",
+   "dtype": "float32",
+   "n": 33,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:1.1920928955078125e-07<=9.536743306171047e-07",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v1.4s, v0.4s, v2.4s",
+    "v5.4s, v4.4s, v3.4s"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 1.1920928955078125e-07,
+   "bound": 9.536743306171047e-07,
+   "preconditions": null
+  },
+  {
+   "arch": "riscv64",
+   "where": "riscv64_rvv",
+   "op": "fma",
+   "dtype": "float32",
+   "n": 33,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:1.1920928955078125e-07<=9.536743306171047e-07",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 243
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v12, v8, v10"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 1.1920928955078125e-07,
+   "bound": 9.536743306171047e-07,
+   "preconditions": null
+  },
+  {
+   "arch": "aarch64",
+   "where": "aarch64_neon",
+   "op": "fma",
+   "dtype": "float32",
+   "n": 130,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:4.76837158203125e-07<=9.536743306171047e-07",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v1.4s, v0.4s, v2.4s",
+    "v5.4s, v4.4s, v3.4s"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 4.76837158203125e-07,
+   "bound": 9.536743306171047e-07,
+   "preconditions": null
+  },
+  {
+   "arch": "riscv64",
+   "where": "riscv64_rvv",
+   "op": "fma",
+   "dtype": "float32",
+   "n": 130,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:4.76837158203125e-07<=9.536743306171047e-07",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 243
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v12, v8, v10"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 4.76837158203125e-07,
+   "bound": 9.536743306171047e-07,
+   "preconditions": null
+  },
+  {
+   "arch": "aarch64",
+   "where": "aarch64_neon",
+   "op": "fma",
+   "dtype": "float32",
+   "n": 1031,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:4.76837158203125e-07<=9.536743306171047e-07",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v1.4s, v0.4s, v2.4s",
+    "v5.4s, v4.4s, v3.4s"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 4.76837158203125e-07,
+   "bound": 9.536743306171047e-07,
+   "preconditions": null
+  },
+  {
+   "arch": "riscv64",
+   "where": "riscv64_rvv",
+   "op": "fma",
+   "dtype": "float32",
+   "n": 1031,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:4.76837158203125e-07<=9.536743306171047e-07",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 243
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v12, v8, v10"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 4.76837158203125e-07,
+   "bound": 9.536743306171047e-07,
+   "preconditions": null
+  },
+  {
+   "arch": "aarch64",
+   "where": "aarch64_neon",
+   "op": "fma",
+   "dtype": "float64",
+   "n": 1,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:0.0<=1.7763568394002505e-15",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v1.2d, v0.2d, v2.2d",
+    "v5.2d, v4.2d, v3.2d"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 0.0,
+   "bound": 1.7763568394002505e-15,
+   "preconditions": null
+  },
+  {
+   "arch": "riscv64",
+   "where": "riscv64_rvv",
+   "op": "fma",
+   "dtype": "float64",
+   "n": 1,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:0.0<=1.7763568394002505e-15",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 243
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v12, v8, v10"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 0.0,
+   "bound": 1.7763568394002505e-15,
+   "preconditions": null
+  },
+  {
+   "arch": "aarch64",
+   "where": "aarch64_neon",
+   "op": "fma",
+   "dtype": "float64",
+   "n": 2,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:2.7755575615628914e-17<=1.7763568394002505e-15",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v1.2d, v0.2d, v2.2d",
+    "v5.2d, v4.2d, v3.2d"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 2.7755575615628914e-17,
+   "bound": 1.7763568394002505e-15,
+   "preconditions": null
+  },
+  {
+   "arch": "riscv64",
+   "where": "riscv64_rvv",
+   "op": "fma",
+   "dtype": "float64",
+   "n": 2,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:2.7755575615628914e-17<=1.7763568394002505e-15",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 243
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v12, v8, v10"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 2.7755575615628914e-17,
+   "bound": 1.7763568394002505e-15,
+   "preconditions": null
+  },
+  {
+   "arch": "aarch64",
+   "where": "aarch64_neon",
+   "op": "fma",
+   "dtype": "float64",
+   "n": 3,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:2.220446049250313e-16<=1.7763568394002505e-15",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v1.2d, v0.2d, v2.2d",
+    "v5.2d, v4.2d, v3.2d"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 2.220446049250313e-16,
+   "bound": 1.7763568394002505e-15,
+   "preconditions": null
+  },
+  {
+   "arch": "riscv64",
+   "where": "riscv64_rvv",
+   "op": "fma",
+   "dtype": "float64",
+   "n": 3,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:2.220446049250313e-16<=1.7763568394002505e-15",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 243
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v12, v8, v10"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 2.220446049250313e-16,
+   "bound": 1.7763568394002505e-15,
+   "preconditions": null
+  },
+  {
+   "arch": "aarch64",
+   "where": "aarch64_neon",
+   "op": "fma",
+   "dtype": "float64",
+   "n": 7,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:2.7755575615628914e-17<=1.7763568394002505e-15",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v1.2d, v0.2d, v2.2d",
+    "v5.2d, v4.2d, v3.2d"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 2.7755575615628914e-17,
+   "bound": 1.7763568394002505e-15,
+   "preconditions": null
+  },
+  {
+   "arch": "riscv64",
+   "where": "riscv64_rvv",
+   "op": "fma",
+   "dtype": "float64",
+   "n": 7,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:2.7755575615628914e-17<=1.7763568394002505e-15",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 243
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v12, v8, v10"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 2.7755575615628914e-17,
+   "bound": 1.7763568394002505e-15,
+   "preconditions": null
+  },
+  {
+   "arch": "aarch64",
+   "where": "aarch64_neon",
+   "op": "fma",
+   "dtype": "float64",
+   "n": 8,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:5.551115123125783e-17<=1.7763568394002505e-15",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v1.2d, v0.2d, v2.2d",
+    "v5.2d, v4.2d, v3.2d"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 5.551115123125783e-17,
+   "bound": 1.7763568394002505e-15,
+   "preconditions": null
+  },
+  {
+   "arch": "riscv64",
+   "where": "riscv64_rvv",
+   "op": "fma",
+   "dtype": "float64",
+   "n": 8,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:5.551115123125783e-17<=1.7763568394002505e-15",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 243
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v12, v8, v10"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 5.551115123125783e-17,
+   "bound": 1.7763568394002505e-15,
+   "preconditions": null
+  },
+  {
+   "arch": "aarch64",
+   "where": "aarch64_neon",
+   "op": "fma",
+   "dtype": "float64",
+   "n": 9,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:1.1102230246251565e-16<=1.7763568394002505e-15",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v1.2d, v0.2d, v2.2d",
+    "v5.2d, v4.2d, v3.2d"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 1.1102230246251565e-16,
+   "bound": 1.7763568394002505e-15,
+   "preconditions": null
+  },
+  {
+   "arch": "riscv64",
+   "where": "riscv64_rvv",
+   "op": "fma",
+   "dtype": "float64",
+   "n": 9,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:1.1102230246251565e-16<=1.7763568394002505e-15",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 243
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v12, v8, v10"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 1.1102230246251565e-16,
+   "bound": 1.7763568394002505e-15,
+   "preconditions": null
+  },
+  {
+   "arch": "aarch64",
+   "where": "aarch64_neon",
+   "op": "fma",
+   "dtype": "float64",
+   "n": 15,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:2.220446049250313e-16<=1.7763568394002505e-15",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v1.2d, v0.2d, v2.2d",
+    "v5.2d, v4.2d, v3.2d"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 2.220446049250313e-16,
+   "bound": 1.7763568394002505e-15,
+   "preconditions": null
+  },
+  {
+   "arch": "riscv64",
+   "where": "riscv64_rvv",
+   "op": "fma",
+   "dtype": "float64",
+   "n": 15,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:2.220446049250313e-16<=1.7763568394002505e-15",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 243
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v12, v8, v10"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 2.220446049250313e-16,
+   "bound": 1.7763568394002505e-15,
+   "preconditions": null
+  },
+  {
+   "arch": "aarch64",
+   "where": "aarch64_neon",
+   "op": "fma",
+   "dtype": "float64",
+   "n": 16,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:4.5102810375396984e-17<=1.7763568394002505e-15",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v1.2d, v0.2d, v2.2d",
+    "v5.2d, v4.2d, v3.2d"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 4.5102810375396984e-17,
+   "bound": 1.7763568394002505e-15,
+   "preconditions": null
+  },
+  {
+   "arch": "riscv64",
+   "where": "riscv64_rvv",
+   "op": "fma",
+   "dtype": "float64",
+   "n": 16,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:4.5102810375396984e-17<=1.7763568394002505e-15",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 243
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v12, v8, v10"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 4.5102810375396984e-17,
+   "bound": 1.7763568394002505e-15,
+   "preconditions": null
+  },
+  {
+   "arch": "aarch64",
+   "where": "aarch64_neon",
+   "op": "fma",
+   "dtype": "float64",
+   "n": 17,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:8.881784197001252e-16<=1.7763568394002505e-15",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v1.2d, v0.2d, v2.2d",
+    "v5.2d, v4.2d, v3.2d"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 8.881784197001252e-16,
+   "bound": 1.7763568394002505e-15,
+   "preconditions": null
+  },
+  {
+   "arch": "riscv64",
+   "where": "riscv64_rvv",
+   "op": "fma",
+   "dtype": "float64",
+   "n": 17,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:8.881784197001252e-16<=1.7763568394002505e-15",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 243
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v12, v8, v10"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 8.881784197001252e-16,
+   "bound": 1.7763568394002505e-15,
+   "preconditions": null
+  },
+  {
+   "arch": "aarch64",
+   "where": "aarch64_neon",
+   "op": "fma",
+   "dtype": "float64",
+   "n": 31,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:2.220446049250313e-16<=1.7763568394002505e-15",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v1.2d, v0.2d, v2.2d",
+    "v5.2d, v4.2d, v3.2d"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 2.220446049250313e-16,
+   "bound": 1.7763568394002505e-15,
+   "preconditions": null
+  },
+  {
+   "arch": "riscv64",
+   "where": "riscv64_rvv",
+   "op": "fma",
+   "dtype": "float64",
+   "n": 31,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:2.220446049250313e-16<=1.7763568394002505e-15",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 243
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v12, v8, v10"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 2.220446049250313e-16,
+   "bound": 1.7763568394002505e-15,
+   "preconditions": null
+  },
+  {
+   "arch": "aarch64",
+   "where": "aarch64_neon",
+   "op": "fma",
+   "dtype": "float64",
+   "n": 32,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:8.881784197001252e-16<=1.7763568394002505e-15",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v1.2d, v0.2d, v2.2d",
+    "v5.2d, v4.2d, v3.2d"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 8.881784197001252e-16,
+   "bound": 1.7763568394002505e-15,
+   "preconditions": null
+  },
+  {
+   "arch": "riscv64",
+   "where": "riscv64_rvv",
+   "op": "fma",
+   "dtype": "float64",
+   "n": 32,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:8.881784197001252e-16<=1.7763568394002505e-15",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 243
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v12, v8, v10"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 8.881784197001252e-16,
+   "bound": 1.7763568394002505e-15,
+   "preconditions": null
+  },
+  {
+   "arch": "aarch64",
+   "where": "aarch64_neon",
+   "op": "fma",
+   "dtype": "float64",
+   "n": 33,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:8.881784197001252e-16<=1.7763568394002505e-15",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v1.2d, v0.2d, v2.2d",
+    "v5.2d, v4.2d, v3.2d"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 8.881784197001252e-16,
+   "bound": 1.7763568394002505e-15,
+   "preconditions": null
+  },
+  {
+   "arch": "riscv64",
+   "where": "riscv64_rvv",
+   "op": "fma",
+   "dtype": "float64",
+   "n": 33,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:8.881784197001252e-16<=1.7763568394002505e-15",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 243
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v12, v8, v10"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 8.881784197001252e-16,
+   "bound": 1.7763568394002505e-15,
+   "preconditions": null
+  },
+  {
+   "arch": "aarch64",
+   "where": "aarch64_neon",
+   "op": "fma",
+   "dtype": "float64",
+   "n": 130,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:8.881784197001252e-16<=1.7763568394002505e-15",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v1.2d, v0.2d, v2.2d",
+    "v5.2d, v4.2d, v3.2d"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 8.881784197001252e-16,
+   "bound": 1.7763568394002505e-15,
+   "preconditions": null
+  },
+  {
+   "arch": "riscv64",
+   "where": "riscv64_rvv",
+   "op": "fma",
+   "dtype": "float64",
+   "n": 130,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:8.881784197001252e-16<=1.7763568394002505e-15",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 243
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v12, v8, v10"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 8.881784197001252e-16,
+   "bound": 1.7763568394002505e-15,
+   "preconditions": null
+  },
+  {
+   "arch": "aarch64",
+   "where": "aarch64_neon",
+   "op": "fma",
+   "dtype": "float64",
+   "n": 1031,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:8.881784197001252e-16<=1.7763568394002505e-15",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v1.2d, v0.2d, v2.2d",
+    "v5.2d, v4.2d, v3.2d"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 8.881784197001252e-16,
+   "bound": 1.7763568394002505e-15,
+   "preconditions": null
+  },
+  {
+   "arch": "riscv64",
+   "where": "riscv64_rvv",
+   "op": "fma",
+   "dtype": "float64",
+   "n": 1031,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:8.881784197001252e-16<=1.7763568394002505e-15",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 243
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v12, v8, v10"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 8.881784197001252e-16,
+   "bound": 1.7763568394002505e-15,
+   "preconditions": null
+  },
+  {
+   "arch": "aarch64",
+   "where": "aarch64_neon",
+   "op": "dot_product",
+   "dtype": "float32",
+   "n": 1,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:0.0<=4.768371866248361e-07",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v1.4s, v2.4s, v1.4s",
+    "v2.4s, v3.4s, v4.4s"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 0.0,
+   "bound": 4.768371866248361e-07,
+   "preconditions": null
+  },
+  {
+   "arch": "riscv64",
+   "where": "riscv64_rvv",
+   "op": "dot_product",
+   "dtype": "float32",
+   "n": 1,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:0.0<=4.768371866248361e-07",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 243
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v10, v10, v12",
+    "v8, v10, v8"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 0.0,
+   "bound": 4.768371866248361e-07,
+   "preconditions": null
+  },
+  {
+   "arch": "aarch64",
+   "where": "aarch64_neon",
+   "op": "dot_product",
+   "dtype": "float32",
+   "n": 2,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:0.0<=1.9073488601862025e-06",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v1.4s, v2.4s, v1.4s",
+    "v2.4s, v3.4s, v4.4s"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 0.0,
+   "bound": 1.9073488601862025e-06,
+   "preconditions": null
+  },
+  {
+   "arch": "riscv64",
+   "where": "riscv64_rvv",
+   "op": "dot_product",
+   "dtype": "float32",
+   "n": 2,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:0.0<=1.9073488601862025e-06",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 243
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v10, v10, v12",
+    "v8, v10, v8"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 0.0,
+   "bound": 1.9073488601862025e-06,
+   "preconditions": null
+  },
+  {
+   "arch": "aarch64",
+   "where": "aarch64_neon",
+   "op": "dot_product",
+   "dtype": "float32",
+   "n": 3,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:2.9802322387695312e-08<=4.291535191214417e-06",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v1.4s, v2.4s, v1.4s",
+    "v2.4s, v3.4s, v4.4s"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 2.9802322387695312e-08,
+   "bound": 4.291535191214417e-06,
+   "preconditions": null
+  },
+  {
+   "arch": "riscv64",
+   "where": "riscv64_rvv",
+   "op": "dot_product",
+   "dtype": "float32",
+   "n": 3,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:2.9802322387695312e-08<=4.291535191214417e-06",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 243
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v10, v10, v12",
+    "v8, v10, v8"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 2.9802322387695312e-08,
+   "bound": 4.291535191214417e-06,
+   "preconditions": null
+  },
+  {
+   "arch": "aarch64",
+   "where": "aarch64_neon",
+   "op": "dot_product",
+   "dtype": "float32",
+   "n": 7,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:1.4901161193847656e-07<=2.3365030500603525e-05",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v1.4s, v2.4s, v1.4s",
+    "v2.4s, v3.4s, v4.4s"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 1.4901161193847656e-07,
+   "bound": 2.3365030500603525e-05,
+   "preconditions": null
+  },
+  {
+   "arch": "riscv64",
+   "where": "riscv64_rvv",
+   "op": "dot_product",
+   "dtype": "float32",
+   "n": 7,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:1.4901161193847656e-07<=2.3365030500603525e-05",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 243
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v10, v10, v12",
+    "v8, v10, v8"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 1.4901161193847656e-07,
+   "bound": 2.3365030500603525e-05,
+   "preconditions": null
+  },
+  {
+   "arch": "aarch64",
+   "where": "aarch64_neon",
+   "op": "dot_product",
+   "dtype": "float32",
+   "n": 8,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:0.0<=3.051759267692217e-05",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v1.4s, v2.4s, v1.4s",
+    "v2.4s, v3.4s, v4.4s"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 0.0,
+   "bound": 3.051759267692217e-05,
+   "preconditions": null
+  },
+  {
+   "arch": "riscv64",
+   "where": "riscv64_rvv",
+   "op": "dot_product",
+   "dtype": "float32",
+   "n": 8,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:0.0<=3.051759267692217e-05",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 243
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v10, v10, v12",
+    "v8, v10, v8"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 0.0,
+   "bound": 3.051759267692217e-05,
+   "preconditions": null
+  },
+  {
+   "arch": "aarch64",
+   "where": "aarch64_neon",
+   "op": "dot_product",
+   "dtype": "float32",
+   "n": 9,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:4.76837158203125e-07<=3.862383053389041e-05",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v1.4s, v2.4s, v1.4s",
+    "v2.4s, v3.4s, v4.4s"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 4.76837158203125e-07,
+   "bound": 3.862383053389041e-05,
+   "preconditions": null
+  },
+  {
+   "arch": "riscv64",
+   "where": "riscv64_rvv",
+   "op": "dot_product",
+   "dtype": "float32",
+   "n": 9,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:4.76837158203125e-07<=3.862383053389041e-05",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 243
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v10, v10, v12",
+    "v8, v10, v8"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 4.76837158203125e-07,
+   "bound": 3.862383053389041e-05,
+   "preconditions": null
+  },
+  {
+   "arch": "aarch64",
+   "where": "aarch64_neon",
+   "op": "dot_product",
+   "dtype": "float32",
+   "n": 15,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:1.6391277313232422e-07<=0.00010728845651905821",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v1.4s, v2.4s, v1.4s",
+    "v2.4s, v3.4s, v4.4s"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 1.6391277313232422e-07,
+   "bound": 0.00010728845651905821,
+   "preconditions": null
+  },
+  {
+   "arch": "riscv64",
+   "where": "riscv64_rvv",
+   "op": "dot_product",
+   "dtype": "float32",
+   "n": 15,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:1.6391277313232422e-07<=0.00010728845651905821",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 243
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v10, v10, v12",
+    "v8, v10, v8"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 1.6391277313232422e-07,
+   "bound": 0.00010728845651905821,
+   "preconditions": null
+  },
+  {
+   "arch": "aarch64",
+   "where": "aarch64_neon",
+   "op": "dot_product",
+   "dtype": "float32",
+   "n": 16,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:1.1920928955078125e-07<=0.00012207042891543285",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v1.4s, v2.4s, v1.4s",
+    "v2.4s, v3.4s, v4.4s"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 1.1920928955078125e-07,
+   "bound": 0.00012207042891543285,
+   "preconditions": null
+  },
+  {
+   "arch": "riscv64",
+   "where": "riscv64_rvv",
+   "op": "dot_product",
+   "dtype": "float32",
+   "n": 16,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:1.1920928955078125e-07<=0.00012207042891543285",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 243
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v10, v10, v12",
+    "v8, v10, v8"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 1.1920928955078125e-07,
+   "bound": 0.00012207042891543285,
+   "preconditions": null
+  },
+  {
+   "arch": "aarch64",
+   "where": "aarch64_neon",
+   "op": "dot_product",
+   "dtype": "float32",
+   "n": 17,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:4.76837158203125e-07<=0.00013780607835670304",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v1.4s, v2.4s, v1.4s",
+    "v2.4s, v3.4s, v4.4s"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 4.76837158203125e-07,
+   "bound": 0.00013780607835670304,
+   "preconditions": null
+  },
+  {
+   "arch": "riscv64",
+   "where": "riscv64_rvv",
+   "op": "dot_product",
+   "dtype": "float32",
+   "n": 17,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:4.76837158203125e-07<=0.00013780607835670304",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 243
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v10, v10, v12",
+    "v8, v10, v8"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 4.76837158203125e-07,
+   "bound": 0.00013780607835670304,
+   "preconditions": null
+  },
+  {
+   "arch": "aarch64",
+   "where": "aarch64_neon",
+   "op": "dot_product",
+   "dtype": "float32",
+   "n": 31,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:4.76837158203125e-07<=0.00045824135574591327",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v1.4s, v2.4s, v1.4s",
+    "v2.4s, v3.4s, v4.4s"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 4.76837158203125e-07,
+   "bound": 0.00045824135574591327,
+   "preconditions": null
+  },
+  {
+   "arch": "riscv64",
+   "where": "riscv64_rvv",
+   "op": "dot_product",
+   "dtype": "float32",
+   "n": 31,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:4.76837158203125e-07<=0.00045824135574591327",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 243
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v10, v10, v12",
+    "v8, v10, v8"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 4.76837158203125e-07,
+   "bound": 0.00045824135574591327,
+   "preconditions": null
+  },
+  {
+   "arch": "aarch64",
+   "where": "aarch64_neon",
+   "op": "dot_product",
+   "dtype": "float32",
+   "n": 32,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:0.0<=0.000488282181324351",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v1.4s, v2.4s, v1.4s",
+    "v2.4s, v3.4s, v4.4s"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 0.0,
+   "bound": 0.000488282181324351,
+   "preconditions": null
+  },
+  {
+   "arch": "riscv64",
+   "where": "riscv64_rvv",
+   "op": "dot_product",
+   "dtype": "float32",
+   "n": 32,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:0.0<=0.000488282181324351",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 243
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v10, v10, v12",
+    "v8, v10, v8"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 0.0,
+   "bound": 0.000488282181324351,
+   "preconditions": null
+  },
+  {
+   "arch": "aarch64",
+   "where": "aarch64_neon",
+   "op": "dot_product",
+   "dtype": "float32",
+   "n": 33,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:2.384185791015625e-07<=0.0005192766866761841",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v1.4s, v2.4s, v1.4s",
+    "v2.4s, v3.4s, v4.4s"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 2.384185791015625e-07,
+   "bound": 0.0005192766866761841,
+   "preconditions": null
+  },
+  {
+   "arch": "riscv64",
+   "where": "riscv64_rvv",
+   "op": "dot_product",
+   "dtype": "float32",
+   "n": 33,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:2.384185791015625e-07<=0.0005192766866761841",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 243
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v10, v10, v12",
+    "v8, v10, v8"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 2.384185791015625e-07,
+   "bound": 0.0005192766866761841,
+   "preconditions": null
+  },
+  {
+   "arch": "aarch64",
+   "where": "aarch64_neon",
+   "op": "dot_product",
+   "dtype": "float32",
+   "n": 130,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:0.0<=0.008058610416612277",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v1.4s, v2.4s, v1.4s",
+    "v2.4s, v3.4s, v4.4s"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 0.0,
+   "bound": 0.008058610416612277,
+   "preconditions": null
+  },
+  {
+   "arch": "riscv64",
+   "where": "riscv64_rvv",
+   "op": "dot_product",
+   "dtype": "float32",
+   "n": 130,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:0.0<=0.008058610416612277",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 243
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v10, v10, v12",
+    "v8, v10, v8"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 0.0,
+   "bound": 0.008058610416612277,
+   "preconditions": null
+  },
+  {
+   "arch": "aarch64",
+   "where": "aarch64_neon",
+   "op": "dot_product",
+   "dtype": "float32",
+   "n": 1031,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:0.0<=0.5068904521498779",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v1.4s, v2.4s, v1.4s",
+    "v2.4s, v3.4s, v4.4s"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 0.0,
+   "bound": 0.5068904521498779,
+   "preconditions": null
+  },
+  {
+   "arch": "riscv64",
+   "where": "riscv64_rvv",
+   "op": "dot_product",
+   "dtype": "float32",
+   "n": 1031,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:1.1920928955078125e-07<=0.5068904521498779",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 243
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v10, v10, v12",
+    "v8, v10, v8"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 1.1920928955078125e-07,
+   "bound": 0.5068904521498779,
+   "preconditions": null
+  },
+  {
+   "arch": "aarch64",
+   "where": "aarch64_neon",
+   "op": "dot_product",
+   "dtype": "float64",
+   "n": 1,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:0.0<=8.881784197001254e-16",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v1.2d, v2.2d, v1.2d",
+    "v1.2d, v3.2d, v4.2d"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 0.0,
+   "bound": 8.881784197001254e-16,
+   "preconditions": null
+  },
+  {
+   "arch": "riscv64",
+   "where": "riscv64_rvv",
+   "op": "dot_product",
+   "dtype": "float64",
+   "n": 1,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:0.0<=8.881784197001254e-16",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 243
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v10, v10, v12",
+    "v8, v10, v8"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 0.0,
+   "bound": 8.881784197001254e-16,
+   "preconditions": null
+  },
+  {
+   "arch": "aarch64",
+   "where": "aarch64_neon",
+   "op": "dot_product",
+   "dtype": "float64",
+   "n": 2,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:0.0<=3.552713678800502e-15",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v1.2d, v2.2d, v1.2d",
+    "v1.2d, v3.2d, v4.2d"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 0.0,
+   "bound": 3.552713678800502e-15,
+   "preconditions": null
+  },
+  {
+   "arch": "riscv64",
+   "where": "riscv64_rvv",
+   "op": "dot_product",
+   "dtype": "float64",
+   "n": 2,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:0.0<=3.552713678800502e-15",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 243
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v10, v10, v12",
+    "v8, v10, v8"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 0.0,
+   "bound": 3.552713678800502e-15,
+   "preconditions": null
+  },
+  {
+   "arch": "aarch64",
+   "where": "aarch64_neon",
+   "op": "dot_product",
+   "dtype": "float64",
+   "n": 3,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:0.0<=7.99360577730113e-15",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v1.2d, v2.2d, v1.2d",
+    "v1.2d, v3.2d, v4.2d"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 0.0,
+   "bound": 7.99360577730113e-15,
+   "preconditions": null
+  },
+  {
+   "arch": "riscv64",
+   "where": "riscv64_rvv",
+   "op": "dot_product",
+   "dtype": "float64",
+   "n": 3,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:0.0<=7.99360577730113e-15",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 243
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v10, v10, v12",
+    "v8, v10, v8"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 0.0,
+   "bound": 7.99360577730113e-15,
+   "preconditions": null
+  },
+  {
+   "arch": "aarch64",
+   "where": "aarch64_neon",
+   "op": "dot_product",
+   "dtype": "float64",
+   "n": 7,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:5.551115123125783e-17<=4.352074256530617e-14",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v1.2d, v2.2d, v1.2d",
+    "v1.2d, v3.2d, v4.2d"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 5.551115123125783e-17,
+   "bound": 4.352074256530617e-14,
+   "preconditions": null
+  },
+  {
+   "arch": "riscv64",
+   "where": "riscv64_rvv",
+   "op": "dot_product",
+   "dtype": "float64",
+   "n": 7,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:5.551115123125783e-17<=4.352074256530617e-14",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 243
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v10, v10, v12",
+    "v8, v10, v8"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 5.551115123125783e-17,
+   "bound": 4.352074256530617e-14,
+   "preconditions": null
+  },
+  {
+   "arch": "aarch64",
+   "where": "aarch64_neon",
+   "op": "dot_product",
+   "dtype": "float64",
+   "n": 8,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:0.0<=5.684341886080807e-14",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v1.2d, v2.2d, v1.2d",
+    "v1.2d, v3.2d, v4.2d"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 0.0,
+   "bound": 5.684341886080807e-14,
+   "preconditions": null
+  },
+  {
+   "arch": "riscv64",
+   "where": "riscv64_rvv",
+   "op": "dot_product",
+   "dtype": "float64",
+   "n": 8,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:0.0<=5.684341886080807e-14",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 243
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v10, v10, v12",
+    "v8, v10, v8"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 0.0,
+   "bound": 5.684341886080807e-14,
+   "preconditions": null
+  },
+  {
+   "arch": "aarch64",
+   "where": "aarch64_neon",
+   "op": "dot_product",
+   "dtype": "float64",
+   "n": 9,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:0.0<=7.194245199571022e-14",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v1.2d, v2.2d, v1.2d",
+    "v1.2d, v3.2d, v4.2d"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 0.0,
+   "bound": 7.194245199571022e-14,
+   "preconditions": null
+  },
+  {
+   "arch": "riscv64",
+   "where": "riscv64_rvv",
+   "op": "dot_product",
+   "dtype": "float64",
+   "n": 9,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:0.0<=7.194245199571022e-14",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 243
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v10, v10, v12",
+    "v8, v10, v8"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 0.0,
+   "bound": 7.194245199571022e-14,
+   "preconditions": null
+  },
+  {
+   "arch": "aarch64",
+   "where": "aarch64_neon",
+   "op": "dot_product",
+   "dtype": "float64",
+   "n": 15,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:2.220446049250313e-16<=1.998401444325285e-13",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v1.2d, v2.2d, v1.2d",
+    "v1.2d, v3.2d, v4.2d"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 2.220446049250313e-16,
+   "bound": 1.998401444325285e-13,
+   "preconditions": null
+  },
+  {
+   "arch": "riscv64",
+   "where": "riscv64_rvv",
+   "op": "dot_product",
+   "dtype": "float64",
+   "n": 15,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:2.220446049250313e-16<=1.998401444325285e-13",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 243
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v10, v10, v12",
+    "v8, v10, v8"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 2.220446049250313e-16,
+   "bound": 1.998401444325285e-13,
+   "preconditions": null
+  },
+  {
+   "arch": "aarch64",
+   "where": "aarch64_neon",
+   "op": "dot_product",
+   "dtype": "float64",
+   "n": 16,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:4.440892098500626e-16<=2.2737367544323246e-13",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v1.2d, v2.2d, v1.2d",
+    "v1.2d, v3.2d, v4.2d"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 4.440892098500626e-16,
+   "bound": 2.2737367544323246e-13,
+   "preconditions": null
+  },
+  {
+   "arch": "riscv64",
+   "where": "riscv64_rvv",
+   "op": "dot_product",
+   "dtype": "float64",
+   "n": 16,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:4.440892098500626e-16<=2.2737367544323246e-13",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 243
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v10, v10, v12",
+    "v8, v10, v8"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 4.440892098500626e-16,
+   "bound": 2.2737367544323246e-13,
+   "preconditions": null
+  },
+  {
+   "arch": "aarch64",
+   "where": "aarch64_neon",
+   "op": "dot_product",
+   "dtype": "float64",
+   "n": 17,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:0.0<=2.566835632933367e-13",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v1.2d, v2.2d, v1.2d",
+    "v1.2d, v3.2d, v4.2d"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 0.0,
+   "bound": 2.566835632933367e-13,
+   "preconditions": null
+  },
+  {
+   "arch": "riscv64",
+   "where": "riscv64_rvv",
+   "op": "dot_product",
+   "dtype": "float64",
+   "n": 17,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:0.0<=2.566835632933367e-13",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 243
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v10, v10, v12",
+    "v8, v10, v8"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 0.0,
+   "bound": 2.566835632933367e-13,
+   "preconditions": null
+  },
+  {
+   "arch": "aarch64",
+   "where": "aarch64_neon",
+   "op": "dot_product",
+   "dtype": "float64",
+   "n": 31,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:1.3322676295501878e-15<=8.535394613318233e-13",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v1.2d, v2.2d, v1.2d",
+    "v1.2d, v3.2d, v4.2d"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 1.3322676295501878e-15,
+   "bound": 8.535394613318233e-13,
+   "preconditions": null
+  },
+  {
+   "arch": "riscv64",
+   "where": "riscv64_rvv",
+   "op": "dot_product",
+   "dtype": "float64",
+   "n": 31,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:1.3322676295501878e-15<=8.535394613318233e-13",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 243
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v10, v10, v12",
+    "v8, v10, v8"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 1.3322676295501878e-15,
+   "bound": 8.535394613318233e-13,
+   "preconditions": null
+  },
+  {
+   "arch": "aarch64",
+   "where": "aarch64_neon",
+   "op": "dot_product",
+   "dtype": "float64",
+   "n": 32,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:1.7763568394002505e-15<=9.094947017729315e-13",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v1.2d, v2.2d, v1.2d",
+    "v1.2d, v3.2d, v4.2d"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 1.7763568394002505e-15,
+   "bound": 9.094947017729315e-13,
+   "preconditions": null
+  },
+  {
+   "arch": "riscv64",
+   "where": "riscv64_rvv",
+   "op": "dot_product",
+   "dtype": "float64",
+   "n": 32,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:1.7763568394002505e-15<=9.094947017729315e-13",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 243
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v10, v10, v12",
+    "v8, v10, v8"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 1.7763568394002505e-15,
+   "bound": 9.094947017729315e-13,
+   "preconditions": null
+  },
+  {
+   "arch": "aarch64",
+   "where": "aarch64_neon",
+   "op": "dot_product",
+   "dtype": "float64",
+   "n": 33,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:0.0<=9.6722629905344e-13",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v1.2d, v2.2d, v1.2d",
+    "v1.2d, v3.2d, v4.2d"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 0.0,
+   "bound": 9.6722629905344e-13,
+   "preconditions": null
+  },
+  {
+   "arch": "riscv64",
+   "where": "riscv64_rvv",
+   "op": "dot_product",
+   "dtype": "float64",
+   "n": 33,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:0.0<=9.6722629905344e-13",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 243
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v10, v10, v12",
+    "v8, v10, v8"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 0.0,
+   "bound": 9.6722629905344e-13,
+   "preconditions": null
+  },
+  {
+   "arch": "aarch64",
+   "where": "aarch64_neon",
+   "op": "dot_product",
+   "dtype": "float64",
+   "n": 130,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:0.0<=1.5010215292932333e-11",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v1.2d, v2.2d, v1.2d",
+    "v1.2d, v3.2d, v4.2d"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 0.0,
+   "bound": 1.5010215292932333e-11,
+   "preconditions": null
+  },
+  {
+   "arch": "riscv64",
+   "where": "riscv64_rvv",
+   "op": "dot_product",
+   "dtype": "float64",
+   "n": 130,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:4.440892098500626e-16<=1.5010215292932333e-11",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 243
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v10, v10, v12",
+    "v8, v10, v8"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 4.440892098500626e-16,
+   "bound": 1.5010215292932333e-11,
+   "preconditions": null
+  },
+  {
+   "arch": "aarch64",
+   "where": "aarch64_neon",
+   "op": "dot_product",
+   "dtype": "float64",
+   "n": 1031,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:0.0<=9.44099021182973e-10",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v1.2d, v2.2d, v1.2d",
+    "v1.2d, v3.2d, v4.2d"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 0.0,
+   "bound": 9.44099021182973e-10,
+   "preconditions": null
+  },
+  {
+   "arch": "riscv64",
+   "where": "riscv64_rvv",
+   "op": "dot_product",
+   "dtype": "float64",
+   "n": 1031,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:2.220446049250313e-16<=9.44099021182973e-10",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 243
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v10, v10, v12",
+    "v8, v10, v8"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 2.220446049250313e-16,
+   "bound": 9.44099021182973e-10,
+   "preconditions": null
+  },
+  {
+   "arch": "aarch64",
+   "where": "aarch64_neon",
+   "op": "rmsnorm",
+   "dtype": "float32",
+   "n": 1,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:0.0<=2.3841858143326945e-07",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v3.2d, v1.2s",
+    "v1.2d, v1.4s",
+    "v3.2d, v3.2d, v3.2d"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 0.0,
+   "bound": 2.3841858143326945e-07,
+   "preconditions": {}
+  },
+  {
+   "arch": "riscv64",
+   "where": "riscv64_rvv",
+   "op": "rmsnorm",
+   "dtype": "float32",
+   "n": 1,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:0.0<=2.3841858143326945e-07",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 243
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v12, v12, v12",
+    "v8, v12, v8",
+    "v12, v12, fa5"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 0.0,
+   "bound": 2.3841858143326945e-07,
+   "preconditions": {}
+  },
+  {
+   "arch": "aarch64",
+   "where": "aarch64_neon",
+   "op": "rmsnorm",
+   "dtype": "float32",
+   "n": 2,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:0.0<=3.3717479169870235e-07",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v3.2d, v1.2s",
+    "v1.2d, v1.4s",
+    "v3.2d, v3.2d, v3.2d"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 0.0,
+   "bound": 3.3717479169870235e-07,
+   "preconditions": {}
+  },
+  {
+   "arch": "riscv64",
+   "where": "riscv64_rvv",
+   "op": "rmsnorm",
+   "dtype": "float32",
+   "n": 2,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:0.0<=3.3717479169870235e-07",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 243
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v12, v12, v12",
+    "v8, v12, v8",
+    "v12, v12, fa5"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 0.0,
+   "bound": 3.3717479169870235e-07,
+   "preconditions": {}
+  },
+  {
+   "arch": "aarch64",
+   "where": "aarch64_neon",
+   "op": "rmsnorm",
+   "dtype": "float32",
+   "n": 3,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:0.0<=4.1295309728010555e-07",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v3.2d, v1.2s",
+    "v1.2d, v1.4s",
+    "v3.2d, v3.2d, v3.2d"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 0.0,
+   "bound": 4.1295309728010555e-07,
+   "preconditions": {}
+  },
+  {
+   "arch": "riscv64",
+   "where": "riscv64_rvv",
+   "op": "rmsnorm",
+   "dtype": "float32",
+   "n": 3,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:0.0<=4.1295309728010555e-07",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 243
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v12, v12, v12",
+    "v8, v12, v8",
+    "v12, v12, fa5"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 0.0,
+   "bound": 4.1295309728010555e-07,
+   "preconditions": {}
+  },
+  {
+   "arch": "aarch64",
+   "where": "aarch64_neon",
+   "op": "rmsnorm",
+   "dtype": "float32",
+   "n": 7,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:0.0<=6.307962779340815e-07",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v3.2d, v1.2s",
+    "v1.2d, v1.4s",
+    "v3.2d, v3.2d, v3.2d"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 0.0,
+   "bound": 6.307962779340815e-07,
+   "preconditions": {}
+  },
+  {
+   "arch": "riscv64",
+   "where": "riscv64_rvv",
+   "op": "rmsnorm",
+   "dtype": "float32",
+   "n": 7,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:0.0<=6.307962779340815e-07",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 243
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v12, v12, v12",
+    "v8, v12, v8",
+    "v12, v12, fa5"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 0.0,
+   "bound": 6.307962779340815e-07,
+   "preconditions": {}
+  },
+  {
+   "arch": "aarch64",
+   "where": "aarch64_neon",
+   "op": "rmsnorm",
+   "dtype": "float32",
+   "n": 8,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:0.0<=6.743495871656268e-07",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v3.2d, v1.2s",
+    "v1.2d, v1.4s",
+    "v3.2d, v3.2d, v3.2d"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 0.0,
+   "bound": 6.743495871656268e-07,
+   "preconditions": {}
+  },
+  {
+   "arch": "riscv64",
+   "where": "riscv64_rvv",
+   "op": "rmsnorm",
+   "dtype": "float32",
+   "n": 8,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:0.0<=6.743495871656268e-07",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 243
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v12, v12, v12",
+    "v8, v12, v8",
+    "v12, v12, fa5"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 0.0,
+   "bound": 6.743495871656268e-07,
+   "preconditions": {}
+  },
+  {
+   "arch": "aarch64",
+   "where": "aarch64_neon",
+   "op": "rmsnorm",
+   "dtype": "float32",
+   "n": 9,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:0.0<=7.152557496288791e-07",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v3.2d, v1.2s",
+    "v1.2d, v1.4s",
+    "v3.2d, v3.2d, v3.2d"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 0.0,
+   "bound": 7.152557496288791e-07,
+   "preconditions": {}
+  },
+  {
+   "arch": "riscv64",
+   "where": "riscv64_rvv",
+   "op": "rmsnorm",
+   "dtype": "float32",
+   "n": 9,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:0.0<=7.152557496288791e-07",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 243
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v12, v12, v12",
+    "v8, v12, v8",
+    "v12, v12, fa5"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 0.0,
+   "bound": 7.152557496288791e-07,
+   "preconditions": {}
+  },
+  {
+   "arch": "aarch64",
+   "where": "aarch64_neon",
+   "op": "rmsnorm",
+   "dtype": "float32",
+   "n": 15,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:0.0<=9.233912073571008e-07",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v3.2d, v1.2s",
+    "v1.2d, v1.4s",
+    "v3.2d, v3.2d, v3.2d"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 0.0,
+   "bound": 9.233912073571008e-07,
+   "preconditions": {}
+  },
+  {
+   "arch": "riscv64",
+   "where": "riscv64_rvv",
+   "op": "rmsnorm",
+   "dtype": "float32",
+   "n": 15,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:0.0<=9.233912073571008e-07",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 243
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v12, v12, v12",
+    "v8, v12, v8",
+    "v12, v12, fa5"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 0.0,
+   "bound": 9.233912073571008e-07,
+   "preconditions": {}
+  },
+  {
+   "arch": "aarch64",
+   "where": "aarch64_neon",
+   "op": "rmsnorm",
+   "dtype": "float32",
+   "n": 16,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:0.0<=9.536743390557547e-07",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v3.2d, v1.2s",
+    "v1.2d, v1.4s",
+    "v3.2d, v3.2d, v3.2d"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 0.0,
+   "bound": 9.536743390557547e-07,
+   "preconditions": {}
+  },
+  {
+   "arch": "riscv64",
+   "where": "riscv64_rvv",
+   "op": "rmsnorm",
+   "dtype": "float32",
+   "n": 16,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:0.0<=9.536743390557547e-07",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 243
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v12, v12, v12",
+    "v8, v12, v8",
+    "v12, v12, fa5"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 0.0,
+   "bound": 9.536743390557547e-07,
+   "preconditions": {}
+  },
+  {
+   "arch": "aarch64",
+   "where": "aarch64_neon",
+   "op": "rmsnorm",
+   "dtype": "float32",
+   "n": 17,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:0.0<=9.830250090075101e-07",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v3.2d, v1.2s",
+    "v1.2d, v1.4s",
+    "v3.2d, v3.2d, v3.2d"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 0.0,
+   "bound": 9.830250090075101e-07,
+   "preconditions": {}
+  },
+  {
+   "arch": "riscv64",
+   "where": "riscv64_rvv",
+   "op": "rmsnorm",
+   "dtype": "float32",
+   "n": 17,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:0.0<=9.830250090075101e-07",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 243
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v12, v12, v12",
+    "v8, v12, v8",
+    "v12, v12, fa5"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 0.0,
+   "bound": 9.830250090075101e-07,
+   "preconditions": {}
+  },
+  {
+   "arch": "aarch64",
+   "where": "aarch64_neon",
+   "op": "rmsnorm",
+   "dtype": "float32",
+   "n": 31,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:0.0<=1.3274585182294084e-06",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v3.2d, v1.2s",
+    "v1.2d, v1.4s",
+    "v3.2d, v3.2d, v3.2d"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 0.0,
+   "bound": 1.3274585182294084e-06,
+   "preconditions": {}
+  },
+  {
+   "arch": "riscv64",
+   "where": "riscv64_rvv",
+   "op": "rmsnorm",
+   "dtype": "float32",
+   "n": 31,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:0.0<=1.3274585182294084e-06",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 243
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v12, v12, v12",
+    "v8, v12, v8",
+    "v12, v12, fa5"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 0.0,
+   "bound": 1.3274585182294084e-06,
+   "preconditions": {}
+  },
+  {
+   "arch": "aarch64",
+   "where": "aarch64_neon",
+   "op": "rmsnorm",
+   "dtype": "float32",
+   "n": 32,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:0.0<=1.3486992044770307e-06",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v3.2d, v1.2s",
+    "v1.2d, v1.4s",
+    "v3.2d, v3.2d, v3.2d"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 0.0,
+   "bound": 1.3486992044770307e-06,
+   "preconditions": {}
+  },
+  {
+   "arch": "riscv64",
+   "where": "riscv64_rvv",
+   "op": "rmsnorm",
+   "dtype": "float32",
+   "n": 32,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:0.0<=1.3486992044770307e-06",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 243
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v12, v12, v12",
+    "v8, v12, v8",
+    "v12, v12, fa5"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 0.0,
+   "bound": 1.3486992044770307e-06,
+   "preconditions": {}
+  },
+  {
+   "arch": "aarch64",
+   "where": "aarch64_neon",
+   "op": "rmsnorm",
+   "dtype": "float32",
+   "n": 33,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:0.0<=1.3696105179597196e-06",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v3.2d, v1.2s",
+    "v1.2d, v1.4s",
+    "v3.2d, v3.2d, v3.2d"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 0.0,
+   "bound": 1.3696105179597196e-06,
+   "preconditions": {}
+  },
+  {
+   "arch": "riscv64",
+   "where": "riscv64_rvv",
+   "op": "rmsnorm",
+   "dtype": "float32",
+   "n": 33,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:0.0<=1.3696105179597196e-06",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 243
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v12, v12, v12",
+    "v8, v12, v8",
+    "v12, v12, fa5"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 0.0,
+   "bound": 1.3696105179597196e-06,
+   "preconditions": {}
+  },
+  {
+   "arch": "aarch64",
+   "where": "aarch64_neon",
+   "op": "rmsnorm",
+   "dtype": "float32",
+   "n": 130,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:0.0<=2.718390400961178e-06",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v3.2d, v1.2s",
+    "v1.2d, v1.4s",
+    "v3.2d, v3.2d, v3.2d"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 0.0,
+   "bound": 2.718390400961178e-06,
+   "preconditions": {}
+  },
+  {
+   "arch": "riscv64",
+   "where": "riscv64_rvv",
+   "op": "rmsnorm",
+   "dtype": "float32",
+   "n": 130,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:0.0<=2.718390400961178e-06",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 243
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v12, v12, v12",
+    "v8, v12, v8",
+    "v12, v12, fa5"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 0.0,
+   "bound": 2.718390400961178e-06,
+   "preconditions": {}
+  },
+  {
+   "arch": "aarch64",
+   "where": "aarch64_neon",
+   "op": "rmsnorm",
+   "dtype": "float32",
+   "n": 1031,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:0.0<=7.655434568205692e-06",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v3.2d, v1.2s",
+    "v1.2d, v1.4s",
+    "v3.2d, v3.2d, v3.2d"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 0.0,
+   "bound": 7.655434568205692e-06,
+   "preconditions": {}
+  },
+  {
+   "arch": "riscv64",
+   "where": "riscv64_rvv",
+   "op": "rmsnorm",
+   "dtype": "float32",
+   "n": 1031,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:0.0<=7.655434568205692e-06",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 243
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v12, v12, v12",
+    "v8, v12, v8",
+    "v12, v12, fa5"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 0.0,
+   "bound": 7.655434568205692e-06,
+   "preconditions": {}
+  },
+  {
+   "arch": "aarch64",
+   "where": "aarch64_neon",
+   "op": "rmsnorm",
+   "dtype": "float64",
+   "n": 1,
+   "proof": false,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:0.0<=1.221245327088894e-15",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v1.2d, v1.2d, v0.d[0]",
+    "v2.2d, v2.2d, v0.d[0]",
+    "v1.2d, v1.2d, v3.2d"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 0.0,
+   "bound": 1.221245327088894e-15,
+   "preconditions": {
+    "sqrt": "HARDWARE_SQRT:__ieee754_sqrt,sqrtf64",
+    "reference": {
+     "kind": "ENCLOSURE",
+     "max_rel_half_width": 1e-55
+    }
+   }
+  },
+  {
+   "arch": "riscv64",
+   "where": "riscv64_rvv",
+   "op": "rmsnorm",
+   "dtype": "float64",
+   "n": 1,
+   "proof": false,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:0.0<=1.221245327088894e-15",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 243
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v10, v10, v10",
+    "v8, v10, v8",
+    "v8, v8, fa5"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 0.0,
+   "bound": 1.221245327088894e-15,
+   "preconditions": {
+    "sqrt": "HARDWARE_SQRT:__ieee754_sqrt,sqrtf64",
+    "reference": {
+     "kind": "ENCLOSURE",
+     "max_rel_half_width": 1e-55
+    }
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "aarch64_neon",
+   "op": "rmsnorm",
+   "dtype": "float64",
+   "n": 2,
+   "proof": false,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:0.0<=1.8841109504224153e-15",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v1.2d, v1.2d, v0.d[0]",
+    "v2.2d, v2.2d, v0.d[0]",
+    "v1.2d, v1.2d, v3.2d"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 0.0,
+   "bound": 1.8841109504224153e-15,
+   "preconditions": {
+    "sqrt": "HARDWARE_SQRT:__ieee754_sqrt,sqrtf64",
+    "reference": {
+     "kind": "ENCLOSURE",
+     "max_rel_half_width": 1e-55
+    }
+   }
+  },
+  {
+   "arch": "riscv64",
+   "where": "riscv64_rvv",
+   "op": "rmsnorm",
+   "dtype": "float64",
+   "n": 2,
+   "proof": false,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:0.0<=1.8841109504224153e-15",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 243
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v10, v10, v10",
+    "v8, v10, v8",
+    "v8, v8, fa5"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 0.0,
+   "bound": 1.8841109504224153e-15,
+   "preconditions": {
+    "sqrt": "HARDWARE_SQRT:__ieee754_sqrt,sqrtf64",
+    "reference": {
+     "kind": "ENCLOSURE",
+     "max_rel_half_width": 1e-55
+    }
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "aarch64_neon",
+   "op": "rmsnorm",
+   "dtype": "float64",
+   "n": 3,
+   "proof": false,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:0.0<=2.4998514923011344e-15",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v1.2d, v1.2d, v0.d[0]",
+    "v2.2d, v2.2d, v0.d[0]",
+    "v1.2d, v1.2d, v3.2d"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 0.0,
+   "bound": 2.4998514923011344e-15,
+   "preconditions": {
+    "sqrt": "HARDWARE_SQRT:__ieee754_sqrt,sqrtf64",
+    "reference": {
+     "kind": "ENCLOSURE",
+     "max_rel_half_width": 1e-55
+    }
+   }
+  },
+  {
+   "arch": "riscv64",
+   "where": "riscv64_rvv",
+   "op": "rmsnorm",
+   "dtype": "float64",
+   "n": 3,
+   "proof": false,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:0.0<=2.4998514923011344e-15",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 243
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v10, v10, v10",
+    "v8, v10, v8",
+    "v8, v8, fa5"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 0.0,
+   "bound": 2.4998514923011344e-15,
+   "preconditions": {
+    "sqrt": "HARDWARE_SQRT:__ieee754_sqrt,sqrtf64",
+    "reference": {
+     "kind": "ENCLOSURE",
+     "max_rel_half_width": 1e-55
+    }
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "aarch64_neon",
+   "op": "rmsnorm",
+   "dtype": "float64",
+   "n": 7,
+   "proof": false,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:4.440892098500626e-16<=4.993535839064376e-15",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v1.2d, v1.2d, v0.d[0]",
+    "v2.2d, v2.2d, v0.d[0]",
+    "v1.2d, v1.2d, v3.2d"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 4.440892098500626e-16,
+   "bound": 4.993535839064376e-15,
+   "preconditions": {
+    "sqrt": "HARDWARE_SQRT:__ieee754_sqrt,sqrtf64",
+    "reference": {
+     "kind": "ENCLOSURE",
+     "max_rel_half_width": 1e-55
+    }
+   }
+  },
+  {
+   "arch": "riscv64",
+   "where": "riscv64_rvv",
+   "op": "rmsnorm",
+   "dtype": "float64",
+   "n": 7,
+   "proof": false,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:4.440892098500626e-16<=4.993535839064376e-15",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 243
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v10, v10, v10",
+    "v8, v10, v8",
+    "v8, v8, fa5"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 4.440892098500626e-16,
+   "bound": 4.993535839064376e-15,
+   "preconditions": {
+    "sqrt": "HARDWARE_SQRT:__ieee754_sqrt,sqrtf64",
+    "reference": {
+     "kind": "ENCLOSURE",
+     "max_rel_half_width": 1e-55
+    }
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "aarch64_neon",
+   "op": "rmsnorm",
+   "dtype": "float64",
+   "n": 8,
+   "proof": false,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:4.440892098500626e-16<=5.65233285126725e-15",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v1.2d, v1.2d, v0.d[0]",
+    "v2.2d, v2.2d, v0.d[0]",
+    "v1.2d, v1.2d, v3.2d"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 4.440892098500626e-16,
+   "bound": 5.65233285126725e-15,
+   "preconditions": {
+    "sqrt": "HARDWARE_SQRT:__ieee754_sqrt,sqrtf64",
+    "reference": {
+     "kind": "ENCLOSURE",
+     "max_rel_half_width": 1e-55
+    }
+   }
+  },
+  {
+   "arch": "riscv64",
+   "where": "riscv64_rvv",
+   "op": "rmsnorm",
+   "dtype": "float64",
+   "n": 8,
+   "proof": false,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:4.440892098500626e-16<=5.65233285126725e-15",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 243
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v10, v10, v10",
+    "v8, v10, v8",
+    "v8, v8, fa5"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 4.440892098500626e-16,
+   "bound": 5.65233285126725e-15,
+   "preconditions": {
+    "sqrt": "HARDWARE_SQRT:__ieee754_sqrt,sqrtf64",
+    "reference": {
+     "kind": "ENCLOSURE",
+     "max_rel_half_width": 1e-55
+    }
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "aarch64_neon",
+   "op": "rmsnorm",
+   "dtype": "float64",
+   "n": 9,
+   "proof": false,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:2.220446049250313e-16<=6.328271240369731e-15",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v1.2d, v1.2d, v0.d[0]",
+    "v2.2d, v2.2d, v0.d[0]",
+    "v1.2d, v1.2d, v3.2d"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 2.220446049250313e-16,
+   "bound": 6.328271240369731e-15,
+   "preconditions": {
+    "sqrt": "HARDWARE_SQRT:__ieee754_sqrt,sqrtf64",
+    "reference": {
+     "kind": "ENCLOSURE",
+     "max_rel_half_width": 1e-55
+    }
+   }
+  },
+  {
+   "arch": "riscv64",
+   "where": "riscv64_rvv",
+   "op": "rmsnorm",
+   "dtype": "float64",
+   "n": 9,
+   "proof": false,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:2.220446049250313e-16<=6.328271240369731e-15",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 243
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v10, v10, v10",
+    "v8, v10, v8",
+    "v8, v8, fa5"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 2.220446049250313e-16,
+   "bound": 6.328271240369731e-15,
+   "preconditions": {
+    "sqrt": "HARDWARE_SQRT:__ieee754_sqrt,sqrtf64",
+    "reference": {
+     "kind": "ENCLOSURE",
+     "max_rel_half_width": 1e-55
+    }
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "aarch64_neon",
+   "op": "rmsnorm",
+   "dtype": "float64",
+   "n": 15,
+   "proof": false,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:4.440892098500626e-16<=1.0749688212383923e-14",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v1.2d, v1.2d, v0.d[0]",
+    "v2.2d, v2.2d, v0.d[0]",
+    "v1.2d, v1.2d, v3.2d"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 4.440892098500626e-16,
+   "bound": 1.0749688212383923e-14,
+   "preconditions": {
+    "sqrt": "HARDWARE_SQRT:__ieee754_sqrt,sqrtf64",
+    "reference": {
+     "kind": "ENCLOSURE",
+     "max_rel_half_width": 1e-55
+    }
+   }
+  },
+  {
+   "arch": "riscv64",
+   "where": "riscv64_rvv",
+   "op": "rmsnorm",
+   "dtype": "float64",
+   "n": 15,
+   "proof": false,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:4.440892098500626e-16<=1.0749688212383923e-14",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 243
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v10, v10, v10",
+    "v8, v10, v8",
+    "v8, v8, fa5"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 4.440892098500626e-16,
+   "bound": 1.0749688212383923e-14,
+   "preconditions": {
+    "sqrt": "HARDWARE_SQRT:__ieee754_sqrt,sqrtf64",
+    "reference": {
+     "kind": "ENCLOSURE",
+     "max_rel_half_width": 1e-55
+    }
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "aarch64_neon",
+   "op": "rmsnorm",
+   "dtype": "float64",
+   "n": 16,
+   "proof": false,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:4.440892098500626e-16<=1.1546319456113205e-14",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v1.2d, v1.2d, v0.d[0]",
+    "v2.2d, v2.2d, v0.d[0]",
+    "v1.2d, v1.2d, v3.2d"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 4.440892098500626e-16,
+   "bound": 1.1546319456113205e-14,
+   "preconditions": {
+    "sqrt": "HARDWARE_SQRT:__ieee754_sqrt,sqrtf64",
+    "reference": {
+     "kind": "ENCLOSURE",
+     "max_rel_half_width": 1e-55
+    }
+   }
+  },
+  {
+   "arch": "riscv64",
+   "where": "riscv64_rvv",
+   "op": "rmsnorm",
+   "dtype": "float64",
+   "n": 16,
+   "proof": false,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:4.440892098500626e-16<=1.1546319456113205e-14",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 243
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v10, v10, v10",
+    "v8, v10, v8",
+    "v8, v8, fa5"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 4.440892098500626e-16,
+   "bound": 1.1546319456113205e-14,
+   "preconditions": {
+    "sqrt": "HARDWARE_SQRT:__ieee754_sqrt,sqrtf64",
+    "reference": {
+     "kind": "ENCLOSURE",
+     "max_rel_half_width": 1e-55
+    }
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "aarch64_neon",
+   "op": "rmsnorm",
+   "dtype": "float64",
+   "n": 17,
+   "proof": false,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:4.440892098500626e-16<=1.2359430356022436e-14",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v1.2d, v1.2d, v0.d[0]",
+    "v2.2d, v2.2d, v0.d[0]",
+    "v1.2d, v1.2d, v3.2d"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 4.440892098500626e-16,
+   "bound": 1.2359430356022436e-14,
+   "preconditions": {
+    "sqrt": "HARDWARE_SQRT:__ieee754_sqrt,sqrtf64",
+    "reference": {
+     "kind": "ENCLOSURE",
+     "max_rel_half_width": 1e-55
+    }
+   }
+  },
+  {
+   "arch": "riscv64",
+   "where": "riscv64_rvv",
+   "op": "rmsnorm",
+   "dtype": "float64",
+   "n": 17,
+   "proof": false,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:4.440892098500626e-16<=1.2359430356022436e-14",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 243
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v10, v10, v10",
+    "v8, v10, v8",
+    "v8, v8, fa5"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 4.440892098500626e-16,
+   "bound": 1.2359430356022436e-14,
+   "preconditions": {
+    "sqrt": "HARDWARE_SQRT:__ieee754_sqrt,sqrtf64",
+    "reference": {
+     "kind": "ENCLOSURE",
+     "max_rel_half_width": 1e-55
+    }
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "aarch64_neon",
+   "op": "rmsnorm",
+   "dtype": "float64",
+   "n": 31,
+   "proof": false,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:2.220446049250313e-16<=2.5343986784360833e-14",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v1.2d, v1.2d, v0.d[0]",
+    "v2.2d, v2.2d, v0.d[0]",
+    "v1.2d, v1.2d, v3.2d"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 2.220446049250313e-16,
+   "bound": 2.5343986784360833e-14,
+   "preconditions": {
+    "sqrt": "HARDWARE_SQRT:__ieee754_sqrt,sqrtf64",
+    "reference": {
+     "kind": "ENCLOSURE",
+     "max_rel_half_width": 1e-55
+    }
+   }
+  },
+  {
+   "arch": "riscv64",
+   "where": "riscv64_rvv",
+   "op": "rmsnorm",
+   "dtype": "float64",
+   "n": 31,
+   "proof": false,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:2.220446049250313e-16<=2.5343986784360833e-14",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 243
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v10, v10, v10",
+    "v8, v10, v8",
+    "v8, v8, fa5"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 2.220446049250313e-16,
+   "bound": 2.5343986784360833e-14,
+   "preconditions": {
+    "sqrt": "HARDWARE_SQRT:__ieee754_sqrt,sqrtf64",
+    "reference": {
+     "kind": "ENCLOSURE",
+     "max_rel_half_width": 1e-55
+    }
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "aarch64_neon",
+   "op": "rmsnorm",
+   "dtype": "float64",
+   "n": 32,
+   "proof": false,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:2.220446049250313e-16<=2.6377553305913947e-14",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v1.2d, v1.2d, v0.d[0]",
+    "v2.2d, v2.2d, v0.d[0]",
+    "v1.2d, v1.2d, v3.2d"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 2.220446049250313e-16,
+   "bound": 2.6377553305913947e-14,
+   "preconditions": {
+    "sqrt": "HARDWARE_SQRT:__ieee754_sqrt,sqrtf64",
+    "reference": {
+     "kind": "ENCLOSURE",
+     "max_rel_half_width": 1e-55
+    }
+   }
+  },
+  {
+   "arch": "riscv64",
+   "where": "riscv64_rvv",
+   "op": "rmsnorm",
+   "dtype": "float64",
+   "n": 32,
+   "proof": false,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:2.220446049250313e-16<=2.6377553305913947e-14",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 243
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v10, v10, v10",
+    "v8, v10, v8",
+    "v8, v8, fa5"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 2.220446049250313e-16,
+   "bound": 2.6377553305913947e-14,
+   "preconditions": {
+    "sqrt": "HARDWARE_SQRT:__ieee754_sqrt,sqrtf64",
+    "reference": {
+     "kind": "ENCLOSURE",
+     "max_rel_half_width": 1e-55
+    }
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "aarch64_neon",
+   "op": "rmsnorm",
+   "dtype": "float64",
+   "n": 33,
+   "proof": false,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:4.440892098500626e-16<=2.7424306581356606e-14",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v1.2d, v1.2d, v0.d[0]",
+    "v2.2d, v2.2d, v0.d[0]",
+    "v1.2d, v1.2d, v3.2d"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 4.440892098500626e-16,
+   "bound": 2.7424306581356606e-14,
+   "preconditions": {
+    "sqrt": "HARDWARE_SQRT:__ieee754_sqrt,sqrtf64",
+    "reference": {
+     "kind": "ENCLOSURE",
+     "max_rel_half_width": 1e-55
+    }
+   }
+  },
+  {
+   "arch": "riscv64",
+   "where": "riscv64_rvv",
+   "op": "rmsnorm",
+   "dtype": "float64",
+   "n": 33,
+   "proof": false,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:4.440892098500626e-16<=2.7424306581356606e-14",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 243
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v10, v10, v10",
+    "v8, v10, v8",
+    "v8, v8, fa5"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 4.440892098500626e-16,
+   "bound": 2.7424306581356606e-14,
+   "preconditions": {
+    "sqrt": "HARDWARE_SQRT:__ieee754_sqrt,sqrtf64",
+    "reference": {
+     "kind": "ENCLOSURE",
+     "max_rel_half_width": 1e-55
+    }
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "aarch64_neon",
+   "op": "rmsnorm",
+   "dtype": "float64",
+   "n": 130,
+   "proof": false,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:8.881784197001252e-16<=1.7721886126813897e-13",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v1.2d, v1.2d, v0.d[0]",
+    "v2.2d, v2.2d, v0.d[0]",
+    "v1.2d, v1.2d, v3.2d"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 8.881784197001252e-16,
+   "bound": 1.7721886126813897e-13,
+   "preconditions": {
+    "sqrt": "HARDWARE_SQRT:__ieee754_sqrt,sqrtf64",
+    "reference": {
+     "kind": "ENCLOSURE",
+     "max_rel_half_width": 1e-55
+    }
+   }
+  },
+  {
+   "arch": "riscv64",
+   "where": "riscv64_rvv",
+   "op": "rmsnorm",
+   "dtype": "float64",
+   "n": 130,
+   "proof": false,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:8.881784197001252e-16<=1.7721886126813897e-13",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 243
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v10, v10, v10",
+    "v8, v10, v8",
+    "v8, v8, fa5"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 8.881784197001252e-16,
+   "bound": 1.7721886126813897e-13,
+   "preconditions": {
+    "sqrt": "HARDWARE_SQRT:__ieee754_sqrt,sqrtf64",
+    "reference": {
+     "kind": "ENCLOSURE",
+     "max_rel_half_width": 1e-55
+    }
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "aarch64_neon",
+   "op": "rmsnorm",
+   "dtype": "float64",
+   "n": 1031,
+   "proof": false,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:1.3322676295501878e-15<=3.710994339978338e-12",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v1.2d, v1.2d, v0.d[0]",
+    "v2.2d, v2.2d, v0.d[0]",
+    "v1.2d, v1.2d, v3.2d"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 1.3322676295501878e-15,
+   "bound": 3.710994339978338e-12,
+   "preconditions": {
+    "sqrt": "HARDWARE_SQRT:__ieee754_sqrt,sqrtf64",
+    "reference": {
+     "kind": "ENCLOSURE",
+     "max_rel_half_width": 1e-55
+    }
+   }
+  },
+  {
+   "arch": "riscv64",
+   "where": "riscv64_rvv",
+   "op": "rmsnorm",
+   "dtype": "float64",
+   "n": 1031,
+   "proof": false,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "PROVEN_DERIVATION:1.3322676295501878e-15<=3.710994339978338e-12",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 243
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v10, v10, v10",
+    "v8, v10, v8",
+    "v8, v8, fa5"
+   ],
+   "bound_basis": "PROVEN_DERIVATION",
+   "max_abs_error": 1.3322676295501878e-15,
+   "bound": 3.710994339978338e-12,
+   "preconditions": {
+    "sqrt": "HARDWARE_SQRT:__ieee754_sqrt,sqrtf64",
+    "reference": {
+     "kind": "ENCLOSURE",
+     "max_rel_half_width": 1e-55
+    }
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "aarch64_neon",
+   "op": "softmax",
+   "dtype": "float32",
+   "n": 1,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "BOUND_CONDITIONAL:A-EXP64:0.0<=7.152486116806334e-07",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v1.4s, v1.4s, v0.4s",
+    "v2.4s, v2.4s, v0.4s"
+   ],
+   "bound_basis": "BOUND_CONDITIONAL:A-EXP64",
+   "max_abs_error": 0.0,
+   "bound": 7.152486116806334e-07,
+   "preconditions": {}
+  },
+  {
+   "arch": "riscv64",
+   "where": "riscv64_rvv",
+   "op": "softmax",
+   "dtype": "float32",
+   "n": 1,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "BOUND_CONDITIONAL:A-EXP64:0.0<=7.152486116806334e-07",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 243
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v8, v8, fs0"
+   ],
+   "bound_basis": "BOUND_CONDITIONAL:A-EXP64",
+   "max_abs_error": 0.0,
+   "bound": 7.152486116806334e-07,
+   "preconditions": {}
+  },
+  {
+   "arch": "aarch64",
+   "where": "aarch64_neon",
+   "op": "softmax",
+   "dtype": "float32",
+   "n": 2,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "BOUND_CONDITIONAL:A-EXP64:0.0<=7.748533027518562e-07",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v1.4s, v1.4s, v0.4s",
+    "v2.4s, v2.4s, v0.4s"
+   ],
+   "bound_basis": "BOUND_CONDITIONAL:A-EXP64",
+   "max_abs_error": 0.0,
+   "bound": 7.748533027518562e-07,
+   "preconditions": {}
+  },
+  {
+   "arch": "riscv64",
+   "where": "riscv64_rvv",
+   "op": "softmax",
+   "dtype": "float32",
+   "n": 2,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "BOUND_CONDITIONAL:A-EXP64:0.0<=7.748533027518562e-07",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 243
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v8, v8, fs0"
+   ],
+   "bound_basis": "BOUND_CONDITIONAL:A-EXP64",
+   "max_abs_error": 0.0,
+   "bound": 7.748533027518562e-07,
+   "preconditions": {}
+  },
+  {
+   "arch": "aarch64",
+   "where": "aarch64_neon",
+   "op": "softmax",
+   "dtype": "float32",
+   "n": 3,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "BOUND_CONDITIONAL:A-EXP64:1.4901161193847656e-08<=8.34458008033948e-07",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v1.4s, v1.4s, v0.4s",
+    "v2.4s, v2.4s, v0.4s"
+   ],
+   "bound_basis": "BOUND_CONDITIONAL:A-EXP64",
+   "max_abs_error": 1.4901161193847656e-08,
+   "bound": 8.34458008033948e-07,
+   "preconditions": {}
+  },
+  {
+   "arch": "riscv64",
+   "where": "riscv64_rvv",
+   "op": "softmax",
+   "dtype": "float32",
+   "n": 3,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "BOUND_CONDITIONAL:A-EXP64:1.4901161193847656e-08<=8.34458008033948e-07",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 243
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v8, v8, fs0"
+   ],
+   "bound_basis": "BOUND_CONDITIONAL:A-EXP64",
+   "max_abs_error": 1.4901161193847656e-08,
+   "bound": 8.34458008033948e-07,
+   "preconditions": {}
+  },
+  {
+   "arch": "aarch64",
+   "where": "aarch64_neon",
+   "op": "softmax",
+   "dtype": "float32",
+   "n": 7,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "BOUND_CONDITIONAL:A-EXP64:1.4901161193847656e-08<=1.072876971271108e-06",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v1.4s, v1.4s, v0.4s",
+    "v2.4s, v2.4s, v0.4s"
+   ],
+   "bound_basis": "BOUND_CONDITIONAL:A-EXP64",
+   "max_abs_error": 1.4901161193847656e-08,
+   "bound": 1.072876971271108e-06,
+   "preconditions": {}
+  },
+  {
+   "arch": "riscv64",
+   "where": "riscv64_rvv",
+   "op": "softmax",
+   "dtype": "float32",
+   "n": 7,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "BOUND_CONDITIONAL:A-EXP64:1.4901161193847656e-08<=1.072876971271108e-06",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 243
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v8, v8, fs0"
+   ],
+   "bound_basis": "BOUND_CONDITIONAL:A-EXP64",
+   "max_abs_error": 1.4901161193847656e-08,
+   "bound": 1.072876971271108e-06,
+   "preconditions": {}
+  },
+  {
+   "arch": "aarch64",
+   "where": "aarch64_neon",
+   "op": "softmax",
+   "dtype": "float32",
+   "n": 8,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "BOUND_CONDITIONAL:A-EXP64:2.9802322387695312e-08<=1.1324817476076215e-06",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v1.4s, v1.4s, v0.4s",
+    "v2.4s, v2.4s, v0.4s"
+   ],
+   "bound_basis": "BOUND_CONDITIONAL:A-EXP64",
+   "max_abs_error": 2.9802322387695312e-08,
+   "bound": 1.1324817476076215e-06,
+   "preconditions": {}
+  },
+  {
+   "arch": "riscv64",
+   "where": "riscv64_rvv",
+   "op": "softmax",
+   "dtype": "float32",
+   "n": 8,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "BOUND_CONDITIONAL:A-EXP64:2.9802322387695312e-08<=1.1324817476076215e-06",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 243
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v8, v8, fs0"
+   ],
+   "bound_basis": "BOUND_CONDITIONAL:A-EXP64",
+   "max_abs_error": 2.9802322387695312e-08,
+   "bound": 1.1324817476076215e-06,
+   "preconditions": {}
+  },
+  {
+   "arch": "aarch64",
+   "where": "aarch64_neon",
+   "op": "softmax",
+   "dtype": "float32",
+   "n": 9,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "BOUND_CONDITIONAL:A-EXP64:1.4901161193847656e-08<=1.1920865381550348e-06",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v1.4s, v1.4s, v0.4s",
+    "v2.4s, v2.4s, v0.4s"
+   ],
+   "bound_basis": "BOUND_CONDITIONAL:A-EXP64",
+   "max_abs_error": 1.4901161193847656e-08,
+   "bound": 1.1920865381550348e-06,
+   "preconditions": {}
+  },
+  {
+   "arch": "riscv64",
+   "where": "riscv64_rvv",
+   "op": "softmax",
+   "dtype": "float32",
+   "n": 9,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "BOUND_CONDITIONAL:A-EXP64:1.4901161193847656e-08<=1.1920865381550348e-06",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 243
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v8, v8, fs0"
+   ],
+   "bound_basis": "BOUND_CONDITIONAL:A-EXP64",
+   "max_abs_error": 1.4901161193847656e-08,
+   "bound": 1.1920865381550348e-06,
+   "preconditions": {}
+  },
+  {
+   "arch": "aarch64",
+   "where": "aarch64_neon",
+   "op": "softmax",
+   "dtype": "float32",
+   "n": 15,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "BOUND_CONDITIONAL:A-EXP64:2.9802322387695312e-08<=1.5497155798686908e-06",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v1.4s, v1.4s, v0.4s",
+    "v2.4s, v2.4s, v0.4s"
+   ],
+   "bound_basis": "BOUND_CONDITIONAL:A-EXP64",
+   "max_abs_error": 2.9802322387695312e-08,
+   "bound": 1.5497155798686908e-06,
+   "preconditions": {}
+  },
+  {
+   "arch": "riscv64",
+   "where": "riscv64_rvv",
+   "op": "softmax",
+   "dtype": "float32",
+   "n": 15,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "BOUND_CONDITIONAL:A-EXP64:2.9802322387695312e-08<=1.5497155798686908e-06",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 243
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v8, v8, fs0"
+   ],
+   "bound_basis": "BOUND_CONDITIONAL:A-EXP64",
+   "max_abs_error": 2.9802322387695312e-08,
+   "bound": 1.5497155798686908e-06,
+   "preconditions": {}
+  },
+  {
+   "arch": "aarch64",
+   "where": "aarch64_neon",
+   "op": "softmax",
+   "dtype": "float32",
+   "n": 16,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "BOUND_CONDITIONAL:A-EXP64:1.4901161193847656e-08<=1.6093204698925434e-06",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v1.4s, v1.4s, v0.4s",
+    "v2.4s, v2.4s, v0.4s"
+   ],
+   "bound_basis": "BOUND_CONDITIONAL:A-EXP64",
+   "max_abs_error": 1.4901161193847656e-08,
+   "bound": 1.6093204698925434e-06,
+   "preconditions": {}
+  },
+  {
+   "arch": "riscv64",
+   "where": "riscv64_rvv",
+   "op": "softmax",
+   "dtype": "float32",
+   "n": 16,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "BOUND_CONDITIONAL:A-EXP64:1.4901161193847656e-08<=1.6093204698925434e-06",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 243
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v8, v8, fs0"
+   ],
+   "bound_basis": "BOUND_CONDITIONAL:A-EXP64",
+   "max_abs_error": 1.4901161193847656e-08,
+   "bound": 1.6093204698925434e-06,
+   "preconditions": {}
+  },
+  {
+   "arch": "aarch64",
+   "where": "aarch64_neon",
+   "op": "softmax",
+   "dtype": "float32",
+   "n": 17,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "BOUND_CONDITIONAL:A-EXP64:3.725290298461914e-09<=1.6689253741273365e-06",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v1.4s, v1.4s, v0.4s",
+    "v2.4s, v2.4s, v0.4s"
+   ],
+   "bound_basis": "BOUND_CONDITIONAL:A-EXP64",
+   "max_abs_error": 3.725290298461914e-09,
+   "bound": 1.6689253741273365e-06,
+   "preconditions": {}
+  },
+  {
+   "arch": "riscv64",
+   "where": "riscv64_rvv",
+   "op": "softmax",
+   "dtype": "float32",
+   "n": 17,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "BOUND_CONDITIONAL:A-EXP64:3.725290298461914e-09<=1.6689253741273365e-06",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 243
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v8, v8, fs0"
+   ],
+   "bound_basis": "BOUND_CONDITIONAL:A-EXP64",
+   "max_abs_error": 3.725290298461914e-09,
+   "bound": 1.6689253741273365e-06,
+   "preconditions": {}
+  },
+  {
+   "arch": "aarch64",
+   "where": "aarch64_neon",
+   "op": "softmax",
+   "dtype": "float32",
+   "n": 31,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "BOUND_CONDITIONAL:A-EXP64:7.450580596923828e-09<=2.5033955255660135e-06",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v1.4s, v1.4s, v0.4s",
+    "v2.4s, v2.4s, v0.4s"
+   ],
+   "bound_basis": "BOUND_CONDITIONAL:A-EXP64",
+   "max_abs_error": 7.450580596923828e-09,
+   "bound": 2.5033955255660135e-06,
+   "preconditions": {}
+  },
+  {
+   "arch": "riscv64",
+   "where": "riscv64_rvv",
+   "op": "softmax",
+   "dtype": "float32",
+   "n": 31,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "BOUND_CONDITIONAL:A-EXP64:7.450580596923828e-09<=2.5033955255660135e-06",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 243
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v8, v8, fs0"
+   ],
+   "bound_basis": "BOUND_CONDITIONAL:A-EXP64",
+   "max_abs_error": 7.450580596923828e-09,
+   "bound": 2.5033955255660135e-06,
+   "preconditions": {}
+  },
+  {
+   "arch": "aarch64",
+   "where": "aarch64_neon",
+   "op": "softmax",
+   "dtype": "float32",
+   "n": 32,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "BOUND_CONDITIONAL:A-EXP64:7.450580596923828e-09<=2.56300064296552e-06",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v1.4s, v1.4s, v0.4s",
+    "v2.4s, v2.4s, v0.4s"
+   ],
+   "bound_basis": "BOUND_CONDITIONAL:A-EXP64",
+   "max_abs_error": 7.450580596923828e-09,
+   "bound": 2.56300064296552e-06,
+   "preconditions": {}
+  },
+  {
+   "arch": "riscv64",
+   "where": "riscv64_rvv",
+   "op": "softmax",
+   "dtype": "float32",
+   "n": 32,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "BOUND_CONDITIONAL:A-EXP64:7.450580596923828e-09<=2.56300064296552e-06",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 243
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v8, v8, fs0"
+   ],
+   "bound_basis": "BOUND_CONDITIONAL:A-EXP64",
+   "max_abs_error": 7.450580596923828e-09,
+   "bound": 2.56300064296552e-06,
+   "preconditions": {}
+  },
+  {
+   "arch": "aarch64",
+   "where": "aarch64_neon",
+   "op": "softmax",
+   "dtype": "float32",
+   "n": 33,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "BOUND_CONDITIONAL:A-EXP64:3.725290298461914e-09<=2.622605774576049e-06",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v1.4s, v1.4s, v0.4s",
+    "v2.4s, v2.4s, v0.4s"
+   ],
+   "bound_basis": "BOUND_CONDITIONAL:A-EXP64",
+   "max_abs_error": 3.725290298461914e-09,
+   "bound": 2.622605774576049e-06,
+   "preconditions": {}
+  },
+  {
+   "arch": "riscv64",
+   "where": "riscv64_rvv",
+   "op": "softmax",
+   "dtype": "float32",
+   "n": 33,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "BOUND_CONDITIONAL:A-EXP64:3.725290298461914e-09<=2.622605774576049e-06",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 243
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v8, v8, fs0"
+   ],
+   "bound_basis": "BOUND_CONDITIONAL:A-EXP64",
+   "max_abs_error": 3.725290298461914e-09,
+   "bound": 2.622605774576049e-06,
+   "preconditions": {}
+  },
+  {
+   "arch": "aarch64",
+   "where": "aarch64_neon",
+   "op": "softmax",
+   "dtype": "float32",
+   "n": 130,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "BOUND_CONDITIONAL:A-EXP64:1.1175870895385742e-08<=8.404371086580051e-06",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v1.4s, v1.4s, v0.4s",
+    "v2.4s, v2.4s, v0.4s"
+   ],
+   "bound_basis": "BOUND_CONDITIONAL:A-EXP64",
+   "max_abs_error": 1.1175870895385742e-08,
+   "bound": 8.404371086580051e-06,
+   "preconditions": {}
+  },
+  {
+   "arch": "riscv64",
+   "where": "riscv64_rvv",
+   "op": "softmax",
+   "dtype": "float32",
+   "n": 130,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "BOUND_CONDITIONAL:A-EXP64:1.1175870895385742e-08<=8.404371086580051e-06",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 243
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v8, v8, fs0"
+   ],
+   "bound_basis": "BOUND_CONDITIONAL:A-EXP64",
+   "max_abs_error": 1.1175870895385742e-08,
+   "bound": 8.404371086580051e-06,
+   "preconditions": {}
+  },
+  {
+   "arch": "aarch64",
+   "where": "aarch64_neon",
+   "op": "softmax",
+   "dtype": "float32",
+   "n": 1031,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "BOUND_CONDITIONAL:A-EXP64:2.3283064365386963e-09<=6.211561217496023e-05",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v1.4s, v1.4s, v0.4s",
+    "v2.4s, v2.4s, v0.4s"
+   ],
+   "bound_basis": "BOUND_CONDITIONAL:A-EXP64",
+   "max_abs_error": 2.3283064365386963e-09,
+   "bound": 6.211561217496023e-05,
+   "preconditions": {}
+  },
+  {
+   "arch": "riscv64",
+   "where": "riscv64_rvv",
+   "op": "softmax",
+   "dtype": "float32",
+   "n": 1031,
+   "proof": true,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "BOUND_CONDITIONAL:A-EXP64:2.3283064365386963e-09<=6.211561217496023e-05",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 243
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v8, v8, fs0"
+   ],
+   "bound_basis": "BOUND_CONDITIONAL:A-EXP64",
+   "max_abs_error": 2.3283064365386963e-09,
+   "bound": 6.211561217496023e-05,
+   "preconditions": {}
+  },
+  {
+   "arch": "aarch64",
+   "where": "aarch64_neon",
+   "op": "softmax",
+   "dtype": "float64",
+   "n": 1,
+   "proof": false,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "BOUND_CONDITIONAL:A-EXP64:0.0<=1.4432899320141483e-15",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v1.2d, v1.2d, v0.2d",
+    "v2.2d, v2.2d, v0.2d"
+   ],
+   "bound_basis": "BOUND_CONDITIONAL:A-EXP64",
+   "max_abs_error": 0.0,
+   "bound": 1.4432899320141483e-15,
+   "preconditions": {
+    "reference": {
+     "kind": "ENCLOSURE",
+     "max_rel_half_width": 0.0
+    }
+   }
+  },
+  {
+   "arch": "riscv64",
+   "where": "riscv64_rvv",
+   "op": "softmax",
+   "dtype": "float64",
+   "n": 1,
+   "proof": false,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "BOUND_CONDITIONAL:A-EXP64:0.0<=1.4432899320141483e-15",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 243
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v8, v8, fs0"
+   ],
+   "bound_basis": "BOUND_CONDITIONAL:A-EXP64",
+   "max_abs_error": 0.0,
+   "bound": 1.4432899320141483e-15,
+   "preconditions": {
+    "reference": {
+     "kind": "ENCLOSURE",
+     "max_rel_half_width": 0.0
+    }
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "aarch64_neon",
+   "op": "softmax",
+   "dtype": "float64",
+   "n": 2,
+   "proof": false,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "BOUND_CONDITIONAL:A-EXP64:1.1102230246251565e-16<=1.5543122344767752e-15",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v1.2d, v1.2d, v0.2d",
+    "v2.2d, v2.2d, v0.2d"
+   ],
+   "bound_basis": "BOUND_CONDITIONAL:A-EXP64",
+   "max_abs_error": 1.1102230246251565e-16,
+   "bound": 1.5543122344767752e-15,
+   "preconditions": {
+    "reference": {
+     "kind": "ENCLOSURE",
+     "max_rel_half_width": 1.0190459707225052e-60
+    }
+   }
+  },
+  {
+   "arch": "riscv64",
+   "where": "riscv64_rvv",
+   "op": "softmax",
+   "dtype": "float64",
+   "n": 2,
+   "proof": false,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "BOUND_CONDITIONAL:A-EXP64:1.1102230246251565e-16<=1.5543122344767752e-15",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 243
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v8, v8, fs0"
+   ],
+   "bound_basis": "BOUND_CONDITIONAL:A-EXP64",
+   "max_abs_error": 1.1102230246251565e-16,
+   "bound": 1.5543122344767752e-15,
+   "preconditions": {
+    "reference": {
+     "kind": "ENCLOSURE",
+     "max_rel_half_width": 1.0190459707225052e-60
+    }
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "aarch64_neon",
+   "op": "softmax",
+   "dtype": "float64",
+   "n": 3,
+   "proof": false,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "BOUND_CONDITIONAL:A-EXP64:5.551115123125783e-17<=1.665334536939402e-15",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v1.2d, v1.2d, v0.2d",
+    "v2.2d, v2.2d, v0.2d"
+   ],
+   "bound_basis": "BOUND_CONDITIONAL:A-EXP64",
+   "max_abs_error": 5.551115123125783e-17,
+   "bound": 1.665334536939402e-15,
+   "preconditions": {
+    "reference": {
+     "kind": "ENCLOSURE",
+     "max_rel_half_width": 1.6966186845822614e-60
+    }
+   }
+  },
+  {
+   "arch": "riscv64",
+   "where": "riscv64_rvv",
+   "op": "softmax",
+   "dtype": "float64",
+   "n": 3,
+   "proof": false,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "BOUND_CONDITIONAL:A-EXP64:5.551115123125783e-17<=1.665334536939402e-15",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 243
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v8, v8, fs0"
+   ],
+   "bound_basis": "BOUND_CONDITIONAL:A-EXP64",
+   "max_abs_error": 5.551115123125783e-17,
+   "bound": 1.665334536939402e-15,
+   "preconditions": {
+    "reference": {
+     "kind": "ENCLOSURE",
+     "max_rel_half_width": 1.6966186845822614e-60
+    }
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "aarch64_neon",
+   "op": "softmax",
+   "dtype": "float64",
+   "n": 7,
+   "proof": false,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "BOUND_CONDITIONAL:A-EXP64:5.551115123125783e-17<=2.1094237467899104e-15",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v1.2d, v1.2d, v0.2d",
+    "v2.2d, v2.2d, v0.2d"
+   ],
+   "bound_basis": "BOUND_CONDITIONAL:A-EXP64",
+   "max_abs_error": 5.551115123125783e-17,
+   "bound": 2.1094237467899104e-15,
+   "preconditions": {
+    "reference": {
+     "kind": "ENCLOSURE",
+     "max_rel_half_width": 2.3882372162606848e-60
+    }
+   }
+  },
+  {
+   "arch": "riscv64",
+   "where": "riscv64_rvv",
+   "op": "softmax",
+   "dtype": "float64",
+   "n": 7,
+   "proof": false,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "BOUND_CONDITIONAL:A-EXP64:5.551115123125783e-17<=2.1094237467899104e-15",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 243
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v8, v8, fs0"
+   ],
+   "bound_basis": "BOUND_CONDITIONAL:A-EXP64",
+   "max_abs_error": 5.551115123125783e-17,
+   "bound": 2.1094237467899104e-15,
+   "preconditions": {
+    "reference": {
+     "kind": "ENCLOSURE",
+     "max_rel_half_width": 2.3882372162606848e-60
+    }
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "aarch64_neon",
+   "op": "softmax",
+   "dtype": "float64",
+   "n": 8,
+   "proof": false,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "BOUND_CONDITIONAL:A-EXP64:1.3877787807814457e-17<=2.2204460492525377e-15",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v1.2d, v1.2d, v0.2d",
+    "v2.2d, v2.2d, v0.2d"
+   ],
+   "bound_basis": "BOUND_CONDITIONAL:A-EXP64",
+   "max_abs_error": 1.3877787807814457e-17,
+   "bound": 2.2204460492525377e-15,
+   "preconditions": {
+    "reference": {
+     "kind": "ENCLOSURE",
+     "max_rel_half_width": 2.896876013423577e-60
+    }
+   }
+  },
+  {
+   "arch": "riscv64",
+   "where": "riscv64_rvv",
+   "op": "softmax",
+   "dtype": "float64",
+   "n": 8,
+   "proof": false,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "BOUND_CONDITIONAL:A-EXP64:1.3877787807814457e-17<=2.2204460492525377e-15",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 243
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v8, v8, fs0"
+   ],
+   "bound_basis": "BOUND_CONDITIONAL:A-EXP64",
+   "max_abs_error": 1.3877787807814457e-17,
+   "bound": 2.2204460492525377e-15,
+   "preconditions": {
+    "reference": {
+     "kind": "ENCLOSURE",
+     "max_rel_half_width": 2.896876013423577e-60
+    }
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "aarch64_neon",
+   "op": "softmax",
+   "dtype": "float64",
+   "n": 9,
+   "proof": false,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "BOUND_CONDITIONAL:A-EXP64:0.0<=2.331468351715165e-15",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v1.2d, v1.2d, v0.2d",
+    "v2.2d, v2.2d, v0.2d"
+   ],
+   "bound_basis": "BOUND_CONDITIONAL:A-EXP64",
+   "max_abs_error": 0.0,
+   "bound": 2.331468351715165e-15,
+   "preconditions": {
+    "reference": {
+     "kind": "ENCLOSURE",
+     "max_rel_half_width": 3.1042261022072277e-60
+    }
+   }
+  },
+  {
+   "arch": "riscv64",
+   "where": "riscv64_rvv",
+   "op": "softmax",
+   "dtype": "float64",
+   "n": 9,
+   "proof": false,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "BOUND_CONDITIONAL:A-EXP64:0.0<=2.331468351715165e-15",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 243
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v8, v8, fs0"
+   ],
+   "bound_basis": "BOUND_CONDITIONAL:A-EXP64",
+   "max_abs_error": 0.0,
+   "bound": 2.331468351715165e-15,
+   "preconditions": {
+    "reference": {
+     "kind": "ENCLOSURE",
+     "max_rel_half_width": 3.1042261022072277e-60
+    }
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "aarch64_neon",
+   "op": "softmax",
+   "dtype": "float64",
+   "n": 15,
+   "proof": false,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "BOUND_CONDITIONAL:A-EXP64:8.326672684688674e-17<=2.9976021664909294e-15",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v1.2d, v1.2d, v0.2d",
+    "v2.2d, v2.2d, v0.2d"
+   ],
+   "bound_basis": "BOUND_CONDITIONAL:A-EXP64",
+   "max_abs_error": 8.326672684688674e-17,
+   "bound": 2.9976021664909294e-15,
+   "preconditions": {
+    "reference": {
+     "kind": "ENCLOSURE",
+     "max_rel_half_width": 3.5154130060848266e-60
+    }
+   }
+  },
+  {
+   "arch": "riscv64",
+   "where": "riscv64_rvv",
+   "op": "softmax",
+   "dtype": "float64",
+   "n": 15,
+   "proof": false,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "BOUND_CONDITIONAL:A-EXP64:8.326672684688674e-17<=2.9976021664909294e-15",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 243
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v8, v8, fs0"
+   ],
+   "bound_basis": "BOUND_CONDITIONAL:A-EXP64",
+   "max_abs_error": 8.326672684688674e-17,
+   "bound": 2.9976021664909294e-15,
+   "preconditions": {
+    "reference": {
+     "kind": "ENCLOSURE",
+     "max_rel_half_width": 3.5154130060848266e-60
+    }
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "aarch64_neon",
+   "op": "softmax",
+   "dtype": "float64",
+   "n": 16,
+   "proof": false,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "BOUND_CONDITIONAL:A-EXP64:5.551115123125783e-17<=3.1086244689535567e-15",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v1.2d, v1.2d, v0.2d",
+    "v2.2d, v2.2d, v0.2d"
+   ],
+   "bound_basis": "BOUND_CONDITIONAL:A-EXP64",
+   "max_abs_error": 5.551115123125783e-17,
+   "bound": 3.1086244689535567e-15,
+   "preconditions": {
+    "reference": {
+     "kind": "ENCLOSURE",
+     "max_rel_half_width": 4.5239091446970286e-60
+    }
+   }
+  },
+  {
+   "arch": "riscv64",
+   "where": "riscv64_rvv",
+   "op": "softmax",
+   "dtype": "float64",
+   "n": 16,
+   "proof": false,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "BOUND_CONDITIONAL:A-EXP64:5.551115123125783e-17<=3.1086244689535567e-15",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 243
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v8, v8, fs0"
+   ],
+   "bound_basis": "BOUND_CONDITIONAL:A-EXP64",
+   "max_abs_error": 5.551115123125783e-17,
+   "bound": 3.1086244689535567e-15,
+   "preconditions": {
+    "reference": {
+     "kind": "ENCLOSURE",
+     "max_rel_half_width": 4.5239091446970286e-60
+    }
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "aarch64_neon",
+   "op": "softmax",
+   "dtype": "float64",
+   "n": 17,
+   "proof": false,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "BOUND_CONDITIONAL:A-EXP64:2.7755575615628914e-17<=3.2196467714161844e-15",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v1.2d, v1.2d, v0.2d",
+    "v2.2d, v2.2d, v0.2d"
+   ],
+   "bound_basis": "BOUND_CONDITIONAL:A-EXP64",
+   "max_abs_error": 2.7755575615628914e-17,
+   "bound": 3.2196467714161844e-15,
+   "preconditions": {
+    "reference": {
+     "kind": "ENCLOSURE",
+     "max_rel_half_width": 4.396401489598873e-60
+    }
+   }
+  },
+  {
+   "arch": "riscv64",
+   "where": "riscv64_rvv",
+   "op": "softmax",
+   "dtype": "float64",
+   "n": 17,
+   "proof": false,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "BOUND_CONDITIONAL:A-EXP64:2.7755575615628914e-17<=3.2196467714161844e-15",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 243
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v8, v8, fs0"
+   ],
+   "bound_basis": "BOUND_CONDITIONAL:A-EXP64",
+   "max_abs_error": 2.7755575615628914e-17,
+   "bound": 3.2196467714161844e-15,
+   "preconditions": {
+    "reference": {
+     "kind": "ENCLOSURE",
+     "max_rel_half_width": 4.396401489598873e-60
+    }
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "aarch64_neon",
+   "op": "softmax",
+   "dtype": "float64",
+   "n": 31,
+   "proof": false,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "BOUND_CONDITIONAL:A-EXP64:1.3877787807814457e-17<=4.773959005892976e-15",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v1.2d, v1.2d, v0.2d",
+    "v2.2d, v2.2d, v0.2d"
+   ],
+   "bound_basis": "BOUND_CONDITIONAL:A-EXP64",
+   "max_abs_error": 1.3877787807814457e-17,
+   "bound": 4.773959005892976e-15,
+   "preconditions": {
+    "reference": {
+     "kind": "ENCLOSURE",
+     "max_rel_half_width": 7.041970517242887e-60
+    }
+   }
+  },
+  {
+   "arch": "riscv64",
+   "where": "riscv64_rvv",
+   "op": "softmax",
+   "dtype": "float64",
+   "n": 31,
+   "proof": false,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "BOUND_CONDITIONAL:A-EXP64:1.3877787807814457e-17<=4.773959005892976e-15",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 243
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v8, v8, fs0"
+   ],
+   "bound_basis": "BOUND_CONDITIONAL:A-EXP64",
+   "max_abs_error": 1.3877787807814457e-17,
+   "bound": 4.773959005892976e-15,
+   "preconditions": {
+    "reference": {
+     "kind": "ENCLOSURE",
+     "max_rel_half_width": 7.041970517242887e-60
+    }
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "aarch64_neon",
+   "op": "softmax",
+   "dtype": "float64",
+   "n": 32,
+   "proof": false,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "BOUND_CONDITIONAL:A-EXP64:2.7755575615628914e-17<=4.884981308355604e-15",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v1.2d, v1.2d, v0.2d",
+    "v2.2d, v2.2d, v0.2d"
+   ],
+   "bound_basis": "BOUND_CONDITIONAL:A-EXP64",
+   "max_abs_error": 2.7755575615628914e-17,
+   "bound": 4.884981308355604e-15,
+   "preconditions": {
+    "reference": {
+     "kind": "ENCLOSURE",
+     "max_rel_half_width": 7.450963080716383e-60
+    }
+   }
+  },
+  {
+   "arch": "riscv64",
+   "where": "riscv64_rvv",
+   "op": "softmax",
+   "dtype": "float64",
+   "n": 32,
+   "proof": false,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "BOUND_CONDITIONAL:A-EXP64:2.7755575615628914e-17<=4.884981308355604e-15",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 243
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v8, v8, fs0"
+   ],
+   "bound_basis": "BOUND_CONDITIONAL:A-EXP64",
+   "max_abs_error": 2.7755575615628914e-17,
+   "bound": 4.884981308355604e-15,
+   "preconditions": {
+    "reference": {
+     "kind": "ENCLOSURE",
+     "max_rel_half_width": 7.450963080716383e-60
+    }
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "aarch64_neon",
+   "op": "softmax",
+   "dtype": "float64",
+   "n": 33,
+   "proof": false,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "BOUND_CONDITIONAL:A-EXP64:2.7755575615628914e-17<=4.996003610818233e-15",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v1.2d, v1.2d, v0.2d",
+    "v2.2d, v2.2d, v0.2d"
+   ],
+   "bound_basis": "BOUND_CONDITIONAL:A-EXP64",
+   "max_abs_error": 2.7755575615628914e-17,
+   "bound": 4.996003610818233e-15,
+   "preconditions": {
+    "reference": {
+     "kind": "ENCLOSURE",
+     "max_rel_half_width": 7.913135161959002e-60
+    }
+   }
+  },
+  {
+   "arch": "riscv64",
+   "where": "riscv64_rvv",
+   "op": "softmax",
+   "dtype": "float64",
+   "n": 33,
+   "proof": false,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "BOUND_CONDITIONAL:A-EXP64:2.7755575615628914e-17<=4.996003610818233e-15",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 243
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v8, v8, fs0"
+   ],
+   "bound_basis": "BOUND_CONDITIONAL:A-EXP64",
+   "max_abs_error": 2.7755575615628914e-17,
+   "bound": 4.996003610818233e-15,
+   "preconditions": {
+    "reference": {
+     "kind": "ENCLOSURE",
+     "max_rel_half_width": 7.913135161959002e-60
+    }
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "aarch64_neon",
+   "op": "softmax",
+   "dtype": "float64",
+   "n": 130,
+   "proof": false,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "BOUND_CONDITIONAL:A-EXP64:2.7755575615628914e-17<=1.5765166949693423e-14",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v1.2d, v1.2d, v0.2d",
+    "v2.2d, v2.2d, v0.2d"
+   ],
+   "bound_basis": "BOUND_CONDITIONAL:A-EXP64",
+   "max_abs_error": 2.7755575615628914e-17,
+   "bound": 1.5765166949693423e-14,
+   "preconditions": {
+    "reference": {
+     "kind": "ENCLOSURE",
+     "max_rel_half_width": 3.0389137841071433e-59
+    }
+   }
+  },
+  {
+   "arch": "riscv64",
+   "where": "riscv64_rvv",
+   "op": "softmax",
+   "dtype": "float64",
+   "n": 130,
+   "proof": false,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "BOUND_CONDITIONAL:A-EXP64:2.7755575615628914e-17<=1.5765166949693423e-14",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 243
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v8, v8, fs0"
+   ],
+   "bound_basis": "BOUND_CONDITIONAL:A-EXP64",
+   "max_abs_error": 2.7755575615628914e-17,
+   "bound": 1.5765166949693423e-14,
+   "preconditions": {
+    "reference": {
+     "kind": "ENCLOSURE",
+     "max_rel_half_width": 3.0389137841071433e-59
+    }
+   }
+  },
+  {
+   "arch": "aarch64",
+   "where": "aarch64_neon",
+   "op": "softmax",
+   "dtype": "float64",
+   "n": 1031,
+   "proof": false,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "BOUND_CONDITIONAL:A-EXP64:1.734723475976807e-18<=1.1579626146854597e-13",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 183
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v1.2d, v1.2d, v0.2d",
+    "v2.2d, v2.2d, v0.2d"
+   ],
+   "bound_basis": "BOUND_CONDITIONAL:A-EXP64",
+   "max_abs_error": 1.734723475976807e-18,
+   "bound": 1.1579626146854597e-13,
+   "preconditions": {
+    "reference": {
+     "kind": "ENCLOSURE",
+     "max_rel_half_width": 2.166917620657655e-58
+    }
+   }
+  },
+  {
+   "arch": "riscv64",
+   "where": "riscv64_rvv",
+   "op": "softmax",
+   "dtype": "float64",
+   "n": 1031,
+   "proof": false,
+   "class": "QEMU_EMULATED",
+   "status": "PASS",
+   "execution_status": "QEMU_EXECUTED_MATCH",
+   "reason": "BOUND_CONDITIONAL:A-EXP64:1.734723475976807e-18<=1.1579626146854597e-13",
+   "elf": {
+    "class": 2,
+    "little_endian": true,
+    "e_machine": 243
+   },
+   "abi_ok": true,
+   "isa_markers": [
+    "v8, v8, fs0"
+   ],
+   "bound_basis": "BOUND_CONDITIONAL:A-EXP64",
+   "max_abs_error": 1.734723475976807e-18,
+   "bound": 1.1579626146854597e-13,
+   "preconditions": {
+    "reference": {
+     "kind": "ENCLOSURE",
+     "max_rel_half_width": 2.166917620657655e-58
+    }
+   }
+  }
+ ],
+ "summary": {
+  "cells": 280,
+  "QEMU_EXECUTED_MATCH": 280,
+  "by_basis": {
+   "PROVEN_DERIVATION": 224,
+   "BOUND_CONDITIONAL:A-EXP64": 56
+  },
+  "not_executed": {},
+  "fail": 0,
+  "by_class_status": {
+   "QEMU_EMULATED:PASS": 280
+  }
+ }
+}

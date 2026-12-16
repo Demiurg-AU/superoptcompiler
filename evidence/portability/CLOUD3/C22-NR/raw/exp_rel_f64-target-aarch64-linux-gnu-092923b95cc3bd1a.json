@@ -1,0 +1,32 @@
+{
+ "kind": "exp_rel_f64",
+ "triple": "aarch64-linux-gnu",
+ "domain": [
+  -4.0,
+  0.0
+ ],
+ "inputs": 135169,
+ "sample": "every k/1024 (k=0..4096) + 131072 xorshift64 binary64 inputs in [-4,0)",
+ "max_rel_error_upper": 1.1062026129212156e-16,
+ "at": -1.3848658148777009,
+ "max_ulp_observed": 0.49890156266443647,
+ "reference": "mpmath.iv exp, prec 200 (rigorous enclosure; the upper end of the error is recorded)",
+ "assumption_A_EXP64": {
+  "statement": "target exp(double) relative error <= 2^-52 on [-4, 0]",
+  "type": "ASSUMPTION",
+  "status": "PLAUSIBLE_UNVERIFIED",
+  "falsification_sample": "NO_COUNTEREXAMPLE"
+ },
+ "execution": "QEMU_EMULATED (not native)",
+ "exe_sha256": "40d0fcff39e1ccc6c97919765ba9e47b404b81eae3b65ba219d18fda007a3d31",
+ "conditions": {
+  "triple": "aarch64-linux-gnu",
+  "libm_a_sha256": "da64c4a3788aad9af9d6f9c9c83c815c77bb17a09222dd11820c32fe1e5ff47f",
+  "libm_a_members": [
+   "libm-2.39.a",
+   "libmvec.a"
+  ],
+  "cross_gcc": "aarch64-linux-gnu-gcc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+  "qemu": "qemu-aarch64 version 8.2.2 (Debian 1:8.2.2+ds-0ubuntu1.20)"
+ }
+}

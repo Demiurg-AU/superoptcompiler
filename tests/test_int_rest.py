@@ -21,6 +21,13 @@ EXEC_OPS = [("fma", "float32", (128,)), ("dot_product", "float64", (77,)), ("mat
             ("rope", "float32", (64,)), ("elementwise_add", "float64", (33,))]
 
 
+
+def _contract_lld() -> bool:
+    """C22-NR: the linker is found through the toolchain contract (versioned ld.lld-22 included), not by name."""
+    from runtime.toolchain_contract import evaluate_toolchain_contract
+    t = evaluate_toolchain_contract()["tools"]["ld.lld"]
+    return t["status"] == "VERIFIED" and (t.get("fitness") or {}).get("status") == "FIT"
+
 def _spec(op, dtype, shape):
     return ComputeKernelSpec(name=f"r_{op}", op=op, dtype=dtype, shape=shape, contract=Contract("UNVERIFIED"))
 
@@ -48,7 +55,7 @@ def test_cross_kernel_really_executes_under_qemu_or_abstains(tmp_path, target, o
         return
     assert rep.execution_status != "QEMU_AVAILABLE"
     qemu = shutil.which(cp.CROSS_TARGETS[target]["qemu_bin"])
-    if qemu and shutil.which("ld.lld"):
+    if qemu and _contract_lld():
         assert rep.execution_status == "QEMU_EXECUTED_MATCH", rep.execution_reason
         d = rep.execution_detail
         assert d["max_abs_error"] <= d["bound"] and len(d["exe_sha256"]) == 64 and d["bound_basis"] == "PROVEN_DERIVATION"
@@ -66,7 +73,7 @@ def test_libm_op_abstains_instead_of_claiming_execution(tmp_path, monkeypatch):
 
 
 def test_wrong_result_on_target_is_rejected(tmp_path, monkeypatch):
-    if not (shutil.which("qemu-aarch64") and shutil.which("ld.lld")):
+    if not (shutil.which("qemu-aarch64") and _contract_lld()):
         r = cp.cross_compile_and_verify_isa(_spec("fma", "float32", (64,)), tmp_path, target="aarch64_neon")
         assert r.execution_status == "ABSTAIN"
         return

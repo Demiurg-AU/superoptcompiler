@@ -1,0 +1,150 @@
+{
+ "before_counts": {
+  "ERROR": 16,
+  "FAIL": 114,
+  "PASS": 1112,
+  "SKIP": 4
+ },
+ "after_counts": {
+  "ERROR": 16,
+  "FAIL": 114,
+  "PASS": 1134,
+  "SKIP": 4
+ },
+ "transitions": [
+  {
+   "id": "tests.test_c22nr_target_remediation::test_binary64_factor_bounds_independently_checked[1031]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_c22nr_target_remediation::test_binary64_factor_bounds_independently_checked[130]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_c22nr_target_remediation::test_binary64_factor_bounds_independently_checked[17]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_c22nr_target_remediation::test_binary64_factor_bounds_independently_checked[1]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_c22nr_target_remediation::test_binary64_factor_bounds_independently_checked[2]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_c22nr_target_remediation::test_bounds_are_not_smaller_than_what_the_arithmetic_can_produce",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_c22nr_target_remediation::test_conditions_comparison_alone_refuses_a_foreign_characterization",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_c22nr_target_remediation::test_each_target_has_its_own_exp_double_characterization_with_a_receipt[aarch64-linux-gnu]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_c22nr_target_remediation::test_each_target_has_its_own_exp_double_characterization_with_a_receipt[riscv64-linux-gnu]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_c22nr_target_remediation::test_negative_control_characterization_of_other_target_conditions_is_refused",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_c22nr_target_remediation::test_negative_control_fake_ld_lld_22_is_rejected_and_the_cell_abstains",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_c22nr_target_remediation::test_negative_control_falsified_a_exp64_refuses_the_bound",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_c22nr_target_remediation::test_negative_control_lld_banner_without_a_working_linker_is_unfit",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_c22nr_target_remediation::test_negative_control_perturbed_binary64_rmsnorm_is_a_mismatch",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_c22nr_target_remediation::test_negative_control_software_sqrt_is_not_accepted_as_hardware",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_c22nr_target_remediation::test_negative_control_target_characterization_missing_host_present",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_c22nr_target_remediation::test_only_a_versioned_ld_lld_22_is_found_and_fit",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_c22nr_target_remediation::test_reasons_are_separated",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_c22nr_target_remediation::test_softmax_binary64_is_conditional_and_rmsnorm_binary64_is_proven_with_checked_preconditions",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_c22nr_target_remediation::test_static_isa_only_is_not_executed_never_pass",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_c22nr_target_remediation::test_target_matrix_evidence_280_of_280_with_bases_and_c22_untouched",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_int_accept::test_frozen_v4_list_is_consistent_with_its_checkpoint",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  }
+ ],
+ "unregistered": [],
+ "verdict": "PASS"
+}

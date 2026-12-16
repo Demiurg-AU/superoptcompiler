@@ -1,0 +1,51 @@
+{
+ "task": "C22-NATIVE-REMEDIATION-01",
+ "verdict": "DONE in this cloud: 280/280 QEMU_EXECUTED_MATCH (224 PROVEN_DERIVATION + 56 BOUND_CONDITIONAL:A-EXP64); owner machine NOT_TESTED",
+ "items": {
+  "1 ld.lld-22 via contract": "DONE - contract tool ld.lld (ld.lld-22, ld.lld-21, ld.lld; /usr/lib/llvm-*/bin; SUPEROPT_LD_LLD), identity banner 'LLD N' + fitness: links freestanding aarch64 and riscv64 executables; clang gets --ld-path; fake linkers rejected",
+  "2 rmsnorm float64": "DONE - numeric_bounds.rmsnorm_f64_bound (gamma_n sum, explicit underflow terms, 6 roundings), z3 factor check UNSAT n=1,2,17,130,1031; precondition checked per executable: sqrt reaches fsqrt / fsqrt.d with no other FP arithmetic; reference = rigorous enclosure; basis PROVEN_DERIVATION",
+  "3 softmax float64": "DONE as BOUND_CONDITIONAL:A-EXP64 (never PROVEN) - numeric_bounds.softmax_f64_bound, z3 factor check UNSAT; domain max-min <= 4 checked per call; interval reference (mpmath.iv prec 200)",
+  "4 target libm per target": "DONE - exp_rel_f64 per triple under qemu with the TARGET libm.a, keyed by target conditions, C-23 receipts; aarch64 and riscv64: 135169 inputs, max rel <= 1.1062e-16, 0.4989 ulp, no counterexample to A-EXP64 (sample, not proof); expf_rel (binary32) per target already existed",
+  "5 separated reasons": "DONE - target_bound_or_refusal: TARGET_DTYPE_UNSUPPORTED / TARGET_LIBM_UNCHARACTERIZED / TARGET_BOUND_NOT_DERIVED (+ sub-cause DOMAIN, SQRT_NOT_HARDWARE, REFERENCE_ENCLOSURE_TOO_WIDE)",
+  "6 STATIC_ISA_ONLY": "DONE - status NOT_EXECUTED, never PASS; summary counts success only as QEMU_EXECUTED_MATCH",
+  "7 controls/mutants": "DONE - 9 negative controls in tests/test_c22nr_target_remediation.py; mutants 5/5 caught (M3 survived the first run, test added)",
+  "8 originals kept": "DONE - CLOUD2/C-22 cross-matrix.json unchanged (still records its 56 STATIC 'PASS'); new matrix in CLOUD3/C22-NR; the owner script refuses to overwrite",
+  "9 280/280": "REACHED in this cloud with the split above; owner NOT_TESTED"
+ },
+ "extra_fix": "the freestanding path's EMPIRICAL_TOLERANCE fallback (1e-5/1e-12) removed: no derivation -> ABSTAIN TARGET_BOUND_NOT_DERIVED (no current cell used it)",
+ "matrix_summary": {
+  "cells": 280,
+  "QEMU_EXECUTED_MATCH": 280,
+  "by_basis": {
+   "PROVEN_DERIVATION": 224,
+   "BOUND_CONDITIONAL:A-EXP64": 56
+  },
+  "not_executed": {},
+  "fail": 0,
+  "by_class_status": {
+   "QEMU_EMULATED:PASS": 280
+  }
+ },
+ "suite": "full suite vs C-30: PASS 1134 / FAIL 114 / ERROR 16 / SKIP 4; 22 NEW (all PASS), 0 unregistered",
+ "owner_196_hypothesis": "UNDERDETERMINED - 84 = rmsnorm f64 28 + softmax f64 28 + 28 unknown (softmax f32 without a target expf characterization for the owner's conditions, or freestanding cells without an unversioned ld.lld); needs the owner's raw matrix",
+ "status_changes": [
+  {
+   "what": "C-22 STATIC_ISA_ONLY cells",
+   "old": "status PASS (C-22 evidence)",
+   "new": "NOT_EXECUTED in new runs; historical file unchanged",
+   "why": "order item 6"
+  },
+  {
+   "what": "float64 softmax refusal reason",
+   "old": "TARGET_LIBM_UNCHARACTERIZED",
+   "new": "derived; reason now only when the target characterization is missing",
+   "why": "order item 5"
+  }
+ ],
+ "assumptions_open": [
+  "A-EXP64 (target exp(double) rel <= 2^-52 on [-4,0]) - PLAUSIBLE_UNVERIFIED, sample-checked per target",
+  "QEMU emulates fsqrt/fsqrt.d and FP rounding per IEEE-754 (class QEMU_EMULATED, not native)"
+ ],
+ "guard": "v4 bound to its ON-04 checkpoint d2fc600 (strict, in a worktree); v5 frozen for this checkout (783 ids: 779 PASS, 4 ENV_DEPENDENT)",
+ "owner_step": "scripts/portability/c22nr_owner_targets.sh OUT (target characterizations with receipts, then the 280-cell matrix)"
+}

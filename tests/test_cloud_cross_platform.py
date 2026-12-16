@@ -18,6 +18,13 @@ C = Contract("PROVEN_BOUNDED", eps_ulp=1e-5, reference="scalar_reference", error
 TARGETS = ["aarch64_neon", "riscv64_rvv"]
 
 
+
+def _contract_lld() -> bool:
+    """C22-NR: the linker is found through the toolchain contract (versioned ld.lld-22 included), not by name."""
+    from runtime.toolchain_contract import evaluate_toolchain_contract
+    t = evaluate_toolchain_contract()["tools"]["ld.lld"]
+    return t["status"] == "VERIFIED" and (t.get("fitness") or {}).get("status") == "FIT"
+
 def _spec(op, dtype="float32", shape=(64,)):
     return ComputeKernelSpec(name=f"c08_{op}", op=op, dtype=dtype, shape=shape, contract=C)
 
@@ -41,7 +48,7 @@ def _cross(spec, path, target):
 
 def _have(target):
     cfg = cp.CROSS_TARGETS[target]
-    return bool(shutil.which(cfg["qemu_bin"]) and shutil.which("ld.lld") and ch.target_conditions(cfg["triple"]))
+    return bool(shutil.which(cfg["qemu_bin"]) and _contract_lld() and ch.target_conditions(cfg["triple"]))
 
 
 @pytest.mark.parametrize("target", TARGETS)
@@ -87,7 +94,7 @@ def test_host_characterization_never_bounds_a_target_run(monkeypatch):
 
 
 def test_sysroot_missing_abstains(tmp_path, monkeypatch):
-    if not shutil.which("qemu-aarch64") or not shutil.which("ld.lld"):
+    if not shutil.which("qemu-aarch64") or not _contract_lld():
         r = cp.cross_compile_and_verify_isa(_spec("rmsnorm"), tmp_path, target="aarch64_neon")
         assert r.execution_status == "ABSTAIN"
         return
