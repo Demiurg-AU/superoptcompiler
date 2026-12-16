@@ -1,0 +1,21 @@
+{
+ "run": "49686615275 (aba1e2e)",
+ "results": {
+  "main CI": "success",
+  "arm64": "success",
+  "x86 22.04 / 24.04": "failure"
+ },
+ "causes": [
+  {
+   "tests": "test_cloud_f10_counterexamples (5), test_int_causal_witness (2)",
+   "class": "KNOWN RUNNER FLAKE: gdb 'Couldn't write extended state status: Bad address' (seen in Phase I/III runs, passes on other runners)",
+   "code_defect": false
+  },
+  {
+   "tests": "test_cloud3_distribution_250::test_exact_verifies_exactly_the_tools_matching_their_pin",
+   "class": "TEST PREMISE: with the new contract tool ld.lld, COMPAT took the first fit candidate (digest != 2.5.0 pin) while EXACT skipped it and verified a later candidate whose digest is the pin (deduced: same path cannot give different identities)",
+   "fix": "assertion now: EXACT may verify a non-first candidate only with identity MATCH and digest == pin, at a different path",
+   "code_defect": false
+  }
+ ]
+}

@@ -80,8 +80,13 @@ def test_exact_verifies_exactly_the_tools_matching_their_pin():
             continue
         if t["identity"] == "MATCH":
             assert ex["tools"][name]["status"] == "VERIFIED", name
-        else:
-            assert ex["tools"][name]["status"] != "VERIFIED", (name, t["identity"])
+        elif ex["tools"][name]["status"] == "VERIFIED":
+            # C22-NR (CI run 49686615275): COMPAT takes the first fit candidate; EXACT skips a mismatching one and
+            # may verify a LATER candidate (e.g. /usr/lib/llvm-18/bin/ld.lld after /usr/bin/ld.lld). Allowed only if
+            # that candidate's digest is the pin.
+            e = ex["tools"][name]
+            assert e["identity"] == "MATCH" and e["sha256"] == e["manifest_expected_sha256"], (name, e)
+            assert e["resolved_path"] != t["resolved_path"], (name, e["resolved_path"])
 
 
 def test_altered_pin_holds_in_exact(tmp_path):
