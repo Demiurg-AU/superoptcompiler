@@ -1,0 +1,43 @@
+{
+ "first_run": [
+  {
+   "mutant": "M1 RLock -> Lock (the owner's original)",
+   "result": "3 failed, 3 passed in 181.53s (0:03:01)",
+   "caught": true,
+   "hang_detected": true
+  },
+  {
+   "mutant": "M2 nested writes credited to the outer call too",
+   "result": "2 failed, 4 passed in 2.55s",
+   "caught": true,
+   "hang_detected": false
+  },
+  {
+   "mutant": "M3 perturb not limited to once per stack",
+   "result": "6 passed in 2.38s",
+   "caught": false,
+   "hang_detected": false
+  }
+ ],
+ "note": "M3 SURVIVED the first run: nested attribution alone already kept the outer call from perturbing the inner call's elements, so no scenario exercised the once-per-stack guard. Added test_perturb_once_even_when_the_same_role_recurs (same symbol re-entered, each level owns one element). Second run below.",
+ "second_run": [
+  {
+   "mutant": "M1 RLock -> Lock (the owner's original)",
+   "result": "4 failed, 3 passed in 242.01s (0:04:02)",
+   "caught": true,
+   "hang_detected": true
+  },
+  {
+   "mutant": "M2 nested writes credited to the outer call too",
+   "result": "2 failed, 5 passed in 2.80s",
+   "caught": true,
+   "hang_detected": false
+  },
+  {
+   "mutant": "M3 perturb not limited to once per stack",
+   "result": "1 failed, 6 passed in 4.02s",
+   "caught": true,
+   "hang_detected": false
+  }
+ ]
+}

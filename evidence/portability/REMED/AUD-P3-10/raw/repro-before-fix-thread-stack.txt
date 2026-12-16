@@ -1,0 +1,20 @@
+Timeout (0:00:15)!
+Thread 0x00007f5542b63740 (most recent call first):
+  File "/home/claude/superoptcompiler/scripts/portability/witness/superopt_witness_plugin.py", line 356 in __call__
+  File "/tmp/nest/test_nest.py", line 8 in cb
+  File "/home/claude/superoptcompiler/scripts/portability/witness/superopt_witness_plugin.py", line 361 in __call__
+  File "/tmp/nest/test_nest.py", line 10 in test_python_c_python_native
+  File "/usr/local/lib/python3.13/site-packages/_pytest/python.py", line 167 in pytest_pyfunc_call
+  File "/usr/local/lib/python3.13/site-packages/pluggy/_callers.py", line 121 in _multicall
+  File "/usr/local/lib/python3.13/site-packages/pluggy/_manager.py", line 120 in _hookexec
+  File "/usr/local/lib/python3.13/site-packages/pluggy/_hooks.py", line 512 in __call__
+  File "/usr/local/lib/python3.13/site-packages/_pytest/python.py", line 1707 in runtest
+  File "/usr/local/lib/python3.13/site-packages/_pytest/runner.py", line 184 in pytest_runtest_call
+  File "/usr/local/lib/python3.13/site-packages/pluggy/_callers.py", line 121 in _multicall
+  File "/usr/local/lib/python3.13/site-packages/pluggy/_manager.py", line 120 in _hookexec
+  File "/usr/local/lib/python3.13/site-packages/pluggy/_hooks.py", line 512 in __call__
+  File "/usr/local/lib/python3.13/site-packages/_pytest/runner.py", line 250 in <lambda>
+  File "/usr/local/lib/python3.13/site-packages/_pytest/runner.py", line 361 in from_call
+  File "/usr/local/lib/python3.13/site-packages/_pytest/runner.py", line 249 in call_and_report
+  File "/usr/local/lib/python3.13/site-packages/_pytest/runner.py", line 139 in runtestprotocol
+  File "/usr/local/lib/python3.13/site-packages/_pytest/runner.py", line 118 in pytest_runtest_protocol

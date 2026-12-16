@@ -37,7 +37,11 @@ _sha_cache: dict[str, str] = {}
 # data address the code read via arr.ctypes.data. MemRef descriptors carry only raw ints and numeric
 # ndarrays are not gc-tracked, so they cannot be found afterwards; the view itself may die at once (C[r0:r1]).
 _views: dict = {}
-_CALL_LOCK = threading.Lock()     # witness modes serialize kernel calls (F13-B): exact before/after diffs
+# F13-B: witness modes serialize kernel calls (exact before/after diffs). AUD-P3-10: REENTRANT - a kernel call may
+# re-enter Python (C callback, embedded interpreter) and call another kernel on the SAME thread; a plain Lock
+# deadlocked there (owner run of tests/test_p7.py::test_adapter_failures_and_boundary). Other threads still wait.
+_CALL_LOCK = threading.RLock()
+_TLS = threading.local()          # AUD-P3-10: per-thread stack of active kernel-call frames
 _LOG_LOCK = threading.Lock()
 
 
@@ -330,6 +334,16 @@ def _changed(old, new):
     return np.flatnonzero(neq)
 
 
+def _addresses_of(a, flat_idx):
+    """byte addresses of the elements of view `a` at C-order flat indices (any strides)."""
+    import numpy as np
+    if len(flat_idx) == 0:
+        return np.zeros(0, dtype=np.int64)
+    idx = np.unravel_index(np.asarray(flat_idx), a.shape)
+    off = sum(np.asarray(i, dtype=np.int64) * int(st) for i, st in zip(idx, a.strides))
+    return int(a.__array_interface__["data"][0]) + off
+
+
 def _perturb(a, i):
     """Change element i (C-order index of the VIEW; works for non-contiguous views). Returns its address."""
     import numpy as np
@@ -352,28 +366,49 @@ def _hooked_call(orig_call):
         if MODE == "knockout":
             _log({"event": "call", "lib": lib, "symbol": sym, "sha256": _sha(lib), "knocked_out": True})
             return None if getattr(self, "restype", None) is None else 0
-        _log({"event": "call_begin", "lib": lib, "symbol": sym, "sha256": _sha(lib)})   # survives a crash in the call
+        stack = getattr(_TLS, "stack", None)
+        if stack is None:
+            stack = _TLS.stack = []
+        depth = len(stack)
+        parent = stack[-1]["symbol"] if stack else None
+        _log({"event": "call_begin", "lib": lib, "symbol": sym, "sha256": _sha(lib),   # survives a crash in the call
+              "depth": depth, "parent": parent})
+        frame = {"symbol": sym, "nested_addrs": [], "nested_calls": [], "perturbed_below": False}
         with _CALL_LOCK:                                   # F13-B: no concurrent writer during the diff
             entries, abstain, descs = _arrays_and_abstain(args)
             _last_sizes_call = list(_last_sizes)
             arrays = [(p, a) for p, a, _ in entries]
             before = [a.copy() for _, a in arrays]
-            res = orig_call(self, *args, **kw)
-            written, roles, changed_at = [], [], {}
+            stack.append(frame)
+            try:
+                res = orig_call(self, *args, **kw)
+            finally:
+                stack.pop()
+            import numpy as _np
+            nested = _np.concatenate(frame["nested_addrs"]) if frame["nested_addrs"] else None
+            written, roles, changed_at, nested_written, own_addrs = [], [], {}, [], []
             for (pos, a), b in zip(arrays, before):
                 if a.size > 1:
                     d = _changed(b, a)
                     if len(d):
+                        addrs = _addresses_of(a, d)
+                        if nested is not None:     # AUD-P3-10: elements an inner call already wrote count there only
+                            own = ~_np.isin(addrs, nested)
+                            if not own.any():
+                                nested_written.append(f"{sym}#arg{pos}")
+                                continue
+                            d, addrs = d[own], addrs[own]
                         written.append((pos, a))
                         roles.append(f"{sym}#arg{pos}")
                         changed_at[pos] = int(d[len(d) // 2])
+                        own_addrs.append(addrs)
             regions = {pos: _bounds(a) for pos, a in arrays}
             aliased = {(p, q) for _, _, ps in entries for p in ps for q in ps if p < q}          # same region
             aliased |= {(p, q) for p in regions for q in regions                               # overlapping regions
                         if p < q and regions[p][0] < regions[q][1] and regions[q][0] < regions[p][1]}
             aliased = sorted(aliased)
             perturbed, pinfo = [], []
-            if MODE == "perturb":
+            if MODE == "perturb" and not frame["perturbed_below"]:   # AUD-P3-10: at most once per call stack
                 want = ROLES.get(_current["nodeid"])
                 for (pos, a), role in zip(written, roles):
                     if role == want and not _SELFTEST.get("ok"):
@@ -385,9 +420,18 @@ def _hooked_call(orig_call):
                         perturbed.append(role)
                         pinfo.append({"role": role, "index": changed_at[pos], "address": addr,
                                       "view_bounds": [int(lo), int(hi)], "inside_view": bool(lo <= addr < hi)})
+            if stack:                                  # report to the enclosing call (same thread)
+                up = stack[-1]
+                up["nested_addrs"].extend(own_addrs)
+                if frame["nested_addrs"]:
+                    up["nested_addrs"].extend(frame["nested_addrs"])
+                up["nested_calls"].append(sym)
+                up["perturbed_below"] = up["perturbed_below"] or bool(perturbed) or frame["perturbed_below"]
         if MODE == "record":
             _link_views.extend(a for _, a in written)
         _log({"event": "call", "lib": lib, "symbol": sym, "sha256": _sha(lib), "written_roles": roles,
+              "depth": depth, "parent": parent, "nested_calls": frame["nested_calls"],
+              "nested_written": nested_written,
               "written_dtypes": [str(a.dtype) for _, a in written], "perturbed": perturbed,
               "perturbation": pinfo, "aliased_with": [[f"arg{p}", f"arg{q}"] for p, q in aliased],
               "abstain": abstain, "descriptors": descs, "registry_ok": _SELFTEST.get("ok"),
