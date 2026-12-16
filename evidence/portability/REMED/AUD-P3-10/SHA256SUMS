@@ -1,7 +1,15 @@
 71a80c22015d06b98e75ed4813e08d2f3e23cd98aa6ebc2e626b60ff5f5a8832  ./expected-transitions.json
-b0a60d6760eb8e7ca2baa76dc851f844cb78cd00efd8fa91a78f3ad8b79b4a2b  ./gate-result.json
+5645e8551df5d95ce56d85a6a0a3479bef9c8a4fe5101a265235e2c1cd4ee729  ./gate-result.json
 dd08b1e69d26991fb70699b3d62762d740f71a9630881f74624881059c452720  ./mutation-checks.json
 f2b6ba0d4180ec468aa07a914a5530e5be0e19375427c8a58363e003f03a111d  ./raw/inner.c
 7bf983f26da1a3df0da6dd000317b36ea25b206484d1da038f1e673a867e5101  ./raw/outer.c
+ce3489aa7d374fccd62c5666c13c1790308c5633a781aa6ea10206d85d803e77  ./raw/p7-real-after-fix-knockout-events.jsonl
+56661ff97b098bd10ee20b622f321af2ef5012ff4bf098c9cede56cf569d14ae  ./raw/p7-real-after-fix-knockout-result.txt
+973741ea06217aeab974e94e0b8e31bed38d851c6661cdf0d8d3119ae0d097ff  ./raw/p7-real-after-fix-perturb-events.jsonl
+4957fe878c40ad9ee1d729559427bf963a666b8120247b2eb43bf8aac0890444  ./raw/p7-real-after-fix-perturb-result.txt
+c53d10fcaab16ee13d6720e09be4ee2403df324e024d3b3332b014d46f3352c6  ./raw/p7-real-after-fix-record-events.jsonl
+08707485bd180b3643f9be8ea76e0bfa6458f0de7c18d9061bab4ebe4b3c37b1  ./raw/p7-real-after-fix-record-result.txt
+f88680fb1bd7f9042ac1856ebe54610ffd1a5a2310fc7bbae3ed53eaf67161c5  ./raw/p7-real-before-fix-events.jsonl
+a8308a078315c5689e7ec86f2e7cf71f450e8981045c0724aad93cc7ca1bb592  ./raw/p7-real-before-fix-stack.txt
 b7f625a7bfc6c68346641068328599382768df30a456328aa4c43fa7cbe3a48e  ./raw/repro-before-fix-thread-stack.txt
 d260f00b1e6deb7dceeb0cf98954042756e67a0c049eb29806ebfbcbf05fa059  ./raw/test_nest.py

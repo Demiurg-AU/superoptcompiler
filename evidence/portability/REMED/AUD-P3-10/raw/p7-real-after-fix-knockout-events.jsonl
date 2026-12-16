@@ -1,0 +1,4 @@
+{"event": "registry_selftest", "ok": true, "checks": {"data_view_exact": true, "data_as_registered": true, "dead_owner_abstains": true, "unknown_pointer_abstains": true}, "numpy": "2.5.3", "nodeid": null}
+{"event": "load", "lib": "/tmp/pytest-of-root/pytest-447/p70/adapter.so", "sha256": "0325e0a513570460e6c1f17d9e354065b491ecf4fe0fbf4027b9d833040dee89", "nodeid": "tests/test_p7.py::test_adapter_failures_and_boundary"}
+{"event": "call", "lib": "/tmp/pytest-of-root/pytest-447/p70/adapter.so", "symbol": "so_open", "sha256": "0325e0a513570460e6c1f17d9e354065b491ecf4fe0fbf4027b9d833040dee89", "knocked_out": true, "nodeid": "tests/test_p7.py::test_adapter_failures_and_boundary"}
+{"event": "outcome", "when": "call", "outcome": "failed", "failure_site": {"exc": "AssertionError", "file": "/home/claude/superoptcompiler/tests/test_p7.py", "line": 61, "repo_site": {"file": "tests/test_p7.py", "line": 61}}, "nodeid": "tests/test_p7.py::test_adapter_failures_and_boundary"}

@@ -1,8 +1,8 @@
 {
  "task": "AUD-P3-10",
- "verdict": "FIXED in the witness plugin; owner target test tests/test_p7.py::test_adapter_failures_and_boundary NOT_TESTED here",
+ "verdict": "FIXED and verified on the real target test in this cloud (owner machine NOT_TESTED)",
  "reproduction": {
-  "target_test_here": "NOT_REPRODUCIBLE in this cloud: compile_program (the test's fixture) stops earlier at TOOLCHAIN_DRIFT:MISSING_OR_INVALID:clang++-21 (absent here); no tool was faked",
+  "target_test_here": "REPRODUCED after AUD-P3-11 provided the environment (LLVM 21 extracted, prepared assets, machine manifest): pre-fix plugin -> HANG, last events call_begin adapter.so so_call / call_begin /proc/self/fd/12 superopt (identical to the owner), stack: outer __call__ 361 -> inner __call__ 356 (raw/p7-real-before-fix-*)",
   "mechanism_reproduction": "raw/test_nest.py + inner.c/outer.c: Python -> C (outer_call) -> Python callback -> native (inner_add) under the plugin in record mode, hard timeout 60 s, faulthandler at 15 s",
   "observed": "HANG; one thread; stack (raw/repro-before-fix-thread-stack.txt): outer __call__ line 361 (orig_call inside the lock) -> callback -> inner __call__ line 356 (with _CALL_LOCK) - the same events as the owner log (call_begin outer, call_begin inner, no call)",
   "hypotheses": {
@@ -21,5 +21,18 @@
  "tests": "tests/test_remed_witness_nesting.py (7): no deadlock + counted once, outer own writes kept, threads serialized (PEAK 1) with control without plugin (PEAK 2), perturb once (also same role recurring), knockout",
  "mutants": "second run 3/3 caught (M1 = the owner's plain Lock: hang detected by the per-scenario timeout); M3 survived the first run, test added",
  "regression": "16 witness-related test modules: 257 passed",
- "owner_step": "rerun tests/test_p7.py under the witness plugin in record, knockout and perturb modes (OWNER-NATIVE-04 restoration)"
+ "owner_step": "rerun tests/test_p7.py under the witness plugin in record, knockout and perturb modes (OWNER-NATIVE-04 restoration)",
+ "status_changes": [
+  {
+   "what": "target test reproduction",
+   "old": "NOT_REPRODUCIBLE here (toolchain)",
+   "new": "VERIFIED_PRIMARY (hang reproduced, fix verified)",
+   "source": "raw/p7-real-*"
+  }
+ ],
+ "target_test_after_fix": {
+  "record": "PASS (superopt recorded at depth 1 under so_call)",
+  "knockout": "FAIL as expected for knockout: the first knocked-out so_open returns 0, the test asserts 1 (the call is causal); no hang",
+  "perturb": "PASS; nothing to perturb (scalar arguments, no written arrays); no hang"
+ }
 }

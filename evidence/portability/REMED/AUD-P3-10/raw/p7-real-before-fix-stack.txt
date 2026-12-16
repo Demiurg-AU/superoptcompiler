@@ -1,0 +1,12 @@
+Timeout (0:00:30)!
+Thread 0x00007f200e51f740 (most recent call first):
+  File "/root/oldplug/superopt_witness_plugin.py", line 356 in __call__
+  File "/root/oldplug/superopt_witness_plugin.py", line 361 in __call__
+  File "/home/claude/superoptcompiler/tests/test_p7.py", line 74 in test_adapter_failures_and_boundary
+  File "/usr/local/lib/python3.13/site-packages/_pytest/python.py", line 167 in pytest_pyfunc_call
+  File "/usr/local/lib/python3.13/site-packages/pluggy/_callers.py", line 121 in _multicall
+  File "/usr/local/lib/python3.13/site-packages/pluggy/_manager.py", line 120 in _hookexec
+  File "/usr/local/lib/python3.13/site-packages/pluggy/_hooks.py", line 512 in __call__
+  File "/usr/local/lib/python3.13/site-packages/_pytest/python.py", line 1707 in runtest
+  File "/usr/local/lib/python3.13/site-packages/_pytest/runner.py", line 184 in pytest_runtest_call
+  File "/usr/local/lib/python3.13/site-packages/pluggy/_callers.py", line 121 in _multicall
