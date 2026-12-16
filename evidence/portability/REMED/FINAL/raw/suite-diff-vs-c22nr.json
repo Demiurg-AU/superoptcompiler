@@ -1,0 +1,305 @@
+{
+ "before_counts": {
+  "ERROR": 16,
+  "FAIL": 114,
+  "PASS": 1134,
+  "SKIP": 4
+ },
+ "after_counts": {
+  "ERROR": 16,
+  "FAIL": 113,
+  "PASS": 1173,
+  "SKIP": 4
+ },
+ "transitions": [
+  {
+   "id": "tests.test_cli_optimize_c_v029::test_cli_optimize_c_end_to_end_with_c_client",
+   "class": "CAUSE_CHANGE",
+   "from": "FAIL",
+   "to": "FAIL",
+   "from_cause": "ENV_CHECK_FAILED:ALIVE_TV_MISSING",
+   "to_cause": "ENV_CHECK_FAILED:PROVENANCE",
+   "registered": false
+  },
+  {
+   "id": "tests.test_int_accept::test_frozen_v5_list_is_consistent_with_its_checkpoint",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_remed_acceptance_robustness::test_finish_seals_even_when_the_run_aborted_or_the_gate_fails",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_remed_acceptance_robustness::test_finish_seals_when_the_gate_itself_raises",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_remed_acceptance_robustness::test_hang_and_crash_are_attributed_and_the_rest_still_runs",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_remed_acceptance_robustness::test_interrupted_run_resumes_from_a_verified_checkpoint_and_refuses_a_tampered_one",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_remed_acceptance_robustness::test_report_is_announced_only_if_the_final_json_exists_and_parses",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_remed_acceptance_robustness::test_timeout_keeps_stack_output_and_kills_children",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_remed_assets::test_manifest_with_null_asset_digest_cannot_verify",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_remed_assets::test_missing_component_is_not_replaced_by_anything",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_remed_assets::test_negative_control_alive_that_never_reports_a_mismatch_is_refused",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_remed_assets::test_place_creates_atomically_reproduces_identical_and_refuses_different",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_remed_assets::test_preparation_evidence_reproduced_byte_identically",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_remed_assets::test_prepared_alive_tv_detects_a_wrong_transformation",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_remed_assets::test_prepared_components_match_the_policy_binding",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_remed_assets::test_verify_assets_passes_only_for_the_measured_components",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_remed_checker_classification::test_ethos_classification_uses_exit_code_and_text[-6-Error: p.cpc:19.19: The assumption @p2 was not part of the referenced assertions-0-EXTERNAL_ERROR-PROOF_BINDING_REJECTED]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_remed_checker_classification::test_ethos_classification_uses_exit_code_and_text[-6-Error: p.cpc:56.0: Expected SMT-LIBv2 term, got `` (EOF).-0-EXTERNAL_ERROR-PROOF_MALFORMED]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_remed_checker_classification::test_ethos_classification_uses_exit_code_and_text[-6-Error: p.cpc:95.18: Could not find proof rule contraction-0-EXTERNAL_ERROR-PROOF_REJECTED]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_remed_checker_classification::test_ethos_classification_uses_exit_code_and_text[-6-correct-0-EXTERNAL_ERROR-CHECKER_ABORT]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_remed_checker_classification::test_ethos_classification_uses_exit_code_and_text[-9--0-EXTERNAL_ERROR-CHECKER_ABORT]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_remed_checker_classification::test_ethos_classification_uses_exit_code_and_text[0--0-EXTERNAL_ERROR-CHECKER_ABORT]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_remed_checker_classification::test_ethos_classification_uses_exit_code_and_text[0-correct-0-EXTERNAL_CORRECT-None]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_remed_checker_classification::test_ethos_classification_uses_exit_code_and_text[0-correct-3-EXTERNAL_INCOMPLETE-None]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_remed_checker_classification::test_ethos_classification_uses_exit_code_and_text[0-incomplete-0-EXTERNAL_INCOMPLETE-None]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_remed_checker_classification::test_ethos_classification_uses_exit_code_and_text[1-correct-0-EXTERNAL_ERROR-CHECKER_ABORT]",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_remed_checker_classification::test_exit_zero_with_a_mismatch_is_a_fail",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_remed_checker_classification::test_live_ethos_rejections_are_classified",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_remed_checker_classification::test_missing_alive_is_abstain_not_skip",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_remed_checker_classification::test_nonzero_exit_never_passes",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_remed_checker_classification::test_real_alive_tv_reports_the_mismatch_with_exit_zero",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_remed_checker_classification::test_ten_incorrect_transformations_is_not_read_as_zero",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_remed_witness_nesting::test_control_without_the_plugin_threads_do_overlap",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_remed_witness_nesting::test_independent_threads_stay_serialized",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_remed_witness_nesting::test_knockout_of_the_outer_call_short_circuits_the_nested_one",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_remed_witness_nesting::test_nested_call_does_not_deadlock_and_is_counted_once",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_remed_witness_nesting::test_own_writes_of_the_outer_call_are_still_recorded",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_remed_witness_nesting::test_perturb_is_applied_once_per_call_stack",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_remed_witness_nesting::test_perturb_once_even_when_the_same_role_recurs",
+   "class": "NEW",
+   "to": "PASS",
+   "to_cause": null
+  },
+  {
+   "id": "tests.test_v040_round2_audit::test_section_b1_alive2_llvm_ir_translation_verifier",
+   "class": "FIX",
+   "from": "FAIL",
+   "to": "PASS",
+   "from_cause": "ALIVE2_MISSING",
+   "to_cause": null,
+   "registered": false
+  }
+ ],
+ "unregistered": [
+  "tests.test_cli_optimize_c_v029::test_cli_optimize_c_end_to_end_with_c_client",
+  "tests.test_int_accept::test_frozen_v5_list_is_consistent_with_its_checkpoint",
+  "tests.test_remed_acceptance_robustness::test_finish_seals_even_when_the_run_aborted_or_the_gate_fails",
+  "tests.test_remed_acceptance_robustness::test_finish_seals_when_the_gate_itself_raises",
+  "tests.test_remed_acceptance_robustness::test_hang_and_crash_are_attributed_and_the_rest_still_runs",
+  "tests.test_remed_acceptance_robustness::test_interrupted_run_resumes_from_a_verified_checkpoint_and_refuses_a_tampered_one",
+  "tests.test_remed_acceptance_robustness::test_report_is_announced_only_if_the_final_json_exists_and_parses",
+  "tests.test_remed_acceptance_robustness::test_timeout_keeps_stack_output_and_kills_children",
+  "tests.test_remed_assets::test_manifest_with_null_asset_digest_cannot_verify",
+  "tests.test_remed_assets::test_missing_component_is_not_replaced_by_anything",
+  "tests.test_remed_assets::test_negative_control_alive_that_never_reports_a_mismatch_is_refused",
+  "tests.test_remed_assets::test_place_creates_atomically_reproduces_identical_and_refuses_different",
+  "tests.test_remed_assets::test_preparation_evidence_reproduced_byte_identically",
+  "tests.test_remed_assets::test_prepared_alive_tv_detects_a_wrong_transformation",
+  "tests.test_remed_assets::test_prepared_components_match_the_policy_binding",
+  "tests.test_remed_assets::test_verify_assets_passes_only_for_the_measured_components",
+  "tests.test_remed_checker_classification::test_ethos_classification_uses_exit_code_and_text[-6-Error: p.cpc:19.19: The assumption @p2 was not part of the referenced assertions-0-EXTERNAL_ERROR-PROOF_BINDING_REJECTED]",
+  "tests.test_remed_checker_classification::test_ethos_classification_uses_exit_code_and_text[-6-Error: p.cpc:56.0: Expected SMT-LIBv2 term, got `` (EOF).-0-EXTERNAL_ERROR-PROOF_MALFORMED]",
+  "tests.test_remed_checker_classification::test_ethos_classification_uses_exit_code_and_text[-6-Error: p.cpc:95.18: Could not find proof rule contraction-0-EXTERNAL_ERROR-PROOF_REJECTED]",
+  "tests.test_remed_checker_classification::test_ethos_classification_uses_exit_code_and_text[-6-correct-0-EXTERNAL_ERROR-CHECKER_ABORT]",
+  "tests.test_remed_checker_classification::test_ethos_classification_uses_exit_code_and_text[-9--0-EXTERNAL_ERROR-CHECKER_ABORT]",
+  "tests.test_remed_checker_classification::test_ethos_classification_uses_exit_code_and_text[0--0-EXTERNAL_ERROR-CHECKER_ABORT]",
+  "tests.test_remed_checker_classification::test_ethos_classification_uses_exit_code_and_text[0-correct-0-EXTERNAL_CORRECT-None]",
+  "tests.test_remed_checker_classification::test_ethos_classification_uses_exit_code_and_text[0-correct-3-EXTERNAL_INCOMPLETE-None]",
+  "tests.test_remed_checker_classification::test_ethos_classification_uses_exit_code_and_text[0-incomplete-0-EXTERNAL_INCOMPLETE-None]",
+  "tests.test_remed_checker_classification::test_ethos_classification_uses_exit_code_and_text[1-correct-0-EXTERNAL_ERROR-CHECKER_ABORT]",
+  "tests.test_remed_checker_classification::test_exit_zero_with_a_mismatch_is_a_fail",
+  "tests.test_remed_checker_classification::test_live_ethos_rejections_are_classified",
+  "tests.test_remed_checker_classification::test_missing_alive_is_abstain_not_skip",
+  "tests.test_remed_checker_classification::test_nonzero_exit_never_passes",
+  "tests.test_remed_checker_classification::test_real_alive_tv_reports_the_mismatch_with_exit_zero",
+  "tests.test_remed_checker_classification::test_ten_incorrect_transformations_is_not_read_as_zero",
+  "tests.test_remed_witness_nesting::test_control_without_the_plugin_threads_do_overlap",
+  "tests.test_remed_witness_nesting::test_independent_threads_stay_serialized",
+  "tests.test_remed_witness_nesting::test_knockout_of_the_outer_call_short_circuits_the_nested_one",
+  "tests.test_remed_witness_nesting::test_nested_call_does_not_deadlock_and_is_counted_once",
+  "tests.test_remed_witness_nesting::test_own_writes_of_the_outer_call_are_still_recorded",
+  "tests.test_remed_witness_nesting::test_perturb_is_applied_once_per_call_stack",
+  "tests.test_remed_witness_nesting::test_perturb_once_even_when_the_same_role_recurs",
+  "tests.test_v040_round2_audit::test_section_b1_alive2_llvm_ir_translation_verifier"
+ ],
+ "verdict": "FAIL"
+}

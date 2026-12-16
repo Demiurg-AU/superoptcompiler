@@ -1,0 +1,54 @@
+{
+ "code_head": "a24774a40d72bb1dde80ff5763183fef45476408",
+ "branch": "remediation/on04-incidents",
+ "from": "01b59db (C22-NR head)",
+ "full_suite_cloud": {
+  "before_c22nr": {
+   "PASS": 1134,
+   "FAIL": 114,
+   "ERROR": 16,
+   "SKIP": 4
+  },
+  "after": {
+   "PASS": 1173,
+   "FAIL": 113,
+   "ERROR": 16,
+   "SKIP": 4
+  },
+  "transitions": {
+   "NEW_PASS": 38,
+   "FIX": [
+    "test_v040_round2_audit::test_section_b1_alive2_llvm_ir_translation_verifier (ALIVE2_MISSING -> PASS)"
+   ],
+   "CAUSE_CHANGE": {
+    "test": "test_cli_optimize_c_v029::test_cli_optimize_c_end_to_end_with_c_client",
+    "from": "ENV_CHECK_FAILED:ALIVE_TV_MISSING",
+    "to": "ENV_CHECK_FAILED:PROVENANCE",
+    "explanation": "alive-tv is now prepared; the committed DISTRIBUTION-2.5.0.json records it ABSENT with alive2_sha256=null, so verify_assets refuses it (fail-closed, no stale hash). With the host manifest measured after preparation the asset check passes and the run stops at TOOLCHAIN_DRIFT:clang++-21 because the launcher pins PATH to /usr/bin and LLVM 21 is in a user prefix in the cloud. OWNER-NATIVE-04R measures the manifest after step A0; end-to-end status: NOT_TESTED in the cloud"
+   },
+   "REGRESSIONS": 0
+  },
+  "note": "the cloud is not Tiger Lake: CPU_CONTRACT_TIGERLAKE_ONLY failures/errors are identical before and after (including test_p7 collection errors)"
+ },
+ "ci": {
+  "SuperOptCompiler CI": "success (run 49739770174)",
+  "Portability evidence (PORT-01/02/X)": "success (run 49739866925, workflow_dispatch: the push filter covers port/** and integration/** only)"
+ },
+ "historical_branches_unchanged": {
+  "main": "8e463b9",
+  "port/02-next": "a01529d",
+  "stage-07-universal-runtime": "1f560f6",
+  "integration/port02e": "1823105",
+  "integration/cloud-completion": "fca57ee",
+  "integration/cloud-completion-v2": "7d9dcfc",
+  "integration/cloud-completion-v3": "01b59db"
+ },
+ "historical_evidence": "git diff 01b59db..HEAD touches no evidence outside evidence/portability/REMED (owner's 12 characterizations and ON-01..04 unchanged; owner_native_04.sh unchanged)",
+ "remed_checksums": "all SHA256SUMS under evidence/portability/REMED verify",
+ "open": {
+  "owner_run": "OWNER-NATIVE-04R NOT_TESTED (scripts/portability/owner_native_04r.sh)",
+  "C22_84": "UNDERDETERMINED until the owner's c22nr_owner_targets.sh output (target-matrix.json, target-chars.jsonl, SHA256SUMS)",
+  "stage08_main_production": "HOLD (unchanged)",
+  "deviation": "AUD-P3-05..09 and 02..04 had no separate prereg committed before implementation (recorded in their gate-result.json)"
+ }
+}
