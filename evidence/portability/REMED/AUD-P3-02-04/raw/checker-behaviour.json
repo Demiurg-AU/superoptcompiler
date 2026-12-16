@@ -1,0 +1,10 @@
+{
+ "observed_ethos_0.3.0": {
+  "valid": "rc 0, 'correct'",
+  "assumption not in reference": "rc -6 (SIGABRT), 'Error: ... was not part of the referenced assertions'",
+  "unknown rule": "rc -6, 'Error: ... Could not find proof rule'",
+  "truncated proof": "rc -6, 'Error: ... Expected SMT-LIBv2 term'"
+ },
+ "consequence": "ethos aborts on every rejection, so rc!=0 alone does not separate a rejected proof from a crash; classification uses rc AND the diagnosis line",
+ "observed_alive_tv_v21": "wrong pair: '1 incorrect transformations' with exit 0 (AUD-P3-11 raw evidence)"
+}

@@ -138,7 +138,8 @@ def verify_llvm_ir_pass_with_alive2(lowered_ll: str | pathlib.Path, optimized_ll
 
     alive_bin = os.environ.get("ALIVE") or shutil.which("alive-tv") or str(pathlib.Path("toolchain/alive-tv").resolve())
     if not pathlib.Path(alive_bin).is_file():
-        return {"verdict": "SKIP", "reason": "ALIVE2_BINARY_NOT_FOUND"}
+        # AUD-P3-02: a missing verifier is ABSTAIN (never a skip that could read as success)
+        return {"verdict": "ABSTAIN", "reason": "ALIVE2_BINARY_NOT_FOUND"}
 
     proc = subprocess.run(
         [alive_bin, f"--smt-to={timeout_ms}", "--disable-undef-input", str(lowered_ll), str(optimized_ll)],
@@ -146,10 +147,21 @@ def verify_llvm_ir_pass_with_alive2(lowered_ll: str | pathlib.Path, optimized_ll
         text=True,
     )
     out = (proc.stdout or "") + "\n" + (proc.stderr or "")
-    if "0 incorrect transformations" in out and "0 failed-to-prove" in out:
-        return {"verdict": "PASS", "tool": "alive-tv", "incorrect_transformations": 0}
-    if "Transformation seems to be correct!" in out:
-        return {"verdict": "PASS", "tool": "alive-tv", "incorrect_transformations": 0}
-    if "ERROR:" in out or "Transformation doesn't verify!" in out:
-        return {"verdict": "FAIL", "tool": "alive-tv", "details": out[-400:]}
-    return {"verdict": "BOUNDED_TIMEOUT_FALLBACK", "tool": "alive-tv", "note": "Dynamic loop bounds exceeded SMT timeout"}
+    # AUD-P3-02: Alive2 exits 0 even when it reports a Value mismatch, and "10 incorrect transformations"
+    # contains the substring "0 incorrect transformations": the exact summary lines decide (verifier.alive_gate),
+    # the exit code is recorded and only ever makes a result stricter.
+    from verifier.alive_gate import parse_summary
+    s = parse_summary(out, proc.returncode)
+    fields = s["summary"]
+    if s["verdict"] == "FAIL":
+        return {"verdict": "FAIL", "tool": "alive-tv", "reason": s["reason"], "exit_code": proc.returncode,
+                "summary": fields, "exit_zero_with_mismatch": proc.returncode == 0, "details": out[-400:]}
+    if all(v is not None for v in fields.values()) and fields["errors"] == 0 and fields["incorrect"] == 0 \
+            and fields["failed-to-prove"] == 0 and fields["correct"] >= 1 and proc.returncode == 0:
+        return {"verdict": "PASS", "tool": "alive-tv", "incorrect_transformations": 0, "summary": fields,
+                "exit_code": proc.returncode}
+    if fields.get("failed-to-prove") and "Timeout" in out:
+        return {"verdict": "BOUNDED_TIMEOUT_FALLBACK", "tool": "alive-tv", "summary": fields,
+                "note": "SMT timeout: not proven", "exit_code": proc.returncode}
+    return {"verdict": "ABSTAIN", "tool": "alive-tv", "reason": s["reason"], "summary": fields,
+            "exit_code": proc.returncode, "details": out[-400:]}

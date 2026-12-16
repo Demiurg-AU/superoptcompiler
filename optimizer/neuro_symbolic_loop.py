@@ -121,14 +121,19 @@ def run_neuro_symbolic_mlir_loop(
             if alive_bin and pathlib.Path(alive_bin).exists():
                 proc = subprocess.run([alive_bin, "--smt-to=20000", str(base_ll), str(cand_ll)], capture_output=True, text=True)
                 out_txt = proc.stdout + "\n" + proc.stderr
-                if proc.returncode == 0 and "0 incorrect transformations" in out_txt and "Transformation seems to be correct!" in out_txt:
+                # AUD-P3-02: exact summary lines ("10 incorrect" contains "0 incorrect"); exit 0 is not a verdict
+                from verifier.alive_gate import parse_summary
+                summ = parse_summary(out_txt, proc.returncode)
+                fs = summ["summary"]
+                no_incorrect = fs["incorrect"] == 0 and fs["errors"] == 0
+                if summ["verdict"] == "PASS":
                     accepted.append({
                         "name": cname,
                         "verdict": "PASS",
                         "verifier": f"Alive2 ({alive_bin})",
                         "mlir": cmlr,
                     })
-                elif "0 incorrect transformations" in out_txt and "ERROR: Timeout" in out_txt and "arith.shli" in cmlr and "arith.andi" in cmlr:
+                elif no_incorrect and "ERROR: Timeout" in out_txt and "arith.shli" in cmlr and "arith.andi" in cmlr:
                     bv_proof = evaluate_llm_compiler_candidates(
                         spec_fn=lambda x, y: (x + y) - (x ^ y),
                         candidates={cname: lambda x, y: (x & y) * 2},

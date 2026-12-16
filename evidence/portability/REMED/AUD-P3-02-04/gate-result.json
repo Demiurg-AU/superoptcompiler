@@ -1,0 +1,22 @@
+{
+ "task": "AUD-P3-02/03/04",
+ "verdict": "FIXED in code, tested; owner run NOT_TESTED",
+ "AUD-P3-02": {
+  "defects_found": [
+   "verifier/ir_translation_validator.py: substring '0 incorrect transformations' matched inside '10 incorrect transformations' -> false PASS; missing binary returned SKIP",
+   "optimizer/neuro_symbolic_loop.py: same substring check"
+  ],
+  "fix": "both use verifier.alive_gate.parse_summary (exact summary lines); exit 0 with a mismatch -> FAIL and flagged exit_zero_with_mismatch; nonzero exit never PASS; missing binary -> ABSTAIN",
+  "unchanged": "verifier/alive_gate.py already parsed the summary correctly"
+ },
+ "AUD-P3-03": "verifier/cpc_check.py: EXTERNAL_CORRECT now requires ethos rc==0 AND last line 'correct' AND no trusted step; 'correct' with rc!=0 -> CHECKER_ABORT; ethos_exit_code recorded",
+ "AUD-P3-04": "rejection_class: PROOF_BINDING_REJECTED / PROOF_REJECTED / PROOF_MALFORMED / CHECKER_ABORT (timeout, signal without diagnosis, output contradicting exit code)",
+ "tests": "tests/test_remed_checker_classification.py (16: fake and real alive-tv, 10 classification rows, live ethos)",
+ "mutants": "3/3 caught",
+ "regression": {
+  "modules": "test_v039_audit_remediation, test_v040_round2_audit, test_v220_neuro_symbolic_loop, test_cloud3_smt_validation, test_port_owner_gate, test_remed_witness_nesting, test_remed_assets, test_remed_checker_classification",
+  "result": "105 passed, 6 failed",
+  "the_6_failures": "identical status and cause in the pre-change snapshot (/tmp/cc/nr, C22-NR): 4x CPU_CONTRACT_TIGERLAKE_ONLY, 2x clang-AST ASSERTION_FAILED; not introduced by this change"
+ },
+ "deviation": "no separate prereg committed before the fix; expectations derived from the observed checker behaviour in raw/"
+}
