@@ -16,7 +16,10 @@ FROZEN_V3 = ROOT / "evidence/portability/CLOUD/ACCEPT/expected-new-test-ids.v3.j
 CHECKPOINT_V3 = "fca57ee0bf8942d36c98fdc2ec590b87cbbc1203"
 FROZEN_V4 = ROOT / "evidence/portability/CLOUD3/ACCEPT/expected-new-test-ids.v4.json"
 CHECKPOINT_V4 = "d2fc6006c0057342b60c3f06e5a5ae20b612d559"      # OWNER-NATIVE-04 runs at this commit
-FROZEN = ROOT / "evidence/portability/CLOUD3/ACCEPT-v5/expected-new-test-ids.v5.json"
+FROZEN_V5 = ROOT / "evidence/portability/CLOUD3/ACCEPT-v5/expected-new-test-ids.v5.json"
+CHECKPOINT_V5 = "01b59dbc11a93a0e2a672e3c320eab4a545d4bf4"     # C22-NR head of integration/cloud-completion-v3
+# OWNER-NATIVE-04R (remediation/on04-incidents) runs against v6; v5 stays bound to its own checkpoint
+FROZEN = ROOT / "evidence/portability/REMED/ACCEPT-v6/expected-new-test-ids.v6.json"
 BASE_IDS = ROOT / "evidence/portability/INT-port02e/ACCEPT/test-ids-at-base-8e463b9.txt"
 
 
@@ -88,6 +91,11 @@ def test_frozen_v4_list_is_consistent_with_its_checkpoint(tmp_path):
     _check_at_checkpoint(tmp_path, FROZEN_V4, CHECKPOINT_V4, "v4")
 
 
+def test_frozen_v5_list_is_consistent_with_its_checkpoint(tmp_path):
+    """ON-04 remediation: the C22-NR list, unchanged, against the tests of its own checkpoint 01b59db."""
+    _check_at_checkpoint(tmp_path, FROZEN_V5, CHECKPOINT_V5, "v5")
+
+
 def test_frozen_list_is_consistent_with_this_checkout():
     d = json.loads(FROZEN.read_text())
     assert d["count"] == len(d["ids"]) == len(set(d["ids"])) == len(d["expected"])
@@ -116,6 +124,9 @@ def test_owner_check_uses_the_new_list_and_verifies_integration_evidence():
     assert onc.FROZEN == FROZEN_V3
     assert "--frozen evidence/portability/CLOUD3/ACCEPT/expected-new-test-ids.v4.json" in \
         (ROOT / "scripts/portability/owner_native_04.sh").read_text()
+    r04 = (ROOT / "scripts/portability/owner_native_04r.sh").read_text()
+    assert 'FROZEN_LIST="evidence/portability/REMED/ACCEPT-v6/expected-new-test-ids.v6.json"' in r04
+    assert r04.count('--frozen "$FROZEN_LIST"') == 2          # the normal run and --resume
     res = onc.verify_committed()
     ints = {k: v for k, v in res.items() if k.startswith("INT-port02e/")}
     assert len(ints) == 7 and all(ints.values()), ints

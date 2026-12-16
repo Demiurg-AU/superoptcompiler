@@ -1,0 +1,3 @@
+{"test added after freezing v6": "test_frozen_list_is_consistent_with_this_checkout -> 1 failed (caught)",
+ "v5 list edited (count 783 -> 784)": "test_frozen_v5_list_is_consistent_with_its_checkpoint -> 1 failed (caught: bytes differ from checkpoint 01b59db)",
+ "acceptance tests after freezing": "tests/test_int_accept.py 6 passed (v3@fca57ee, v4@d2fc600, v5@01b59db, v6@this checkout)"}
