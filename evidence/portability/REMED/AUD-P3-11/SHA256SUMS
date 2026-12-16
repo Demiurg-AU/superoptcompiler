@@ -1,0 +1,6 @@
+77458eec3a8ad5e0de01b8ce8725392a9bcbe13363d04b2efada73453cf40ca8  ./gate-result.json
+e22697bb538826ae76ba9fcca9817ee5106005a1525703515a0aa30e253e58c8  ./mutation-checks.json
+73faf8b913c7a2a935e5e4e0f084965ecf6ca0719dcdc36f2f2f99cbe49d9c5b  ./preparation-runs.json
+41204dd441e93f3924ce10ab8701f0be2db87da7bea8d210c8deade189848cf7  ./raw/asset-preparation-run1.json
+f5ec173e1912a50d290006e439142b208a46dd5b11e2ba4a1fb06dc8e2610b7a  ./raw/asset-preparation-run2.json
+b3a1eb8606af011086ec90b5900dad778efc67dce640fe6700116e3ee28d56e5  ./raw/consumers-junit.xml

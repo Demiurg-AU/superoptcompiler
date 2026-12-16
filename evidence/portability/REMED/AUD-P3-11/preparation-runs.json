@@ -1,0 +1,68 @@
+{
+ "first": {
+  "verdict": "ASSETS_READY",
+  "created": {
+   "alive-tv": {
+    "status": "CREATED",
+    "sha256": "87f7df877d7eca0b490630757e508d9e98143b8b9a9f97aae3ce6037b846d49c"
+   },
+   "egraph": {
+    "status": "CREATED",
+    "sha256": "963ae495119545079654a4600d6031fec022353094199465c81344eede313d72"
+   },
+   "baseline": {
+    "status": "CREATED",
+    "sha256": "014aec5ede12c1d73e267cd4caa1b28500e6c6ff68ba9c82994ff0735098126a"
+   },
+   "policy": {
+    "status": "CREATED",
+    "sha256": "3d59f626cf5bb85f8e218a49f9782420ca0b78a26ee0a6a053161974176ae2e4"
+   }
+  },
+  "assets": {
+   "alive-tv": {
+    "status": "PRESENT",
+    "sha256": "87f7df877d7eca0b490630757e508d9e98143b8b9a9f97aae3ce6037b846d49c"
+   },
+   "egraph": {
+    "status": "PRESENT",
+    "sha256": "963ae495119545079654a4600d6031fec022353094199465c81344eede313d72"
+   },
+   "baseline": {
+    "status": "PRESENT",
+    "sha256": "014aec5ede12c1d73e267cd4caa1b28500e6c6ff68ba9c82994ff0735098126a"
+   },
+   "policy": {
+    "status": "PRESENT",
+    "sha256": "3d59f626cf5bb85f8e218a49f9782420ca0b78a26ee0a6a053161974176ae2e4"
+   }
+  }
+ },
+ "second": {
+  "verdict": "ASSETS_READY",
+  "statuses": {
+   "alive-tv": "REPRODUCED",
+   "egraph": "REPRODUCED",
+   "baseline": "REPRODUCED",
+   "policy": "REPRODUCED"
+  },
+  "assets": {
+   "alive-tv": {
+    "status": "PRESENT",
+    "sha256": "87f7df877d7eca0b490630757e508d9e98143b8b9a9f97aae3ce6037b846d49c"
+   },
+   "egraph": {
+    "status": "PRESENT",
+    "sha256": "963ae495119545079654a4600d6031fec022353094199465c81344eede313d72"
+   },
+   "baseline": {
+    "status": "PRESENT",
+    "sha256": "014aec5ede12c1d73e267cd4caa1b28500e6c6ff68ba9c82994ff0735098126a"
+   },
+   "policy": {
+    "status": "PRESENT",
+    "sha256": "3d59f626cf5bb85f8e218a49f9782420ca0b78a26ee0a6a053161974176ae2e4"
+   }
+  }
+ }
+}

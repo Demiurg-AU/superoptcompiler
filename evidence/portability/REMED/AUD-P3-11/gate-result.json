@@ -1,0 +1,50 @@
+{
+ "task": "AUD-P3-11 release components",
+ "verdict": "FIXED in this cloud: all four components prepared reproducibly before measurement; owner NOT_TESTED",
+ "owner_defect": "tests/test_cli_v014.py::test_runtime_execution FileNotFoundError at runtime/dispatch.py:34; machine manifest dispatch_policy_sha256 = null (asset ABSENT when measured)",
+ "consumers_checked": {
+  "runtime/dispatch.select_backend": "dispatch-policy.json + llvm_baseline/kernel.so (digest + policy binding)",
+  "runtime/build_info._asset_requests -> verify_assets, scalar_session, superoptc launcher (scripts/environment.sh)": "all four",
+  "runtime/toolchain_contract": "toolchain/alive-tv",
+  "verifier/alive_gate, verifier/ir_translation_validator, optimizer/neuro_symbolic_loop": "toolchain/alive-tv via ALIVE"
+ },
+ "procedure": "scripts/portability/prepare_assets.py OUT [--alive2-src] [--llvm21-prefix]: Alive2 v21.0 (913e1556, tag + clean tree checked) built with LLVM 21 + smoke (a correct pair verifies, a wrong pair is reported incorrect by the summary); egraph cargo --release --locked (Cargo.lock unchanged); baseline via compile_program(vector, baseline) + 8 native checks; policy bound to the baseline digest. Never overwrites: an existing component must be byte-identical to the rebuild. Does not write DISTRIBUTION*.json; the manifest is measured afterwards.",
+ "cloud_environment": "LLVM 21.1.8 from apt.llvm.org EXTRACTED to a user prefix (not installed), re2c/zstd headers extracted; alive-tv links libLLVM.so.21.1 from that prefix (LD_LIBRARY_PATH). On a machine with llvm-21-dev installed the default prefix /usr/lib/llvm-21 is used",
+ "runs": "two independent preparations: run 1 CREATED all four, run 2 REPRODUCED all four byte-identically (preparation-runs.json)",
+ "digests_this_cloud": {
+  "alive-tv": {
+   "status": "PRESENT",
+   "sha256": "87f7df877d7eca0b490630757e508d9e98143b8b9a9f97aae3ce6037b846d49c"
+  },
+  "egraph": {
+   "status": "PRESENT",
+   "sha256": "963ae495119545079654a4600d6031fec022353094199465c81344eede313d72"
+  },
+  "baseline": {
+   "status": "PRESENT",
+   "sha256": "014aec5ede12c1d73e267cd4caa1b28500e6c6ff68ba9c82994ff0735098126a"
+  },
+  "policy": {
+   "status": "PRESENT",
+   "sha256": "3d59f626cf5bb85f8e218a49f9782420ca0b78a26ee0a6a053161974176ae2e4"
+  }
+ },
+ "consumer_tests": {
+  "run": "36 tests blocked in C-30 by alive2/release assets + tests/test_cli_v014.py::test_runtime_execution, with the post-asset machine manifest",
+  "passed": 33,
+  "not_passed": [
+   "tests.test_cli_optimize_c_v029::test_cli_optimize_c_end_to_end_with_c_client",
+   "tests.test_cli_v014::test_cli_version",
+   "tests.test_stage04_toolchain_contract::test_stage04_error_domain_separation_and_native_probe"
+  ],
+  "classification_of_not_passed": {
+   "test_cli_v014::test_cli_version, test_cli_optimize_c_v029::test_cli_optimize_c_end_to_end_with_c_client": "CLOUD ENVIRONMENT: the superoptc launcher resets PATH to /usr/bin:/bin:.venv/bin and LLVM 21 is not under /usr/bin here -> TOOLCHAIN_DRIFT:MISSING_OR_INVALID:clang++-21 (verify_assets itself PASSES); launcher not changed",
+   "test_stage04::test_stage04_error_domain_separation_and_native_probe": "PASS with Lean 4.36 on PATH (Lean not in the consumers run)"
+  }
+ },
+ "alive2_exit_code_observation": "AUD-P3-02 confirmed on the built binary: a wrong pair prints '1 incorrect transformations' and exits 0",
+ "tests": "tests/test_remed_assets.py (8): no overwrite + atomic, smoke refuses an Alive2 that never reports mismatches, prepared alive-tv detects a wrong pair, verify_assets passes only for measured components, missing component not replaced, null digest cannot verify, policy binding, reproduction evidence",
+ "mutants": "3/3 caught",
+ "deviation": "no separate prereg file was committed before this implementation; expectations are stated here after the fact",
+ "owner_step": "run prepare_assets.py BEFORE the machine manifest is measured (OWNER-NATIVE-04 restoration)"
+}

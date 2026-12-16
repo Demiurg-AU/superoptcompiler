@@ -1,0 +1,20 @@
+[
+ {
+  "mutant": "M1 existing different asset overwritten",
+  "file": "scripts/portability/prepare_assets.py",
+  "result": "1 failed, 7 passed in 0.13s",
+  "caught": true
+ },
+ {
+  "mutant": "M2 Alive2 smoke trusts the exit code",
+  "file": "scripts/portability/prepare_assets.py",
+  "result": "1 failed, 7 passed in 0.13s",
+  "caught": true
+ },
+ {
+  "mutant": "M3 asset digest check removed",
+  "file": "runtime/build_info.py",
+  "result": "2 failed, 6 passed in 0.12s",
+  "caught": true
+ }
+]

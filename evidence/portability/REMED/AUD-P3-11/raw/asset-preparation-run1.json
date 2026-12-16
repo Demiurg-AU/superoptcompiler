@@ -1,0 +1,104 @@
+{
+ "started_utc": "2026-12-16T06:36:29Z",
+ "commit": "b6a9a485aa58b1db78ef103aa27b8d4d71e6cfdc",
+ "components": {
+  "alive-tv": {
+   "status": "CREATED",
+   "sha256": "87f7df877d7eca0b490630757e508d9e98143b8b9a9f97aae3ce6037b846d49c",
+   "path": "toolchain/alive-tv",
+   "source": {
+    "revision": "913e1556032ee70a9ebf147b5a0c7e10086b7490",
+    "tag": "v21.0"
+   },
+   "llvm_prefix": "/root/llvm21/root/usr/lib/llvm-21",
+   "compilers": {
+    "clang-21": {
+     "path": "/root/llvm21/bin/clang-21",
+     "sha256": "2451bd5e44d0fe575e3088eb29725b4b0820e5c335a3fdb889ae036f55b57f56"
+    }
+   },
+   "smoke": {
+    "correct_pair": "PASS",
+    "wrong_pair_detected": "PASS",
+    "wrong_pair_exit_code": 0
+   }
+  },
+  "egraph": {
+   "status": "CREATED",
+   "sha256": "963ae495119545079654a4600d6031fec022353094199465c81344eede313d72",
+   "path": "engine/egraph/target/release/superopt-egraph",
+   "cargo_lock_sha256": "aa2ad68f4d11c43c69fa9eca62b6106c753618e0f862748ba5bd153d9a95ea32"
+  },
+  "baseline+policy": {
+   "baseline": {
+    "status": "CREATED",
+    "sha256": "014aec5ede12c1d73e267cd4caa1b28500e6c6ff68ba9c82994ff0735098126a",
+    "path": "runtime/assets/llvm_baseline/kernel.so",
+    "expression": "x*y+x*z-(y+z)*(x-1)",
+    "native_checks": [
+     {
+      "n": 0,
+      "result": "PASS"
+     },
+     {
+      "n": 1,
+      "result": "PASS"
+     },
+     {
+      "n": 7,
+      "result": "PASS"
+     },
+     {
+      "n": 8,
+      "result": "PASS"
+     },
+     {
+      "n": 17,
+      "result": "PASS"
+     },
+     {
+      "n": 33,
+      "result": "PASS"
+     },
+     {
+      "n": 1024,
+      "result": "PASS"
+     },
+     {
+      "n": 10009,
+      "result": "PASS"
+     }
+    ],
+    "toolchain_contract": {
+     "verdict": "PASS",
+     "tools_checked": 13
+    }
+   },
+   "policy": {
+    "status": "CREATED",
+    "sha256": "3d59f626cf5bb85f8e218a49f9782420ca0b78a26ee0a6a053161974176ae2e4",
+    "path": "runtime/assets/dispatch-policy.json"
+   }
+  }
+ },
+ "assets": {
+  "alive-tv": {
+   "status": "PRESENT",
+   "sha256": "87f7df877d7eca0b490630757e508d9e98143b8b9a9f97aae3ce6037b846d49c"
+  },
+  "egraph": {
+   "status": "PRESENT",
+   "sha256": "963ae495119545079654a4600d6031fec022353094199465c81344eede313d72"
+  },
+  "baseline": {
+   "status": "PRESENT",
+   "sha256": "014aec5ede12c1d73e267cd4caa1b28500e6c6ff68ba9c82994ff0735098126a"
+  },
+  "policy": {
+   "status": "PRESENT",
+   "sha256": "3d59f626cf5bb85f8e218a49f9782420ca0b78a26ee0a6a053161974176ae2e4"
+  }
+ },
+ "verdict": "ASSETS_READY",
+ "finished_utc": "2026-12-16T06:37:37Z"
+}
