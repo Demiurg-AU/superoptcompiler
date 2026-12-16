@@ -34,6 +34,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -167,34 +168,192 @@ def execution_witness(work: Path) -> dict:
             "note": "rc -4 / SIGILL means the CPU or OS cannot execute AVX-512"}
 
 
+TEST_TIMEOUT = int(os.environ.get("SUPEROPT_TEST_TIMEOUT", "900"))     # AUD-P3-05: per test, not per run
+NO_PROGRESS = TEST_TIMEOUT + 180                                      # runner-side: no journal event at all
+MAX_SEGMENTS = 64
+TIMEOUT_EXIT = 70                                                     # superopt_guard_plugin
+
+
+def _junit_key(nodeid: str) -> str:
+    parts = nodeid.split("::")
+    return ".".join([parts[0][:-3].replace("/", ".")] + parts[1:-1]) + "::" + parts[-1]
+
+
+def _journal(prog: Path) -> list[dict]:
+    if not prog.exists():
+        return []
+    out = []
+    for line in prog.read_text().splitlines():
+        try:
+            out.append(json.loads(line))
+        except json.JSONDecodeError:                  # a torn last line after a hard kill
+            out.append({"event": "torn_line"})
+    return out
+
+
+def _active(events: list[dict]) -> str | None:
+    open_ = None
+    for e in events:
+        if e.get("event") == "start":
+            open_ = e["nodeid"]
+        elif e.get("event") == "end" and e.get("nodeid") == open_:
+            open_ = None
+    return open_
+
+
+def _save_checkpoint(ck: Path, state: dict) -> None:
+    tmp = ck.with_suffix(".tmp")
+    tmp.write_text(json.dumps(state, indent=1))
+    os.replace(tmp, ck)
+
+
+def _journal_digest(prog: Path) -> dict:
+    data = prog.read_bytes() if prog.exists() else b""
+    return {"bytes": len(data), "sha256": hashlib.sha256(data).hexdigest()}
+
+
+def _verified_checkpoint(ck: Path, run_dir: Path) -> dict:
+    """AUD-P3-09: resume only from a checkpoint whose recorded files (segment junit/logs and the journal prefix it
+    was taken at) are unchanged."""
+    if not ck.exists():
+        return {"segments": [], "incidents": []}
+    state = json.loads(ck.read_text())
+    j = state.get("journal")
+    if j is not None:
+        prog = run_dir / state["journal_file"]
+        data = prog.read_bytes()[: j["bytes"]] if prog.exists() else b""
+        if len(data) != j["bytes"] or hashlib.sha256(data).hexdigest() != j["sha256"]:
+            raise RuntimeError(f"RESUME_CHECKPOINT_TAMPERED:{state['journal_file']}")
+    for seg in state["segments"]:
+        for key in ("junit", "stdout", "stderr"):
+            f = run_dir / seg[key]
+            want = seg.get(key + "_sha256")
+            if want is not None and (not f.exists() or sha256(f) != want):
+                raise RuntimeError(f"RESUME_CHECKPOINT_TAMPERED:{seg[key]}")
+    return state
+
+
+def _kill_group(pgid: int) -> list[int]:
+    import signal
+    left = []
+    try:
+        os.killpg(pgid, 0)
+        left = [pgid]
+        os.killpg(pgid, signal.SIGKILL)
+    except OSError:
+        pass
+    return left
+
+
 def run_pytest(cwd: Path, run_dir: Path, tag: str, msgs: dict | None = None) -> tuple[dict, dict]:
-    junit = run_dir / f"{tag}.junit.xml"
+    """AUD-P3-05..09: pytest in SEGMENTS. Each segment journals start/end of every test (fsync); a test over
+    TEST_TIMEOUT has its thread stacks + process tree saved and the segment exits (code 70); a crash is attributed to
+    the last active test; leftover children are killed with the process group; stdout/stderr go to files as they are
+    produced; a verified checkpoint after every segment lets an interrupted run resume. Timeouts and crashes are
+    ERROR statuses (never PASS)."""
+    prog, ck = run_dir / f"{tag}.progress.jsonl", run_dir / f"{tag}.checkpoint.json"
+    done_file, hang = run_dir / f"{tag}.done.txt", run_dir / f"{tag}.hangs"
     cause_log = run_dir / f"{tag}.captured-stderr.jsonl"
-    # passive plugin: records stderr of CalledProcessError failures for cause codes (PORT-02d)
+    state = _verified_checkpoint(ck, run_dir)
     env = dict(os.environ, PYTHONPATH=os.pathsep.join([str(cwd), str(WITNESS_DIR)]),
-               SUPEROPT_CAUSE_LOG=str(cause_log))
-    try:
-        p = subprocess.run([sys.executable, "-m", "pytest", "-q", "tests", "-p", "no:cacheprovider",
-                            "-p", "superopt_cause_plugin", f"--junitxml={junit}"], cwd=cwd, env=env,
-                           capture_output=True, text=True, timeout=3600)
-        rc, out, err = p.returncode, p.stdout, p.stderr
-    except subprocess.TimeoutExpired as e:
-        rc, out, err = "TIMEOUT", str(e.stdout or ""), str(e.stderr or "")
-    (run_dir / f"{tag}.stdout.log").write_text(out)
-    (run_dir / f"{tag}.stderr.log").write_text(err)
-    meta: dict = {"rc": rc, "tail": out.strip().splitlines()[-1:] if out else []}
+               SUPEROPT_CAUSE_LOG=str(cause_log), SUPEROPT_PROGRESS=str(prog), SUPEROPT_TEST_TIMEOUT=str(TEST_TIMEOUT),
+               SUPEROPT_HANG_DIR=str(hang), SUPEROPT_DESELECT=str(done_file))
+    finished = bool(state["segments"]) and state["segments"][-1].get("finished")
+    while not finished and len(state["segments"]) < MAX_SEGMENTS:
+        n = len(state["segments"])
+        ev = _journal(prog)
+        done = {e["nodeid"] for e in ev if e.get("event") == "end"} | {i["nodeid"] for i in state["incidents"]}
+        done_file.write_text("\n".join(sorted(done)) + "\n")
+        seg = {"index": n, "junit": f"{tag}.seg{n:02d}.junit.xml", "stdout": f"{tag}.seg{n:02d}.stdout.log",
+               "stderr": f"{tag}.seg{n:02d}.stderr.log", "deselected_before": len(done)}
+        start_events = len(ev)
+        with open(run_dir / seg["stdout"], "w") as out, open(run_dir / seg["stderr"], "w") as err:
+            p = subprocess.Popen([sys.executable, "-m", "pytest", "-q", "tests", "-p", "no:cacheprovider",
+                                  "-p", "superopt_cause_plugin", "-p", "superopt_guard_plugin",
+                                  f"--junitxml={run_dir / seg['junit']}"], cwd=cwd, env=env, stdout=out, stderr=err,
+                                 start_new_session=True)
+            last, last_len, rc = time.time(), -1, None
+            while rc is None:
+                try:
+                    rc = p.wait(timeout=10)
+                except subprocess.TimeoutExpired:
+                    size = prog.stat().st_size if prog.exists() else 0
+                    if size != last_len:
+                        last, last_len = time.time(), size
+                    elif time.time() - last > NO_PROGRESS:          # hang outside a test (collection, teardown)
+                        _kill_group(p.pid)
+                        rc = "NO_PROGRESS"
+        seg["rc"] = rc
+        seg["leftover_process_group_killed"] = bool(_kill_group(p.pid))
+        new = _journal(prog)[start_events:]
+        active = _active(_journal(prog))
+        tmo = [e for e in new if e.get("event") == "timeout"]
+        if rc == TIMEOUT_EXIT and tmo:
+            state["incidents"].append({"nodeid": tmo[-1]["nodeid"], "kind": "TEST_TIMEOUT", "segment": n,
+                                       "limit_s": tmo[-1].get("limit_s"), "stack_file": f"{tag}.hangs/" + tmo[-1]["stack_file"]})
+        elif active is not None:
+            state["incidents"].append({"nodeid": active, "kind": "TEST_CRASH" if rc != "NO_PROGRESS" else "NO_PROGRESS",
+                                       "segment": n, "rc": rc})
+        elif rc not in (0, 1, 5):
+            seg["finished"] = True                    # not attributable to a test: the run is invalid (gate sees rc)
+            seg["unattributed_failure"] = True
+        else:
+            seg["finished"] = True
+        for key in ("junit", "stdout", "stderr"):
+            f = run_dir / seg[key]
+            seg[key + "_sha256"] = sha256(f) if f.exists() else None
+        state["segments"].append(seg)
+        state["journal_file"], state["journal"] = prog.name, _journal_digest(prog)
+        _save_checkpoint(ck, state)
+        finished = seg.get("finished", False)
     st: dict = {}
+    meta: dict = {"segments": len(state["segments"]), "incidents": state["incidents"],
+                  "per_test_timeout_s": TEST_TIMEOUT, "checkpoint": ck.name}
     try:
-        st = statuses(junit, msgs)
-        meta.update(junit_ok=True, n_tests=len(st))
+        for seg in state["segments"]:
+            j = run_dir / seg["junit"]
+            if j.exists():
+                part = statuses(j, msgs)
+                dup = set(part) & set(st)
+                if dup:
+                    raise JunitError(f"DUPLICATE_ACROSS_SEGMENTS:{sorted(dup)[0]}")
+                st.update(part)
+        # a segment that ended by timeout/crash wrote no junit: its finished tests are taken from the journal
+        outcome = {}
+        for e in _journal(prog):
+            if e.get("event") == "result":
+                o = e["outcome"]
+                outcome[e["nodeid"]] = ("PASS" if o == "passed" else "SKIP" if o == "skipped" else
+                                        "FAIL" if e.get("when") == "call" else "ERROR")
+        from_journal = 0
+        for nid, o in outcome.items():
+            k = _junit_key(nid)
+            if k not in st:
+                st[k] = o
+                from_journal += 1
+                if msgs is not None and o in ("FAIL", "ERROR"):
+                    msgs[k] = "[status from the progress journal; the segment's junit was lost at a timeout/crash]"
+        meta["statuses_from_journal"] = from_journal
+        for inc in state["incidents"]:
+            k = _junit_key(inc["nodeid"])
+            st[k] = "ERROR"
+            if msgs is not None:
+                msgs[k] = f"{inc['kind']}: {json.dumps(inc)}"
         if msgs is not None and cause_log.exists():
             for line in cause_log.read_text().splitlines():
                 e = json.loads(line)
                 k = nodeid_to_junit(e["nodeid"])
                 msgs[k] = (msgs.get(k) or "") + "\n[captured stderr] " + (e.get("stderr") or "") + \
                     "\n[captured stdout] " + (e.get("stdout") or "")
+        last = state["segments"][-1] if state["segments"] else {}
+        complete = bool(last.get("finished")) and not last.get("unattributed_failure")
+        meta.update(junit_ok=complete and bool(st), n_tests=len(st),
+                    rc=(1 if any(v in ("FAIL", "ERROR") for v in st.values()) else 0) if complete else last.get("rc"))
+        if not complete:
+            meta["junit_error"] = "RUN_INCOMPLETE" if len(state["segments"]) < MAX_SEGMENTS else "MAX_SEGMENTS"
     except (OSError, JunitError, Exception) as e:  # noqa: BLE001 - any parse failure invalidates the run
-        meta.update(junit_ok=False, junit_error=str(e)[:200], n_tests=0)
+        meta.update(junit_ok=False, junit_error=str(e)[:200], n_tests=0, rc=meta.get("rc", "PARSE_ERROR"))
+    meta["tail"] = [f"{len(st)} tests in {len(state['segments'])} segment(s), {len(state['incidents'])} incident(s)"]
     return meta, st
 
 
@@ -215,6 +374,8 @@ def main() -> int:
                     help="only if the base commit cannot be checked out; REGRESSION is then NOT_TESTED")
     ap.add_argument("--frozen", default=None,
                     help="OWNER-NATIVE-04+: frozen list of this run (default: the v3 list of OWNER-NATIVE-03, unchanged)")
+    ap.add_argument("--resume", default=None,
+                    help="AUD-P3-09: continue an interrupted run in this RUN directory from its verified checkpoints")
     a = ap.parse_args()
     global FROZEN, STAGES
     if a.frozen:
@@ -226,14 +387,45 @@ def main() -> int:
         STAGES = STAGES + tuple(sorted(str(d.parent.relative_to(EV)) for d in EV.glob("CLOUD[23]/*/SHA256SUMS")))
     if not _NAME.match(a.out_name):                                    # AUD-011
         ap.error("--out-name must be a plain directory name ([A-Za-z0-9._-], no '/', no '..')")
-    stamp = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%dT%H%M%SZ")
-    run_dir = EV / a.out_name / f"RUN-{stamp}-{os.getpid()}"
-    run_dir.mkdir(parents=True, exist_ok=False)                       # AUD-002
+    if a.resume:
+        run_dir = Path(a.resume).resolve()
+        if (EV / a.out_name).resolve() not in run_dir.parents or not (run_dir / "owner-check.partial.json").is_file():
+            ap.error("--resume must name a RUN directory of this --out-name with an owner-check.partial.json")
+        if (run_dir / "owner-check.json").exists():
+            ap.error("this run is already finished (owner-check.json exists); results are never overwritten")
+        rep = json.loads((run_dir / "owner-check.partial.json").read_text())
+        if rep.get("head") != sh(["git", "rev-parse", "HEAD"]).stdout.strip():
+            ap.error("--resume at a different commit than the interrupted run")
+        rep.setdefault("resumed", []).append(dt.datetime.now(dt.timezone.utc).strftime("%Y%m%dT%H%M%SZ"))
+    else:
+        stamp = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+        run_dir = EV / a.out_name / f"RUN-{stamp}-{os.getpid()}"
+        run_dir.mkdir(parents=True, exist_ok=False)                   # AUD-002
+        rep = {}
+    frozen: list = []
+    try:
+        return _main_phases(a, run_dir, rep)
+    except BaseException as e:  # noqa: BLE001 - AUD-P3-06/08: every abort still leaves a report and SHA256SUMS
+        rep["aborted"] = f"{type(e).__name__}:{str(e)[:300]}"
+        try:
+            frozen = json.loads(FROZEN.read_text())["ids"] if FROZEN.exists() else []
+        except Exception:  # noqa: BLE001
+            frozen = []
+        return finish(run_dir, rep, frozen)
 
-    rep: dict = {"env_label": a.env_label, "env_detected": environment(),
+
+def _partial(run_dir: Path, rep: dict) -> None:
+    """AUD-P3-06: the report as far as it got, after every phase (atomic)."""
+    tmp = run_dir / "owner-check.partial.tmp"
+    tmp.write_text(json.dumps(rep, indent=2) + "\n")
+    os.replace(tmp, run_dir / "owner-check.partial.json")
+
+
+def _main_phases(a, run_dir: Path, rep: dict) -> int:
+    rep.update({"env_label": a.env_label, "env_detected": environment(),
                  "head": sh(["git", "rev-parse", "HEAD"]).stdout.strip(),
                  "worktree_dirty": bool(sh(["git", "status", "--porcelain", "--untracked-files=no"]).stdout.strip()),
-                 "frozen_new_ids_sha256": sha256(FROZEN) if FROZEN.exists() else None}
+                 "frozen_new_ids_sha256": sha256(FROZEN) if FROZEN.exists() else None})
 
     rep["committed_checksums"] = verify_committed()                    # AUD-007: fail fast
     frozen = json.loads(FROZEN.read_text())["ids"] if FROZEN.exists() else []
@@ -241,9 +433,17 @@ def main() -> int:
         rep["aborted"] = "EVIDENCE_INTEGRITY: committed checksums mismatch or frozen id list missing"
         return finish(run_dir, rep, frozen)
 
-    ev = sh([sys.executable, "scripts/portability/port01_evidence.py", "--out", str(run_dir / "port01"),
-             "--env-label", a.env_label], timeout=1800)
-    rep["evidence_run"] = {"rc": ev.returncode, "stderr_tail": ev.stderr.strip().splitlines()[-3:]}
+    _partial(run_dir, rep)
+    if "evidence_run" not in rep:
+        try:
+            ev = sh([sys.executable, "scripts/portability/port01_evidence.py", "--out", str(run_dir / "port01"),
+                     "--env-label", a.env_label], timeout=1800)
+            rep["evidence_run"] = {"rc": ev.returncode, "stderr_tail": ev.stderr.strip().splitlines()[-3:]}
+        except subprocess.TimeoutExpired as e:          # AUD-P3-07: output kept, cause named
+            (run_dir / "port01.timeout.stdout.log").write_text(str(e.stdout or ""))
+            (run_dir / "port01.timeout.stderr.log").write_text(str(e.stderr or ""))
+            rep["evidence_run"] = {"rc": "TIMEOUT", "limit_s": 1800}
+        _partial(run_dir, rep)
 
     from runtime.cpu_contract import require_cpu  # noqa: PLC0415
     from runtime.hw.discovery import discover  # noqa: PLC0415
@@ -266,7 +466,9 @@ def main() -> int:
     # contract lets the production kernels run (otherwise every test is held -> NOT_RUN, HOLD).
     cls_rows = json.loads(CLS02D.read_text())["rows"]
     wit_ids = [r["id"] for r in cls_rows if {"T5", "T6"} & set(r["categories"])]
-    if legacy != "PASS":
+    if "witness" in rep:
+        pass                                            # resumed: done before the interruption
+    elif legacy != "PASS":
         rep["witness"] = {"status": "NOT_RUN", "why": f"CPU contract holds on this machine ({legacy}); production kernels cannot run"}
     else:
         sys.path.insert(0, str(WITNESS_DIR))
@@ -276,9 +478,11 @@ def main() -> int:
         rep["witness"] = {"status": "RUN", "gdb": shutil.which("gdb"),
                           "rows": {nodeid_to_junit(k): v for k, v in rows.items()}}
 
+    _partial(run_dir, rep)
     msgs: dict = {}
     rep["pytest_branch"], after = run_pytest(ROOT, run_dir, "branch", msgs)
     rep["production_kernels"] = production_kernels(after, msgs)
+    _partial(run_dir, rep)
     if a.skip_base_run:
         rep["delta"] = "NOT_TESTED"
     else:
@@ -325,22 +529,33 @@ def main() -> int:
 
 
 def finish(run_dir: Path, rep: dict, frozen: list[str]) -> int:
-    allowed = json.loads((EV / "PORT-02c" / "expected-transitions.json").read_text())[
-        "expected_existing_tests"]["fail_to_pass"]
-    pre = json.loads(PRE02D.read_text())
-    allowed_cc = pre["allowed_in_owner_gate"]["CAUSE_CHANGE"]["ids"]
-    cls = json.loads(CLS02D.read_text())["rows"]
-    exp = json.loads(FROZEN.read_text()).get("expected") if FROZEN.exists() else None
-    ren = json.loads(FROZEN.read_text()).get("renamed") if FROZEN.exists() else None
-    rep["gate"] = evaluate(rep, frozen, allowed, allowed_cc, cls, expected_new_status=exp, renamed=ren)
-    rep["verdict"] = rep["gate"]["OWNER_ACCEPTANCE"]["status"]
-    (run_dir / "owner-check.json").write_text(json.dumps(rep, indent=2) + "\n")
+    try:
+        allowed = json.loads((EV / "PORT-02c" / "expected-transitions.json").read_text())[
+            "expected_existing_tests"]["fail_to_pass"]
+        pre = json.loads(PRE02D.read_text())
+        allowed_cc = pre["allowed_in_owner_gate"]["CAUSE_CHANGE"]["ids"]
+        cls = json.loads(CLS02D.read_text())["rows"]
+        exp = json.loads(FROZEN.read_text()).get("expected") if FROZEN.exists() else None
+        ren = json.loads(FROZEN.read_text()).get("renamed") if FROZEN.exists() else None
+        rep["gate"] = evaluate(rep, frozen, allowed, allowed_cc, cls, expected_new_status=exp, renamed=ren)
+        rep["verdict"] = rep["gate"]["OWNER_ACCEPTANCE"]["status"]
+        if rep.get("aborted") and rep["verdict"] == "PASS":
+            rep["verdict"] = "HOLD"                     # an aborted run is never a PASS
+    except Exception as e:  # noqa: BLE001 - AUD-P3-08: a gate error still leaves a report and SHA256SUMS
+        rep["gate_error"] = f"{type(e).__name__}:{str(e)[:300]}"
+        rep.setdefault("gate", {})
+        rep["verdict"] = "HOLD"
+    (run_dir / "owner-check.json").write_text(json.dumps(rep, indent=2, default=str) + "\n")
     files = sorted(p for p in run_dir.rglob("*") if p.is_file() and p.name != "SHA256SUMS")
     (run_dir / "SHA256SUMS").write_text(
         "".join(f"{sha256(p)}  {p.relative_to(run_dir)}\n" for p in files))
-    print(json.dumps({k: v["status"] + ("" if v.get("required", True) else " (informational)")
-                      for k, v in rep["gate"].items()}, indent=1))
-    print(f"\nevidence: {run_dir.relative_to(ROOT)}")
+    print(json.dumps({k: v.get("status", "?") + ("" if v.get("required", True) else " (informational)")
+                      for k, v in rep.get("gate", {}).items()}, indent=1))
+    try:
+        shown = run_dir.relative_to(ROOT)
+    except ValueError:
+        shown = run_dir
+    print(f"\nverdict: {rep['verdict']}\nevidence: {shown}")
     return 0 if rep["verdict"] == "PASS" else 1
 
 

@@ -1,0 +1,20 @@
+{
+ "task": "AUD-P3-05..09 acceptance procedure robustness",
+ "verdict": "IMPLEMENTED and tested on a synthetic project with a deadlocking test, a crashing test and a child process; owner run NOT_TESTED",
+ "items": {
+  "per-test controlled timeout": "superopt_guard_plugin: SUPEROPT_TEST_TIMEOUT per test (default 900 s); the global 3600 s run timeout was REMOVED, not raised; runner-side NO_PROGRESS guard (limit + 180 s without any journal event) for hangs outside a test",
+  "partial report on a crash": "owner-check.partial.json after every phase; any exception in the run -> finish() with 'aborted' (never PASS)",
+  "stdout/stderr at a timeout": "segment stdout/stderr are written to files as produced; the hung test's captured output is saved (hang-*.stdout.txt / .stderr.txt); port01 timeout output kept",
+  "last active test": "fsync'ed progress journal (start/result/end/timeout); a crash is attributed to the last started-not-ended test (TEST_CRASH)",
+  "stack of the hung process": "faulthandler dump of all threads (hang-*.stack.txt)",
+  "child processes": "process tree recorded (hang-*.processes.json) and killed by the plugin; segment process group killed by the runner",
+  "resume from verified checkpoints": "checkpoint after every segment with sha256 of junit/stdout/stderr and of the journal prefix; --resume refuses a tampered checkpoint; owner_native_04r.sh --resume <WT> <RUN>",
+  "SHA256SUMS even at HOLD": "finish() always writes owner-check.json and SHA256SUMS, also when the gate raises (gate_error, verdict HOLD); ASSETS_NOT_READY path seals the PRE directory",
+  "REPORT only if the final JSON exists": "owner_native_04r.sh report(): REPORT= only after json.load succeeds, otherwise REPORT_MISSING_OR_INVALID with the partial report path"
+ },
+ "statuses": "timeouts and crashes are ERROR (never PASS); tests finished in a segment whose junit was lost come from the journal and are counted (statuses_from_journal)",
+ "tests": "tests/test_remed_acceptance_robustness.py (6)",
+ "mutants": "6 mutants: 5 caught (M5 after a test was added); M3a survives by design (redundant layer), M3b caught",
+ "deviation": "no separate prereg was committed before this implementation",
+ "procedure": "scripts/portability/owner_native_04r.sh (new; owner_native_04.sh of d2fc600 unchanged)"
+}

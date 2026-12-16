@@ -1,0 +1,45 @@
+{
+ "first_run": [
+  {
+   "mutant": "M1 per-test watchdog never armed",
+   "result": "2 failed, 3 passed in 211.53s (0:03:31)",
+   "caught": true
+  },
+  {
+   "mutant": "M2 statuses of a lost segment junit not recovered from the journal",
+   "result": "2 failed, 3 passed in 14.78s",
+   "caught": true
+  },
+  {
+   "mutant": "M3a plugin does not kill the hung test's children (runner group kill remains)",
+   "result": "5 passed in 14.48s",
+   "caught": false
+  },
+  {
+   "mutant": "M3b neither plugin nor runner kills children",
+   "result": "1 failed, 4 passed in 14.36s",
+   "caught": true
+  },
+  {
+   "mutant": "M4 checkpoint not verified on resume",
+   "result": "1 failed, 4 passed in 14.53s",
+   "caught": true
+  },
+  {
+   "mutant": "M5 finish not protected against a gate error",
+   "result": "5 passed in 14.41s",
+   "caught": false
+  }
+ ],
+ "M5_rerun_after_test_added": [
+  {
+   "mutant": "M5 finish not protected against a gate error",
+   "result": "1 failed, 5 passed in 14.38s",
+   "caught": true
+  }
+ ],
+ "notes": {
+  "M3a": "SURVIVED by design: two independent layers kill a hung test's children (the plugin kills the descendants it listed; the runner kills the whole process group of the segment). M3b removes both and is caught.",
+  "M5": "SURVIVED the first run (no test made the gate raise); test_finish_seals_when_the_gate_itself_raises added; caught on rerun"
+ }
+}
