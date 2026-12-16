@@ -1,0 +1,13 @@
+{
+ "task": "AUD-P3-10 nested witness lock (owner OWNER-NATIVE-04 incident, commit under test d2fc600)",
+ "owner_evidence": "tests/test_p7.py::test_adapter_failures_and_boundary hangs under the witness plugin; last events: call_begin adapter.so so_call, call_begin /proc/self/fd/12 superopt",
+ "hypothesis": "H1: so_call (adapter.so, a kernel library by is_kernel_library) re-enters Python through the embedded interpreter, which calls the native kernel through ctypes; the hooked __call__ tries to acquire the module-global non-reentrant _CALL_LOCK already held by the SAME thread -> self-deadlock. Prediction: with a bounded timeout the main thread's stack shows two nested _hooked_call frames, the inner one blocked in _CALL_LOCK.acquire; no other thread holds the lock",
+ "alternatives_to_rule_out": ["H2: deadlock on the GIL inside interop.c (PyGILState) - would show the inner frame NOT reached", "H3: _LOG_LOCK re-entry - would show the block in _log"],
+ "fix_plan": "reentrant lock (threading.RLock) + per-thread nesting depth: a nested call is recorded with depth and parent; buffers written by an inner call are attributed to the inner call only (the outer call reports them under nested_written, not written_roles), so one computation is counted once; perturb applies at most once per call stack (innermost matching role); knockout of the outer call still short-circuits",
+ "expected": {
+  "tests.test_p7::test_adapter_failures_and_boundary (witness record)": "HANG (timeout) -> PASS",
+  "same test in knockout / perturb modes": "no hang; outcomes recorded",
+  "new tests": "tests.test_remed_witness_nesting:: (nested call recorded once, independent threads still serialized, perturb once, knockout)"},
+ "negative_controls": ["two independent threads calling a kernel concurrently: their before/after windows never overlap (serialization kept)", "nested call: the inner computation appears once as written, outer lists it as nested_written", "perturb role matching both outer and inner arrays perturbs once"],
+ "mutant": "RLock -> Lock: the nesting test must hang/fail within its timeout"
+}
