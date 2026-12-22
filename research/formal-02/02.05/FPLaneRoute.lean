@@ -24,13 +24,35 @@ theorem fraction_binding (x : Bits 64) :
 theorem zero_unpack : Ieee.unpack D C (0 : Bits 64) = .finite false 0 := by
   decide +kernel
 
-set_option maxRecDepth 32768 in
+-- Check the projection of finish at an abstract format and control state.
+-- This prevents the kernel from unfolding concrete binary64 rounding during
+-- reconstruction of a large simplifier proof.
+private theorem operate_ratio_value (t : FloatFormat) (c : Mxcsr)
+    (xs : List (Bits t.width)) (s : Bool) (u v : Nat)
+    (hfind : xs.find? (fun y => Ieee.isNan (Ieee.unpack t c y)) = none) :
+    (Ieee.operate t c xs (.ratio s u v)).value =
+      (Ieee.round t c s u v).value := by
+  unfold Ieee.operate
+  dsimp only
+  rw [hfind] <;> rfl
+
+private theorem binary_ratio_value (t : FloatFormat) (c : Mxcsr)
+    (op : FloatValue → FloatValue → ExactResult) (a b : Bits t.width)
+    (s : Bool) (u v : Nat)
+    (hfind : [a,b].find? (fun y => Ieee.isNan (Ieee.unpack t c y)) = none)
+    (hr : op (Ieee.unpack t c a) (Ieee.unpack t c b) = .ratio s u v) :
+    (Ieee.binary t c op a b).value = (Ieee.round t c s u v).value :=
+  calc
+    (Ieee.binary t c op a b).value =
+        (Ieee.operate t c [a,b] (op (Ieee.unpack t c a) (Ieee.unpack t c b))).value := rfl
+    _ = (Ieee.operate t c [a,b] (.ratio s u v)).value :=
+      congrArg (fun r : ExactResult => (Ieee.operate t c [a,b] r).value) hr
+    _ = (Ieee.round t c s u v).value :=
+      operate_ratio_value t c [a,b] s u v hfind
+
 theorem lane_finite_from_unpack (old x : Bits 64) (s : Bool) (u : Nat)
     (h : Ieee.unpack D C x = .finite s u) :
     laneValue old x = (Ieee.round D C (zeroSumSign s u) u 1).value := by
-  unfold laneValue
-  rw [Formal020501.double_add_lane_route]
-  change (Ieee.binary D C (Ieee.add .nearest) (0#D.width) x).value = _
   have hz : Ieee.unpack D C (0#D.width) = .finite false 0 := zero_unpack
   have hp0 : Ieee.isNan (Ieee.unpack D C (0#D.width)) = false :=
     congrArg Ieee.isNan hz
@@ -43,9 +65,13 @@ theorem lane_finite_from_unpack (old x : Bits 64) (s : Bool) (u : Nat)
       Ieee.add .nearest (Ieee.unpack D C (0#D.width)) (Ieee.unpack D C x) =
         .ratio (zeroSumSign s u) u 1 := by
     rw [hz,h] <;> exact zero_exact_sum s u
-  unfold Ieee.binary Ieee.operate
-  dsimp only
-  rw [hfind] <;> simp only [List.map,hadd,Ieee.finish]
+  have hroute : laneValue old x =
+      (Ieee.binary D C (Ieee.add .nearest) (0#D.width) x).value :=
+    congrArg (fun r : FloatResult 64 => r.value)
+      (Formal020501.double_add_lane_route C old 0 x)
+  exact hroute.trans
+    (binary_ratio_value D C (Ieee.add .nearest) (0#D.width) x
+      (zeroSumSign s u) u 1 hfind hadd)
 
 theorem lane_infinity_from_unpack (old x : Bits 64) (s : Bool)
     (h : Ieee.unpack D C x = .infinity s) :
