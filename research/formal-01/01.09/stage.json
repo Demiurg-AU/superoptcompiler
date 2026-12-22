@@ -1,0 +1,27 @@
+{
+  "experiment": "SUPEROPT-FORMAL-01.09",
+  "source": "EndToEnd.lean",
+  "namespace": "Formal0109",
+  "count": 12,
+  "previous_experiment": "SUPEROPT-FORMAL-01.08-R1",
+  "previous_verdict": "PASS_SCOPED_RET_STACK_ABI_CONTRACT",
+  "previous_count": 46,
+  "previous_namespace": "Formal0108",
+  "verdict": "PASS_SCOPED_END_TO_END_MODEL",
+  "next_action": "SUPEROPT-FORMAL-01.10_COUNTEREXAMPLE_AND_BOUNDARY_AUDIT",
+  "folder_prefix": "SUPEROPT-FORMAL-01-09",
+  "theorem_names": [
+    "relocated_pre",
+    "distinct_bases",
+    "pre_nonempty",
+    "source_access_valid",
+    "related_loaded_quad",
+    "fixed_related_execution",
+    "fixed_related_refinement",
+    "fixed_end_to_end",
+    "fixed_all_returns_abi",
+    "source_first_non_nan",
+    "defective_source_counterexample",
+    "defective_not_end_to_end"
+  ]
+}
