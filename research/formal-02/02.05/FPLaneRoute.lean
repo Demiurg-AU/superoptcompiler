@@ -24,6 +24,7 @@ theorem fraction_binding (x : Bits 64) :
 theorem zero_unpack : Ieee.unpack D C (0 : Bits 64) = .finite false 0 := by
   decide +kernel
 
+set_option maxRecDepth 32768 in
 theorem lane_finite_from_unpack (old x : Bits 64) (s : Bool) (u : Nat)
     (h : Ieee.unpack D C x = .finite s u) :
     laneValue old x = (Ieee.round D C (zeroSumSign s u) u 1).value := by
@@ -38,9 +39,13 @@ theorem lane_finite_from_unpack (old x : Bits 64) (s : Bool) (u : Nat)
   have hfind : List.find? (fun y : Bits D.width => Ieee.isNan (Ieee.unpack D C y))
       [0#D.width,x] = none := by
     simp [List.find?, hp0, hpx]
+  have hadd :
+      Ieee.add .nearest (Ieee.unpack D C (0#D.width)) (Ieee.unpack D C x) =
+        .ratio (zeroSumSign s u) u 1 := by
+    rw [hz,h] <;> exact zero_exact_sum s u
   unfold Ieee.binary Ieee.operate
   dsimp only
-  rw [hfind] <;> simp only [List.map,hz,h,zero_exact_sum,Ieee.finish]
+  rw [hfind] <;> simp only [List.map,hadd,Ieee.finish]
 
 theorem lane_infinity_from_unpack (old x : Bits 64) (s : Bool)
     (h : Ieee.unpack D C x = .infinity s) :
