@@ -59,7 +59,13 @@ theorem round_value_no_flush (t : FloatFormat) (c : Mxcsr) (s : Bool)
   unfold Ieee.round
   dsimp only
   rw [hc]
-  simp [ho,hm,hf]
+  have hn : ¬ Ieee.infinityCode t ≤ code := by
+    intro hl
+    have ht : Nat.ble (Ieee.infinityCode t) code = true :=
+      Nat.ble_eq_true_of_le hl
+    have hb : false = true := ho.symm.trans ht
+    cases hb
+  simp [hn,hm,hf]
 
 theorem normal_round_value (s : Bool) (e f : Nat)
     (he : 0 < e) (hmax : e < 2047) (hf : f < 2^52) :
@@ -72,7 +78,9 @@ theorem normal_round_value (s : Bool) (e f : Nat)
     omega
   · change Nat.ble (2047*2^52) (e*2^52+f) = false
     have hh : e*2^52+f < 2047*2^52 := by omega
-    simp [Nat.not_le.mpr hh]
+    cases hcmp : Nat.ble (2047*2^52) (e*2^52+f) with
+    | false => rfl
+    | true => exact False.elim ((Nat.not_le.mpr hh) (Nat.le_of_ble_eq_true hcmp))
   · rfl
   · rfl
 
@@ -88,7 +96,9 @@ theorem subnormal_round_value (s : Bool) (u : Nat) (hu : u < 2^52) :
     omega
   · change Nat.ble (2047*2^52) u = false
     have hh : u < 2047*2^52 := by omega
-    simp [Nat.not_le.mpr hh]
+    cases hcmp : Nat.ble (2047*2^52) u with
+    | false => rfl
+    | true => exact False.elim ((Nat.not_le.mpr hh) (Nat.le_of_ble_eq_true hcmp))
   · rfl
   · rfl
 
@@ -103,8 +113,7 @@ theorem zero_exact_sum (s : Bool) (u : Nat) :
     · subst u
       rfl
     · have hne : (0 == u) = false := by simp [Ne.symm hu]
-      have hlt : Nat.blt u 0 = false := by simp
-      simp [Ieee.add, Ieee.away, zeroSumSign, hu, hne, hlt]
+      simp [Ieee.add, zeroSumSign, hu, hne]
 
 #print axioms exact_round_div
 #print axioms normal_excess
