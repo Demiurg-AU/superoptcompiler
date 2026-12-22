@@ -123,4 +123,8 @@ if __name__=='__main__':
     # Do not let state/checkpoints enter the Git checkout.
     checkout=Path(subprocess.check_output(['git','rev-parse','--show-toplevel'],cwd=CODE,text=True).strip()).resolve()
     need(not state.is_relative_to(checkout),'LOCAL_STATE_INSIDE_CHECKOUT')
+    if args.stage == '01.11':
+        import runpy
+        audit = runpy.run_path(str(CODE/'01.11'/'audit.py'))
+        sys.exit(audit['run_audit'](state,args.commit))
     sys.exit(run(args.stage,state,args.commit))
