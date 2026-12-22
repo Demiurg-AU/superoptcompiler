@@ -31,11 +31,14 @@ def post (bs : List Nat) (_s : IRInput) (m : NativeInput) (v : Output) : Prop :=
 def demoIR : IRInput := ⟨sampleAllocation, samplePtr, fun _ _ => 0⟩
 def demoNative : NativeInput := ⟨demoCPU, demoCall⟩
 
+-- Prove the index equality first; avoid the large definitional change at the relocated address.
+set_option maxRecDepth 32768 in
 theorem relocated_pre : pre demoIR demoNative := by
   refine ⟨nonempty_memory_domain, demo_abi_entry, ?_⟩
   intro i hi
-  change tags (0+i) = tags (4096+i-4096)
-  congr 1 <;> omega
+  have haddr : 0+i = 4096+i-4096 := by omega
+  simpa only [demoIR, demoNative, sampleAllocation, samplePtr, demoCPU, demoSource] using
+    (congrArg tags haddr)
 
 theorem distinct_bases : demoIR.ptr.addr ≠ demoNative.cpu.rdi.addr := by decide
 
