@@ -29,24 +29,54 @@ theorem lane_finite_from_unpack (old x : Bits 64) (s : Bool) (u : Nat)
     laneValue old x = (Ieee.round D C (zeroSumSign s u) u 1).value := by
   unfold laneValue
   rw [Formal020501.double_add_lane_route]
-  change (Ieee.binary D C (Ieee.add .nearest) 0 x).value = _
-  simp [Ieee.binary,Ieee.operate,zero_unpack,h,Ieee.isNan,zero_exact_sum,Ieee.finish]
+  change (Ieee.binary D C (Ieee.add .nearest) (0#D.width) x).value = _
+  have hz : Ieee.unpack D C (0#D.width) = .finite false 0 := zero_unpack
+  have hp0 : Ieee.isNan (Ieee.unpack D C (0#D.width)) = false :=
+    congrArg Ieee.isNan hz
+  have hpx : Ieee.isNan (Ieee.unpack D C x) = false :=
+    congrArg Ieee.isNan h
+  have hfind : List.find? (fun y : Bits D.width => Ieee.isNan (Ieee.unpack D C y))
+      [0#D.width,x] = none := by
+    simp [List.find?, hp0, hpx]
+  unfold Ieee.binary Ieee.operate
+  dsimp only
+  rw [hfind] <;> simp only [List.map,hz,h,zero_exact_sum,Ieee.finish]
 
 theorem lane_infinity_from_unpack (old x : Bits 64) (s : Bool)
     (h : Ieee.unpack D C x = .infinity s) :
     laneValue old x = Ieee.pack D s (Ieee.infinityCode D) := by
   unfold laneValue
   rw [Formal020501.double_add_lane_route]
-  change (Ieee.binary D C (Ieee.add .nearest) 0 x).value = _
-  simp [Ieee.binary,Ieee.operate,zero_unpack,h,Ieee.isNan,Ieee.add,Ieee.finish]
+  change (Ieee.binary D C (Ieee.add .nearest) (0#D.width) x).value = _
+  have hz : Ieee.unpack D C (0#D.width) = .finite false 0 := zero_unpack
+  have hp0 : Ieee.isNan (Ieee.unpack D C (0#D.width)) = false :=
+    congrArg Ieee.isNan hz
+  have hpx : Ieee.isNan (Ieee.unpack D C x) = false :=
+    congrArg Ieee.isNan h
+  have hfind : List.find? (fun y : Bits D.width => Ieee.isNan (Ieee.unpack D C y))
+      [0#D.width,x] = none := by
+    simp [List.find?, hp0, hpx]
+  unfold Ieee.binary Ieee.operate
+  dsimp only
+  rw [hfind] <;> simp only [List.map,hz,h,Ieee.add,Ieee.finish]
 
 theorem lane_nan_from_unpack (old x : Bits 64) (s : Bool)
     (h : Ieee.unpack D C x = .nan s) :
     laneValue old x = Ieee.quiet D x := by
   unfold laneValue
   rw [Formal020501.double_add_lane_route]
-  change (Ieee.binary D C (Ieee.add .nearest) 0 x).value = _
-  simp [Ieee.binary,Ieee.operate,zero_unpack,h,Ieee.isNan]
+  change (Ieee.binary D C (Ieee.add .nearest) (0#D.width) x).value = _
+  have hz : Ieee.unpack D C (0#D.width) = .finite false 0 := zero_unpack
+  have hp0 : Ieee.isNan (Ieee.unpack D C (0#D.width)) = false :=
+    congrArg Ieee.isNan hz
+  have hpx : Ieee.isNan (Ieee.unpack D C x) = true :=
+    congrArg Ieee.isNan h
+  have hfind : List.find? (fun y : Bits D.width => Ieee.isNan (Ieee.unpack D C y))
+      [0#D.width,x] = some x := by
+    simp [List.find?, hp0, hpx]
+  unfold Ieee.binary Ieee.operate
+  dsimp only
+  rw [hfind] <;> rfl
 
 -- Normal, subnormal and both signed zeros, using actual field extraction.
 theorem normal_unpack (x : Bits 64) (e f : Nat)
@@ -54,7 +84,7 @@ theorem normal_unpack (x : Bits 64) (e f : Nat)
     (hlo : 0 < e) (hhi : e < 2047) :
     Ieee.unpack D C x = .finite (Bits.msb x) (units e f) := by
   have h0 : e ≠ 0 := Nat.ne_of_gt hlo
-  have h1 : e+1 ≠ 2048 := by omega
+  have h1 : e ≠ 2047 := Nat.ne_of_lt hhi
   change (Ieee.unpack Ieee.double Mxcsr.initial x) = _
   simp [Ieee.unpack, Ieee.double, he,hf,h0,h1,Ieee.smallestNormal,units]
 
