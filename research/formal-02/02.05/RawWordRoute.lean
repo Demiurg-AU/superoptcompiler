@@ -41,8 +41,8 @@ theorem pack_append (s : Bool) (code : Nat) :
   rw [set_bit_projection _ _ _ _ hi, BitVec.getLsbD_append]
   by_cases h : i < 63
   · have hn : i ≠ 63 := by omega
-    simp only [if_neg hn, if_pos h, BitVec.getLsbD_ofNat,
-      hi, h, decide_true, Bool.true_and]
+    simp only [if_neg hn, BitVec.getLsbD_ofNat,
+      hi, h, decide_true, Bool.true_and, ite_true]
   · have he : i = 63 := by omega
     subst i
     cases s <;> simp [signWord,BitVec.getLsbD_one]
