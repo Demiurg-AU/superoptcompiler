@@ -50,6 +50,7 @@ theorem pack_append (s : Bool) (code : Nat) :
 theorem pack_nat (s : Bool) (code : Nat) (hc : code < 9223372036854775808) :
     (Ieee.pack D s code).toNat =
       (if s then 9223372036854775808 else 0) + code := by
+  change BitVec.toNat (Ieee.pack D s code) = _
   rw [pack_append, Formal020502Rattle.append_toNat]
   change (signWord s).toNat * 9223372036854775808 +
     code % 9223372036854775808 = _
