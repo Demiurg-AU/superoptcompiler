@@ -25,7 +25,8 @@ theorem set_bit_projection (x : Bits 64) (lo i : Nat) (b : Bool)
     have ha : lo+(i-lo) = i := by omega
     by_cases he : i = lo
     · subst i
-      cases hx : x.getLsbD lo <;> cases b <;> simp [hi,hx]
+      cases hx : x.getLsbD lo <;> cases b <;>
+        simp [hi,hx] <;> simpa only [BitVec.getLsbD_eq_getElem hi] using hx
     · have hm : ¬ i-lo < 1 := by omega
       have hz : i-lo ≠ 0 := by omega
       simp [hi,h,hl,hd,ha,hm,hz,he]
